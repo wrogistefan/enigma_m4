@@ -122,7 +122,7 @@ jobs:
           python -c "from PySide6.QtCore import QSettings; s=QSettings('Enigma Simulator','Enigma M3/M4'); s.setValue('preferences/language','de'); s.sync(); assert s.status() == QSettings.Status.NoError"
           $previousPath = $env:PATH
           try {
-            $env:PATH = "$installDir;$installDir\PySide6;$installDir\shiboken6;$env:SystemRoot\System32;$env:SystemRoot"
+            $env:PATH = "$installDir;$installDir\PySide6;$installDir\shiboken6;$env:SystemRoot\System32"
             foreach ($command in "python", "py") {
               if (Get-Command $command -ErrorAction SilentlyContinue) {
                 throw "$command is still available on PATH during package smoke testing."

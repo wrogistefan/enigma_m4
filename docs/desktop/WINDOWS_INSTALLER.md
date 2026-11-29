@@ -53,8 +53,8 @@ and packages it with Inno Setup.
 On the fresh hosted Windows runner, the workflow installs the installer,
 checks executable version metadata and the Start Menu shortcut, and runs the
 installed application's `--package-smoke-test` with `python` and `py` absent
-from `PATH`; only the app's bundled runtime directories and Windows system
-directories remain on it. That test loads all five UI languages, verifies
+from `PATH`; only the app's bundled runtime directories and Windows `System32`
+remain on it. That test loads all five UI languages, verifies
 bundled art and Qt plugins, and checks reversible M3 and M4 processing. The
 workflow then uninstalls the app and confirms the shortcut is removed while
 the user's saved language preference remains.
