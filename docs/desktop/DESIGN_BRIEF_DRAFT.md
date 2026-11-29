@@ -130,8 +130,9 @@ notices before shipping.
 
 - Use PySide6 for the native desktop UI, consistent with the accepted roadmap
   direction. Confirm deployment and Windows compatibility before implementation.
-- Reuse `MachineConfig` and the existing engine; D01 (#19) should define the
-  shared processing service before D02 (#20) builds the desktop MVP.
+- Reuse `MachineConfig` and the existing engine through the framework-
+  independent `process_message()` service (D01, #19) before D02 (#20) builds
+  the desktop MVP.
 - Keep desktop UI state, translation selection and rendering outside the
   cipher core.
 - Bundle Qt translation catalogs rather than downloading them at runtime.

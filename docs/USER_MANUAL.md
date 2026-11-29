@@ -97,10 +97,11 @@ print(f"Encrypted: {ciphertext}")
 ```
 
 For an immutable, reusable configuration that creates a fresh machine for every
-message operation, use `MachineConfig`:
+message operation, use `MachineConfig`. Use `process_message()` when you also
+need the final rotor positions or a per-key stepping trace:
 
 ```python
-from enigma import MachineConfig
+from enigma import MachineConfig, process_message
 
 config = MachineConfig(
     rotor_names=("III", "II", "I"),
@@ -109,15 +110,20 @@ config = MachineConfig(
     positions=("A", "A", "A"),
     plugboard="PO ML",
 )
-ciphertext = config.process_text("Hello, world!")
-plaintext = config.process_text(ciphertext)
+result = process_message(config, "Hello, world!", include_trace=True)
+print(result.text)
+print(result.final_positions)
+print(result.trace)
 ```
 
-Settings are ordered right-to-left. `process_text()` starts from the configured
-positions on every call, so it can process the matching ciphertext back to the
-plaintext with the same configuration. Non-A-Z characters are preserved and do
-not advance the rotors. For M4, specify four ring settings and positions, with
-the Greek rotor's values last, and use a thin reflector.
+Settings are ordered right-to-left. Both `process_message()` and
+`MachineConfig.process_text()` start from the configured positions on every
+call, so they can process matching ciphertext back to plaintext with the same
+configuration. `process_message()` returns the output text, final positions,
+and optionally a per-key trace. Trace collection is disabled by default and
+does not affect the result. Non-A-Z characters are preserved and do not
+advance the rotors. For M4, specify four ring settings and positions, with the
+Greek rotor's values last, and use a thin reflector.
 
 ## Configuring Rotors
 

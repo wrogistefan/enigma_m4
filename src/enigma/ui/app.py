@@ -17,7 +17,7 @@ from textual.widgets import (
     TextArea,
 )
 
-from enigma import MachineConfig
+from enigma import MachineConfig, process_message
 from enigma.ui.formatting import group_ciphertext
 
 
@@ -291,37 +291,31 @@ class EnigmaApp(App[None]):
     def _process_message(self) -> None:
         try:
             config = self._build_config()
-            machine = config.create_machine()
+            show_trace = self._show_stepping.value
+            result = process_message(
+                config, self._message.text, include_trace=show_trace
+            )
         except (TypeError, ValueError) as error:
             self._show_status(f"Configuration error: {error}", is_error=True)
             return
 
-        output: list[str] = []
-        trace_lines: list[str] = []
-        show_trace = self._show_stepping.value
-        for character in self._message.text:
-            normalized = character.upper()
-            if len(normalized) == 1 and "A" <= normalized <= "Z":
-                before = ", ".join(rotor.position for rotor in machine.rotors)
-                encoded = machine.encode_letter(normalized)
-                output.append(encoded)
-                if show_trace:
-                    after = ", ".join(rotor.position for rotor in machine.rotors)
-                    trace_lines.append(f"{normalized}: {before} -> {after} = {encoded}")
-            else:
-                output.append(character)
-
-        ciphertext = "".join(output)
+        ciphertext = result.text
         if self._group_output.value:
             ciphertext = group_ciphertext(ciphertext)
         self._output.update(ciphertext)
         trace = self._step_trace
         if show_trace:
+            trace_lines = [
+                f"{entry.input_letter}: "
+                f"{', '.join(entry.positions_before)} -> "
+                f"{', '.join(entry.positions_after)} = {entry.output_letter}"
+                for entry in result.trace or ()
+            ]
             trace.update("\n".join(trace_lines) or "No A-Z keypresses to trace.")
             self._trace_panel.display = True
         else:
             self._trace_panel.display = False
-        current_positions = ", ".join(rotor.position for rotor in machine.rotors)
+        current_positions = ", ".join(result.final_positions)
         self._rotor_positions.update(
             f"Rotor positions (right to left): {current_positions}"
         )
