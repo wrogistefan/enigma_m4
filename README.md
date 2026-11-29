@@ -2,6 +2,7 @@
 ![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 [![codecov](https://codecov.io/gh/wrogistefan/enigma_m4/branch/main/graph/badge.svg)](https://codecov.io/gh/wrogistefan/enigma_m4)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
 # 🔐 Enigma Machine Simulator (M3 → M4)
 
@@ -19,9 +20,10 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 
 ## 📚 Documentation
 
-- **[User Manual](docs/USER_MANUAL.md)** - Complete guide for using the simulator
-- **[API Reference](docs/API_REFERENCE.md)** - Detailed API documentation
-- **[Roadmap](docs/ROADMAP.md)** - Planned Textual terminal interface and milestones
+- **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/USER_MANUAL.md)** - Complete guide for using the simulator
+- **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/API_REFERENCE.md)** - Detailed API documentation
+- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/CHANGELOG.md)** - Version history and 1.0.0 highlights
+- **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/ROADMAP.md)** - Completed milestones and future direction
 
 ## 🚀 Quick Start
 
@@ -33,7 +35,20 @@ ciphertext = config.process_text("HELLO")
 ```
 
 `MachineConfig` validates M3/M4 settings and starts each message operation from
-the configured rotor positions. See the [user manual](docs/USER_MANUAL.md).
+the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/USER_MANUAL.md).
+
+## Screenshots
+
+The keyboard-driven Textual interface supports both M3 and M4. Grouped output
+and per-key rotor stepping are optional and off by default.
+
+**M3 — standard message workflow**
+
+![Enigma M3 terminal interface showing machine settings, plaintext, and ciphertext](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.0/docs/screenshots/enigma-m3-workflow.svg)
+
+**M4 — grouped ciphertext and rotor stepping trace**
+
+![Enigma M4 terminal interface showing thin reflector configuration, grouped ciphertext, and rotor trace](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.0/docs/screenshots/enigma-m4-stepping.svg)
 
 ## 📦 Installation
 
@@ -146,11 +161,16 @@ Plugboard
 enigma_m4/
 ├── pyproject.toml
 ├── README.md
+├── CHANGELOG.md
+├── MANIFEST.in
 ├── LICENSE
 ├── docs/
 │   ├── USER_MANUAL.md
 │   ├── API_REFERENCE.md
-│   └── ROADMAP.md
+│   ├── ROADMAP.md
+│   └── screenshots/
+│       ├── enigma-m3-workflow.svg
+│       └── enigma-m4-stepping.svg
 ├── src/
 │   └── enigma/
 │       ├── __init__.py
@@ -167,7 +187,8 @@ enigma_m4/
 │       └── ui/
 │           ├── __init__.py
 │           ├── app.py
-│           └── cli.py
+│           ├── cli.py
+│           └── formatting.py
 └── tests/
     ├── __init__.py
     ├── test_rotor.py
@@ -179,6 +200,9 @@ enigma_m4/
     ├── test_integration.py
     ├── test_integration_m4.py
     ├── test_integration_m4_historical.py
+    ├── test_config.py
+    ├── test_textual_app.py
+    └── test_ui_formatting.py
 ```
 
 ---
@@ -187,9 +211,9 @@ enigma_m4/
 
 For detailed usage, API information, and planned work:
 
-- **[📋 User Manual](docs/USER_MANUAL.md)** - Complete guide including installation, configuration, and examples
-- **[🔧 API Reference](docs/API_REFERENCE.md)** - Detailed documentation of all classes and methods
-- **[🗺 Roadmap](docs/ROADMAP.md)** - UI direction, milestones, and acceptance criteria
+- **[📋 User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/USER_MANUAL.md)** - Complete guide including installation, configuration, and examples
+- **[🔧 API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/API_REFERENCE.md)** - Detailed documentation of all classes and methods
+- **[🗺 Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/ROADMAP.md)** - Completed milestones and future direction
 
 ---
 
@@ -209,6 +233,7 @@ The test suite includes:
 - two published Kriegsmarine M4 message excerpts with documented key settings
 - validation tests for machine configuration and components
 - Textual Pilot tests for M3/M4 setup, encryption/decryption, and controls
+- 100% measured source coverage across supported CI runtimes
 
 ---
 

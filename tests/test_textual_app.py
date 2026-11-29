@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from textual.containers import Vertical
+from textual.containers import Vertical, VerticalScroll
 from textual.widgets import Checkbox, Input, Select, Static, TextArea
 
 from enigma import MachineConfig
@@ -144,7 +144,7 @@ def test_optional_grouping_and_rotor_step_trace():
 
 
 async def _test_optional_grouping_and_rotor_step_trace():
-    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+    async with EnigmaApp().run_test(size=(120, 80)) as pilot:
         app = pilot.app
         message = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         app.query_one("#message", TextArea).text = message
@@ -163,6 +163,7 @@ async def _test_optional_grouping_and_rotor_step_trace():
         trace_lines = str(trace.content).splitlines()
         assert len(trace_lines) == len(message)
         assert trace_lines[0] == "A: A, A, A -> B, A, A = B"
+        assert trace.size.height >= 12
 
         app.query_one("#show-stepping", Checkbox).value = False
         await pilot.pause()
@@ -209,6 +210,11 @@ def test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigation():
 async def _test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigation():
     async with EnigmaApp().run_test(size=(72, 24)) as pilot:
         app = pilot.app
+        app.query_one("#show-stepping", Checkbox).value = True
+        await pilot.pause()
+        scroll_view = app.query_one(VerticalScroll)
+        assert scroll_view.max_scroll_y > 0
+
         initial_focus = app.focused
         await pilot.press("tab")
         assert app.focused is not None
@@ -217,6 +223,9 @@ async def _test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigat
         app.query_one("#message", TextArea).text = "A"
         await pilot.press("ctrl+e")
         assert app.query_one("#output", Static).content == "B"
+        scroll_view.scroll_end(animate=False, immediate=True)
+        await pilot.pause()
+        assert app._trace_panel.region.bottom <= scroll_view.region.bottom
 
 
 def test_app_rejects_missing_select_value():
