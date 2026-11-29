@@ -29,11 +29,16 @@ class Plugboard:
         if isinstance(connections, dict):
             return {a.upper(): b.upper() for a, b in connections.items()}
 
-        # List of pairs
-        if isinstance(connections, list):
+        # List or tuple of pairs
+        if isinstance(connections, (list, tuple)):
             result = {}
             for a, b in connections:
-                result[a.upper()] = b.upper()
+                a_upper = a.upper()
+                if a_upper in result:
+                    raise ValueError(
+                        f"Letter {a_upper} is already used in another pair."
+                    )
+                result[a_upper] = b.upper()
             return result
 
         # String formats
@@ -46,6 +51,8 @@ class Plugboard:
                 result = {}
                 for p in pairs:
                     a, b = p.split("-")
+                    if a in result:
+                        raise ValueError(f"Letter {a} is already used in another pair.")
                     result[a] = b
                 return result
 
@@ -56,6 +63,8 @@ class Plugboard:
                 if len(token) != 2:
                     raise ValueError(f"Invalid plugboard token: {token!r}")
                 a, b = token[0], token[1]
+                if a in result:
+                    raise ValueError(f"Letter {a} is already used in another pair.")
                 result[a] = b
             return result
 

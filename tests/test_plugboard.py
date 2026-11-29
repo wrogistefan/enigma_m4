@@ -41,6 +41,25 @@ def test_plugboard_rejects_duplicate_usage_of_letter():
         assert False, "Expected ValueError for duplicate letter usage"
 
 
+def test_plugboard_rejects_repeated_source_letter_in_pair_list():
+    try:
+        Plugboard([("A", "B"), ("A", "C")])
+    except ValueError as exc:
+        assert "already used" in str(exc)
+    else:
+        assert False, "Expected ValueError for duplicate pair source"
+
+
+def test_plugboard_rejects_repeated_source_letter_in_string():
+    for connections in ("AB AC", "A-B A-C"):
+        try:
+            Plugboard(connections)
+        except ValueError as exc:
+            assert "already used" in str(exc)
+        else:
+            assert False, "Expected ValueError for duplicate pair source"
+
+
 def test_plugboard_string_format_dash():
     pb = Plugboard("A-B C-D")
     assert pb.swap("A") == "B"

@@ -26,26 +26,14 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 ## 🚀 Quick Start
 
 ```python
-from enigma.core.machine import EnigmaMachine
-from enigma.core.rotor import Rotor
-from enigma.core.reflector import Reflector
-from enigma.core.plugboard import Plugboard
-from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III
-from enigma.data.reflectors import REFLECTOR_B
+from enigma import MachineConfig
 
-# Create components
-rotors = [
-    Rotor(*ROTOR_III, position="A"),
-    Rotor(*ROTOR_II, position="A"),
-    Rotor(*ROTOR_I, position="A"),
-]
-reflector = Reflector(REFLECTOR_B)
-plugboard = Plugboard()
-
-# Create machine and encrypt
-machine = EnigmaMachine(rotors, reflector, plugboard)
-encrypted = machine.encode_letter("H")
+config = MachineConfig()
+ciphertext = config.process_text("HELLO")
 ```
+
+`MachineConfig` validates M3/M4 settings and starts each message operation from
+the configured rotor positions. See the [user manual](docs/USER_MANUAL.md).
 
 ## 📦 Installation
 

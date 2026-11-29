@@ -27,7 +27,7 @@ pass locally and in CI. CI tests Python 3.10-3.14 on Linux, Windows, and macOS,
 enforces 100% source coverage, and separately checks lint, formatting, typing,
 and built-wheel imports.
 
-### 1. UI boundary and interaction design
+### 1. UI boundary and interaction design — in progress
 
 - Define a small configuration-to-machine factory so the UI does not duplicate
   rotor ordering, ring settings, or plugboard parsing.

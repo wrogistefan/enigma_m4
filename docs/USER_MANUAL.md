@@ -53,6 +53,29 @@ for char in plaintext:
 print(f"Encrypted: {ciphertext}")
 ```
 
+For an immutable, reusable configuration that creates a fresh machine for every
+message operation, use `MachineConfig`:
+
+```python
+from enigma import MachineConfig
+
+config = MachineConfig(
+    rotor_names=("III", "II", "I"),
+    reflector="B",
+    ring_settings=(0, 0, 0),
+    positions=("A", "A", "A"),
+    plugboard="PO ML",
+)
+ciphertext = config.process_text("Hello, world!")
+plaintext = config.process_text(ciphertext)
+```
+
+Settings are ordered right-to-left. `process_text()` starts from the configured
+positions on every call, so it can process the matching ciphertext back to the
+plaintext with the same configuration. Non-A-Z characters are preserved and do
+not advance the rotors. For M4, specify four ring settings and positions, with
+the Greek rotor's values last, and use a thin reflector.
+
 ## Configuring Rotors
 
 ### Basic Rotor Setup
