@@ -169,6 +169,7 @@ async def _test_optional_grouping_and_rotor_step_trace():
         await pilot.pause()
 
         await pilot.click("#process")
+        await pilot.pause()
 
         expected = group_ciphertext(MachineConfig().process_text(message))
         assert app.query_one("#output", Static).content == expected
