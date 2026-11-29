@@ -50,6 +50,19 @@ message, and **Clear output** clears the result.
 Keyboard shortcuts: `Ctrl+E` encrypts, `Ctrl+D` decrypts, and `Ctrl+L` clears
 the output.
 
+Two optional display controls leave default output unchanged:
+
+- **Group ciphertext in blocks of five** inserts spaces between groups of five
+  consecutive A-Z letters. Existing spaces and punctuation are preserved.
+- **Show rotor stepping** adds a trace line for each A-Z keypress, with the
+  input letter, rotor positions before and after stepping, and output letter.
+  Spaces, punctuation, and other characters do not appear in the trace.
+
+The interface scrolls vertically on short terminal windows. Rotor positions
+are shown right-to-left; the M4 Greek rotor remains stationary, as on the
+historical machine. The trace is intentionally per keypress and may be long for
+large messages.
+
 ## Quick Start
 
 Here's a basic example to encrypt a message:

@@ -7,6 +7,7 @@ from textual.binding import Binding
 from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import (
     Button,
+    Checkbox,
     Footer,
     Header,
     Input,
@@ -17,6 +18,7 @@ from textual.widgets import (
 )
 
 from enigma import MachineConfig
+from enigma.ui.formatting import group_ciphertext
 
 
 class EnigmaApp(App[None]):
@@ -52,6 +54,17 @@ class EnigmaApp(App[None]):
 
     #output {
         height: 7;
+        border: round $secondary;
+        padding: 0 1;
+        overflow-y: auto;
+    }
+
+    #trace-panel {
+        display: none;
+    }
+
+    #step-trace {
+        height: 8;
         border: round $secondary;
         padding: 0 1;
         overflow-y: auto;
@@ -143,12 +156,23 @@ class EnigmaApp(App[None]):
                     yield Button("Encrypt", id="encrypt", variant="success")
                     yield Button("Decrypt", id="decrypt", variant="warning")
                     yield Button("Clear output", id="clear-output")
+                with Horizontal(classes="setting-row"):
+                    yield Checkbox(
+                        "Group ciphertext in blocks of five", id="group-output"
+                    )
+                    yield Checkbox("Show rotor stepping", id="show-stepping")
             yield Static("Settings not yet validated.", id="status")
             yield Static("Rotor positions: —", id="rotor-positions")
             yield Label("Message")
             yield TextArea(id="message")
             yield Label("Output")
             yield Static("", id="output")
+            with Vertical(id="trace-panel"):
+                yield Label("Rotor stepping trace")
+                yield Static(
+                    "Enable the trace and process a message to see each keypress.",
+                    id="step-trace",
+                )
         yield Footer()
 
     def on_select_changed(self, event: Select.Changed) -> None:
@@ -164,6 +188,11 @@ class EnigmaApp(App[None]):
             self.action_decrypt()
         elif event.button.id == "clear-output":
             self.action_clear_output()
+
+    def on_checkbox_changed(self, event: Checkbox.Changed) -> None:
+        if event.checkbox.id == "show-stepping":
+            panel = self.query_one("#trace-panel", Vertical)
+            panel.display = event.value
 
     def action_apply_settings(self) -> None:
         try:
@@ -219,14 +248,30 @@ class EnigmaApp(App[None]):
             return
 
         output: list[str] = []
+        trace_lines: list[str] = []
+        show_trace = self.query_one("#show-stepping", Checkbox).value
         for character in self.query_one("#message", TextArea).text:
             normalized = character.upper()
             if len(normalized) == 1 and "A" <= normalized <= "Z":
-                output.append(machine.encode_letter(normalized))
+                before = ", ".join(rotor.position for rotor in machine.rotors)
+                encoded = machine.encode_letter(normalized)
+                output.append(encoded)
+                if show_trace:
+                    after = ", ".join(rotor.position for rotor in machine.rotors)
+                    trace_lines.append(f"{normalized}: {before} -> {after} = {encoded}")
             else:
                 output.append(character)
 
-        self.query_one("#output", Static).update("".join(output))
+        ciphertext = "".join(output)
+        if self.query_one("#group-output", Checkbox).value:
+            ciphertext = group_ciphertext(ciphertext)
+        self.query_one("#output", Static).update(ciphertext)
+        trace = self.query_one("#step-trace", Static)
+        if show_trace:
+            trace.update("\n".join(trace_lines) or "No A-Z keypresses to trace.")
+            self.query_one("#trace-panel", Vertical).display = True
+        else:
+            self.query_one("#trace-panel", Vertical).display = False
         current_positions = ", ".join(rotor.position for rotor in machine.rotors)
         self.query_one("#rotor-positions", Static).update(
             f"Rotor positions (right to left): {current_positions}"

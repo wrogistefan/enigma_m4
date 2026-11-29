@@ -72,7 +72,8 @@ enigma
 - Rotor positions (Grundstellung)
 - Plugboard (Steckerbrett) with validation
 - Full reversibility (Enigma property)
-- Optional keyboard-first Textual terminal UI (`enigma-m4[ui]`)
+- Optional keyboard-first Textual terminal UI with rotor trace and grouping
+  controls (`enigma-m4[ui]`)
 
 ### 🔌 Historical Plugboard
 Supports all historically used formats:

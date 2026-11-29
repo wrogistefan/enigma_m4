@@ -38,7 +38,7 @@ and built-wheel imports.
 **Exit criteria:** configuration can be tested independently of widgets, and the
 M3/M4 settings flow is documented.
 
-### 2. Textual MVP — in progress
+### 2. Textual MVP — complete
 
 - Add a launchable terminal app and an `enigma` command.
 - Provide machine selection (M3/M4), rotor selection and order, reflector, ring
@@ -53,12 +53,14 @@ M3/M4 settings flow is documented.
 message through the terminal; widget flows are covered by Textual Pilot tests,
 and core reference vectors remain unchanged.
 
-### 3. Usability and release
+### 3. Usability and release — complete
 
 - Add rotor-stepping visualization and grouped ciphertext as optional display
   features, without changing the default raw output.
-- Test narrow terminals, keyboard navigation, empty input, and invalid settings.
-- Validate the interface on narrow terminals and document known limitations.
+- Validate narrow terminals, keyboard navigation, empty input, and invalid
+  settings; document install, controls, and known limitations.
+- Verify optional-extra installation and the built `enigma` entry point in a
+  clean environment.
 
 **Exit criteria:** documented setup works in a clean environment and the complete
 test/lint/type-check workflow passes.
