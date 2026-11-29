@@ -77,7 +77,7 @@ jobs:
           if (-not (Test-Path $vswhere)) {
             throw "Visual Studio installation discovery tool not found at $vswhere."
           }
-          $visualStudio = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $visualStudio = & $vswhere -latest -products '*' -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           if (-not $visualStudio) {
             throw "Visual Studio with the x64 MSVC C++ toolchain is required."
           }
@@ -85,7 +85,7 @@ jobs:
           if (-not (Test-Path $vcvars64)) {
             throw "MSVC environment setup script not found at $vcvars64."
           }
-          $buildCommand = "call `"$vcvars64`" >nul && python scripts\build_windows_installer.py"
+          $buildCommand = "call `"$vcvars64`" >nul && where.exe cl.exe && python scripts\build_windows_installer.py"
           & $env:ComSpec /c $buildCommand
           if ($LASTEXITCODE -ne 0) {
             throw "Windows installer build failed with exit code $LASTEXITCODE."
