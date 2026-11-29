@@ -33,7 +33,8 @@ python scripts\build_windows_installer.py
 ```
 
 The build produces `build\installer\Enigma-M4-Setup-<version>-x64.exe`, a
-SHA-256 sidecar, and `provenance.json`. The version comes from `pyproject.toml`.
+SHA-256 sidecar, and `provenance.json` with the artifact size, source commit,
+tool versions, and signature status. The version comes from `pyproject.toml`.
 For a version tag, CI requires the tag to equal `v<project-version>`.
 
 ## Automated validation
@@ -53,7 +54,8 @@ saved language preference remains.
 
 This automated runner check is not a manual clean Windows 11 VM test. Perform
 and retain that manual install/use/uninstall evidence before offering the
-installer publicly.
+installer publicly. Record whether SmartScreen appears and, if it does, the
+exact warning text.
 
 ## Licensing and signing
 

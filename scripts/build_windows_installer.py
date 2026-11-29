@@ -198,6 +198,7 @@ def main() -> None:
     if not installer.is_file():
         raise FileNotFoundError(f"Inno Setup did not create {installer}.")
 
+    installer_size = installer.stat().st_size
     installer_hash = _sha256(installer)
     installer.with_suffix(".exe.sha256").write_text(
         f"{installer_hash}  {installer.name}\n",
@@ -213,13 +214,14 @@ def main() -> None:
         "inno_setup": INNO_SETUP_VERSION,
         "architecture": "x86_64",
         "signature_status": "unsigned; validation artifact only",
+        "size_bytes": installer_size,
         "sha256": installer_hash,
     }
     (installer.parent / "provenance.json").write_text(
         json.dumps(provenance, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Built {installer.name} (SHA-256 {installer_hash})")
+    print(f"Built {installer.name} ({installer_size} bytes, SHA-256 {installer_hash})")
 
 
 if __name__ == "__main__":
