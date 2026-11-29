@@ -20,8 +20,9 @@ recorded.
 
 Build on Windows with Python 3.13.11, PySide6 6.10.1, Visual Studio 2022
 Build Tools (MSVC), and Inno Setup 6.7.3. The deployment spec pins Nuitka
-2.7.11 and selects MSVC explicitly. Install the project and pinned desktop
-runtime:
+2.7.11, selects MSVC explicitly, and allows Nuitka to download its required
+dependency-analysis tool non-interactively during the build. Install the
+project and pinned desktop runtime:
 
 ```powershell
 python -m pip install ".[desktop]" "PySide6==6.10.1"
