@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+## [1.0.1] — 2026-11-29
+
+### Fixed
+- Replaced the Textual UI's separate Encrypt and Decrypt controls with one
+  Process action, reflecting Enigma's reciprocal operation.
+- Clarified that decryption requires the same settings and original starting
+  rotor positions; updated UI tests and user documentation.
+
 ## [1.0.0] — 2026-11-29
 
 First stable release of the Enigma M3/M4 simulator and optional Textual
@@ -29,8 +39,6 @@ interface.
 
 This is an educational historical simulator, not modern secure encryption
 software.
-
-## [Unreleased]
 
 ## [0.4.0] — 2025-12-21
 ### Added

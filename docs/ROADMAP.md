@@ -32,7 +32,7 @@ and built-wheel imports.
 - Define a small configuration-to-machine factory so the UI does not duplicate
   rotor ordering, ring settings, or plugboard parsing.
 - Specify M3/M4 setup fields, input normalization, and how the initial rotor
-  positions are restored for a new encryption/decryption run.
+  positions are restored for each message-processing operation.
 - Textual is an optional extra; core install remains independent of the UI.
 
 **Exit criteria:** configuration can be tested independently of widgets, and the
@@ -43,7 +43,7 @@ M3/M4 settings flow is documented.
 - Add a launchable terminal app and an `enigma` command.
 - Provide machine selection (M3/M4), rotor selection and order, reflector, ring
   settings, start positions, and plugboard configuration.
-- Provide plaintext/ciphertext input, encrypt/decrypt actions, clear output, and
+- Provide message input, one reciprocal process action, clear output, and
   visible current rotor positions.
 - Preserve spaces and punctuation without stepping; process only A-Z as key
   presses and explain this behavior in the interface.

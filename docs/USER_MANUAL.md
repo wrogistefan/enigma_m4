@@ -41,14 +41,16 @@ Gamma, use a thin reflector, and add the Greek rotor's ring setting and position
 as the fourth values. Plugboard settings accept formats such as `PO ML` or
 `A-B C-D`.
 
-Enter a message and choose **Encrypt** or **Decrypt**. Each operation starts
+Enter a message and choose **Process**. Enigma uses the same operation for
+encryption and decryption. To decrypt a message, enter the ciphertext and use
+the same machine settings and starting rotor positions. Each operation starts
 from the configured rotor positions; the displayed positions update to show
 where the machine ended. Spaces and punctuation are preserved and do not step
 the rotors. **Apply settings** validates the configuration without processing a
 message, and **Clear output** clears the result.
 
-Keyboard shortcuts: `Ctrl+E` encrypts, `Ctrl+D` decrypts, and `Ctrl+L` clears
-the output.
+Keyboard shortcuts: `Ctrl+R` processes the message and `Ctrl+L` clears the
+output.
 
 Two optional display controls leave default output unchanged:
 
@@ -269,48 +271,53 @@ plugboard = Plugboard([])
 machine = EnigmaMachine(rotors, reflector, plugboard)
 ```
 
-## Encryption/Decryption Flows
+## Enigma's Reciprocal Operation
 
-### Single Letter Encryption
+The machine has one operation, used for both encryption and decryption. The
+result depends on the input and the machine's settings and initial rotor
+positions.
+
+### Process a Letter
 
 ```python
-# Each A-Z keypress advances the moving rotors
-encrypted = machine.encode_letter("H")
+# The same operation encodes one letter; each A-Z keypress advances the moving rotors
+output_letter = machine.encode_letter("H")
 ```
 
-### Full Message Encryption
+### Process a Message
 
 ```python
-def encrypt_message(machine, message):
-    ciphertext = ""
+def process_message(machine, message):
+    output = ""
     for char in message:
         normalized = char.upper()
         if len(normalized) == 1 and "A" <= normalized <= "Z":
-            ciphertext += machine.encode_letter(normalized)
+            output += machine.encode_letter(normalized)
         else:
-            ciphertext += char  # Preserve non-letters
-    return ciphertext
+            output += char  # Preserve non-letters
+    return output
 
 
 plaintext = "HELLO WORLD"
 initial_positions = tuple(rotor.position for rotor in machine.rotors)
-ciphertext = encrypt_message(machine, plaintext)
+ciphertext = process_message(machine, plaintext)
 ```
 
-### Decryption
-
-Since Enigma is reciprocal, decryption uses the same settings:
+To recover the plaintext, restore the same initial positions and process the
+ciphertext with the same operation and settings:
 
 ```python
 for rotor, position in zip(machine.rotors, initial_positions):
     rotor.position = position
-decrypted = encrypt_message(machine, ciphertext)
-assert decrypted == plaintext
+recovered = process_message(machine, ciphertext)
+assert recovered == plaintext
 ```
 
 For independent operations, creating a fresh machine with the same settings is
-preferable to resetting the positions manually. Include the Greek rotor's display
-position when restoring an M4 machine.
+preferable to resetting the positions manually. Include the Greek rotor's
+display position when restoring an M4 machine. The Textual UI's **Process**
+button always uses this same operation; it has no separate encryption or
+decryption mode.
 
 ## Historical Accuracy
 
@@ -321,6 +328,8 @@ This simulator implements:
 - **Historical rotor wirings**: Exact reproductions of real Enigma rotors
 - **Plugboard constraints**: Maximum 10 pairs, no self-connections
 - **M4 mechanics**: Greek rotor doesn't rotate, thin reflectors
+- **Reciprocal operation**: the same operation is used for both encryption and
+  decryption
 
 ## Limitations and Expected Behavior
 
@@ -331,7 +340,7 @@ This simulator implements:
 
 ### Rotor Stepping
 - Only the right 3 rotors step (Greek rotor in M4 is static)
-- Stepping happens **before** each letter encryption
+- Stepping happens **before** each letter is processed
 - Double-stepping occurs when middle rotor reaches its notch
 
 ### Validation
@@ -361,4 +370,4 @@ This simulator implements:
 **Unexpected output**
 - Verify rotor order: `[right, middle, left]` for M3, `[right, middle, left, greek]` for M4
 - Check that rotors are created with correct positions and ring settings
-- Ensure decryption starts from the same initial positions as encryption
+- For decryption, process ciphertext with the same settings and original starting positions

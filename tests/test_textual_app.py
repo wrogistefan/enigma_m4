@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from textual.containers import Vertical, VerticalScroll
-from textual.widgets import Checkbox, Input, Select, Static, TextArea
+from textual.widgets import Button, Checkbox, Input, Select, Static, TextArea
 
 from enigma import MachineConfig
 from enigma.ui.app import EnigmaApp
@@ -14,11 +14,11 @@ from enigma.ui.cli import main as cli_main
 from enigma.ui.formatting import group_ciphertext
 
 
-def test_app_encrypts_and_decrypts_from_configured_positions():
-    asyncio.run(_test_app_encrypts_and_decrypts_from_configured_positions())
+def test_app_processes_both_directions_from_the_same_initial_positions():
+    asyncio.run(_test_app_processes_both_directions_from_the_same_initial_positions())
 
 
-async def _test_app_encrypts_and_decrypts_from_configured_positions():
+async def _test_app_processes_both_directions_from_the_same_initial_positions():
     async with EnigmaApp().run_test(size=(120, 50)) as pilot:
         app = pilot.app
         message = app.query_one("#message", TextArea)
@@ -29,35 +29,51 @@ async def _test_app_encrypts_and_decrypts_from_configured_positions():
         assert "valid" in str(app.query_one("#status", Static).content)
         assert not app.query_one("#group-output", Checkbox).value
         assert not app.query_one("#trace-panel", Vertical).display
+        assert (
+            "Enigma uses the same operation for encryption and decryption. "
+            "To decrypt a message, enter the ciphertext and use the same "
+            "machine settings and starting rotor positions."
+            in str(app.query_one("#help", Static).content)
+        )
+        assert [button.id for button in app.query(Button)] == [
+            "apply-settings",
+            "process",
+            "clear-output",
+        ]
+        assert hasattr(app, "action_process_message")
+        assert not hasattr(app, "action_encrypt")
+        assert not hasattr(app, "action_decrypt")
 
-        await pilot.click("#encrypt")
+        await pilot.click("#process")
         ciphertext = str(output.content)
         assert ciphertext == "ILBDA, AMTAZ!"
 
         message.text = ciphertext
-        await pilot.click("#decrypt")
+        app.query_one("#positions", Input).value = "A,A,A"
+        await pilot.press("ctrl+r")
         assert str(output.content) == "HELLO, WORLD!"
 
         await pilot.click("#clear-output")
         assert output.content == ""
 
 
-def test_keyboard_shortcuts_encrypt_decrypt_and_clear():
-    asyncio.run(_test_keyboard_shortcuts_encrypt_decrypt_and_clear())
+def test_keyboard_shortcut_processes_and_clears():
+    asyncio.run(_test_keyboard_shortcut_processes_and_clears())
 
 
-async def _test_keyboard_shortcuts_encrypt_decrypt_and_clear():
+async def _test_keyboard_shortcut_processes_and_clears():
     async with EnigmaApp().run_test(size=(120, 50)) as pilot:
         app = pilot.app
         message = app.query_one("#message", TextArea)
         output = app.query_one("#output", Static)
 
         message.text = "A"
-        await pilot.press("ctrl+e")
+        await pilot.press("ctrl+r")
         assert output.content == "B"
 
         message.text = "B"
-        await pilot.press("ctrl+d")
+        app.query_one("#positions", Input).value = "A,A,A"
+        await pilot.press("ctrl+r")
         assert output.content == "A"
 
         await pilot.press("ctrl+l")
@@ -80,7 +96,7 @@ async def _test_app_validates_and_runs_m4_configuration():
         app.query_one("#positions", Input).value = "A,A,A,A"
         app.query_one("#message", TextArea).text = "A"
 
-        await pilot.click("#encrypt")
+        await pilot.click("#process")
 
         assert str(app.query_one("#output", Static).content) == "B"
         assert str(app.query_one("#rotor-positions", Static).content).endswith(
@@ -118,7 +134,7 @@ async def _test_app_reports_invalid_ring_settings_without_exiting():
         app = pilot.app
         app.query_one("#ring-settings", Input).value = "0,invalid,0"
 
-        await pilot.click("#encrypt")
+        await pilot.click("#process")
 
         status = str(app.query_one("#status", Static).content)
         assert "comma-separated integers" in status
@@ -152,7 +168,7 @@ async def _test_optional_grouping_and_rotor_step_trace():
         app.query_one("#show-stepping", Checkbox).value = True
         await pilot.pause()
 
-        await pilot.click("#encrypt")
+        await pilot.click("#process")
 
         expected = group_ciphertext(MachineConfig().process_text(message))
         assert app.query_one("#output", Static).content == expected
@@ -182,7 +198,7 @@ async def _test_empty_message_and_nonletters_show_empty_step_trace():
         app.query_one("#show-stepping", Checkbox).value = True
         await pilot.pause()
 
-        await pilot.press("ctrl+e")
+        await pilot.press("ctrl+r")
 
         assert message.text == ""
         assert app.query_one("#output", Static).content == ""
@@ -193,7 +209,7 @@ async def _test_empty_message_and_nonletters_show_empty_step_trace():
         )
 
         message.text = " ! 123 "
-        await pilot.press("ctrl+e")
+        await pilot.press("ctrl+r")
         assert app.query_one("#output", Static).content == " ! 123 "
         assert (
             app.query_one("#step-trace", Static).content
@@ -221,7 +237,7 @@ async def _test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigat
         assert app.focused is not initial_focus
 
         app.query_one("#message", TextArea).text = "A"
-        await pilot.press("ctrl+e")
+        await pilot.press("ctrl+r")
         assert app.query_one("#output", Static).content == "B"
         scroll_view.scroll_end(animate=False, immediate=True)
         await pilot.pause()

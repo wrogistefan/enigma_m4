@@ -321,7 +321,7 @@ plugboard = Plugboard()
 # Create machine
 machine = EnigmaMachine(rotors, reflector, plugboard)
 
-# Encrypt
+# Process one letter
 result = machine.encode_letter("H")
 ```
 
