@@ -70,8 +70,26 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".[desktop]" "PySide6==6.10.1"
 
-      - name: Build the Windows installer
-        run: python scripts\build_windows_installer.py
+      - name: Configure MSVC and build the Windows installer
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path $vswhere)) {
+            throw "Visual Studio installation discovery tool not found at $vswhere."
+          }
+          $visualStudio = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $visualStudio) {
+            throw "Visual Studio with the x64 MSVC C++ toolchain is required."
+          }
+          $vcvars64 = Join-Path $visualStudio "VC\Auxiliary\Build\vcvars64.bat"
+          if (-not (Test-Path $vcvars64)) {
+            throw "MSVC environment setup script not found at $vcvars64."
+          }
+          $buildCommand = "call `"$vcvars64`" >nul && python scripts\build_windows_installer.py"
+          & $env:ComSpec /c $buildCommand
+          if ($LASTEXITCODE -ne 0) {
+            throw "Windows installer build failed with exit code $LASTEXITCODE."
+          }
 
       - name: Install and smoke-test without Python on PATH
         shell: pwsh
