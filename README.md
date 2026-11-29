@@ -2,7 +2,7 @@
 ![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 [![codecov](https://codecov.io/gh/wrogistefan/enigma_m4/branch/main/graph/badge.svg)](https://codecov.io/gh/wrogistefan/enigma_m4)
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
 
 # 🔐 Enigma Machine Simulator (M3 → M4)
 
@@ -20,10 +20,10 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 
 ## 📚 Documentation
 
-- **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/USER_MANUAL.md)** - Complete guide for using the simulator
-- **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/API_REFERENCE.md)** - Detailed API documentation
-- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/CHANGELOG.md)** - Version history and 1.0.0 highlights
-- **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/ROADMAP.md)** - Completed milestones and future direction
+- **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md)** - Complete guide for using the simulator
+- **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/API_REFERENCE.md)** - Detailed API documentation
+- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/CHANGELOG.md)** - Version history and 1.0.1 highlights
+- **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/ROADMAP.md)** - Completed milestones and future direction
 - **[Release and publishing guide](https://github.com/wrogistefan/enigma_m4/blob/main/docs/RELEASING.md)** - Maintainer steps for GitHub and PyPI releases
 
 ## 🚀 Quick Start
@@ -36,7 +36,7 @@ ciphertext = config.process_text("HELLO")
 ```
 
 `MachineConfig` validates M3/M4 settings and starts each message operation from
-the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/USER_MANUAL.md).
+the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md).
 
 ## Screenshots
 
@@ -45,11 +45,11 @@ and per-key rotor stepping are optional and off by default.
 
 **M3 — standard message workflow**
 
-![Enigma M3 terminal interface showing machine settings, plaintext, and ciphertext](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.0/docs/screenshots/enigma-m3-workflow.svg)
+![Enigma M3 terminal interface showing machine settings, message processing, and ciphertext](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.1/docs/screenshots/enigma-m3-workflow.svg)
 
 **M4 — grouped ciphertext and rotor stepping trace**
 
-![Enigma M4 terminal interface showing thin reflector configuration, grouped ciphertext, and rotor trace](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.0/docs/screenshots/enigma-m4-stepping.svg)
+![Enigma M4 terminal interface showing thin reflector configuration, grouped output, and rotor trace](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.1/docs/screenshots/enigma-m4-stepping.svg)
 
 ## 📦 Installation
 
@@ -213,9 +213,9 @@ enigma_m4/
 
 For detailed usage, API information, and planned work:
 
-- **[📋 User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/USER_MANUAL.md)** - Complete guide including installation, configuration, and examples
-- **[🔧 API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/API_REFERENCE.md)** - Detailed documentation of all classes and methods
-- **[🗺 Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/ROADMAP.md)** - Completed milestones and future direction
+- **[📋 User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md)** - Complete guide including installation, configuration, and examples
+- **[🔧 API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/API_REFERENCE.md)** - Detailed documentation of all classes and methods
+- **[🗺 Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/ROADMAP.md)** - Completed milestones and future direction
 
 ---
 
@@ -234,7 +234,7 @@ The test suite includes:
 - M4 integration, stepping, and reversibility tests
 - two published Kriegsmarine M4 message excerpts with documented key settings
 - validation tests for machine configuration and components
-- Textual Pilot tests for M3/M4 setup, encryption/decryption, and controls
+- Textual Pilot tests for M3/M4 setup, reciprocal message processing, and controls
 - 100% measured source coverage across supported CI runtimes
 
 ---

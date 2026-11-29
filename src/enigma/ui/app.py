@@ -98,8 +98,7 @@ class EnigmaApp(App[None]):
     }
     """
     BINDINGS: ClassVar[list[Binding | tuple[str, str] | tuple[str, str, str]]] = [
-        Binding("ctrl+e", "encrypt", "Encrypt"),
-        Binding("ctrl+d", "decrypt", "Decrypt"),
+        Binding("ctrl+r", "process_message", "Process"),
         Binding("ctrl+l", "clear_output", "Clear output"),
     ]
 
@@ -107,8 +106,11 @@ class EnigmaApp(App[None]):
         yield Header()
         with VerticalScroll():
             yield Static(
-                "Configure the machine, then encrypt or decrypt a message. "
-                "Only A-Z advance the rotors; spaces and punctuation are preserved."
+                "Enigma uses the same operation for encryption and decryption. "
+                "To decrypt a message, enter the ciphertext and use the same "
+                "machine settings and starting rotor positions. Only A-Z "
+                "advance the rotors; spaces and punctuation are preserved.",
+                id="help",
             )
             with Vertical(id="settings"):
                 with Horizontal(classes="setting-row"):
@@ -184,8 +186,16 @@ class EnigmaApp(App[None]):
                     yield Button(
                         "Apply settings", id="apply-settings", variant="primary"
                     )
-                    yield Button("Encrypt", id="encrypt", variant="success")
-                    yield Button("Decrypt", id="decrypt", variant="warning")
+                    yield Button(
+                        "Process",
+                        id="process",
+                        variant="success",
+                        tooltip=(
+                            "Use the same operation for encryption and decryption. "
+                            "For decryption, enter ciphertext with the same "
+                            "settings and starting positions."
+                        ),
+                    )
                     yield Button("Clear output", id="clear-output")
                 with Horizontal(classes="setting-row"):
                     self._group_output = Checkbox(
@@ -223,10 +233,8 @@ class EnigmaApp(App[None]):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "apply-settings":
             self.action_apply_settings()
-        elif event.button.id == "encrypt":
-            self.action_encrypt()
-        elif event.button.id == "decrypt":
-            self.action_decrypt()
+        elif event.button.id == "process":
+            self.action_process_message()
         elif event.button.id == "clear-output":
             self.action_clear_output()
 
@@ -246,10 +254,7 @@ class EnigmaApp(App[None]):
         )
         self._show_status("Settings are valid.")
 
-    def action_encrypt(self) -> None:
-        self._process_message()
-
-    def action_decrypt(self) -> None:
+    def action_process_message(self) -> None:
         self._process_message()
 
     def action_clear_output(self) -> None:
