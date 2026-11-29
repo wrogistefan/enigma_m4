@@ -3,13 +3,15 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
-from textual.widgets import Input, Select, Static, TextArea
+from textual.containers import Vertical
+from textual.widgets import Checkbox, Input, Select, Static, TextArea
 
+from enigma import MachineConfig
 from enigma.ui.app import EnigmaApp
 from enigma.ui.cli import main as cli_main
+from enigma.ui.formatting import group_ciphertext
 
 
 def test_app_encrypts_and_decrypts_from_configured_positions():
@@ -25,6 +27,8 @@ async def _test_app_encrypts_and_decrypts_from_configured_positions():
         message.text = "Hello, World!"
         await pilot.click("#apply-settings")
         assert "valid" in str(app.query_one("#status", Static).content)
+        assert not app.query_one("#group-output", Checkbox).value
+        assert not app.query_one("#trace-panel", Vertical).display
 
         await pilot.click("#encrypt")
         ciphertext = str(output.content)
@@ -135,15 +139,89 @@ async def _test_app_reports_missing_select_and_empty_list_values():
         )
 
 
-def test_app_rejects_missing_select_value(monkeypatch):
-    monkeypatch.setattr(
-        EnigmaApp,
-        "query_one",
-        lambda self, *args: SimpleNamespace(value=None),
+def test_optional_grouping_and_rotor_step_trace():
+    asyncio.run(_test_optional_grouping_and_rotor_step_trace())
+
+
+async def _test_optional_grouping_and_rotor_step_trace():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        message = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        app.query_one("#message", TextArea).text = message
+        app.query_one("#group-output", Checkbox).value = True
+        app.query_one("#show-stepping", Checkbox).value = True
+        await pilot.pause()
+
+        await pilot.click("#encrypt")
+
+        expected = group_ciphertext(MachineConfig().process_text(message))
+        assert app.query_one("#output", Static).content == expected
+
+        trace = app.query_one("#step-trace", Static)
+        trace_panel = app.query_one("#trace-panel", Vertical)
+        assert trace_panel.display
+        trace_lines = str(trace.content).splitlines()
+        assert len(trace_lines) == len(message)
+        assert trace_lines[0] == "A: A, A, A -> B, A, A = B"
+
+        app.query_one("#show-stepping", Checkbox).value = False
+        await pilot.pause()
+        assert not trace_panel.display
+
+
+def test_empty_message_and_nonletters_show_empty_step_trace():
+    asyncio.run(_test_empty_message_and_nonletters_show_empty_step_trace())
+
+
+async def _test_empty_message_and_nonletters_show_empty_step_trace():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        message = app.query_one("#message", TextArea)
+        trace_panel = app.query_one("#trace-panel", Vertical)
+        app.query_one("#show-stepping", Checkbox).value = True
+        await pilot.pause()
+
+        await pilot.press("ctrl+e")
+
+        assert message.text == ""
+        assert app.query_one("#output", Static).content == ""
+        assert trace_panel.display
+        assert (
+            app.query_one("#step-trace", Static).content
+            == "No A-Z keypresses to trace."
+        )
+
+        message.text = " ! 123 "
+        await pilot.press("ctrl+e")
+        assert app.query_one("#output", Static).content == " ! 123 "
+        assert (
+            app.query_one("#step-trace", Static).content
+            == "No A-Z keypresses to trace."
+        )
+
+
+def test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigation():
+    asyncio.run(
+        _test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigation()
     )
 
+
+async def _test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigation():
+    async with EnigmaApp().run_test(size=(72, 24)) as pilot:
+        app = pilot.app
+        initial_focus = app.focused
+        await pilot.press("tab")
+        assert app.focused is not None
+        assert app.focused is not initial_focus
+
+        app.query_one("#message", TextArea).text = "A"
+        await pilot.press("ctrl+e")
+        assert app.query_one("#output", Static).content == "B"
+
+
+def test_app_rejects_missing_select_value():
     with pytest.raises(TypeError, match="Select a value"):
-        EnigmaApp()._select_value("#machine-model")
+        EnigmaApp()._select_value(None, "machine-model")
 
 
 def test_cli_reports_missing_optional_textual_dependency(monkeypatch):
