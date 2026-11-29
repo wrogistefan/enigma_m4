@@ -122,7 +122,12 @@ jobs:
           python -c "from PySide6.QtCore import QSettings; s=QSettings('Enigma Simulator','Enigma M3/M4'); s.setValue('preferences/language','de'); s.sync(); assert s.status() == QSettings.Status.NoError"
           $previousPath = $env:PATH
           try {
-            $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+            $env:PATH = "$installDir;$installDir\PySide6;$installDir\shiboken6;$env:SystemRoot\System32;$env:SystemRoot"
+            foreach ($command in "python", "py") {
+              if (Get-Command $command -ErrorAction SilentlyContinue) {
+                throw "$command is still available on PATH during package smoke testing."
+              }
+            }
             & $app --package-smoke-test
             if ($LASTEXITCODE -ne 0) {
               throw "Installed package smoke test failed with exit code $LASTEXITCODE."
