@@ -49,5 +49,33 @@
     <message><source>Output copied to clipboard.</source><translation>Wynik skopiowano do schowka.</translation></message>
     <message><source>Message and output cleared.</source><translation>Wiadomość i wynik wyczyszczono.</translation></message>
     <message><source>Machine settings reset.</source><translation>Przywrócono ustawienia maszyny.</translation></message>
+    <message><source>Educational historical simulator. Not for modern secure encryption.</source><translation>Historyczny symulator edukacyjny. Nie służy do współczesnego bezpiecznego szyfrowania.</translation></message>
+    <message><source>Machine model</source><translation>Model maszyny</translation></message>
+    <message><source>A</source><translation>A</translation></message>
+    <message><source>B</source><translation>B</translation></message>
+    <message><source>C</source><translation>C</translation></message>
+    <message><source>Greek rotor</source><translation>Wirnik grecki</translation></message>
+    <message><source>Machine settings</source><translation>Ustawienia maszyny</translation></message>
+    <message><source>Message workspace</source><translation>Obszar wiadomości</translation></message>
+    <message><source>Clear message and output</source><translation>Wyczyść wiadomość i wynik</translation></message>
+    <message><source>Use the same operation for encryption and decryption. For decryption, enter ciphertext with the same settings and starting positions.</source><translation>Enigma używa tej samej operacji do szyfrowania i odszyfrowywania. Aby odszyfrować wiadomość, wpisz szyfrogram przy tych samych ustawieniach i początkowych pozycjach wirników.</translation></message>
+    <message><source>Unable to save the language preference.</source><translation>Nie można zapisać ustawienia języka.</translation></message>
+    <message><source>An Enigma configuration requires exactly three moving rotors.</source><translation>Konfiguracja Enigmy wymaga dokładnie trzech ruchomych wirników.</translation></message>
+    <message><source>Each moving rotor must be selected only once.</source><translation>Każdy ruchomy wirnik można wybrać tylko raz.</translation></message>
+    <message><source>Unknown moving rotor(s): {rotors}.</source><translation>Nieznane ruchome wirniki: {rotors}.</translation></message>
+    <message><source>Unknown reflector: {reflector}.</source><translation>Nieznany reflektor: {reflector}.</translation></message>
+    <message><source>M3 configurations require a standard reflector (A, B, or C).</source><translation>Konfiguracja M3 wymaga standardowego reflektora (A, B lub C).</translation></message>
+    <message><source>The M4 Greek rotor must be BETA or GAMMA.</source><translation>Grecki wirnik M4 musi być typu BETA albo GAMMA.</translation></message>
+    <message><source>M4 configurations require a thin reflector (B-THIN or C-THIN).</source><translation>Konfiguracja M4 wymaga wąskiego reflektora (B-THIN lub C-THIN).</translation></message>
+    <message><source>Provide exactly {count} rotor positions.</source><translation>Podaj dokładnie {count} pozycje wirników.</translation></message>
+    <message><source>Provide exactly {count} ring settings.</source><translation>Podaj dokładnie {count} ustawienia pierścieni.</translation></message>
+    <message><source>Rotor positions must each be a single letter from A to Z.</source><translation>Każda pozycja wirnika musi być pojedynczą literą od A do Z.</translation></message>
+    <message><source>Ring settings must each be an integer from 0 to 25.</source><translation>Każde ustawienie pierścienia musi być liczbą całkowitą od 0 do 25.</translation></message>
+    <message><source>Invalid plugboard token: {token}</source><translation>Nieprawidłowy element łącznicy: {token}</translation></message>
+    <message><source>Letter {letter} is already used in another pair.</source><translation>Litera {letter} jest już użyta w innej parze.</translation></message>
+    <message><source>Plugboard cannot have more than 10 pairs.</source><translation>Łącznica nie może mieć więcej niż 10 par.</translation></message>
+    <message><source>Cannot connect letter {letter} to itself.</source><translation>Nie można połączyć litery {letter} z samą sobą.</translation></message>
+    <message><source>Invalid plugboard character: {character}</source><translation>Nieprawidłowy znak łącznicy: {character}</translation></message>
+    <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>Pary łącznicy muszą mieć format PO ML lub A-B C-D.</translation></message>
   </context>
 </TS>

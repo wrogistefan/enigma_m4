@@ -1,8 +1,8 @@
 # Desktop UX and visual design — draft for review
 
-**Status:** D00 design package approved. The PySide6 D02 desktop MVP implements
-the approved visual direction and uses the approved artwork. Windows installer
-and release packaging remain future work.
+**Status:** D00 design package approved. D02 implements the PySide6 desktop MVP;
+D03 adds persistent language selection, localized validation and accessibility
+polish. Windows installer and release packaging remain future work.
 
 ## Approval boundary
 
@@ -87,7 +87,7 @@ above the message workspace and the content may scroll vertically.
 | Paper | `#F4F0E7` | Main background |
 | Card | `#FFFCF5` | Raised content surfaces |
 | Ink | `#202A2B` | Primary text |
-| Muted ink | `#667170` | Secondary labels |
+| Muted ink | `#626D6C` | Secondary labels; darkened slightly in D03 to meet 4.5:1 contrast |
 | Brass | `#A97935` | Focused decorative accent, not small text |
 | Teal | `#28645F` | Primary action and selected state |
 | Error | `#A43D32` | Validation state, paired with text/icon |

@@ -49,6 +49,10 @@ The interface selects the closest supported system language (English, Polish,
 German, Italian, or Japanese), with English as the fallback. The same
 **Process** action is used for both encryption and decryption; use identical
 machine settings and starting rotor positions to recover a message.
+An explicit language choice is remembered across launches; choose **System
+default** to follow the operating-system language again. The desktop app saves
+only this language preference, never message text. It is an educational
+historical simulator, not software for modern secure encryption.
 
 The app starts with an M3 setup. Choose M3 or M4, enter the three moving rotor
 names from right to left (for example `III,II,I`), and provide matching

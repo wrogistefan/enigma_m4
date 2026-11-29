@@ -49,5 +49,33 @@
     <message><source>Output copied to clipboard.</source><translation>結果をクリップボードにコピーしました。</translation></message>
     <message><source>Message and output cleared.</source><translation>メッセージと結果をクリアしました。</translation></message>
     <message><source>Machine settings reset.</source><translation>機械設定をリセットしました。</translation></message>
+    <message><source>Educational historical simulator. Not for modern secure encryption.</source><translation>歴史学習用シミュレーターです。現代の安全な暗号化には使用しないでください。</translation></message>
+    <message><source>Machine model</source><translation>機種</translation></message>
+    <message><source>A</source><translation>A</translation></message>
+    <message><source>B</source><translation>B</translation></message>
+    <message><source>C</source><translation>C</translation></message>
+    <message><source>Greek rotor</source><translation>ギリシャローター</translation></message>
+    <message><source>Machine settings</source><translation>機械設定</translation></message>
+    <message><source>Message workspace</source><translation>メッセージ作業領域</translation></message>
+    <message><source>Clear message and output</source><translation>メッセージと結果をクリア</translation></message>
+    <message><source>Use the same operation for encryption and decryption. For decryption, enter ciphertext with the same settings and starting positions.</source><translation>暗号化と復号には同じ操作を使います。復号するには、同じ設定とローター開始位置で暗号文を入力してください。</translation></message>
+    <message><source>Unable to save the language preference.</source><translation>言語設定を保存できません。</translation></message>
+    <message><source>An Enigma configuration requires exactly three moving rotors.</source><translation>エニグマの設定には可動ローターがちょうど3つ必要です。</translation></message>
+    <message><source>Each moving rotor must be selected only once.</source><translation>可動ローターはそれぞれ1回だけ選択できます。</translation></message>
+    <message><source>Unknown moving rotor(s): {rotors}.</source><translation>不明な可動ローター: {rotors}。</translation></message>
+    <message><source>Unknown reflector: {reflector}.</source><translation>不明な反射板: {reflector}。</translation></message>
+    <message><source>M3 configurations require a standard reflector (A, B, or C).</source><translation>M3 の設定では標準反射板（A、B、C）が必要です。</translation></message>
+    <message><source>The M4 Greek rotor must be BETA or GAMMA.</source><translation>M4 のギリシャローターは BETA または GAMMA にしてください。</translation></message>
+    <message><source>M4 configurations require a thin reflector (B-THIN or C-THIN).</source><translation>M4 の設定では薄型反射板（B-THIN または C-THIN）が必要です。</translation></message>
+    <message><source>Provide exactly {count} rotor positions.</source><translation>ローター位置をちょうど {count} 個入力してください。</translation></message>
+    <message><source>Provide exactly {count} ring settings.</source><translation>リング設定をちょうど {count} 個入力してください。</translation></message>
+    <message><source>Rotor positions must each be a single letter from A to Z.</source><translation>各ローター位置には A から Z の文字を1つ入力してください。</translation></message>
+    <message><source>Ring settings must each be an integer from 0 to 25.</source><translation>各リング設定には 0 から 25 の整数を入力してください。</translation></message>
+    <message><source>Invalid plugboard token: {token}</source><translation>プラグボードの指定が無効です: {token}</translation></message>
+    <message><source>Letter {letter} is already used in another pair.</source><translation>文字 {letter} は別のペアですでに使用されています。</translation></message>
+    <message><source>Plugboard cannot have more than 10 pairs.</source><translation>プラグボードは10組までです。</translation></message>
+    <message><source>Cannot connect letter {letter} to itself.</source><translation>文字 {letter} を自分自身に接続することはできません。</translation></message>
+    <message><source>Invalid plugboard character: {character}</source><translation>プラグボードの文字が無効です: {character}</translation></message>
+    <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>プラグボードのペアは PO ML または A-B C-D 形式で入力してください。</translation></message>
   </context>
 </TS>

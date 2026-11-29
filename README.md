@@ -41,7 +41,9 @@ the configured rotor positions. See the [user manual](https://github.com/wrogist
 The optional Windows desktop app is available with
 `python -m pip install "enigma-m4[desktop]"`, then launch it with
 `enigma-desktop`. The existing `enigma` command continues to launch the
-Textual interface.
+Textual interface. The desktop app follows the system language by default,
+supports English, Polish, German, Italian, and Japanese, and remembers an
+explicit language choice without saving message text.
 
 ## Screenshots
 
@@ -55,6 +57,16 @@ and per-key rotor stepping are optional and off by default.
 **M4 — grouped ciphertext and rotor stepping trace**
 
 ![Enigma M4 terminal interface showing thin reflector configuration, grouped output, and rotor trace](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.1/docs/screenshots/enigma-m4-stepping.svg)
+
+### Desktop application
+
+**M3 — light theme**
+
+![Enigma desktop application showing an M3 message processed in the light theme](docs/screenshots/enigma-desktop-m3-light.png)
+
+**M4 — dark theme**
+
+![Enigma desktop application showing M4 configuration and processed output in the dark theme](docs/screenshots/enigma-desktop-m4-dark.png)
 
 ## 📦 Installation
 
@@ -176,6 +188,8 @@ enigma_m4/
 │   ├── ROADMAP.md
 │   ├── RELEASING.md
 │   └── screenshots/
+│       ├── enigma-desktop-m3-light.png
+│       ├── enigma-desktop-m4-dark.png
 │       ├── enigma-m3-workflow.svg
 │       └── enigma-m4-stepping.svg
 ├── src/
