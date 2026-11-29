@@ -44,6 +44,8 @@ The optional Windows desktop app is available with
 Textual interface. The desktop app follows the system language by default,
 supports English, Polish, German, Italian, and Japanese, and remembers an
 explicit language choice without saving message text.
+The Windows installer is currently available only as a short-lived,
+unsigned validation artifact; it is not offered for public download.
 
 ## Screenshots
 
@@ -187,11 +189,20 @@ enigma_m4/
 │   ├── API_REFERENCE.md
 │   ├── ROADMAP.md
 │   ├── RELEASING.md
+│   ├── desktop/
+│   │   └── WINDOWS_INSTALLER.md
 │   └── screenshots/
 │       ├── enigma-desktop-m3-light.png
 │       ├── enigma-desktop-m4-dark.png
 │       ├── enigma-m3-workflow.svg
 │       └── enigma-m4-stepping.svg
+├── packaging/
+│   └── windows/
+│       ├── Enigma.iss
+│       ├── desktop_entry.py
+│       └── pysidedeploy.spec
+├── scripts/
+│   └── build_windows_installer.py
 ├── src/
 │   └── enigma/
 │       ├── __init__.py

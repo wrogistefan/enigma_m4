@@ -1,0 +1,24 @@
+Enigma M4 Desktop — third-party notices
+
+Enigma M4 is licensed under the MIT License. A copy is installed as
+licenses\Enigma-M4-MIT.txt.
+
+This application uses PySide6 6.10.1 and the Qt 6.10.1 libraries QtCore,
+QtGui, QtWidgets, and QtSvg. These libraries are distributed under the GNU
+Lesser General Public License version 3 (LGPL-3.0-only). A copy is installed
+as licenses\LGPL-3.0-only.txt. The Qt libraries remain separate shared
+libraries in the installation directory and may be replaced with compatible
+modified versions, subject to the LGPL.
+
+The corresponding source for Qt 6.10.1 is available from:
+https://download.qt.io/official_releases/qt/6.10/6.10.1/single/
+
+The corresponding source for PySide6 6.10.1 is available from:
+https://code.qt.io/cgit/pyside/pyside-setup.git/tree/?h=6.10.1
+
+The Python runtime is distributed under the Python Software Foundation
+License. Its license is installed as licenses\Python-PSF-LICENSE.txt.
+
+Application artwork and translation catalogs are original project assets.
+The application does not bundle third-party fonts or download resources at
+runtime.

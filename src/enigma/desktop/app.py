@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 from PySide6.QtCore import QLocale, QSettings, Qt, QTranslator
 from PySide6.QtGui import (
@@ -41,9 +40,10 @@ from enigma.desktop.i18n import (
     language_for_locale,
     translation_catalog_path,
 )
+from enigma.desktop.resources import desktop_resource_directory
 from enigma.ui.formatting import group_ciphertext
 
-_ASSET_DIRECTORY = Path(__file__).parent / "assets"
+_ASSET_DIRECTORY = desktop_resource_directory("assets")
 _DARK_COLORS = {
     "background": "#181C1B",
     "surface": "#252D2B",

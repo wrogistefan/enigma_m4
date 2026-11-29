@@ -2,7 +2,8 @@
 
 **Status:** D00 design package approved. D02 implements the PySide6 desktop MVP;
 D03 adds persistent language selection, localized validation and accessibility
-polish. Windows installer and release packaging remain future work.
+polish. D04 adds a Windows installer build and validation workflow. Public
+download remains blocked pending signing approval and clean-VM evidence.
 
 ## Approval boundary
 
@@ -138,8 +139,8 @@ third-party dependencies and notices before shipping.
 - Target Windows 11 as requested; validate Qt deployment/runtime compatibility
   and the exact Windows build floor during implementation planning.
 
-D02 (#20) implements this approved direction. Verify Windows deployment
-compatibility when installer packaging is designed.
+D02 (#20) implements this approved direction. D04 packages the approved
+desktop artwork and validates the Qt runtime in the Windows installer.
 
 ## Accessibility and localization review checklist
 

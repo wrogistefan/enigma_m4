@@ -31,6 +31,16 @@ where = ["src"]
 [tool.setuptools.package-data]
 enigma = ["desktop/assets/*.svg", "desktop/translations/*.qm"]
 
+[tool.pyside6-project]
+files = [
+    "packaging/windows/desktop_entry.py",
+    "src/enigma/desktop/app.py",
+    "src/enigma/desktop/i18n.py",
+    "src/enigma/desktop/launcher.py",
+    "src/enigma/desktop/package_smoke.py",
+    "src/enigma/desktop/resources.py",
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 addopts = "--maxfail=1"

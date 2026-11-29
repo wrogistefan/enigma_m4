@@ -1,0 +1,195 @@
+name: Windows installer
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/windows-installer.yml"
+      - "docs/desktop/WINDOWS_INSTALLER.md"
+      - "packaging/windows/**"
+      - "pyproject.toml"
+      - "scripts/build_windows_installer.py"
+      - "src/enigma/desktop/**"
+      - "tests/test_desktop_package.py"
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, install, smoke-test, and uninstall
+    runs-on: windows-2022
+    env:
+      INNO_SETUP_VERSION: 6.7.3
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.11"
+
+      - name: Verify tagged version matches package metadata
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])"
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match package version $version."
+          }
+
+      - name: Install pinned Inno Setup
+        shell: pwsh
+        run: |
+          $uri = "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe"
+          $installer = Join-Path $env:RUNNER_TEMP "innosetup-6.7.3.exe"
+          Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $installer
+          $expected = "9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732"
+          $actual = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "Inno Setup checksum mismatch: $actual"
+          }
+          $process = Start-Process -FilePath $installer -ArgumentList @(
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+          ) -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "Inno Setup installation failed with exit code $($process.ExitCode)."
+          }
+          $compiler = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $compiler)) {
+            throw "Inno Setup compiler not found at $compiler."
+          }
+          "ISCC_EXE=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Install the desktop build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[desktop]" "PySide6==6.10.1"
+
+      - name: Configure MSVC and build the Windows installer
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path $vswhere)) {
+            throw "Visual Studio installation discovery tool not found at $vswhere."
+          }
+          $visualStudio = & $vswhere -latest -products '*' -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $visualStudio) {
+            throw "Visual Studio with the x64 MSVC C++ toolchain is required."
+          }
+          $vcvars64 = Join-Path $visualStudio "VC\Auxiliary\Build\vcvars64.bat"
+          if (-not (Test-Path $vcvars64)) {
+            throw "MSVC environment setup script not found at $vcvars64."
+          }
+          $buildCommand = "call `"$vcvars64`" >nul && where.exe cl.exe && python scripts\build_windows_installer.py"
+          & $env:ComSpec /c $buildCommand
+          if ($LASTEXITCODE -ne 0) {
+            throw "Windows installer build failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Install and smoke-test without Python on PATH
+        shell: pwsh
+        run: |
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])"
+          $installer = Join-Path (Get-Location) "build\installer\Enigma-M4-Setup-$version-x64.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP "Enigma M4"
+          $process = Start-Process -FilePath $installer -ArgumentList @(
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=`"$installDir`""
+          ) -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "Installer failed with exit code $($process.ExitCode)."
+          }
+
+          $app = Join-Path $installDir "Enigma.exe"
+          if (-not (Test-Path $app)) {
+            throw "Installed application not found at $app."
+          }
+          $expectedVersion = "$version.0"
+          $actualVersion = (Get-Item $app).VersionInfo.ProductVersion
+          if ($actualVersion -ne $expectedVersion) {
+            throw "Executable version $actualVersion does not match $expectedVersion."
+          }
+
+          $shortcut = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Enigma M4.lnk"
+          if (-not (Test-Path $shortcut)) {
+            throw "Start Menu shortcut not found at $shortcut."
+          }
+          $assetDirectory = Join-Path $installDir "enigma\desktop\assets"
+          foreach ($asset in "enigma-wordmark-light.svg", "enigma-wordmark-dark.svg", "enigma-app-icon-light.svg", "enigma-app-icon-dark.svg") {
+            if (-not (Test-Path (Join-Path $assetDirectory $asset))) {
+              throw "Installed application asset is missing: $asset"
+            }
+          }
+
+          python -c "from PySide6.QtCore import QSettings; s=QSettings('Enigma Simulator','Enigma M3/M4'); s.setValue('preferences/language','de'); s.sync(); assert s.status() == QSettings.Status.NoError"
+          $previousPath = $env:PATH
+          $smokeFailure = $null
+          try {
+            $env:PATH = "$installDir;$installDir\PySide6;$installDir\shiboken6;$env:SystemRoot\System32"
+            foreach ($command in "python", "py") {
+              if (Get-Command $command -ErrorAction SilentlyContinue) {
+                $smokeFailure = "$command is still available on PATH during package smoke testing."
+                break
+              }
+            }
+            if (-not $smokeFailure) {
+              $smokeOutput = Join-Path $env:RUNNER_TEMP "enigma-package-smoke.stdout"
+              $smokeError = Join-Path $env:RUNNER_TEMP "enigma-package-smoke.stderr"
+              $smokeProcess = Start-Process -FilePath $app -ArgumentList @(
+                "--package-smoke-test"
+              ) -RedirectStandardOutput $smokeOutput -RedirectStandardError $smokeError -Wait -PassThru
+              if ($smokeProcess.ExitCode -ne 0) {
+                $smokeFailure = "Installed package smoke test failed with exit code $($smokeProcess.ExitCode)."
+                foreach ($outputFile in $smokeOutput, $smokeError) {
+                  if (Test-Path $outputFile) {
+                    $details = Get-Content $outputFile -Raw
+                    if ($details) {
+                      $smokeFailure += "`n$details"
+                    }
+                  }
+                }
+              }
+            }
+          }
+          finally {
+            $env:PATH = $previousPath
+          }
+
+          $uninstaller = Get-ChildItem $installDir -Filter "unins*.exe" | Select-Object -First 1
+          if (-not $uninstaller) {
+            throw "The installer did not create an uninstaller."
+          }
+          $process = Start-Process -FilePath $uninstaller.FullName -ArgumentList @(
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+          ) -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "Uninstaller failed with exit code $($process.ExitCode)."
+          }
+          if (Test-Path $app) {
+            throw "Application files remain after uninstall."
+          }
+          if (Test-Path $shortcut) {
+            throw "The Start Menu shortcut remains after uninstall."
+          }
+          $storedLanguage = python -c "from PySide6.QtCore import QSettings; print(QSettings('Enigma Simulator','Enigma M3/M4').value('preferences/language',''))"
+          if ($storedLanguage -ne "de") {
+            throw "Uninstall removed the user's saved language preference."
+          }
+          if ($smokeFailure) {
+            throw $smokeFailure
+          }
+
+      - name: Upload unsigned validation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: enigma-windows-installer-${{ github.sha }}
+          path: |
+            build/installer/Enigma-M4-Setup-*-x64.exe
+            build/installer/*.sha256
+            build/installer/provenance.json
+          if-no-files-found: error
+          retention-days: 14
