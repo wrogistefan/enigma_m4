@@ -21,7 +21,7 @@ permissions:
 jobs:
   build-and-test:
     name: Build, install, smoke-test, and uninstall
-    runs-on: windows-latest
+    runs-on: windows-2022
     env:
       INNO_SETUP_VERSION: 6.7.3
 

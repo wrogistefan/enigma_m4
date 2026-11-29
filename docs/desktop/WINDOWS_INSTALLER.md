@@ -6,6 +6,9 @@ The Windows installer is currently a validation artifact, not a public
 download. It targets Windows 11 x64, installs per user without administrator
 rights, and includes the Qt runtime, local artwork, and all four non-English
 translation catalogs. English is the built-in source language.
+The installer enforces NT build 20348 so the Windows Server 2022 build runner
+can validate installation; regular Windows 10 desktop builds are below this
+floor.
 
 The installer is unsigned. An unsigned build may trigger Windows SmartScreen
 or an unknown-publisher warning. The workflow uploads short-lived validation
@@ -40,8 +43,9 @@ For a version tag, CI requires the tag to equal `v<project-version>`.
 
 ## Automated validation
 
-The Windows installer workflow runs on pull requests, pushes to `main`, and
-version tags. It pins the Python, PySide6, Nuitka, and Inno Setup versions;
+The Windows installer workflow runs for pull requests, pushes to `main`, and
+version tags on a Windows Server 2022 hosted runner. It pins the Python,
+PySide6, Nuitka, and Inno Setup versions;
 verifies Inno Setup's downloaded SHA-256; builds the standalone Qt application;
 and packages it with Inno Setup.
 
