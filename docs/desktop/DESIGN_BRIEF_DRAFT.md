@@ -1,0 +1,190 @@
+# Desktop UX and visual design — draft for review
+
+**Status:** Approved D00 design package. The light/dark visual direction,
+artwork and documented UX decisions are approved. Runtime implementation is
+not authorized by this design approval.
+
+## Approval boundary
+
+Approved for the D00 design direction:
+
+- Archival-laboratory visual direction: warm paper, ink, restrained brass and
+  teal; educational, not militaristic.
+- Progressive disclosure: essential settings first, specialist settings behind
+  an expandable section.
+- Windows 11 as the initial target version for the proposed desktop release.
+- Light/dark appearance should follow the Windows setting.
+- Users may optionally override the system appearance with Light or Dark.
+- The A+B wordmark and simplified rotor-window app icon are approved in both
+  themes as D00 assets; runtime integration remains out of scope.
+
+The general two-column hierarchy is approved as a basis. Responsive
+breakpoints, sizing, language-change behavior, accessibility targets and
+architecture details remain open for approval.
+
+## Product intent
+
+Make the first successful Enigma operation understandable without asking a
+new user to know rotor terminology. Keep the historical machine visible as an
+educational object, while keeping its settings and operation honest and
+inspectable.
+
+The application reuses the existing engine and `MachineConfig`; the desktop
+interface must not implement cipher behavior itself. `MachineConfig` starts a
+fresh machine at its configured positions on each operation. The default M3
+configuration is rotors III, II, I (right to left), reflector B, rings 0, and
+start positions A. The existing M3 integration vector maps `AAAAA` to
+`BDZGO`.
+
+## D00 first-use flow
+
+1. Detect the operating-system UI language and choose the closest supported
+   language by language code, including regional variants.
+2. Show a short welcome with the selected language and a visible language
+   control. Offer the five planned languages: English, Polish, German,
+   Italian and Japanese. Include “System default” so a user can undo a manual
+   choice.
+3. Open the main screen with M3 selected and a short explanation of the
+   machine. Do not require a setup wizard before trying a message.
+4. Let the user enter a message and process it with one **Process** action.
+   Explain that Enigma uses the same operation for encryption and decryption;
+   repeating a message requires the same settings and starting positions.
+5. Reveal the rotor trace only when requested. Make configuration errors
+   actionable and associate each error with the relevant setting.
+
+The application appearance follows the Windows app-appearance setting by
+default and updates when that setting changes. Users may optionally select
+Light or Dark manually, and return to System at any time.
+
+Unsupported system languages and missing catalog strings should fall back to
+English. Bundled translations are proposed so the application works offline.
+Manual language changes apply immediately without restarting the application.
+
+## Approved screen hierarchy direction
+
+- **Application header:** theme-matched wordmark/icon, product name, M3/M4
+  selector, language control and appearance selector (System, Light or Dark).
+- **Machine setup:** plain-language names and short help. Keep machine model,
+  moving rotors, reflector and start positions easy to find. Explain that
+  settings are ordered right to left where that matters.
+- **Advanced settings:** collapsed initially; contains ring settings,
+  plugboard and optional stepping trace. Reveal the M4 Greek rotor and thin
+  reflector controls only when M4 is selected.
+- **Message workspace:** input and processed output share the main visual
+  focus. Keep **Process** as the only operation action. Provide clear/copy
+  affordances as secondary actions.
+- **Feedback:** show configuration errors beside the affected setting and
+  successful processing without obscuring the result.
+
+The mockups are visual state boards rather than fixed pixel specifications.
+The desktop starts with a two-column hierarchy. Its minimum usable size is
+880 x 600 device-independent pixels (DIP); below 1120 DIP wide, settings move
+above the message workspace and the content may scroll vertically.
+
+## Approved D00 visual system
+
+| Token | Approved design value | Purpose |
+|---|---|---|
+| Paper | `#F4F0E7` | Main background |
+| Card | `#FFFCF5` | Raised content surfaces |
+| Ink | `#202A2B` | Primary text |
+| Muted ink | `#667170` | Secondary labels |
+| Brass | `#A97935` | Focused decorative accent, not small text |
+| Teal | `#28645F` | Primary action and selected state |
+| Error | `#A43D32` | Validation state, paired with text/icon |
+
+Use the platform UI font stack to avoid external font files and improve
+Japanese glyph fallback. Favor generous spacing, clear labels and visible
+keyboard focus. Exact typography and contrast validation in rendered widgets remain
+implementation checks.
+
+### Approved D00 dark-theme tokens
+
+The user approved automatic light/dark appearance based on Windows, with an
+optional manual Light/Dark override. These dark colors and corresponding D00
+artwork were approved; runtime implementation remains out of scope.
+
+| Token | Approved design value | Purpose |
+|---|---|---|
+| Dark background | `#181C1B` | Main window |
+| Dark surface | `#252D2B` | Cards and content panels |
+| Dark raised surface | `#303A37` | Inputs and selected controls |
+| Light text | `#F1EEE6` | Primary text |
+| Muted light text | `#B8C0B9` | Secondary labels |
+| Bright brass | `#D5A85F` | Decorative accent and focus |
+| Bright teal | `#80C8BA` | Links and selected state |
+| Dark-mode error | `#F3A092` | Validation text/icon |
+
+## Artwork and provenance
+
+Original editable SVG artwork combines recognizable Enigma-era hardware with
+a cryptographic idea, without copied historical photographs, insignia or
+third-party assets. The user selected concepts A and B (rotor/reflector signal
+loop and historic machine front), plus a simplified small icon (machine
+housing and three rotor windows). Light and dark assets in
+[artwork/](./artwork/) and the dark UI mockup are approved for D00, not runtime
+integration. Use system fonts at runtime. Review third-party dependencies and
+notices before shipping.
+
+## Approved architecture direction
+
+- Use PySide6 for the native desktop UI, consistent with the accepted roadmap
+  direction. Confirm deployment and Windows compatibility before implementation.
+- Reuse `MachineConfig` and the existing engine; D01 (#19) should define the
+  shared processing service before D02 (#20) builds the desktop MVP.
+- Keep desktop UI state, translation selection and rendering outside the
+  cipher core.
+- Bundle Qt translation catalogs rather than downloading them at runtime.
+- Target Windows 11 as requested; validate Qt deployment/runtime compatibility
+  and the exact Windows build floor during implementation planning.
+
+These are recommendations, not permission to start implementation.
+
+## Accessibility and localization review checklist
+
+- Keyboard-only navigation and a visible focus indicator.
+- Windows text scaling and high-DPI behavior.
+- Contrast checked for all text and control states; errors are not color-only.
+- Layout remains usable at narrow window sizes and with longer translations.
+- OS language matching uses the language component, not an exact locale-only
+  match; English is the fallback for unsupported locales and missing strings.
+- Language override and return-to-system preference behavior are documented.
+- All five language catalogs are included and load without network access.
+
+Target WCAG 2.2 AA contrast for text and controls, keyboard-only navigation,
+visible focus, screen-reader accessible names, and errors that are not conveyed
+by color alone. Validate at Windows display scaling levels of 100%, 125%, 150%
+and 200%. The minimum window size and reflow behavior are specified above.
+
+## Mockup states
+
+See [desktop-concept-draft.svg](./mockups/desktop-concept-draft.svg) for
+first launch, M3 setup, M4 setup, validation feedback and processed output
+states. [narrow-window-concept-draft.svg](./mockups/narrow-window-concept-draft.svg)
+shows the approved one-column reflow and vertical scrolling at the minimum
+window size. The [dark-mode mockup](./mockups/dark-mode-concept-draft.svg)
+shows the approved dark appearance, M3 workspace, M4 controls and validation
+feedback. The [logo concept sheet](./mockups/logo-concepts-draft.svg) and
+[combined logo draft](./mockups/logo-combined-draft.svg) record the selected
+A+B direction. Light and dark SVGs in [artwork/](./artwork/) are approved for
+D00, but not for application integration.
+
+## Existing behavior references
+
+- [MachineConfig](../../src/enigma/config.py) validates M3/M4 settings and
+  creates a fresh machine for each operation.
+- [Textual UI](../../src/enigma/ui/app.py) shows current configuration labels
+  and reciprocal-operation wording.
+- [M3 reference-vector tests](../../tests/test_integration.py) verify the
+  `AAAAA` → `BDZGO` vector.
+- [Desktop roadmap](https://github.com/wrogistefan/enigma_m4/issues/15) and
+  [D00 issue](https://github.com/wrogistefan/enigma_m4/issues/17) define the
+  staged delivery and acceptance criteria.
+
+## Future approval boundary
+
+- Approve application integration and runtime use of the D00 artwork
+  separately.
+
+No GUI implementation, runtime asset integration, release change or issue
+closure is included in this design draft.

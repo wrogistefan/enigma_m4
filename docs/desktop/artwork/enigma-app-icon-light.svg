@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Enigma light-theme application icon</title>
+  <desc id="description">Approved D00 light-theme icon: original simplified machine housing with three rotor windows.</desc>
+  <rect x="0" y="0" width="512" height="512" rx="104" fill="#F4F0E7"/>
+  <rect x="54" y="82" width="404" height="348" rx="36" fill="#EDE7DB" stroke="#A97935" stroke-width="12"/>
+  <rect x="82" y="112" width="348" height="196" rx="26" fill="#202A2B"/>
+  <text x="256" y="151" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="21" fill="#EDE7DB" font-weight="700" text-anchor="middle" letter-spacing="5">ENIGMA</text>
+  <rect x="104" y="178" width="88" height="100" rx="14" fill="#FFFCF5" stroke="#A97935" stroke-width="5"/>
+  <rect x="212" y="178" width="88" height="100" rx="14" fill="#FFFCF5" stroke="#A97935" stroke-width="5"/>
+  <rect x="320" y="178" width="88" height="100" rx="14" fill="#FFFCF5" stroke="#A97935" stroke-width="5"/>
+  <text x="148" y="215" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="13" fill="#667170" font-weight="700" text-anchor="middle">ROTOR</text>
+  <text x="256" y="215" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="13" fill="#667170" font-weight="700" text-anchor="middle">ROTOR</text>
+  <text x="364" y="215" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="13" fill="#667170" font-weight="700" text-anchor="middle">ROTOR</text>
+  <text x="148" y="260" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="28" fill="#28645F" font-weight="700" text-anchor="middle">III</text>
+  <text x="256" y="260" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="28" fill="#A97935" font-weight="700" text-anchor="middle">II</text>
+  <text x="364" y="260" font-family="Segoe UI, Yu Gothic UI, sans-serif" font-size="28" fill="#202A2B" font-weight="700" text-anchor="middle">I</text>
+  <g fill="#FFFCF5" stroke="#28645F" stroke-width="4">
+    <circle cx="126" cy="354" r="16"/><circle cx="178" cy="354" r="16"/>
+    <circle cx="230" cy="354" r="16"/><circle cx="282" cy="354" r="16"/>
+    <circle cx="334" cy="354" r="16"/><circle cx="386" cy="354" r="16"/>
+  </g>
+</svg>
