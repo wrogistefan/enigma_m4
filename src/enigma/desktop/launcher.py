@@ -1,9 +1,16 @@
 """Optional-dependency-aware launcher for the desktop interface."""
 
+import sys
+
 
 def main() -> None:
     try:
-        from enigma.desktop.app import main as run_desktop
+        if sys.argv[1:] == ["--package-smoke-test"]:
+            from enigma.desktop.package_smoke import (
+                run_package_smoke_test as run_desktop,
+            )
+        else:
+            from enigma.desktop.app import main as run_desktop
     except ModuleNotFoundError as error:
         if error.name != "PySide6" and not (
             error.name and error.name.startswith("PySide6.")

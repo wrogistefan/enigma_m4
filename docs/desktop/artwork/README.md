@@ -25,6 +25,6 @@ third-party illustrations, embedded raster images, or bundled font files.
 System fonts are referenced by name and are not distributed with the assets.
 The signal path is explanatory artwork, not a literal wiring diagram.
 
-License: the repository's MIT License. Runtime use is authorized for the
-desktop application; installer and storefront use remain subject to packaging
-review.
+License: the repository's MIT License. Runtime and installer use are
+authorized for the approved desktop application. Storefront use remains
+subject to a separate distribution review.

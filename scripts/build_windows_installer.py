@@ -1,0 +1,226 @@
+"""Build and validate the unsigned Windows desktop installer."""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.metadata
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+import PySide6
+import tomllib
+from PySide6.QtCore import QBuffer, QIODevice, QRectF, Qt
+from PySide6.QtGui import QGuiApplication, QImage, QPainter
+from PySide6.QtSvg import QSvgRenderer
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD_DIR = ROOT / "build" / "windows"
+INNO_SETUP_VERSION = "6.7.3"
+APP_NAME = "Enigma"
+
+
+def _render_icon(svg_path: Path, size: int) -> bytes:
+    renderer = QSvgRenderer(str(svg_path))
+    if not renderer.isValid():
+        raise RuntimeError(f"Unable to load application artwork: {svg_path}")
+
+    image = QImage(size, size, QImage.Format.Format_ARGB32)
+    image.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(image)
+    renderer.render(painter, QRectF(0, 0, size, size))
+    painter.end()
+
+    buffer = QBuffer()
+    if not buffer.open(QIODevice.OpenModeFlag.WriteOnly):
+        raise RuntimeError("Unable to create the Windows application icon.")
+    if not image.save(buffer, "PNG"):
+        raise RuntimeError("Unable to render the Windows application icon.")
+    return bytes(buffer.data())
+
+
+def _write_windows_icon(svg_path: Path, output_path: Path) -> None:
+    sizes = (16, 32, 48, 64, 128, 256)
+    png_images = [_render_icon(svg_path, size) for size in sizes]
+    directory = bytearray(struct.pack("<HHH", 0, 1, len(sizes)))
+    offset = 6 + 16 * len(sizes)
+
+    for size, png_data in zip(sizes, png_images):
+        dimension = 0 if size == 256 else size
+        directory.extend(
+            struct.pack(
+                "<BBBBHHII",
+                dimension,
+                dimension,
+                0,
+                0,
+                1,
+                32,
+                len(png_data),
+                offset,
+            )
+        )
+        offset += len(png_data)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_bytes(directory + b"".join(png_images))
+
+
+def _require_files(directory: Path, relative_paths: tuple[str, ...]) -> None:
+    missing = [path for path in relative_paths if not (directory / path).is_file()]
+    if missing:
+        raise RuntimeError(
+            "The Windows deployment is missing required files: " + ", ".join(missing)
+        )
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def main() -> None:
+    if sys.platform != "win32":
+        raise SystemExit("The Windows installer must be built on Windows.")
+
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    version = metadata["project"]["version"]
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    _qt_application = QGuiApplication.instance() or QGuiApplication([])
+    icon_path = BUILD_DIR / "enigma-m4.ico"
+    _write_windows_icon(
+        ROOT / "src" / "enigma" / "desktop" / "assets" / "enigma-app-icon-light.svg",
+        icon_path,
+    )
+
+    deployment_config = (
+        ROOT / "packaging" / "windows" / "pysidedeploy.spec"
+    ).read_text(encoding="utf-8")
+    if "@VERSION@" not in deployment_config:
+        raise RuntimeError(
+            "The PySide6 deployment template is missing its version token."
+        )
+    generated_config = BUILD_DIR / "pysidedeploy.spec"
+    generated_config.write_text(
+        deployment_config.replace("@VERSION@", version),
+        encoding="utf-8",
+    )
+
+    deployment_directory = BUILD_DIR / f"{APP_NAME}.dist"
+    if deployment_directory.exists():
+        shutil.rmtree(deployment_directory)
+
+    deploy_script = Path(PySide6.__file__).parent / "scripts" / "deploy.py"
+    if not deploy_script.is_file():
+        raise FileNotFoundError(f"PySide6 deployment tool not found: {deploy_script}")
+    subprocess.run(
+        [
+            sys.executable,
+            str(deploy_script),
+            "--config-file",
+            str(generated_config),
+            "--force",
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+
+    _require_files(
+        deployment_directory,
+        (
+            "Enigma.exe",
+            "enigma/desktop/assets/enigma-wordmark-light.svg",
+            "enigma/desktop/assets/enigma-wordmark-dark.svg",
+            "enigma/desktop/assets/enigma-app-icon-light.svg",
+            "enigma/desktop/assets/enigma-app-icon-dark.svg",
+            "enigma/desktop/translations/enigma_de.qm",
+            "enigma/desktop/translations/enigma_it.qm",
+            "enigma/desktop/translations/enigma_ja.qm",
+            "enigma/desktop/translations/enigma_pl.qm",
+        ),
+    )
+    for library in ("Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "Qt6Svg.dll"):
+        if not any(deployment_directory.rglob(library)):
+            raise RuntimeError(f"The Windows deployment is missing {library}.")
+    if not any(deployment_directory.rglob("qwindows.dll")):
+        raise RuntimeError(
+            "The Windows deployment is missing the Qt Windows platform plugin."
+        )
+
+    license_directory = BUILD_DIR / "licenses"
+    license_directory.mkdir(parents=True, exist_ok=True)
+    python_license = Path(sys.base_prefix) / "LICENSE.txt"
+    if not python_license.is_file():
+        raise FileNotFoundError(f"Python license file not found: {python_license}")
+    shutil.copyfile(
+        python_license,
+        license_directory / "Python-PSF-LICENSE.txt",
+    )
+
+    inno_compiler = os.environ.get("ISCC_EXE") or shutil.which("ISCC.exe")
+    if not inno_compiler:
+        raise FileNotFoundError(
+            "Inno Setup 6.7.3 is required. Set ISCC_EXE to its ISCC.exe path."
+        )
+    if os.environ.get("INNO_SETUP_VERSION") != INNO_SETUP_VERSION:
+        raise RuntimeError(
+            f"Set INNO_SETUP_VERSION={INNO_SETUP_VERSION} after verifying the compiler."
+        )
+
+    installer_environment = os.environ.copy()
+    installer_environment["ENIGMA_APP_VERSION"] = version
+    subprocess.run(
+        [
+            inno_compiler,
+            str(ROOT / "packaging" / "windows" / "Enigma.iss"),
+        ],
+        cwd=ROOT,
+        env=installer_environment,
+        check=True,
+    )
+
+    installer = ROOT / "build" / "installer" / f"Enigma-M4-Setup-{version}-x64.exe"
+    if not installer.is_file():
+        raise FileNotFoundError(f"Inno Setup did not create {installer}.")
+
+    installer_hash = _sha256(installer)
+    installer.with_suffix(".exe.sha256").write_text(
+        f"{installer_hash}  {installer.name}\n",
+        encoding="utf-8",
+    )
+    provenance = {
+        "application": metadata["project"]["name"],
+        "version": version,
+        "source_commit": commit,
+        "python": sys.version.split()[0],
+        "pyside6": importlib.metadata.version("PySide6"),
+        "nuitka": importlib.metadata.version("Nuitka"),
+        "inno_setup": INNO_SETUP_VERSION,
+        "architecture": "x86_64",
+        "signature_status": "unsigned; validation artifact only",
+        "sha256": installer_hash,
+    }
+    (installer.parent / "provenance.json").write_text(
+        json.dumps(provenance, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Built {installer.name} (SHA-256 {installer_hash})")
+
+
+if __name__ == "__main__":
+    main()
