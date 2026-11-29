@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from enigma.desktop.resources import desktop_resource_directory
+
 LANGUAGE_NAMES = {
     "en": "English",
     "pl": "Polski",
@@ -27,4 +29,4 @@ def translation_catalog_path(language_code: str) -> Path:
     """Return the bundled Qt catalog path for a non-English language."""
     if language_code not in SUPPORTED_LANGUAGES or language_code == "en":
         raise ValueError(f"No translation catalog for {language_code!r}.")
-    return Path(__file__).parent / "translations" / f"enigma_{language_code}.qm"
+    return desktop_resource_directory("translations") / f"enigma_{language_code}.qm"

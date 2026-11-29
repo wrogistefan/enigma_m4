@@ -12,6 +12,7 @@ from enigma.desktop.i18n import (
     language_for_locale,
     translation_catalog_path,
 )
+from enigma.desktop.resources import desktop_resource_directory
 
 _ADDITIONAL_TRANSLATION_SOURCES = {
     "A",
@@ -90,6 +91,20 @@ def test_all_non_english_languages_have_bundled_qt_catalogs():
     assert SUPPORTED_LANGUAGES == ("en", "pl", "de", "it", "ja")
     for language_code in SUPPORTED_LANGUAGES[1:]:
         assert translation_catalog_path(language_code).is_file()
+
+
+def test_desktop_resources_resolve_relative_to_standalone_executable(
+    tmp_path, monkeypatch
+):
+    executable_directory = tmp_path / "installed"
+    asset_directory = executable_directory / "enigma" / "desktop" / "assets"
+    asset_directory.mkdir(parents=True)
+    monkeypatch.setattr(
+        "enigma.desktop.resources.sys.executable",
+        str(executable_directory / "Enigma.exe"),
+    )
+
+    assert desktop_resource_directory("assets") == asset_directory
 
 
 def test_catalogs_cover_ui_strings_and_preserve_placeholders():

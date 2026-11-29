@@ -38,6 +38,7 @@ files = [
     "src/enigma/desktop/i18n.py",
     "src/enigma/desktop/launcher.py",
     "src/enigma/desktop/package_smoke.py",
+    "src/enigma/desktop/resources.py",
 ]
 
 [tool.pytest.ini_options]

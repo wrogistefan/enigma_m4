@@ -118,19 +118,41 @@ jobs:
           if (-not (Test-Path $shortcut)) {
             throw "Start Menu shortcut not found at $shortcut."
           }
+          $assetDirectory = Join-Path $installDir "enigma\desktop\assets"
+          foreach ($asset in "enigma-wordmark-light.svg", "enigma-wordmark-dark.svg", "enigma-app-icon-light.svg", "enigma-app-icon-dark.svg") {
+            if (-not (Test-Path (Join-Path $assetDirectory $asset))) {
+              throw "Installed application asset is missing: $asset"
+            }
+          }
 
           python -c "from PySide6.QtCore import QSettings; s=QSettings('Enigma Simulator','Enigma M3/M4'); s.setValue('preferences/language','de'); s.sync(); assert s.status() == QSettings.Status.NoError"
           $previousPath = $env:PATH
+          $smokeFailure = $null
           try {
             $env:PATH = "$installDir;$installDir\PySide6;$installDir\shiboken6;$env:SystemRoot\System32"
             foreach ($command in "python", "py") {
               if (Get-Command $command -ErrorAction SilentlyContinue) {
-                throw "$command is still available on PATH during package smoke testing."
+                $smokeFailure = "$command is still available on PATH during package smoke testing."
+                break
               }
             }
-            & $app --package-smoke-test
-            if ($LASTEXITCODE -ne 0) {
-              throw "Installed package smoke test failed with exit code $LASTEXITCODE."
+            if (-not $smokeFailure) {
+              $smokeOutput = Join-Path $env:RUNNER_TEMP "enigma-package-smoke.stdout"
+              $smokeError = Join-Path $env:RUNNER_TEMP "enigma-package-smoke.stderr"
+              $smokeProcess = Start-Process -FilePath $app -ArgumentList @(
+                "--package-smoke-test"
+              ) -RedirectStandardOutput $smokeOutput -RedirectStandardError $smokeError -Wait -PassThru
+              if ($smokeProcess.ExitCode -ne 0) {
+                $smokeFailure = "Installed package smoke test failed with exit code $($smokeProcess.ExitCode)."
+                foreach ($outputFile in $smokeOutput, $smokeError) {
+                  if (Test-Path $outputFile) {
+                    $details = Get-Content $outputFile -Raw
+                    if ($details) {
+                      $smokeFailure += "`n$details"
+                    }
+                  }
+                }
+              }
             }
           }
           finally {
@@ -156,6 +178,9 @@ jobs:
           $storedLanguage = python -c "from PySide6.QtCore import QSettings; print(QSettings('Enigma Simulator','Enigma M3/M4').value('preferences/language',''))"
           if ($storedLanguage -ne "de") {
             throw "Uninstall removed the user's saved language preference."
+          }
+          if ($smokeFailure) {
+            throw $smokeFailure
           }
 
       - name: Upload unsigned validation artifact
