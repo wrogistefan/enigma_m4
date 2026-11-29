@@ -15,9 +15,10 @@ recorded.
 
 ## Build locally
 
-Build on Windows with Python 3.13.11, PySide6 6.10.1, and Inno Setup 6.7.3.
-The deployment spec pins Nuitka 2.7.11. Install the project and the pinned
-desktop runtime:
+Build on Windows with Python 3.13.11, PySide6 6.10.1, Visual Studio 2022
+Build Tools (MSVC), and Inno Setup 6.7.3. The deployment spec pins Nuitka
+2.7.11 and selects MSVC explicitly. Install the project and pinned desktop
+runtime:
 
 ```powershell
 python -m pip install ".[desktop]" "PySide6==6.10.1"

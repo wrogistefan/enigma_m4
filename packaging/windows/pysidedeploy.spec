@@ -25,7 +25,7 @@ plugins =
 [nuitka]
 macos.permissions =
 mode = standalone
-extra_args = --quiet --noinclude-qt-translations --windows-console-mode=disable --output-filename=Enigma.exe --include-data-dir=src\\enigma\\desktop\\assets=enigma\\desktop\\assets --include-data-dir=src\\enigma\\desktop\\translations=enigma\\desktop\\translations --windows-file-version=@VERSION@.0 --windows-product-version=@VERSION@.0
+extra_args = --quiet --msvc=latest --noinclude-qt-translations --windows-console-mode=disable --output-filename=Enigma.exe --include-data-dir=src\\enigma\\desktop\\assets=enigma\\desktop\\assets --include-data-dir=src\\enigma\\desktop\\translations=enigma\\desktop\\translations --windows-file-version=@VERSION@.0 --windows-product-version=@VERSION@.0
 
 [buildozer]
 mode = debug
