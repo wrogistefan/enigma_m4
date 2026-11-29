@@ -38,6 +38,11 @@ ciphertext = config.process_text("HELLO")
 `MachineConfig` validates M3/M4 settings and starts each message operation from
 the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md).
 
+The optional Windows desktop app is available with
+`python -m pip install "enigma-m4[desktop]"`, then launch it with
+`enigma-desktop`. The existing `enigma` command continues to launch the
+Textual interface.
+
 ## Screenshots
 
 The keyboard-driven Textual interface supports both M3 and M4. Grouped output

@@ -34,6 +34,22 @@ enigma
 For a source checkout, install the extra with `python -m pip install -e ".[ui]"`.
 The base package and core API remain usable without Textual.
 
+## Windows Desktop Interface
+
+The optional PySide6 desktop interface is launched separately from the
+terminal command:
+
+```bash
+python -m pip install "enigma-m4[desktop]"
+enigma-desktop
+```
+
+For a source checkout, install it with `python -m pip install -e ".[desktop]"`.
+The interface selects the closest supported system language (English, Polish,
+German, Italian, or Japanese), with English as the fallback. The same
+**Process** action is used for both encryption and decryption; use identical
+machine settings and starting rotor positions to recover a message.
+
 The app starts with an M3 setup. Choose M3 or M4, enter the three moving rotor
 names from right to left (for example `III,II,I`), and provide matching
 comma-separated ring settings and start positions. For M4, also select Beta or
@@ -46,11 +62,8 @@ encryption and decryption. To decrypt a message, enter the ciphertext and use
 the same machine settings and starting rotor positions. Each operation starts
 from the configured rotor positions; the displayed positions update to show
 where the machine ended. Spaces and punctuation are preserved and do not step
-the rotors. **Apply settings** validates the configuration without processing a
-message, and **Clear output** clears the result.
-
-Keyboard shortcuts: `Ctrl+R` processes the message and `Ctrl+L` clears the
-output.
+the rotors. `Ctrl+Enter` processes the message, and `Ctrl+L` clears the message,
+output, and trace.
 
 Two optional display controls leave default output unchanged:
 
@@ -60,10 +73,9 @@ Two optional display controls leave default output unchanged:
   input letter, rotor positions before and after stepping, and output letter.
   Spaces, punctuation, and other characters do not appear in the trace.
 
-The interface scrolls vertically on short terminal windows. Rotor positions
-are shown right-to-left; the M4 Greek rotor remains stationary, as on the
-historical machine. The trace is intentionally per keypress and may be long for
-large messages.
+Rotor positions are shown right-to-left; the M4 Greek rotor remains stationary,
+as on the historical machine. The trace is intentionally per keypress and may
+be long for large messages.
 
 ## Quick Start
 

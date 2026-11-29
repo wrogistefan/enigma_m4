@@ -1,0 +1,735 @@
+"""PySide6 desktop interface for the Enigma simulator."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from PySide6.QtCore import QLocale, Qt, QTranslator
+from PySide6.QtGui import (
+    QCloseEvent,
+    QIcon,
+    QKeySequence,
+    QPalette,
+    QResizeEvent,
+    QShortcut,
+)
+from PySide6.QtSvgWidgets import QSvgWidget
+from PySide6.QtWidgets import (
+    QApplication,
+    QCheckBox,
+    QComboBox,
+    QFormLayout,
+    QGridLayout,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QPlainTextEdit,
+    QPushButton,
+    QScrollArea,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from enigma import MachineConfig, process_message
+from enigma.desktop.i18n import (
+    LANGUAGE_NAMES,
+    SUPPORTED_LANGUAGES,
+    language_for_locale,
+    translation_catalog_path,
+)
+from enigma.ui.formatting import group_ciphertext
+
+_ASSET_DIRECTORY = Path(__file__).parent / "assets"
+_DARK_COLORS = {
+    "background": "#181C1B",
+    "surface": "#252D2B",
+    "raised": "#303A37",
+    "text": "#F1EEE6",
+    "muted": "#B8C0B9",
+    "brass": "#D5A85F",
+    "teal": "#80C8BA",
+    "border": "#495653",
+    "error": "#F3A092",
+}
+_LIGHT_COLORS = {
+    "background": "#F4F0E7",
+    "surface": "#FFFCF5",
+    "raised": "#EDE7DB",
+    "text": "#202A2B",
+    "muted": "#667170",
+    "brass": "#A97935",
+    "teal": "#28645F",
+    "border": "#D9D2C5",
+    "error": "#A43D32",
+}
+
+
+class MainWindow(QMainWindow):
+    """Responsive M3/M4 interface backed by the shared processing service."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        application = QApplication.instance()
+        if application is None:
+            raise RuntimeError("Create QApplication before MainWindow.")
+        if not isinstance(application, QApplication):
+            raise TypeError("MainWindow requires a QApplication instance.")
+        self._application = application
+        self._language_request = "system"
+        self.current_language = "en"
+        self._translator: QTranslator | None = None
+        self._last_trace_text = ""
+        self._trace_requested = False
+        self._narrow_layout = False
+        self._current_model = "M3"
+
+        self._activate_language("system", refresh=False)
+        self._build_ui()
+        self._retranslate_ui()
+        self._apply_theme()
+        self._application.styleHints().colorSchemeChanged.connect(
+            self._on_system_palette_changed
+        )
+        self._application.paletteChanged.connect(self._on_system_palette_changed)
+        self.setMinimumSize(880, 600)
+        self.resize(1240, 800)
+
+    def _activate_language(
+        self, language_request: str, *, refresh: bool = True
+    ) -> None:
+        if language_request == "system":
+            language_code = language_for_locale(QLocale.system().name())
+        elif language_request in SUPPORTED_LANGUAGES:
+            language_code = language_request
+        else:
+            raise ValueError(f"Unsupported language selection: {language_request!r}.")
+
+        new_translator: QTranslator | None = None
+        if language_code != "en":
+            new_translator = QTranslator(self)
+            catalog_path = translation_catalog_path(language_code)
+            if not new_translator.load(str(catalog_path)):
+                new_translator.deleteLater()
+                raise RuntimeError(
+                    f"Unable to load translation catalog: {catalog_path}"
+                )
+
+        if new_translator is not None and not self._application.installTranslator(
+            new_translator
+        ):
+            new_translator.deleteLater()
+            raise RuntimeError(
+                f"Unable to install translation catalog for {language_code}."
+            )
+        if self._translator is not None:
+            self._application.removeTranslator(self._translator)
+            self._translator.deleteLater()
+        self._translator = new_translator
+        self._language_request = language_request
+        self.current_language = language_code
+        if refresh and hasattr(self, "language_combo"):
+            self._retranslate_ui()
+            self._apply_theme()
+
+    def _build_ui(self) -> None:
+        self.setObjectName("enigmaMainWindow")
+        central = QWidget(self)
+        central.setObjectName("centralWidget")
+        root = QVBoxLayout(central)
+        root.setContentsMargins(24, 18, 24, 20)
+        root.setSpacing(16)
+
+        header = QWidget(central)
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(0, 0, 0, 0)
+        self.wordmark = QSvgWidget(header)
+        self.wordmark.setObjectName("wordmark")
+        self.wordmark.setFixedSize(320, 116)
+        self.wordmark.setAccessibleName("Enigma M3/M4")
+        header_layout.addWidget(self.wordmark)
+        header_layout.addStretch(1)
+
+        preferences = QFormLayout()
+        preferences.setFieldGrowthPolicy(
+            QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
+        )
+        self.language_combo = QComboBox(header)
+        self.language_combo.setObjectName("languageCombo")
+        self.language_combo.setAccessibleName("Language")
+        self.appearance_combo = QComboBox(header)
+        self.appearance_combo.setObjectName("appearanceCombo")
+        self.appearance_combo.setAccessibleName("Appearance")
+        self._language_label = QLabel(header)
+        self._appearance_label = QLabel(header)
+        preferences.addRow(self._language_label, self.language_combo)
+        preferences.addRow(self._appearance_label, self.appearance_combo)
+        header_layout.addLayout(preferences)
+        root.addWidget(header)
+
+        self.help_label = QLabel(central)
+        self.help_label.setObjectName("helpLabel")
+        self.help_label.setWordWrap(True)
+        root.addWidget(self.help_label)
+
+        self.body = QWidget(central)
+        self.body_grid = QGridLayout(self.body)
+        self.body_grid.setContentsMargins(0, 0, 0, 0)
+        self.body_grid.setSpacing(18)
+        self._build_settings_panel()
+        self._build_message_panel()
+        self.body_scroll_area = QScrollArea(central)
+        self.body_scroll_area.setObjectName("bodyScrollArea")
+        self.body_scroll_area.setFrameShape(QScrollArea.Shape.NoFrame)
+        self.body_scroll_area.setWidgetResizable(True)
+        self.body_scroll_area.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.body_scroll_area.setWidget(self.body)
+        root.addWidget(self.body_scroll_area, 1)
+        self.setCentralWidget(central)
+
+        self.language_combo.currentIndexChanged.connect(self._on_language_changed)
+        self.appearance_combo.currentIndexChanged.connect(self._apply_theme)
+        self.model_combo.currentIndexChanged.connect(self._update_model_controls)
+        self.advanced_toggle.toggled.connect(self._toggle_advanced)
+        self.show_trace_checkbox.toggled.connect(self._toggle_trace)
+        self.process_button.clicked.connect(self._process_message)
+        self.copy_button.clicked.connect(self._copy_output)
+        self.clear_button.clicked.connect(self._clear_messages)
+        self.reset_button.clicked.connect(self._reset_settings)
+
+        self._process_shortcut = QShortcut(QKeySequence("Ctrl+Return"), self)
+        self._process_shortcut.activated.connect(self._process_message)
+        self._clear_shortcut = QShortcut(QKeySequence("Ctrl+L"), self)
+        self._clear_shortcut.activated.connect(self._clear_messages)
+
+    def _build_settings_panel(self) -> None:
+        self.settings_panel = QGroupBox(self.body)
+        self.settings_panel.setObjectName("settingsPanel")
+        settings_layout = QVBoxLayout(self.settings_panel)
+        form = QFormLayout()
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
+
+        self.model_combo = QComboBox(self.settings_panel)
+        self.model_combo.setObjectName("machineModel")
+        self.model_combo.addItem("M3", "M3")
+        self.model_combo.addItem("M4", "M4")
+        self.rotor_order = QLineEdit("III,II,I", self.settings_panel)
+        self.rotor_order.setObjectName("rotorOrder")
+        self.reflector_combo = QComboBox(self.settings_panel)
+        self.reflector_combo.setObjectName("reflector")
+        self.positions_input = QLineEdit("A,A,A", self.settings_panel)
+        self.positions_input.setObjectName("positions")
+
+        self._machine_label = self._form_label("Machine", self.model_combo)
+        self._rotor_label = self._form_label(
+            "Moving rotors (right to left)", self.rotor_order
+        )
+        self._reflector_label = self._form_label("Reflector", self.reflector_combo)
+        self._positions_label = self._form_label(
+            "Start positions (right to left)", self.positions_input
+        )
+        form.addRow(self._machine_label, self.model_combo)
+        form.addRow(self._rotor_label, self.rotor_order)
+        form.addRow(self._reflector_label, self.reflector_combo)
+        form.addRow(self._positions_label, self.positions_input)
+        settings_layout.addLayout(form)
+
+        self.advanced_toggle = QToolButton(self.settings_panel)
+        self.advanced_toggle.setObjectName("advancedToggle")
+        self.advanced_toggle.setCheckable(True)
+        self.advanced_toggle.setToolButtonStyle(
+            Qt.ToolButtonStyle.ToolButtonTextBesideIcon
+        )
+        self.advanced_toggle.setArrowType(Qt.ArrowType.RightArrow)
+        settings_layout.addWidget(
+            self.advanced_toggle, alignment=Qt.AlignmentFlag.AlignLeft
+        )
+
+        self.advanced_panel = QWidget(self.settings_panel)
+        self.advanced_panel.setObjectName("advancedPanel")
+        advanced_layout = QVBoxLayout(self.advanced_panel)
+        advanced_layout.setContentsMargins(0, 0, 0, 0)
+        advanced_form = QFormLayout()
+        advanced_form.setFieldGrowthPolicy(
+            QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
+        )
+
+        self.rings_input = QLineEdit("0,0,0", self.advanced_panel)
+        self.rings_input.setObjectName("ringSettings")
+        self.greek_combo = QComboBox(self.advanced_panel)
+        self.greek_combo.setObjectName("greekRotor")
+        self.greek_combo.addItem("Beta", "BETA")
+        self.greek_combo.addItem("Gamma", "GAMMA")
+        self.plugboard_input = QLineEdit(self.advanced_panel)
+        self.plugboard_input.setObjectName("plugboard")
+        self.plugboard_input.setPlaceholderText("e.g. PO ML or A-B C-D")
+        self._rings_label = self._form_label(
+            "Ring settings (right to left)", self.rings_input
+        )
+        self._greek_label = self._form_label("Greek rotor (M4)", self.greek_combo)
+        self._plugboard_label = self._form_label(
+            "Plugboard pairs", self.plugboard_input
+        )
+        advanced_form.addRow(self._rings_label, self.rings_input)
+        advanced_form.addRow(self._greek_label, self.greek_combo)
+        advanced_form.addRow(self._plugboard_label, self.plugboard_input)
+        advanced_layout.addLayout(advanced_form)
+
+        self.group_output_checkbox = QCheckBox(self.advanced_panel)
+        self.group_output_checkbox.setObjectName("groupOutput")
+        self.show_trace_checkbox = QCheckBox(self.advanced_panel)
+        self.show_trace_checkbox.setObjectName("showTrace")
+        advanced_layout.addWidget(self.group_output_checkbox)
+        advanced_layout.addWidget(self.show_trace_checkbox)
+        settings_layout.addWidget(self.advanced_panel)
+        self.advanced_panel.hide()
+        self.body_grid.addWidget(self.settings_panel, 0, 0)
+
+    def _build_message_panel(self) -> None:
+        self.message_panel = QGroupBox(self.body)
+        self.message_panel.setObjectName("messagePanel")
+        layout = QVBoxLayout(self.message_panel)
+
+        self.message_label = QLabel(self.message_panel)
+        self.message_input = QPlainTextEdit(self.message_panel)
+        self.message_input.setObjectName("messageInput")
+        self.message_input.setMinimumHeight(116)
+        self.message_input.setAccessibleName("Message")
+        self.message_label.setBuddy(self.message_input)
+        self.output_label = QLabel(self.message_panel)
+        self.output = QPlainTextEdit(self.message_panel)
+        self.output.setObjectName("messageOutput")
+        self.output.setReadOnly(True)
+        self.output.setMinimumHeight(116)
+        self.output.setAccessibleName("Processed output")
+        self.output_label.setBuddy(self.output)
+        self.positions_label = QLabel(self.message_panel)
+        self.positions_label.setObjectName("finalPositions")
+        self.status_label = QLabel(self.message_panel)
+        self.status_label.setObjectName("status")
+        self.status_label.setWordWrap(True)
+        self.trace_output = QPlainTextEdit(self.message_panel)
+        self.trace_output.setObjectName("rotorTrace")
+        self.trace_output.setReadOnly(True)
+        self.trace_output.setMaximumHeight(150)
+        self.trace_output.hide()
+
+        layout.addWidget(self.message_label)
+        layout.addWidget(self.message_input, 1)
+        layout.addWidget(self.output_label)
+        layout.addWidget(self.output, 1)
+        layout.addWidget(self.positions_label)
+        layout.addWidget(self.trace_output)
+        layout.addWidget(self.status_label)
+
+        actions = QHBoxLayout()
+        self.process_button = QPushButton(self.message_panel)
+        self.process_button.setObjectName("processButton")
+        self.process_button.setDefault(True)
+        self.copy_button = QPushButton(self.message_panel)
+        self.copy_button.setObjectName("copyButton")
+        self.copy_button.setEnabled(False)
+        self.clear_button = QPushButton(self.message_panel)
+        self.clear_button.setObjectName("clearButton")
+        self.reset_button = QPushButton(self.message_panel)
+        self.reset_button.setObjectName("resetButton")
+        actions.addWidget(self.process_button)
+        actions.addWidget(self.copy_button)
+        actions.addWidget(self.clear_button)
+        actions.addWidget(self.reset_button)
+        layout.addLayout(actions)
+        self.body_grid.addWidget(self.message_panel, 0, 1)
+
+    def _form_label(self, source: str, buddy: QWidget) -> QLabel:
+        label = QLabel(self.tr(source), self.settings_panel)
+        label.setBuddy(buddy)
+        return label
+
+    def _retranslate_ui(self) -> None:
+        self.setWindowTitle(self.tr("Enigma M3/M4"))
+        self.help_label.setText(
+            self.tr(
+                "Enigma uses the same operation for encryption and decryption. "
+                "To decrypt a message, enter the ciphertext and use the same "
+                "machine settings and starting rotor positions. Only letters "
+                "A-Z advance the rotors; other characters are preserved."
+            )
+        )
+        self._language_label.setText(self.tr("Language"))
+        self._appearance_label.setText(self.tr("Appearance"))
+        self._machine_label.setText(self.tr("Machine"))
+        self._rotor_label.setText(self.tr("Moving rotors (right to left)"))
+        self._reflector_label.setText(self.tr("Reflector"))
+        self._positions_label.setText(self.tr("Start positions (right to left)"))
+        self._rings_label.setText(self.tr("Ring settings (right to left)"))
+        self._greek_label.setText(self.tr("Greek rotor (M4)"))
+        self._plugboard_label.setText(self.tr("Plugboard pairs"))
+        self.greek_combo.setItemText(0, self.tr("Beta"))
+        self.greek_combo.setItemText(1, self.tr("Gamma"))
+        self.plugboard_input.setPlaceholderText(self.tr("e.g. PO ML or A-B C-D"))
+        self.advanced_toggle.setText(self.tr("Advanced settings"))
+        self.group_output_checkbox.setText(
+            self.tr("Group ciphertext in blocks of five")
+        )
+        self.show_trace_checkbox.setText(self.tr("Show rotor stepping"))
+        self.message_label.setText(self.tr("Message"))
+        self.output_label.setText(self.tr("Processed output"))
+        self.process_button.setText(self.tr("Process"))
+        self.copy_button.setText(self.tr("Copy output"))
+        self.clear_button.setText(self.tr("Clear"))
+        self.reset_button.setText(self.tr("Reset settings"))
+        self.message_input.setPlaceholderText(self.tr("Enter a message…"))
+        self.output.setPlaceholderText(self.tr("Processed message appears here."))
+        self.status_label.setText(self.tr("Ready."))
+        self._populate_language_combo()
+        self._populate_appearance_combo()
+        self._update_model_controls()
+
+    def _populate_language_combo(self) -> None:
+        selected = self._language_request
+        self.language_combo.blockSignals(True)
+        self.language_combo.clear()
+        self.language_combo.addItem(self.tr("System default"), "system")
+        for language_code in SUPPORTED_LANGUAGES:
+            self.language_combo.addItem(LANGUAGE_NAMES[language_code], language_code)
+        index = self.language_combo.findData(selected)
+        self.language_combo.setCurrentIndex(max(index, 0))
+        self.language_combo.blockSignals(False)
+
+    def _populate_appearance_combo(self) -> None:
+        selected = self.appearance_combo.currentData() or "system"
+        self.appearance_combo.blockSignals(True)
+        self.appearance_combo.clear()
+        for value, label in (
+            ("system", self.tr("System")),
+            ("light", self.tr("Light")),
+            ("dark", self.tr("Dark")),
+        ):
+            self.appearance_combo.addItem(label, value)
+        self.appearance_combo.setCurrentIndex(
+            max(self.appearance_combo.findData(selected), 0)
+        )
+        self.appearance_combo.blockSignals(False)
+
+    def _update_positions_label(self, positions: tuple[str, ...] | None = None) -> None:
+        if positions is None:
+            current = tuple(
+                part.strip()
+                for part in self.positions_input.text().split(",")
+                if part.strip()
+            )
+        else:
+            current = positions
+        joined = ", ".join(current) or "—"
+        self.positions_label.setText(
+            self.tr("Rotor positions (right to left): {positions}").format(
+                positions=joined
+            )
+        )
+
+    def _update_model_controls(self) -> None:
+        model = str(self.model_combo.currentData())
+        is_m4 = model == "M4"
+        if model != self._current_model:
+            target_count = 4 if is_m4 else 3
+            self._adjust_rotor_values(self.positions_input, "A", target_count)
+            self._adjust_rotor_values(self.rings_input, "0", target_count)
+            self._current_model = model
+        self.greek_combo.setVisible(is_m4)
+        self._greek_label.setVisible(is_m4)
+        current_reflector = self.reflector_combo.currentData()
+        options = (
+            [("Thin B", "B-THIN"), ("Thin C", "C-THIN")]
+            if is_m4
+            else [("A", "A"), ("B", "B"), ("C", "C")]
+        )
+        valid_values = {value for _, value in options}
+        selected = (
+            current_reflector
+            if current_reflector in valid_values
+            else ("B-THIN" if is_m4 else "B")
+        )
+        self.reflector_combo.blockSignals(True)
+        self.reflector_combo.clear()
+        for label, value in options:
+            self.reflector_combo.addItem(self.tr(label), value)
+        self.reflector_combo.setCurrentIndex(self.reflector_combo.findData(selected))
+        self.reflector_combo.blockSignals(False)
+        self._update_positions_label()
+
+    @staticmethod
+    def _adjust_rotor_values(
+        input_widget: QLineEdit, default_value: str, target_count: int
+    ) -> None:
+        values = [part.strip() for part in input_widget.text().split(",")]
+        if target_count == 4 and len(values) == 3:
+            values.append(default_value)
+        elif target_count == 3 and len(values) == 4:
+            values.pop()
+        input_widget.setText(",".join(values))
+
+    def _toggle_advanced(self, expanded: bool) -> None:
+        self.advanced_panel.setVisible(expanded)
+        self.advanced_toggle.setArrowType(
+            Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow
+        )
+
+    def _toggle_trace(self, enabled: bool) -> None:
+        self.trace_output.setVisible(enabled and self._trace_requested)
+
+    def _build_config(self) -> MachineConfig:
+        model = self.model_combo.currentData()
+        if model not in {"M3", "M4"}:
+            raise ValueError(self.tr("Choose M3 or M4."))
+        rotor_names = self._split_values(
+            self.rotor_order.text(), self.tr("Moving rotors")
+        )
+        positions = self._split_values(
+            self.positions_input.text(), self.tr("Start positions")
+        )
+        ring_values = self._split_values(
+            self.rings_input.text(), self.tr("Ring settings")
+        )
+        try:
+            ring_settings = tuple(int(value) for value in ring_values)
+        except ValueError as error:
+            raise ValueError(
+                self.tr("Ring settings must be comma-separated integers.")
+            ) from error
+        return MachineConfig(
+            rotor_names=rotor_names,
+            reflector=str(self.reflector_combo.currentData()),
+            ring_settings=ring_settings,
+            positions=positions,
+            greek_rotor=(
+                str(self.greek_combo.currentData()) if model == "M4" else None
+            ),
+            plugboard=self.plugboard_input.text().strip() or None,
+        )
+
+    def _split_values(self, value: str, label: str) -> tuple[str, ...]:
+        values = tuple(part.strip() for part in value.split(","))
+        if not values or any(not part for part in values):
+            raise ValueError(
+                self.tr("{label} must be comma-separated values.").format(label=label)
+            )
+        return values
+
+    def _process_message(self) -> None:
+        try:
+            config = self._build_config()
+            collect_trace = self.show_trace_checkbox.isChecked()
+            result = process_message(
+                config, self.message_input.toPlainText(), include_trace=collect_trace
+            )
+        except (TypeError, ValueError) as error:
+            self.output.clear()
+            self.copy_button.setEnabled(False)
+            self._last_trace_text = ""
+            self._trace_requested = False
+            self.trace_output.clear()
+            self.trace_output.hide()
+            self._update_positions_label()
+            self._set_status(
+                self.tr("Configuration error: {error}").format(error=str(error)),
+                is_error=True,
+            )
+            return
+
+        output = result.text
+        if self.group_output_checkbox.isChecked():
+            output = group_ciphertext(output)
+        self.output.setPlainText(output)
+        self.copy_button.setEnabled(bool(output))
+        self._update_positions_label(result.final_positions)
+        self._last_trace_text = ""
+        self._trace_requested = collect_trace
+        if result.trace is not None:
+            self._last_trace_text = "\n".join(
+                f"{entry.input_letter}: "
+                f"{', '.join(entry.positions_before)} -> "
+                f"{', '.join(entry.positions_after)} = {entry.output_letter}"
+                for entry in result.trace
+            )
+        self.trace_output.setPlainText(
+            self._last_trace_text or self.tr("No A-Z keypresses to trace.")
+        )
+        self.trace_output.setVisible(collect_trace)
+        self._set_status(self.tr("Message processed."))
+
+    def _copy_output(self) -> None:
+        text = self.output.toPlainText()
+        if not text:
+            self._set_status(self.tr("There is no output to copy."), is_error=True)
+            return
+        self._application.clipboard().setText(text)
+        self._set_status(self.tr("Output copied to clipboard."))
+
+    def _clear_messages(self) -> None:
+        self.message_input.clear()
+        self.output.clear()
+        self.copy_button.setEnabled(False)
+        self._last_trace_text = ""
+        self._trace_requested = False
+        self.trace_output.clear()
+        self.trace_output.hide()
+        self._update_positions_label()
+        self._set_status(self.tr("Message and output cleared."))
+
+    def _reset_settings(self) -> None:
+        self.model_combo.setCurrentIndex(self.model_combo.findData("M3"))
+        self.rotor_order.setText("III,II,I")
+        self.reflector_combo.setCurrentIndex(self.reflector_combo.findData("B"))
+        self.positions_input.setText("A,A,A")
+        self.rings_input.setText("0,0,0")
+        self.greek_combo.setCurrentIndex(self.greek_combo.findData("BETA"))
+        self.plugboard_input.clear()
+        self.group_output_checkbox.setChecked(False)
+        self.show_trace_checkbox.setChecked(False)
+        self.advanced_toggle.setChecked(False)
+        self._clear_messages()
+        self._set_status(self.tr("Machine settings reset."))
+
+    def _set_status(self, message: str, *, is_error: bool = False) -> None:
+        self.status_label.setText(message)
+        self.status_label.setProperty("error", is_error)
+        self.status_label.style().unpolish(self.status_label)
+        self.status_label.style().polish(self.status_label)
+
+    def _on_language_changed(self, _index: int) -> None:
+        request = str(self.language_combo.currentData())
+        previous = self._language_request
+        try:
+            self._activate_language(request)
+        except RuntimeError as error:
+            self._set_status(str(error), is_error=True)
+            self.language_combo.blockSignals(True)
+            self.language_combo.setCurrentIndex(
+                max(self.language_combo.findData(previous), 0)
+            )
+            self.language_combo.blockSignals(False)
+
+    def _on_system_palette_changed(self, *_args: object) -> None:
+        if self.appearance_combo.currentData() == "system":
+            self._apply_theme()
+
+    def _apply_theme(self, _index: int = -1) -> None:
+        selection = self.appearance_combo.currentData() or "system"
+        if selection == "system":
+            color_scheme = self._application.styleHints().colorScheme()
+            if color_scheme == Qt.ColorScheme.Dark:
+                is_dark = True
+            elif color_scheme == Qt.ColorScheme.Light:
+                is_dark = False
+            else:
+                is_dark = (
+                    self._application.palette()
+                    .color(QPalette.ColorRole.Window)
+                    .lightness()
+                    < 128
+                )
+        else:
+            is_dark = selection == "dark"
+        colors = _DARK_COLORS if is_dark else _LIGHT_COLORS
+        self.setStyleSheet(
+            f"""
+            QMainWindow, QWidget#centralWidget {{
+                background: {colors["background"]};
+                color: {colors["text"]};
+            }}
+            QGroupBox {{
+                background: {colors["surface"]};
+                border: 1px solid {colors["border"]};
+                border-radius: 10px;
+                margin-top: 8px;
+                padding: 14px;
+            }}
+            QLineEdit, QComboBox, QPlainTextEdit {{
+                background: {colors["raised"]};
+                color: {colors["text"]};
+                border: 1px solid {colors["border"]};
+                border-radius: 5px;
+                padding: 7px;
+                selection-background-color: {colors["teal"]};
+            }}
+            QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus,
+            QPushButton:focus, QCheckBox:focus, QToolButton:focus {{
+                border: 2px solid {colors["teal"]};
+            }}
+            QLabel#helpLabel, QLabel#finalPositions {{
+                color: {colors["muted"]};
+            }}
+            QLabel#status[error="true"] {{
+                color: {colors["error"]};
+                font-weight: 600;
+            }}
+            QPushButton {{
+                background: {colors["raised"]};
+                color: {colors["text"]};
+                border: 1px solid {colors["border"]};
+                border-radius: 6px;
+                padding: 8px 12px;
+            }}
+            QPushButton#processButton {{
+                background: {colors["teal"]};
+                color: {"#181C1B" if is_dark else "#FFFFFF"};
+                border: 0;
+                font-weight: 700;
+            }}
+            QPushButton:disabled {{
+                color: {colors["muted"]};
+            }}
+            QCheckBox::indicator {{
+                width: 18px;
+                height: 18px;
+            }}
+            """
+        )
+        theme = "dark" if is_dark else "light"
+        self.wordmark.load(str(_ASSET_DIRECTORY / f"enigma-wordmark-{theme}.svg"))
+        self.setWindowIcon(
+            QIcon(str(_ASSET_DIRECTORY / f"enigma-app-icon-{theme}.svg"))
+        )
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        narrow = event.size().width() < 1120
+        if narrow == self._narrow_layout:
+            return
+        self._narrow_layout = narrow
+        self.body_grid.removeWidget(self.settings_panel)
+        self.body_grid.removeWidget(self.message_panel)
+        if narrow:
+            self.body_grid.addWidget(self.settings_panel, 0, 0)
+            self.body_grid.addWidget(self.message_panel, 1, 0)
+            self.body_grid.setColumnStretch(0, 1)
+            self.body_grid.setColumnStretch(1, 0)
+            self.body_grid.setRowStretch(0, 0)
+            self.body_grid.setRowStretch(1, 1)
+        else:
+            self.body_grid.addWidget(self.settings_panel, 0, 0)
+            self.body_grid.addWidget(self.message_panel, 0, 1)
+            self.body_grid.setColumnStretch(0, 1)
+            self.body_grid.setColumnStretch(1, 2)
+            self.body_grid.setRowStretch(0, 1)
+            self.body_grid.setRowStretch(1, 0)
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        if self._translator is not None:
+            self._application.removeTranslator(self._translator)
+            self._translator = None
+        super().closeEvent(event)
+
+
+def main() -> None:
+    application = QApplication(sys.argv)
+    application.setApplicationName("Enigma M3/M4")
+    application.setOrganizationName("Enigma Simulator")
+    window = MainWindow()
+    window.show()
+    raise SystemExit(application.exec())

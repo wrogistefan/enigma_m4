@@ -1,8 +1,8 @@
 # Desktop UX and visual design — draft for review
 
-**Status:** Approved D00 design package. The light/dark visual direction,
-artwork and documented UX decisions are approved. Runtime implementation is
-not authorized by this design approval.
+**Status:** D00 design package approved. The PySide6 D02 desktop MVP implements
+the approved visual direction and uses the approved artwork. Windows installer
+and release packaging remain future work.
 
 ## Approval boundary
 
@@ -15,12 +15,13 @@ Approved for the D00 design direction:
 - Windows 11 as the initial target version for the proposed desktop release.
 - Light/dark appearance should follow the Windows setting.
 - Users may optionally override the system appearance with Light or Dark.
-- The A+B wordmark and simplified rotor-window app icon are approved in both
-  themes as D00 assets; runtime integration remains out of scope.
+- The A+B wordmark and simplified rotor-window app icon are approved and
+  integrated in both themes.
 
-The general two-column hierarchy is approved as a basis. Responsive
-breakpoints, sizing, language-change behavior, accessibility targets and
-architecture details remain open for approval.
+The general two-column hierarchy, minimum size of 880 x 600 DIP, one-column
+reflow below 1120 DIP, five supported languages, immediate language changes,
+system appearance behavior, keyboard navigation and PySide6 architecture are
+approved.
 
 ## Product intent
 
@@ -40,24 +41,22 @@ start positions A. The existing M3 integration vector maps `AAAAA` to
 
 1. Detect the operating-system UI language and choose the closest supported
    language by language code, including regional variants.
-2. Show a short welcome with the selected language and a visible language
-   control. Offer the five planned languages: English, Polish, German,
-   Italian and Japanese. Include “System default” so a user can undo a manual
-   choice.
-3. Open the main screen with M3 selected and a short explanation of the
+2. Open the main screen with M3 selected and a short explanation of the
    machine. Do not require a setup wizard before trying a message.
+3. Offer English, Polish, German, Italian and Japanese, plus “System default”
+   so a user can undo a manual choice.
 4. Let the user enter a message and process it with one **Process** action.
    Explain that Enigma uses the same operation for encryption and decryption;
    repeating a message requires the same settings and starting positions.
-5. Reveal the rotor trace only when requested. Make configuration errors
-   actionable and associate each error with the relevant setting.
+5. Reveal the rotor trace only when requested. Describe invalid settings in
+   plain language and keep the error visible without obscuring the result.
 
 The application appearance follows the Windows app-appearance setting by
 default and updates when that setting changes. Users may optionally select
 Light or Dark manually, and return to System at any time.
 
-Unsupported system languages and missing catalog strings should fall back to
-English. Bundled translations are proposed so the application works offline.
+Unsupported system languages and missing catalog strings fall back to English.
+Bundled translations let the application work offline.
 Manual language changes apply immediately without restarting the application.
 
 ## Approved screen hierarchy direction
@@ -102,7 +101,7 @@ implementation checks.
 
 The user approved automatic light/dark appearance based on Windows, with an
 optional manual Light/Dark override. These dark colors and corresponding D00
-artwork were approved; runtime implementation remains out of scope.
+artwork are implemented in the D02 desktop MVP.
 
 | Token | Approved design value | Purpose |
 |---|---|---|
@@ -122,14 +121,14 @@ a cryptographic idea, without copied historical photographs, insignia or
 third-party assets. The user selected concepts A and B (rotor/reflector signal
 loop and historic machine front), plus a simplified small icon (machine
 housing and three rotor windows). Light and dark assets in
-[artwork/](./artwork/) and the dark UI mockup are approved for D00, not runtime
-integration. Use system fonts at runtime. Review third-party dependencies and
-notices before shipping.
+[artwork/](./artwork/) and the dark UI mockup were approved for D00 and are
+authorized for runtime use in D02 (#20). Use system fonts at runtime. Review
+third-party dependencies and notices before shipping.
 
 ## Approved architecture direction
 
 - Use PySide6 for the native desktop UI, consistent with the accepted roadmap
-  direction. Confirm deployment and Windows compatibility before implementation.
+  direction. The D02 MVP now uses this architecture.
 - Reuse `MachineConfig` and the existing engine through the framework-
   independent `process_message()` service (D01, #19) before D02 (#20) builds
   the desktop MVP.
@@ -139,7 +138,8 @@ notices before shipping.
 - Target Windows 11 as requested; validate Qt deployment/runtime compatibility
   and the exact Windows build floor during implementation planning.
 
-These are recommendations, not permission to start implementation.
+D02 (#20) implements this approved direction. Verify Windows deployment
+compatibility when installer packaging is designed.
 
 ## Accessibility and localization review checklist
 
@@ -162,13 +162,13 @@ and 200%. The minimum window size and reflow behavior are specified above.
 See [desktop-concept-draft.svg](./mockups/desktop-concept-draft.svg) for
 first launch, M3 setup, M4 setup, validation feedback and processed output
 states. [narrow-window-concept-draft.svg](./mockups/narrow-window-concept-draft.svg)
-shows the approved one-column reflow and vertical scrolling at the minimum
-window size. The [dark-mode mockup](./mockups/dark-mode-concept-draft.svg)
+shows the approved one-column reflow at the minimum window size. The
+[dark-mode mockup](./mockups/dark-mode-concept-draft.svg)
 shows the approved dark appearance, M3 workspace, M4 controls and validation
 feedback. The [logo concept sheet](./mockups/logo-concepts-draft.svg) and
 [combined logo draft](./mockups/logo-combined-draft.svg) record the selected
 A+B direction. Light and dark SVGs in [artwork/](./artwork/) are approved for
-D00, but not for application integration.
+D00 and integrated into the D02 application.
 
 ## Existing behavior references
 
@@ -182,10 +182,7 @@ D00, but not for application integration.
   [D00 issue](https://github.com/wrogistefan/enigma_m4/issues/17) define the
   staged delivery and acceptance criteria.
 
-## Future approval boundary
+## Future work
 
-- Approve application integration and runtime use of the D00 artwork
-  separately.
-
-No GUI implementation, runtime asset integration, release change or issue
-closure is included in this design draft.
+Installer design, Windows deployment validation and release packaging are
+outside the D02 MVP and remain future roadmap work.

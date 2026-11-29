@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="420" viewBox="0 0 1160 420" role="img" aria-labelledby="title description">
+  <title id="title">Enigma dark-theme wordmark</title>
+  <desc id="description">Approved D00 dark-theme counterpart to the light wordmark, with original machine-front illustration and conceptual rotor-reflector signal path.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; }
+      .ink { fill: #F1EEE6; }
+      .muted { fill: #B8C0B9; }
+      .teal { fill: #80C8BA; }
+      .brass { fill: #D5A85F; }
+      .card { fill: #303A37; }
+    </style>
+  </defs>
+  <rect width="1160" height="420" fill="#181C1B"/>
+  <g transform="translate(42 46)">
+    <rect x="0" y="0" width="500" height="320" rx="24" fill="#252D2B" stroke="#D5A85F" stroke-width="7"/>
+    <rect x="28" y="26" width="444" height="108" rx="14" fill="#111715"/>
+    <text x="250" y="49" class="sans" font-size="12" fill="#B8C0B9" font-weight="700" text-anchor="middle" letter-spacing="3">ENIGMA</text>
+    <g>
+      <rect x="54" y="62" width="112" height="58" rx="8" class="card" stroke="#D5A85F" stroke-width="2"/>
+      <rect x="194" y="62" width="112" height="58" rx="8" class="card" stroke="#D5A85F" stroke-width="2"/>
+      <rect x="334" y="62" width="112" height="58" rx="8" class="card" stroke="#D5A85F" stroke-width="2"/>
+      <text x="110" y="84" class="sans muted" font-size="10" font-weight="700" text-anchor="middle">ROTOR</text>
+      <text x="250" y="84" class="sans muted" font-size="10" font-weight="700" text-anchor="middle">ROTOR</text>
+      <text x="390" y="84" class="sans muted" font-size="10" font-weight="700" text-anchor="middle">ROTOR</text>
+      <text x="110" y="110" class="sans teal" font-size="18" font-weight="700" text-anchor="middle">III</text>
+      <text x="250" y="110" class="sans brass" font-size="18" font-weight="700" text-anchor="middle">II</text>
+      <text x="390" y="110" class="sans ink" font-size="18" font-weight="700" text-anchor="middle">I</text>
+    </g>
+    <text x="42" y="167" class="sans muted" font-size="10" font-weight="700" letter-spacing="1">SIGNAL PATH</text>
+    <circle cx="60" cy="205" r="14" fill="#303A37" stroke="#80C8BA" stroke-width="2.5"/>
+    <text x="60" y="209" class="sans teal" font-size="8" font-weight="700" text-anchor="middle">IN</text>
+    <path d="M75 205H405" fill="none" stroke="#80C8BA" stroke-width="5"/>
+    <path d="M405 205C444 205 444 255 405 255H75" fill="none" stroke="#D5A85F" stroke-width="5"/>
+    <circle cx="405" cy="205" r="11" fill="#303A37" stroke="#D5A85F" stroke-width="3"/>
+    <text x="405" y="208" class="sans brass" font-size="7" font-weight="700" text-anchor="middle">REF</text>
+    <circle cx="60" cy="255" r="14" fill="#303A37" stroke="#D5A85F" stroke-width="2.5"/>
+    <text x="60" y="259" class="sans brass" font-size="7" font-weight="700" text-anchor="middle">OUT</text>
+    <g fill="#303A37" stroke="#80C8BA" stroke-width="1.5">
+      <circle cx="108" cy="293" r="7"/><circle cx="148" cy="293" r="7"/>
+      <circle cx="188" cy="293" r="7"/><circle cx="228" cy="293" r="7"/>
+      <circle cx="268" cy="293" r="7"/><circle cx="308" cy="293" r="7"/>
+      <circle cx="348" cy="293" r="7"/><circle cx="388" cy="293" r="7"/>
+    </g>
+  </g>
+  <g transform="translate(610 144)">
+    <text x="0" y="24" class="sans teal" font-size="14" font-weight="700" letter-spacing="2">HISTORICAL CIPHER MACHINE</text>
+    <text x="0" y="108" class="sans ink" font-size="70" font-weight="750">ENIGMA</text>
+    <line x1="2" y1="134" x2="470" y2="134" stroke="#495653"/>
+    <text x="2" y="172" class="sans muted" font-size="22" letter-spacing="3">M3 / M4</text>
+    <text x="2" y="208" class="sans muted" font-size="15">ROTORS · REFLECTOR · RECIPROCAL SIGNAL</text>
+  </g>
+</svg>

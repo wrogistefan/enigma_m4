@@ -64,6 +64,31 @@ jobs:
           files: ./coverage.xml
           fail_ci_if_error: true
 
+  desktop:
+    name: PySide6 desktop tests
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt runtime libraries
+        run: sudo apt-get update && sudo apt-get install -y libegl1
+
+      - name: Install project and desktop test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev,ui,desktop]"
+
+      - name: Run desktop interaction tests
+        run: python -m pytest -q tests/test_desktop_app.py tests/test_desktop_i18n.py
+
   quality:
     name: Lint, types, and package build
     runs-on: ubuntu-latest
@@ -79,7 +104,7 @@ jobs:
       - name: Install project and dev dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ".[dev,ui]" build
+          python -m pip install ".[dev,ui,desktop]" build
 
       - name: Ruff lint
         run: ruff check .

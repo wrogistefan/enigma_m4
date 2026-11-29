@@ -1,8 +1,7 @@
 # Desktop artwork
 
-The light- and dark-theme artwork below was approved for the D00 design
-deliverable. Approval does not authorize integration into the runtime
-application.
+The light- and dark-theme artwork below was approved for D00 and authorized
+for runtime integration in the D02 desktop application.
 
 - [enigma-wordmark-light.svg](./enigma-wordmark-light.svg) — machine
   front, rotor windows, and a conceptual signal return path with a wordmark.
@@ -15,6 +14,8 @@ application.
 
 The interface color/behavior design is visualized in
 [dark-mode-concept-draft.svg](../mockups/dark-mode-concept-draft.svg).
+Runtime copies are bundled under `src/enigma/desktop/assets/`; keep those
+copies synchronized with these approved source assets.
 
 ## Provenance and license
 
@@ -24,6 +25,6 @@ third-party illustrations, embedded raster images, or bundled font files.
 System fonts are referenced by name and are not distributed with the assets.
 The signal path is explanatory artwork, not a literal wiring diagram.
 
-License: the repository's MIT License. Explicit approval covers the D00
-design deliverable only, not runtime or installer integration. Obtain
-separate approval before using these assets in the application or installer.
+License: the repository's MIT License. Runtime use is authorized for the
+desktop application; installer and storefront use remain subject to packaging
+review.
