@@ -2,6 +2,42 @@
 
 This document provides a complete reference for the public API of the Enigma machine simulator.
 
+## Machine Configuration
+
+`MachineConfig` is the typed boundary for building fresh M3/M4 machines and
+processing a message without sharing rotor state between operations. It is
+available from the package root:
+
+```python
+from enigma import MachineConfig
+
+m3 = MachineConfig(
+    rotor_names=("III", "II", "I"),  # right to left
+    reflector="B",
+    ring_settings=(0, 0, 0),
+    positions=("A", "A", "A"),
+    plugboard="PO ML",
+)
+ciphertext = m3.process_text("Hello, world!")
+
+m4 = MachineConfig(
+    rotor_names=("III", "II", "I"),
+    reflector="B-THIN",
+    ring_settings=(0, 0, 0, 0),
+    positions=("A", "A", "A", "A"),
+    greek_rotor="BETA",
+)
+machine = m4.create_machine()
+```
+
+`rotor_names`, `ring_settings`, and `positions` are specified right-to-left;
+for M4, the Greek rotor's ring setting and display position are the fourth
+elements. Standard reflectors `A`, `B`, and `C` are for M3. M4 requires
+`B-THIN` or `C-THIN` and a Greek rotor (`BETA` or `GAMMA`). Each call to
+`create_machine()` returns fresh components. `process_text()` creates such a
+machine for each call, converts ASCII letters to uppercase, and preserves
+characters outside A-Z without advancing the rotors.
+
 ## Core Classes
 
 ### EnigmaMachine
