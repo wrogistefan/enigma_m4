@@ -1,18 +1,36 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] — 2026-11-29
+
+First stable release of the Enigma M3/M4 simulator and optional Textual
+interface.
+
 ### Added
+- An immutable `MachineConfig` boundary for validated M3/M4 settings and fresh
+  machine instances per message operation.
+- An optional keyboard-first Textual application and `enigma` command. Install
+  the interface with `python -m pip install "enigma-m4[ui]"`.
+- M3/M4 setup, rotor and plugboard settings, encryption/decryption, visible
+  rotor positions, and actionable validation feedback.
+- Optional five-letter ciphertext grouping and per-key rotor stepping trace;
+  default output remains ungrouped.
 - Regression tests for two published Kriegsmarine M4 message excerpts.
-- A roadmap for a Textual-based terminal interface.
-- CI coverage across Python 3.10-3.14 on Linux, Windows, and macOS, with a
-  100% coverage gate and built-wheel smoke test.
+- Textual Pilot interaction tests, including M4, keyboard shortcuts, empty
+  input, validation, and narrow-terminal navigation.
 
 ### Improved
-- Rotor and reflector wiring validation and rotor setting range checks.
-- Machine configuration validation and non-letter handling; punctuation no longer
-  advances the rotors.
-- Documentation for rotor order, fresh-machine decryption, and current UI status.
+- Machine configuration validation and non-letter handling; spaces and
+  punctuation do not advance the rotors.
+- Documentation for installation, configuration, API, interface controls, and
+  limitations.
 - Modern SPDX license metadata to keep package builds free of setuptools warnings.
+- CI across Python 3.10-3.14 on Windows, macOS, and Linux, with 100% source
+  coverage and a built-wheel smoke test.
+
+This is an educational historical simulator, not modern secure encryption
+software.
+
+## [Unreleased]
 
 ## [0.4.0] — 2025-12-21
 ### Added

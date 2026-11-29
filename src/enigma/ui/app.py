@@ -77,10 +77,12 @@ class EnigmaApp(App[None]):
 
     #trace-panel {
         display: none;
+        height: auto;
+        min-height: 10;
     }
 
     #step-trace {
-        height: 8;
+        height: 14;
         border: round $secondary;
         padding: 0 1;
         overflow-y: auto;
