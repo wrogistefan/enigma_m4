@@ -3,7 +3,6 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 from textual.containers import Vertical
@@ -220,15 +219,9 @@ async def _test_ui_mounts_and_processes_in_narrow_terminal_with_keyboard_navigat
         assert app.query_one("#output", Static).content == "B"
 
 
-def test_app_rejects_missing_select_value(monkeypatch):
-    monkeypatch.setattr(
-        EnigmaApp,
-        "query_one",
-        lambda self, *args: SimpleNamespace(value=None),
-    )
-
+def test_app_rejects_missing_select_value():
     with pytest.raises(TypeError, match="Select a value"):
-        EnigmaApp()._select_value("#machine-model")
+        EnigmaApp()._select_value(None, "machine-model")
 
 
 def test_cli_reports_missing_optional_textual_dependency(monkeypatch):
