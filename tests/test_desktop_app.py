@@ -2,25 +2,55 @@ import os
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
 pytest.importorskip("PySide6")
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSettings, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton
 
-from enigma.desktop.app import MainWindow
+from enigma.desktop.app import _DARK_COLORS, _LIGHT_COLORS, MainWindow
+
+
+def _contrast_ratio(foreground: str, background: str) -> float:
+    def luminance(color: str) -> float:
+        channels = [int(color[index : index + 2], 16) / 255 for index in (1, 3, 5)]
+        linearized = [
+            value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+            for value in channels
+        ]
+        return sum(
+            weight * value
+            for weight, value in zip((0.2126, 0.7152, 0.0722), linearized)
+        )
+
+    levels = sorted((luminance(foreground), luminance(background)))
+    return (levels[1] + 0.05) / (levels[0] + 0.05)
 
 
 @pytest.fixture(scope="session")
 def qapp():
     application = QApplication.instance() or QApplication([])
+    application.setOrganizationName("EnigmaM4Tests")
+    application.setApplicationName("EnigmaM4DesktopTests")
+    settings = QSettings()
+    settings.clear()
+    settings.sync()
     yield application
+    settings.clear()
+    settings.sync()
 
 
 @pytest.fixture
 def window(qapp):
+    settings = QSettings()
+    settings.clear()
+    settings.sync()
     main_window = MainWindow()
     main_window.language_combo.setCurrentIndex(
         main_window.language_combo.findData("en")
@@ -30,6 +60,8 @@ def window(qapp):
     yield main_window
     main_window.close()
     qapp.processEvents()
+    settings.clear()
+    settings.sync()
 
 
 def click(qapp, button):
@@ -185,6 +217,8 @@ def test_light_dark_override_and_responsive_reflow(window, qapp):
     window.appearance_combo.setCurrentIndex(light_index)
     qapp.processEvents()
     assert "#F4F0E7" in window.styleSheet()
+    assert "QWidget#centralWidget *" in window.styleSheet()
+    assert "QWidget#bodyContent" in window.styleSheet()
     assert not window.windowIcon().isNull()
 
     window.resize(900, 700)
@@ -210,6 +244,17 @@ def test_light_dark_override_and_responsive_reflow(window, qapp):
     assert message_position[:2] == (0, 1)
 
 
+def test_light_and_dark_text_and_primary_actions_meet_wcag_aa():
+    assert _contrast_ratio(_LIGHT_COLORS["text"], _LIGHT_COLORS["background"]) >= 4.5
+    assert _contrast_ratio(_LIGHT_COLORS["muted"], _LIGHT_COLORS["background"]) >= 4.5
+    assert _contrast_ratio(_LIGHT_COLORS["error"], _LIGHT_COLORS["surface"]) >= 4.5
+    assert _contrast_ratio("#FFFFFF", _LIGHT_COLORS["teal"]) >= 4.5
+    assert _contrast_ratio(_DARK_COLORS["text"], _DARK_COLORS["background"]) >= 4.5
+    assert _contrast_ratio(_DARK_COLORS["muted"], _DARK_COLORS["background"]) >= 4.5
+    assert _contrast_ratio(_DARK_COLORS["error"], _DARK_COLORS["surface"]) >= 4.5
+    assert _contrast_ratio(_DARK_COLORS["background"], _DARK_COLORS["teal"]) >= 4.5
+
+
 def test_reset_language_and_model_labels_are_translated(window, qapp):
     window.language_combo.setCurrentIndex(window.language_combo.findData("pl"))
     window.model_combo.setCurrentIndex(window.model_combo.findData("M4"))
@@ -219,3 +264,124 @@ def test_reset_language_and_model_labels_are_translated(window, qapp):
     assert window.advanced_toggle.text() == "Ustawienia zaawansowane"
     assert window.reflector_combo.currentText() == "Wąski B"
     assert window.process_button.text() == "Przetwórz"
+
+
+def test_explicit_language_preference_persists_without_saving_message_text(qapp):
+    settings = QSettings()
+    window = MainWindow()
+    window.language_combo.setCurrentIndex(window.language_combo.findData("it"))
+    window.message_input.setPlainText("PRIVATE MESSAGE")
+    qapp.processEvents()
+    settings.sync()
+
+    assert settings.value("preferences/language") == "it"
+    assert settings.allKeys() == ["preferences/language"]
+    window.close()
+    qapp.processEvents()
+
+    project_source = str(Path(__file__).resolve().parents[1] / "src")
+    environment = os.environ | {
+        "PYTHONPATH": project_source,
+        "QT_QPA_PLATFORM": "offscreen",
+    }
+    restarted = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "from PySide6.QtWidgets import QApplication; "
+                "app=QApplication([]); "
+                "app.setOrganizationName('EnigmaM4Tests'); "
+                "app.setApplicationName('EnigmaM4DesktopTests'); "
+                "from enigma.desktop.app import MainWindow; "
+                "print(MainWindow().current_language)"
+            ),
+        ],
+        capture_output=True,
+        check=True,
+        cwd=Path(__file__).resolve().parents[1],
+        env=environment,
+        text=True,
+    )
+    assert restarted.stdout.strip() == "it"
+
+    restored = MainWindow()
+    assert restored.current_language == "it"
+    assert restored.message_input.toPlainText() == ""
+
+    restored.language_combo.setCurrentIndex(restored.language_combo.findData("system"))
+    qapp.processEvents()
+    settings.sync()
+    assert not settings.contains("preferences/language")
+    restored.close()
+    defaults_restored = MainWindow()
+    assert defaults_restored._language_request == "system"
+    defaults_restored.close()
+
+
+def test_invalid_saved_language_falls_back_to_system_without_crashing(qapp):
+    settings = QSettings()
+    settings.setValue("preferences/language", "xx")
+    settings.sync()
+
+    window = MainWindow()
+
+    assert window._language_request == "system"
+    assert not settings.contains("preferences/language")
+    window.close()
+
+
+@pytest.mark.parametrize(
+    ("language_code", "expected_error"),
+    [
+        ("pl", "Każdy ruchomy wirnik można wybrać tylko raz."),
+        ("de", "Jeder bewegliche Rotor darf nur einmal ausgewählt werden."),
+        ("it", "Ogni rotore mobile può essere selezionato una sola volta."),
+        ("ja", "可動ローターはそれぞれ1回だけ選択できます。"),
+    ],
+)
+def test_configuration_errors_use_the_selected_language(
+    window, qapp, language_code, expected_error
+):
+    window.language_combo.setCurrentIndex(window.language_combo.findData(language_code))
+    window.rotor_order.setText("I,I,III")
+
+    click(qapp, window.process_button)
+
+    assert expected_error in window.status_label.text()
+    assert window.status_label.property("error") is True
+
+
+def test_validation_error_templates_keep_dynamic_values_translated(window, qapp):
+    window.language_combo.setCurrentIndex(window.language_combo.findData("de"))
+    assert (
+        window._translate_validation_error(
+            ValueError("Unknown moving rotor(s): CUSTOM.")
+        )
+        == "Unbekannte bewegliche Rotoren: CUSTOM."
+    )
+    assert (
+        window._translate_validation_error(
+            ValueError("Provide exactly 4 ring settings.")
+        )
+        == "Geben Sie genau 4 Ringstellungen an."
+    )
+    assert (
+        window._translate_validation_error(ValueError("Invalid plugboard token: 'X'"))
+        == "Ungültige Steckbrett-Angabe: 'X'"
+    )
+
+
+def test_help_disclaimer_and_accessible_names_follow_the_selected_language(
+    window, qapp
+):
+    window.language_combo.setCurrentIndex(window.language_combo.findData("ja"))
+    qapp.processEvents()
+
+    assert window.minimumSize().width() == 880
+    assert window.minimumSize().height() == 600
+    assert "歴史学習用" in window.disclaimer_label.text()
+    assert window.model_combo.accessibleName() == "機種"
+    assert window.message_input.accessibleName() == "メッセージ"
+    assert window.process_button.accessibleName() == "処理"
+    assert "暗号化と復号には同じ操作" in window.process_button.toolTip()

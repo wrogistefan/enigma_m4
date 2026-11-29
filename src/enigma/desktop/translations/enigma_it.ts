@@ -49,5 +49,33 @@
     <message><source>Output copied to clipboard.</source><translation>Risultato copiato negli appunti.</translation></message>
     <message><source>Message and output cleared.</source><translation>Messaggio e risultato cancellati.</translation></message>
     <message><source>Machine settings reset.</source><translation>Impostazioni della macchina reimpostate.</translation></message>
+    <message><source>Educational historical simulator. Not for modern secure encryption.</source><translation>Simulatore storico a scopo didattico. Non adatto alla sicurezza moderna.</translation></message>
+    <message><source>Machine model</source><translation>Modello della macchina</translation></message>
+    <message><source>A</source><translation>A</translation></message>
+    <message><source>B</source><translation>B</translation></message>
+    <message><source>C</source><translation>C</translation></message>
+    <message><source>Greek rotor</source><translation>Rotore greco</translation></message>
+    <message><source>Machine settings</source><translation>Impostazioni della macchina</translation></message>
+    <message><source>Message workspace</source><translation>Area messaggio</translation></message>
+    <message><source>Clear message and output</source><translation>Cancella messaggio e risultato</translation></message>
+    <message><source>Use the same operation for encryption and decryption. For decryption, enter ciphertext with the same settings and starting positions.</source><translation>Usa la stessa operazione per cifrare e decifrare. Per decifrare, inserisci il testo cifrato con le stesse impostazioni e posizioni iniziali.</translation></message>
+    <message><source>Unable to save the language preference.</source><translation>Impossibile salvare la preferenza della lingua.</translation></message>
+    <message><source>An Enigma configuration requires exactly three moving rotors.</source><translation>Una configurazione Enigma richiede esattamente tre rotori mobili.</translation></message>
+    <message><source>Each moving rotor must be selected only once.</source><translation>Ogni rotore mobile può essere selezionato una sola volta.</translation></message>
+    <message><source>Unknown moving rotor(s): {rotors}.</source><translation>Rotori mobili sconosciuti: {rotors}.</translation></message>
+    <message><source>Unknown reflector: {reflector}.</source><translation>Riflettore sconosciuto: {reflector}.</translation></message>
+    <message><source>M3 configurations require a standard reflector (A, B, or C).</source><translation>Le configurazioni M3 richiedono un riflettore standard (A, B o C).</translation></message>
+    <message><source>The M4 Greek rotor must be BETA or GAMMA.</source><translation>Il rotore greco M4 deve essere BETA o GAMMA.</translation></message>
+    <message><source>M4 configurations require a thin reflector (B-THIN or C-THIN).</source><translation>Le configurazioni M4 richiedono un riflettore sottile (B-THIN o C-THIN).</translation></message>
+    <message><source>Provide exactly {count} rotor positions.</source><translation>Inserisci esattamente {count} posizioni dei rotori.</translation></message>
+    <message><source>Provide exactly {count} ring settings.</source><translation>Inserisci esattamente {count} impostazioni degli anelli.</translation></message>
+    <message><source>Rotor positions must each be a single letter from A to Z.</source><translation>Ogni posizione del rotore deve essere una singola lettera da A a Z.</translation></message>
+    <message><source>Ring settings must each be an integer from 0 to 25.</source><translation>Ogni impostazione dell'anello deve essere un numero intero da 0 a 25.</translation></message>
+    <message><source>Invalid plugboard token: {token}</source><translation>Elemento del pannello a spine non valido: {token}</translation></message>
+    <message><source>Letter {letter} is already used in another pair.</source><translation>La lettera {letter} è già usata in un'altra coppia.</translation></message>
+    <message><source>Plugboard cannot have more than 10 pairs.</source><translation>Il pannello a spine non può contenere più di 10 coppie.</translation></message>
+    <message><source>Cannot connect letter {letter} to itself.</source><translation>La lettera {letter} non può essere collegata a sé stessa.</translation></message>
+    <message><source>Invalid plugboard character: {character}</source><translation>Carattere del pannello a spine non valido: {character}</translation></message>
+    <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>Le coppie del pannello a spine devono usare il formato PO ML o A-B C-D.</translation></message>
   </context>
 </TS>

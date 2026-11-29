@@ -49,5 +49,33 @@
     <message><source>Output copied to clipboard.</source><translation>Ergebnis in die Zwischenablage kopiert.</translation></message>
     <message><source>Message and output cleared.</source><translation>Nachricht und Ergebnis geleert.</translation></message>
     <message><source>Machine settings reset.</source><translation>Maschineneinstellungen zurückgesetzt.</translation></message>
+    <message><source>Educational historical simulator. Not for modern secure encryption.</source><translation>Historischer Lernsimulator. Nicht für moderne sichere Verschlüsselung.</translation></message>
+    <message><source>Machine model</source><translation>Maschinenmodell</translation></message>
+    <message><source>A</source><translation>A</translation></message>
+    <message><source>B</source><translation>B</translation></message>
+    <message><source>C</source><translation>C</translation></message>
+    <message><source>Greek rotor</source><translation>Griechischer Rotor</translation></message>
+    <message><source>Machine settings</source><translation>Maschineneinstellungen</translation></message>
+    <message><source>Message workspace</source><translation>Nachrichtenbereich</translation></message>
+    <message><source>Clear message and output</source><translation>Nachricht und Ergebnis löschen</translation></message>
+    <message><source>Use the same operation for encryption and decryption. For decryption, enter ciphertext with the same settings and starting positions.</source><translation>Verwenden Sie denselben Vorgang zum Ver- und Entschlüsseln. Geben Sie zum Entschlüsseln den Geheimtext mit denselben Einstellungen und Startpositionen ein.</translation></message>
+    <message><source>Unable to save the language preference.</source><translation>Die Spracheinstellung konnte nicht gespeichert werden.</translation></message>
+    <message><source>An Enigma configuration requires exactly three moving rotors.</source><translation>Eine Enigma-Konfiguration benötigt genau drei bewegliche Rotoren.</translation></message>
+    <message><source>Each moving rotor must be selected only once.</source><translation>Jeder bewegliche Rotor darf nur einmal ausgewählt werden.</translation></message>
+    <message><source>Unknown moving rotor(s): {rotors}.</source><translation>Unbekannte bewegliche Rotoren: {rotors}.</translation></message>
+    <message><source>Unknown reflector: {reflector}.</source><translation>Unbekannter Reflektor: {reflector}.</translation></message>
+    <message><source>M3 configurations require a standard reflector (A, B, or C).</source><translation>M3-Konfigurationen benötigen einen Standardreflektor (A, B oder C).</translation></message>
+    <message><source>The M4 Greek rotor must be BETA or GAMMA.</source><translation>Der griechische Rotor der M4 muss BETA oder GAMMA sein.</translation></message>
+    <message><source>M4 configurations require a thin reflector (B-THIN or C-THIN).</source><translation>M4-Konfigurationen benötigen einen dünnen Reflektor (B-THIN oder C-THIN).</translation></message>
+    <message><source>Provide exactly {count} rotor positions.</source><translation>Geben Sie genau {count} Rotorpositionen an.</translation></message>
+    <message><source>Provide exactly {count} ring settings.</source><translation>Geben Sie genau {count} Ringstellungen an.</translation></message>
+    <message><source>Rotor positions must each be a single letter from A to Z.</source><translation>Jede Rotorposition muss aus genau einem Buchstaben von A bis Z bestehen.</translation></message>
+    <message><source>Ring settings must each be an integer from 0 to 25.</source><translation>Jede Ringstellung muss eine ganze Zahl von 0 bis 25 sein.</translation></message>
+    <message><source>Invalid plugboard token: {token}</source><translation>Ungültige Steckbrett-Angabe: {token}</translation></message>
+    <message><source>Letter {letter} is already used in another pair.</source><translation>Der Buchstabe {letter} wird bereits in einem anderen Paar verwendet.</translation></message>
+    <message><source>Plugboard cannot have more than 10 pairs.</source><translation>Das Steckbrett kann höchstens 10 Paare enthalten.</translation></message>
+    <message><source>Cannot connect letter {letter} to itself.</source><translation>Der Buchstabe {letter} kann nicht mit sich selbst verbunden werden.</translation></message>
+    <message><source>Invalid plugboard character: {character}</source><translation>Ungültiges Steckbrettzeichen: {character}</translation></message>
+    <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>Steckbrettpaare müssen das Format PO ML oder A-B C-D verwenden.</translation></message>
   </context>
 </TS>

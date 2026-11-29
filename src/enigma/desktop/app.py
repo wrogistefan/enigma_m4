@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QLocale, Qt, QTranslator
+from PySide6.QtCore import QLocale, QSettings, Qt, QTranslator
 from PySide6.QtGui import (
     QCloseEvent,
     QIcon,
@@ -60,12 +60,13 @@ _LIGHT_COLORS = {
     "surface": "#FFFCF5",
     "raised": "#EDE7DB",
     "text": "#202A2B",
-    "muted": "#667170",
+    "muted": "#626D6C",
     "brass": "#A97935",
     "teal": "#28645F",
     "border": "#D9D2C5",
     "error": "#A43D32",
 }
+_LANGUAGE_SETTINGS_KEY = "preferences/language"
 
 
 class MainWindow(QMainWindow):
@@ -79,7 +80,17 @@ class MainWindow(QMainWindow):
         if not isinstance(application, QApplication):
             raise TypeError("MainWindow requires a QApplication instance.")
         self._application = application
-        self._language_request = "system"
+        self._settings = QSettings()
+        stored_language = self._settings.value(_LANGUAGE_SETTINGS_KEY, "system")
+        if not isinstance(stored_language, str) or (
+            stored_language != "system" and stored_language not in SUPPORTED_LANGUAGES
+        ):
+            self._settings.remove(_LANGUAGE_SETTINGS_KEY)
+            self._settings.sync()
+            if self._settings.status() != QSettings.Status.NoError:
+                raise RuntimeError("Unable to reset the saved language preference.")
+            stored_language = "system"
+        self._language_request = stored_language
         self.current_language = "en"
         self._translator: QTranslator | None = None
         self._last_trace_text = ""
@@ -87,7 +98,7 @@ class MainWindow(QMainWindow):
         self._narrow_layout = False
         self._current_model = "M3"
 
-        self._activate_language("system", refresh=False)
+        self._activate_language(self._language_request, refresh=False)
         self._build_ui()
         self._retranslate_ui()
         self._apply_theme()
@@ -159,10 +170,10 @@ class MainWindow(QMainWindow):
         )
         self.language_combo = QComboBox(header)
         self.language_combo.setObjectName("languageCombo")
-        self.language_combo.setAccessibleName("Language")
+        self.language_combo.setAccessibleName(self.tr("Language"))
         self.appearance_combo = QComboBox(header)
         self.appearance_combo.setObjectName("appearanceCombo")
-        self.appearance_combo.setAccessibleName("Appearance")
+        self.appearance_combo.setAccessibleName(self.tr("Appearance"))
         self._language_label = QLabel(header)
         self._appearance_label = QLabel(header)
         preferences.addRow(self._language_label, self.language_combo)
@@ -175,7 +186,13 @@ class MainWindow(QMainWindow):
         self.help_label.setWordWrap(True)
         root.addWidget(self.help_label)
 
+        self.disclaimer_label = QLabel(central)
+        self.disclaimer_label.setObjectName("disclaimerLabel")
+        self.disclaimer_label.setWordWrap(True)
+        root.addWidget(self.disclaimer_label)
+
         self.body = QWidget(central)
+        self.body.setObjectName("bodyContent")
         self.body_grid = QGridLayout(self.body)
         self.body_grid.setContentsMargins(0, 0, 0, 0)
         self.body_grid.setSpacing(18)
@@ -210,20 +227,25 @@ class MainWindow(QMainWindow):
     def _build_settings_panel(self) -> None:
         self.settings_panel = QGroupBox(self.body)
         self.settings_panel.setObjectName("settingsPanel")
+        self.settings_panel.setAccessibleName(self.tr("Machine settings"))
         settings_layout = QVBoxLayout(self.settings_panel)
         form = QFormLayout()
         form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
 
         self.model_combo = QComboBox(self.settings_panel)
         self.model_combo.setObjectName("machineModel")
+        self.model_combo.setAccessibleName(self.tr("Machine model"))
         self.model_combo.addItem("M3", "M3")
         self.model_combo.addItem("M4", "M4")
         self.rotor_order = QLineEdit("III,II,I", self.settings_panel)
         self.rotor_order.setObjectName("rotorOrder")
+        self.rotor_order.setAccessibleName(self.tr("Moving rotors"))
         self.reflector_combo = QComboBox(self.settings_panel)
         self.reflector_combo.setObjectName("reflector")
+        self.reflector_combo.setAccessibleName(self.tr("Reflector"))
         self.positions_input = QLineEdit("A,A,A", self.settings_panel)
         self.positions_input.setObjectName("positions")
+        self.positions_input.setAccessibleName(self.tr("Start positions"))
 
         self._machine_label = self._form_label("Machine", self.model_combo)
         self._rotor_label = self._form_label(
@@ -261,12 +283,15 @@ class MainWindow(QMainWindow):
 
         self.rings_input = QLineEdit("0,0,0", self.advanced_panel)
         self.rings_input.setObjectName("ringSettings")
+        self.rings_input.setAccessibleName(self.tr("Ring settings"))
         self.greek_combo = QComboBox(self.advanced_panel)
         self.greek_combo.setObjectName("greekRotor")
+        self.greek_combo.setAccessibleName(self.tr("Greek rotor"))
         self.greek_combo.addItem("Beta", "BETA")
         self.greek_combo.addItem("Gamma", "GAMMA")
         self.plugboard_input = QLineEdit(self.advanced_panel)
         self.plugboard_input.setObjectName("plugboard")
+        self.plugboard_input.setAccessibleName(self.tr("Plugboard pairs"))
         self.plugboard_input.setPlaceholderText("e.g. PO ML or A-B C-D")
         self._rings_label = self._form_label(
             "Ring settings (right to left)", self.rings_input
@@ -293,20 +318,21 @@ class MainWindow(QMainWindow):
     def _build_message_panel(self) -> None:
         self.message_panel = QGroupBox(self.body)
         self.message_panel.setObjectName("messagePanel")
+        self.message_panel.setAccessibleName(self.tr("Message workspace"))
         layout = QVBoxLayout(self.message_panel)
 
         self.message_label = QLabel(self.message_panel)
         self.message_input = QPlainTextEdit(self.message_panel)
         self.message_input.setObjectName("messageInput")
         self.message_input.setMinimumHeight(116)
-        self.message_input.setAccessibleName("Message")
+        self.message_input.setAccessibleName(self.tr("Message"))
         self.message_label.setBuddy(self.message_input)
         self.output_label = QLabel(self.message_panel)
         self.output = QPlainTextEdit(self.message_panel)
         self.output.setObjectName("messageOutput")
         self.output.setReadOnly(True)
         self.output.setMinimumHeight(116)
-        self.output.setAccessibleName("Processed output")
+        self.output.setAccessibleName(self.tr("Processed output"))
         self.output_label.setBuddy(self.output)
         self.positions_label = QLabel(self.message_panel)
         self.positions_label.setObjectName("finalPositions")
@@ -330,14 +356,18 @@ class MainWindow(QMainWindow):
         actions = QHBoxLayout()
         self.process_button = QPushButton(self.message_panel)
         self.process_button.setObjectName("processButton")
+        self.process_button.setAccessibleName(self.tr("Process"))
         self.process_button.setDefault(True)
         self.copy_button = QPushButton(self.message_panel)
         self.copy_button.setObjectName("copyButton")
+        self.copy_button.setAccessibleName(self.tr("Copy output"))
         self.copy_button.setEnabled(False)
         self.clear_button = QPushButton(self.message_panel)
         self.clear_button.setObjectName("clearButton")
+        self.clear_button.setAccessibleName(self.tr("Clear message and output"))
         self.reset_button = QPushButton(self.message_panel)
         self.reset_button.setObjectName("resetButton")
+        self.reset_button.setAccessibleName(self.tr("Reset settings"))
         actions.addWidget(self.process_button)
         actions.addWidget(self.copy_button)
         actions.addWidget(self.clear_button)
@@ -352,6 +382,8 @@ class MainWindow(QMainWindow):
 
     def _retranslate_ui(self) -> None:
         self.setWindowTitle(self.tr("Enigma M3/M4"))
+        self.language_combo.setAccessibleName(self.tr("Language"))
+        self.appearance_combo.setAccessibleName(self.tr("Appearance"))
         self.help_label.setText(
             self.tr(
                 "Enigma uses the same operation for encryption and decryption. "
@@ -360,6 +392,22 @@ class MainWindow(QMainWindow):
                 "A-Z advance the rotors; other characters are preserved."
             )
         )
+        self.disclaimer_label.setText(
+            self.tr(
+                "Educational historical simulator. Not for modern secure encryption."
+            )
+        )
+        self.settings_panel.setAccessibleName(self.tr("Machine settings"))
+        self.message_panel.setAccessibleName(self.tr("Message workspace"))
+        self.model_combo.setAccessibleName(self.tr("Machine model"))
+        self.rotor_order.setAccessibleName(self.tr("Moving rotors"))
+        self.reflector_combo.setAccessibleName(self.tr("Reflector"))
+        self.positions_input.setAccessibleName(self.tr("Start positions"))
+        self.rings_input.setAccessibleName(self.tr("Ring settings"))
+        self.greek_combo.setAccessibleName(self.tr("Greek rotor"))
+        self.plugboard_input.setAccessibleName(self.tr("Plugboard pairs"))
+        self.message_input.setAccessibleName(self.tr("Message"))
+        self.output.setAccessibleName(self.tr("Processed output"))
         self._language_label.setText(self.tr("Language"))
         self._appearance_label.setText(self.tr("Appearance"))
         self._machine_label.setText(self.tr("Machine"))
@@ -380,9 +428,20 @@ class MainWindow(QMainWindow):
         self.message_label.setText(self.tr("Message"))
         self.output_label.setText(self.tr("Processed output"))
         self.process_button.setText(self.tr("Process"))
+        self.process_button.setAccessibleName(self.tr("Process"))
+        self.process_button.setToolTip(
+            self.tr(
+                "Use the same operation for encryption and decryption. "
+                "For decryption, enter ciphertext with the same settings and "
+                "starting positions."
+            )
+        )
         self.copy_button.setText(self.tr("Copy output"))
+        self.copy_button.setAccessibleName(self.tr("Copy output"))
         self.clear_button.setText(self.tr("Clear"))
+        self.clear_button.setAccessibleName(self.tr("Clear message and output"))
         self.reset_button.setText(self.tr("Reset settings"))
+        self.reset_button.setAccessibleName(self.tr("Reset settings"))
         self.message_input.setPlaceholderText(self.tr("Enter a message…"))
         self.output.setPlaceholderText(self.tr("Processed message appears here."))
         self.status_label.setText(self.tr("Ready."))
@@ -501,6 +560,14 @@ class MainWindow(QMainWindow):
             raise ValueError(
                 self.tr("Ring settings must be comma-separated integers.")
             ) from error
+        plugboard = self.plugboard_input.text().strip()
+        if "-" in plugboard and any(
+            token.count("-") != 1 or any(len(part) != 1 for part in token.split("-"))
+            for token in plugboard.split()
+        ):
+            raise ValueError(
+                self.tr("Plugboard pairs must use PO ML or A-B C-D format.")
+            )
         return MachineConfig(
             rotor_names=rotor_names,
             reflector=str(self.reflector_combo.currentData()),
@@ -509,7 +576,7 @@ class MainWindow(QMainWindow):
             greek_rotor=(
                 str(self.greek_combo.currentData()) if model == "M4" else None
             ),
-            plugboard=self.plugboard_input.text().strip() or None,
+            plugboard=plugboard or None,
         )
 
     def _split_values(self, value: str, label: str) -> tuple[str, ...]:
@@ -536,7 +603,9 @@ class MainWindow(QMainWindow):
             self.trace_output.hide()
             self._update_positions_label()
             self._set_status(
-                self.tr("Configuration error: {error}").format(error=str(error)),
+                self.tr("Configuration error: {error}").format(
+                    error=self._translate_validation_error(error)
+                ),
                 is_error=True,
             )
             return
@@ -561,6 +630,70 @@ class MainWindow(QMainWindow):
         )
         self.trace_output.setVisible(collect_trace)
         self._set_status(self.tr("Message processed."))
+
+    def _translate_validation_error(self, error: Exception) -> str:
+        message = str(error)
+        variable_messages = (
+            (
+                "Unknown moving rotor(s): ",
+                "Unknown moving rotor(s): {rotors}.",
+                "rotors",
+            ),
+            ("Unknown reflector: ", "Unknown reflector: {reflector}.", "reflector"),
+            (
+                "Invalid plugboard token: ",
+                "Invalid plugboard token: {token}",
+                "token",
+            ),
+            (
+                "Invalid plugboard character: ",
+                "Invalid plugboard character: {character}",
+                "character",
+            ),
+        )
+        for prefix, template, field in variable_messages:
+            if message.startswith(prefix):
+                value = message[len(prefix) :].removesuffix(".")
+                return self.tr(template).format(**{field: value})
+
+        if message.startswith("Provide exactly "):
+            parts = message.split()
+            if len(parts) == 5 and parts[3] in {"rotor", "ring"}:
+                template = (
+                    "Provide exactly {count} rotor positions."
+                    if parts[3] == "rotor"
+                    else "Provide exactly {count} ring settings."
+                )
+                return self.tr(template).format(count=parts[2])
+
+        if message.startswith("Letter ") and message.endswith(
+            " is already used in another pair."
+        ):
+            letter = message[len("Letter ") :].split(maxsplit=1)[0]
+            return self.tr("Letter {letter} is already used in another pair.").format(
+                letter=letter
+            )
+
+        if message.startswith("Cannot connect letter ") and message.endswith(
+            " to itself."
+        ):
+            letter = message[len("Cannot connect letter ") :].split(maxsplit=1)[0]
+            return self.tr("Cannot connect letter {letter} to itself.").format(
+                letter=letter
+            )
+
+        translated_messages = {
+            "An Enigma configuration requires exactly three moving rotors.",
+            "Each moving rotor must be selected only once.",
+            "M3 configurations require a standard reflector (A, B, or C).",
+            "The M4 Greek rotor must be BETA or GAMMA.",
+            "M4 configurations require a thin reflector (B-THIN or C-THIN).",
+            "Rotor positions must each be a single letter from A to Z.",
+            "Ring settings must each be an integer from 0 to 25.",
+            "Plugboard cannot have more than 10 pairs.",
+            "Plugboard pairs must use PO ML or A-B C-D format.",
+        }
+        return self.tr(message) if message in translated_messages else message
 
     def _copy_output(self) -> None:
         text = self.output.toPlainText()
@@ -613,6 +746,20 @@ class MainWindow(QMainWindow):
                 max(self.language_combo.findData(previous), 0)
             )
             self.language_combo.blockSignals(False)
+            return
+        try:
+            self._save_language_preference(request)
+        except RuntimeError as error:
+            self._set_status(str(error), is_error=True)
+
+    def _save_language_preference(self, language_request: str) -> None:
+        if language_request == "system":
+            self._settings.remove(_LANGUAGE_SETTINGS_KEY)
+        else:
+            self._settings.setValue(_LANGUAGE_SETTINGS_KEY, language_request)
+        self._settings.sync()
+        if self._settings.status() != QSettings.Status.NoError:
+            raise RuntimeError(self.tr("Unable to save the language preference."))
 
     def _on_system_palette_changed(self, *_args: object) -> None:
         if self.appearance_combo.currentData() == "system":
@@ -642,8 +789,19 @@ class MainWindow(QMainWindow):
                 background: {colors["background"]};
                 color: {colors["text"]};
             }}
+            QWidget#centralWidget * {{
+                color: {colors["text"]};
+            }}
+            QScrollArea {{
+                background: {colors["background"]};
+                border: 0;
+            }}
+            QWidget#bodyContent {{
+                background: {colors["background"]};
+            }}
             QGroupBox {{
                 background: {colors["surface"]};
+                color: {colors["text"]};
                 border: 1px solid {colors["border"]};
                 border-radius: 10px;
                 margin-top: 8px;
@@ -661,7 +819,7 @@ class MainWindow(QMainWindow):
             QPushButton:focus, QCheckBox:focus, QToolButton:focus {{
                 border: 2px solid {colors["teal"]};
             }}
-            QLabel#helpLabel, QLabel#finalPositions {{
+            QLabel#helpLabel, QLabel#finalPositions, QLabel#disclaimerLabel {{
                 color: {colors["muted"]};
             }}
             QLabel#status[error="true"] {{
