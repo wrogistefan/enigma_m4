@@ -71,7 +71,7 @@ def test_plugboard_max_pairs():
         pairs[a] = b
     Plugboard(pairs)  # 10 pairs ok
     try:
-        Plugboard(dict(pairs, **{"Y": "Z"}))  # 11th pair
+        Plugboard(dict(pairs, Y="Z"))  # 11th pair
     except ValueError as exc:
         assert "cannot have more than 10 pairs" in str(exc)
     else:

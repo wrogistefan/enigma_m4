@@ -1,10 +1,9 @@
-from enigma.core.rotor import Rotor
-from enigma.core.reflector import Reflector
-from enigma.core.plugboard import Plugboard
 from enigma.core.machine import EnigmaMachine
-
-from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III, ROTOR_BETA
+from enigma.core.plugboard import Plugboard
+from enigma.core.reflector import Reflector
+from enigma.core.rotor import Rotor
 from enigma.data.reflectors import REFLECTOR_B_THIN
+from enigma.data.rotors import ROTOR_BETA, ROTOR_I, ROTOR_II, ROTOR_III
 
 
 def make_m4_machine(
@@ -69,16 +68,9 @@ def test_m4_reversibility_single_letter():
 
 
 # ---------------------------------------------------------
-# 3. Test: historical Kriegsmarine M4 known-value test
+# 3. M4 zeroized compatibility reference
 # ---------------------------------------------------------
-def test_m4_historical_known_value():
-    """
-    Known reference:
-    M4 with rotors III-II-I, Greek = Beta, Reflector = Thin B,
-    positions AAAA, no plugboard:
-    First encrypted letter of "A" is historically known to be "B".
-    """
-
+def test_m4_zeroized_beta_thin_b_matches_three_rotor_reference():
     machine = make_m4_machine(
         greek_rotor=ROTOR_BETA,
         reflector_wiring=REFLECTOR_B_THIN,
@@ -86,9 +78,8 @@ def test_m4_historical_known_value():
         rings=(0, 0, 0, 0),
         plugboard_pairs={},
     )
-
-    out = machine.encode_letter("A")
-    assert out == "B"
+    ciphertext = "".join(machine.encode_letter(char) for char in "AAAAA")
+    assert ciphertext == "BDZGO"
 
 
 # ---------------------------------------------------------

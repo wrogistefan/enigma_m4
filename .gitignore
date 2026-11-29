@@ -1,3 +1,19 @@
-# 🐍 Ignore Python build artifacts
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build and test artifacts
+build/
 dist/
 *.egg-info/
+.coverage
+coverage.xml
+htmlcov/

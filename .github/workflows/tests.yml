@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.10", "3.11", "3.12", "3.13" ]
+        python-version: [ "3.10", "3.11", "3.12", "3.13", "3.14" ]
         os: [ ubuntu-latest, windows-latest, macos-latest ]
 
     steps:
@@ -27,28 +27,50 @@ jobs:
 
       - name: Install project and dev dependencies
         run: |
-          pip install --upgrade pip
-          pip install .[dev]
-
-      - name: Ruff lint
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        run: ruff check .
-
-      - name: Ruff format check
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        run: ruff format --check .
-
-      - name: Mypy type checking
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        run: mypy src/enigma
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
 
       - name: Run tests with coverage
         run: |
-          pytest --cov=enigma --cov-report=xml:coverage.xml
+          python -m pytest --cov=enigma --cov-report=xml:coverage.xml --cov-fail-under=100
 
-      - name: Upload coverage to Codecov (Linux + Python 3.12 only)
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+      - name: Upload coverage to Codecov (Linux + Python 3.14 only)
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
         uses: codecov/codecov-action@v4
         with:
           files: ./coverage.xml
           fail_ci_if_error: true
+
+  quality:
+    name: Lint, types, and package build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install project and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]" build
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Mypy type checking
+        run: mypy src/enigma
+
+      - name: Build source distribution and wheel
+        run: python -m build
+
+      - name: Smoke-test built wheel
+        run: |
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          python -c "from enigma.core.machine import EnigmaMachine; from enigma.core.plugboard import Plugboard; from enigma.core.reflector import Reflector; from enigma.core.rotor import Rotor; from enigma.data.reflectors import REFLECTOR_B; from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III; m = EnigmaMachine([Rotor(*ROTOR_III), Rotor(*ROTOR_II), Rotor(*ROTOR_I)], Reflector(REFLECTOR_B), Plugboard()); assert ''.join(m.encode_letter(c) for c in 'AAAAA') == 'BDZGO'"

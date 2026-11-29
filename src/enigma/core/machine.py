@@ -1,10 +1,22 @@
+from collections.abc import Sequence
+
+from enigma.core.plugboard import Plugboard
+from enigma.core.reflector import Reflector
+from enigma.core.rotor import Rotor
+
+
 class EnigmaMachine:
-    def __init__(self, rotors, reflector, plugboard):
+    def __init__(
+        self, rotors: Sequence[Rotor], reflector: Reflector, plugboard: Plugboard
+    ) -> None:
+        if len(rotors) not in (3, 4):
+            raise ValueError("An Enigma machine must have three or four rotors.")
+
         self.rotors = rotors
         self.reflector = reflector
         self.plugboard = plugboard
 
-    def step(self):
+    def step(self) -> None:
         """
         Step rotors.
         M3: rotors = [r, m, l]
@@ -31,12 +43,11 @@ class EnigmaMachine:
         r.step()
 
     def encode_letter(self, char: str) -> str:
-        # 1. Step rotors before encoding
-        self.step()
-
         c = char.upper()
         if not ("A" <= c <= "Z"):
             return c
+
+        self.step()
 
         # 2. Plugboard IN
         c = self.plugboard.swap(c)

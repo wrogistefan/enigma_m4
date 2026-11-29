@@ -4,7 +4,7 @@
 
 The Enigma machine was a cipher device used by Nazi Germany during World War II for secure communication. It implemented a polyalphabetic substitution cipher with rotor-based encryption, making it extremely difficult to break without the correct settings.
 
-This simulator faithfully recreates the Enigma M3 (Heer/Luftwaffe) and M4 (Kriegsmarine) machines, including all historical mechanics like rotor stepping, ring settings, plugboard connections, and reflectors.
+This simulator models the Enigma M3 (Heer/Luftwaffe) and M4 (Kriegsmarine) machines, including rotor stepping, ring settings, plugboard connections, and reflectors. It is an educational historical simulator, not modern secure encryption software.
 
 ## Installation
 
@@ -35,9 +35,9 @@ from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III
 from enigma.data.reflectors import REFLECTOR_B
 
 # Create components
-rotor_right = Rotor(*ROTOR_I, ring_setting=0, position="A")
+rotor_right = Rotor(*ROTOR_III, ring_setting=0, position="A")
 rotor_middle = Rotor(*ROTOR_II, ring_setting=0, position="A")
-rotor_left = Rotor(*ROTOR_III, ring_setting=0, position="A")
+rotor_left = Rotor(*ROTOR_I, ring_setting=0, position="A")
 reflector = Reflector(REFLECTOR_B)
 plugboard = Plugboard({"A": "B", "C": "D"})  # Simple plugboard
 
@@ -159,7 +159,8 @@ plugboard = Plugboard("AB CD EF")
 
 ## Using Enigma M3
 
-The M3 uses 3 rotors in the order: Right → Middle → Left.
+The machine API expects rotors from right to left. The standard reference
+configuration therefore uses III-II-I in the list:
 
 ```python
 from enigma.core.machine import EnigmaMachine
@@ -171,9 +172,9 @@ from enigma.data.reflectors import REFLECTOR_B
 
 # Create 3 rotors
 rotors = [
-    Rotor(*ROTOR_I, position="A"),    # Right
-    Rotor(*ROTOR_II, position="A"),   # Middle
-    Rotor(*ROTOR_III, position="A"),  # Left
+    Rotor(*ROTOR_III, position="A"),  # Right
+    Rotor(*ROTOR_II, position="A"),  # Middle
+    Rotor(*ROTOR_I, position="A"),  # Left
 ]
 
 reflector = Reflector(REFLECTOR_B)
@@ -192,10 +193,10 @@ from enigma.data.reflectors import REFLECTOR_B_THIN
 
 # Create 4 rotors: Right, Middle, Left, Greek
 rotors = [
-    Rotor(*ROTOR_I, position="A"),      # Right
-    Rotor(*ROTOR_II, position="A"),     # Middle
-    Rotor(*ROTOR_III, position="A"),    # Left
-    Rotor(*ROTOR_BETA, position="A"),   # Greek (static)
+    Rotor(*ROTOR_III, position="A"),  # Right
+    Rotor(*ROTOR_II, position="A"),  # Middle
+    Rotor(*ROTOR_I, position="A"),  # Left
+    Rotor(*ROTOR_BETA, position="A"),  # Greek (static)
 ]
 
 reflector = Reflector(REFLECTOR_B_THIN)
@@ -209,7 +210,7 @@ machine = EnigmaMachine(rotors, reflector, plugboard)
 ### Single Letter Encryption
 
 ```python
-# Each call to encode_letter advances the rotors
+# Each A-Z keypress advances the moving rotors
 encrypted = machine.encode_letter("H")
 ```
 
@@ -218,14 +219,17 @@ encrypted = machine.encode_letter("H")
 ```python
 def encrypt_message(machine, message):
     ciphertext = ""
-    for char in message.upper():
-        if char.isalpha():
-            ciphertext += machine.encode_letter(char)
+    for char in message:
+        normalized = char.upper()
+        if len(normalized) == 1 and "A" <= normalized <= "Z":
+            ciphertext += machine.encode_letter(normalized)
         else:
             ciphertext += char  # Preserve non-letters
     return ciphertext
 
+
 plaintext = "HELLO WORLD"
+initial_positions = tuple(rotor.position for rotor in machine.rotors)
 ciphertext = encrypt_message(machine, plaintext)
 ```
 
@@ -234,10 +238,15 @@ ciphertext = encrypt_message(machine, plaintext)
 Since Enigma is reciprocal, decryption uses the same settings:
 
 ```python
-# Use the same machine configuration
+for rotor, position in zip(machine.rotors, initial_positions):
+    rotor.position = position
 decrypted = encrypt_message(machine, ciphertext)
 assert decrypted == plaintext
 ```
+
+For independent operations, creating a fresh machine with the same settings is
+preferable to resetting the positions manually. Include the Greek rotor's display
+position when restoring an M4 machine.
 
 ## Historical Accuracy
 
@@ -253,7 +262,7 @@ This simulator implements:
 
 ### Case Handling
 - Input is automatically converted to uppercase
-- Non-alphabetic characters pass through unchanged
+- Characters outside A-Z pass through unchanged and do not advance the rotors
 - Output is always uppercase letters
 
 ### Rotor Stepping
@@ -262,10 +271,10 @@ This simulator implements:
 - Double-stepping occurs when middle rotor reaches its notch
 
 ### Validation
-- Rotor wiring must be exactly 26 characters
-- Reflectors must be involutions (paired mappings)
+- Rotor and reflector wiring must contain each A-Z letter exactly once
+- Reflectors must be involutions (paired mappings with no fixed points)
 - Plugboard limited to 10 pairs maximum
-- All positions must be A-Z
+- Rotor positions and notches must be one letter from A-Z; ring settings must be 0-25
 
 ### Performance
 - Each `encode_letter()` call processes one character
@@ -288,3 +297,4 @@ This simulator implements:
 **Unexpected output**
 - Verify rotor order: `[right, middle, left]` for M3, `[right, middle, left, greek]` for M4
 - Check that rotors are created with correct positions and ring settings
+- Ensure decryption starts from the same initial positions as encryption

@@ -29,6 +29,15 @@ def test_reflector_length_validation():
         assert False, "Expected ValueError for wrong length"
 
 
+def test_reflector_wiring_must_be_a_permutation_of_the_alphabet():
+    try:
+        Reflector("A" * 26, involution=False)
+    except ValueError as exc:
+        assert "each letter A-Z exactly once" in str(exc)
+    else:
+        assert False, "Expected ValueError for duplicate wiring letters"
+
+
 def test_reflector_fixed_point_validation():
     # A maps to A
     invalid = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

@@ -1,10 +1,16 @@
-from enigma.core.rotor import Rotor
-from enigma.core.reflector import Reflector
-from enigma.core.plugboard import Plugboard
 from enigma.core.machine import EnigmaMachine
-
-from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III, ROTOR_BETA, ROTOR_GAMMA
+from enigma.core.plugboard import Plugboard
+from enigma.core.reflector import Reflector
+from enigma.core.rotor import Rotor
 from enigma.data.reflectors import REFLECTOR_B_THIN, REFLECTOR_C_THIN
+from enigma.data.rotors import (
+    ROTOR_BETA,
+    ROTOR_GAMMA,
+    ROTOR_I,
+    ROTOR_II,
+    ROTOR_III,
+    ROTOR_IV,
+)
 
 
 def make_m4(
@@ -159,3 +165,69 @@ def test_m4_historical_kriegsmarine_example():
 
     out = machine.encode_letter("A")
     assert "A" <= out <= "Z"
+
+
+def test_m4_kriegsmarine_message_vector():
+    """Decrypt a published Kriegsmarine M4 message excerpt.
+
+    The settings and message are the Kriegsmarine example documented by Dirk
+    Rijmenants and credited to Stefan Krah's M4 project:
+    https://www.ciphermachinesandcryptology.com/en/enigmasim.htm
+    https://www.bytereef.org/m4_project.html
+    """
+    machine = EnigmaMachine(
+        [
+            Rotor(*ROTOR_I, ring_setting=21, position="A"),
+            Rotor(*ROTOR_IV, position="N"),
+            Rotor(*ROTOR_II, position="J"),
+            Rotor(*ROTOR_BETA, position="V"),
+        ],
+        Reflector(REFLECTOR_B_THIN),
+        Plugboard(
+            [
+                ("A", "T"),
+                ("B", "L"),
+                ("D", "F"),
+                ("G", "J"),
+                ("H", "M"),
+                ("N", "W"),
+                ("O", "P"),
+                ("Q", "Y"),
+                ("R", "Z"),
+                ("V", "X"),
+            ]
+        ),
+    )
+    ciphertext = (
+        "NCZW VUSX PNYM INHZ XMQX SFWX WLKJ AHSH NMCO CCAK UQPM KCSM"
+    ).replace(" ", "")
+
+    plaintext = "".join(machine.encode_letter(char) for char in ciphertext)
+
+    assert plaintext == (
+        "VONV ONJL OOKS JHFF TTTE INSE INSD REIZ WOYY QNNS NEUN INHA"
+    ).replace(" ", "")
+
+
+def test_m4_second_kriegsmarine_message_vector():
+    """Decrypt an excerpt from the M4 Project's second naval message break.
+
+    https://www.bytereef.org/m4-project-second-break.html
+    """
+    machine = EnigmaMachine(
+        [
+            Rotor(*ROTOR_I, ring_setting=21, position="F"),
+            Rotor(*ROTOR_IV, ring_setting=13, position="S"),
+            Rotor(*ROTOR_II, position="C"),
+            Rotor(*ROTOR_BETA, position="M"),
+        ],
+        Reflector(REFLECTOR_B_THIN),
+        Plugboard("AT CL DH EP FG IO JN KQ MU RX"),
+    )
+    ciphertext = (
+        "tmkfnwzxffiiyxutihwmdhxifzeqvkdvmqswbqndyozftiwmjhxhyrpaczug"
+    ).upper()
+
+    plaintext = "".join(machine.encode_letter(char) for char in ciphertext)
+
+    assert plaintext == ("VVVJSCHREEDERJAUFGELEITKURSFUENFFUENFGRADNICHTSGEFUNDENYMARS")
