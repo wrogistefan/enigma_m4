@@ -76,5 +76,5 @@
 
   <text x="64" y="614" class="sans ink" font-size="16" font-weight="700">Review questions</text>
   <text x="64" y="644" class="sans muted" font-size="14">Does this feel like a historical cipher machine rather than a sight? Should the signal-loop detail remain in the small app icon?</text>
-  <text x="64" y="674" class="sans brass" font-size="13" font-weight="700">The signal path is explanatory. Approved D00 artwork is in artwork/; runtime integration remains out of scope.</text>
+  <text x="64" y="674" class="sans brass" font-size="13" font-weight="700">The signal path is explanatory. Approved D00 artwork is integrated in the desktop app.</text>
 </svg>
