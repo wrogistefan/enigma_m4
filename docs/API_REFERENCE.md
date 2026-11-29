@@ -38,6 +38,36 @@ elements. Standard reflectors `A`, `B`, and `C` are for M3. M4 requires
 machine for each call, converts ASCII letters to uppercase, and preserves
 characters outside A-Z without advancing the rotors.
 
+### Shared message-processing service
+
+Use `process_message()` when a caller also needs final rotor positions or a
+per-key stepping trace. The service is independent of UI frameworks and is
+shared by the Textual interface and desktop application:
+
+```python
+from enigma import MachineConfig, process_message
+
+result = process_message(MachineConfig(), "AAAAA", include_trace=True)
+print(result.text)  # BDZGO
+print(result.final_positions)  # ('F', 'A', 'A')
+print(result.trace[0])
+```
+
+`MessageProcessingResult.text` contains the output, and
+`final_positions` is a right-to-left tuple (including the stationary Greek
+rotor for M4). `trace` is `None` when collection is disabled. When enabled it
+is a tuple of `RotorStepTrace` entries, one per A-Z keypress; it is an empty
+tuple when the input contains no A-Z letters. Each entry contains the
+normalized input letter, rotor positions before and after the keypress, and
+the output letter. Non-A-Z characters are preserved and do not appear in the
+trace. Enabling trace collection does not affect output or final positions.
+
+`process_message(config, text, *, include_trace=False)` raises `TypeError` if
+the configuration, text, or trace flag has the wrong type. Invalid Enigma
+settings are rejected when constructing `MachineConfig`. The existing
+`MachineConfig.process_text(text)` API remains available and returns only the
+processed text.
+
 ## Core Classes
 
 ### EnigmaMachine

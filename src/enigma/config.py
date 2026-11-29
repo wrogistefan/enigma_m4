@@ -168,12 +168,6 @@ class MachineConfig:
 
     def process_text(self, text: str) -> str:
         """Encode text from a fresh machine, preserving non-A-Z characters."""
-        machine = self.create_machine()
-        result: list[str] = []
-        for character in text:
-            normalized = character.upper()
-            if len(normalized) == 1 and normalized in _ALPHABET:
-                result.append(machine.encode_letter(normalized))
-            else:
-                result.append(character)
-        return "".join(result)
+        from enigma.service import process_message
+
+        return process_message(self, text).text
