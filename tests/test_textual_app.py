@@ -1,0 +1,223 @@
+import asyncio
+import os
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from textual.widgets import Input, Select, Static, TextArea
+
+from enigma.ui.app import EnigmaApp
+from enigma.ui.cli import main as cli_main
+
+
+def test_app_encrypts_and_decrypts_from_configured_positions():
+    asyncio.run(_test_app_encrypts_and_decrypts_from_configured_positions())
+
+
+async def _test_app_encrypts_and_decrypts_from_configured_positions():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        message = app.query_one("#message", TextArea)
+        output = app.query_one("#output", Static)
+
+        message.text = "Hello, World!"
+        await pilot.click("#apply-settings")
+        assert "valid" in str(app.query_one("#status", Static).content)
+
+        await pilot.click("#encrypt")
+        ciphertext = str(output.content)
+        assert ciphertext == "ILBDA, AMTAZ!"
+
+        message.text = ciphertext
+        await pilot.click("#decrypt")
+        assert str(output.content) == "HELLO, WORLD!"
+
+        await pilot.click("#clear-output")
+        assert output.content == ""
+
+
+def test_keyboard_shortcuts_encrypt_decrypt_and_clear():
+    asyncio.run(_test_keyboard_shortcuts_encrypt_decrypt_and_clear())
+
+
+async def _test_keyboard_shortcuts_encrypt_decrypt_and_clear():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        message = app.query_one("#message", TextArea)
+        output = app.query_one("#output", Static)
+
+        message.text = "A"
+        await pilot.press("ctrl+e")
+        assert output.content == "B"
+
+        message.text = "B"
+        await pilot.press("ctrl+d")
+        assert output.content == "A"
+
+        await pilot.press("ctrl+l")
+        assert output.content == ""
+
+
+def test_app_validates_and_runs_m4_configuration():
+    asyncio.run(_test_app_validates_and_runs_m4_configuration())
+
+
+async def _test_app_validates_and_runs_m4_configuration():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        app.query_one("#machine-model", Select).value = "M4"
+        await pilot.pause()
+        assert not app.query_one("#greek-rotor", Select).disabled
+
+        app.query_one("#reflector", Select).value = "B-THIN"
+        app.query_one("#ring-settings", Input).value = "0,0,0,0"
+        app.query_one("#positions", Input).value = "A,A,A,A"
+        app.query_one("#message", TextArea).text = "A"
+
+        await pilot.click("#encrypt")
+
+        assert str(app.query_one("#output", Static).content) == "B"
+        assert str(app.query_one("#rotor-positions", Static).content).endswith(
+            "B, A, A, A"
+        )
+
+
+def test_app_shows_actionable_configuration_errors_and_clears_output():
+    asyncio.run(_test_app_shows_actionable_configuration_errors_and_clears_output())
+
+
+async def _test_app_shows_actionable_configuration_errors_and_clears_output():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        app.query_one("#rotor-order", Input).value = "I,I,II"
+
+        await pilot.click("#apply-settings")
+
+        status = app.query_one("#status", Static)
+        assert "Each moving rotor must be selected only once" in str(status.content)
+        assert status.has_class("error")
+
+        app.query_one("#output", Static).update("OLD OUTPUT")
+        await pilot.click("#clear-output")
+        assert str(app.query_one("#output", Static).content) == ""
+        assert "cleared" in str(status.content)
+
+
+def test_app_reports_invalid_ring_settings_without_exiting():
+    asyncio.run(_test_app_reports_invalid_ring_settings_without_exiting())
+
+
+async def _test_app_reports_invalid_ring_settings_without_exiting():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        app.query_one("#ring-settings", Input).value = "0,invalid,0"
+
+        await pilot.click("#encrypt")
+
+        status = str(app.query_one("#status", Static).content)
+        assert "comma-separated integers" in status
+        assert app.query_one("#output", Static).content == ""
+
+
+def test_app_reports_missing_select_and_empty_list_values():
+    asyncio.run(_test_app_reports_missing_select_and_empty_list_values())
+
+
+async def _test_app_reports_missing_select_and_empty_list_values():
+    async with EnigmaApp().run_test(size=(120, 50)) as pilot:
+        app = pilot.app
+        app.query_one("#positions", Input).value = ""
+        await pilot.click("#apply-settings")
+        assert "Start positions must be comma-separated values" in str(
+            app.query_one("#status", Static).content
+        )
+
+
+def test_app_rejects_missing_select_value(monkeypatch):
+    monkeypatch.setattr(
+        EnigmaApp,
+        "query_one",
+        lambda self, *args: SimpleNamespace(value=None),
+    )
+
+    with pytest.raises(TypeError, match="Select a value"):
+        EnigmaApp()._select_value("#machine-model")
+
+
+def test_cli_reports_missing_optional_textual_dependency(monkeypatch):
+    import builtins
+
+    original_import = builtins.__import__
+
+    def import_without_textual(name, *args, **kwargs):
+        if name == "enigma.ui.app":
+            error = ModuleNotFoundError("No module named 'textual'")
+            error.name = "textual"
+            raise error
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", import_without_textual)
+
+    with pytest.raises(SystemExit, match="enigma-m4\\[ui\\]"):
+        cli_main()
+
+
+def test_cli_reraises_unrelated_missing_module(monkeypatch):
+    import builtins
+
+    original_import = builtins.__import__
+
+    def import_without_dependency(name, *args, **kwargs):
+        if name == "enigma.ui.app":
+            error = ModuleNotFoundError("No module named 'some_dependency'")
+            error.name = "some_dependency"
+            raise error
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", import_without_dependency)
+
+    with pytest.raises(ModuleNotFoundError, match="some_dependency"):
+        cli_main()
+
+
+def test_cli_launches_app(monkeypatch):
+    from enigma.ui.app import EnigmaApp
+
+    launched = []
+    monkeypatch.setattr(EnigmaApp, "run", lambda self: launched.append(True))
+
+    cli_main()
+
+    assert launched == [True]
+
+
+def test_importing_core_does_not_import_optional_textual():
+    source_directory = Path(__file__).resolve().parents[1] / "src"
+    script = (
+        "import sys; "
+        f"sys.path.insert(0, {str(source_directory)!r}); "
+        "import enigma; "
+        "import enigma.ui.cli; "
+        "assert not any(name == 'textual' or name.startswith('textual.') "
+        "for name in sys.modules)"
+    )
+    subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ.copy(),
+    )
+
+
+def test_app_module_entrypoint_launches_app(monkeypatch):
+    from enigma.ui.app import EnigmaApp, main
+
+    launched = []
+    monkeypatch.setattr(EnigmaApp, "run", lambda self: launched.append(True))
+
+    main()
+
+    assert launched == [True]
