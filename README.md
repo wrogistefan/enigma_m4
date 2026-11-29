@@ -24,6 +24,7 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 - **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/API_REFERENCE.md)** - Detailed API documentation
 - **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/CHANGELOG.md)** - Version history and 1.0.0 highlights
 - **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.0/docs/ROADMAP.md)** - Completed milestones and future direction
+- **[Release and publishing guide](https://github.com/wrogistefan/enigma_m4/blob/main/docs/RELEASING.md)** - Maintainer steps for GitHub and PyPI releases
 
 ## 🚀 Quick Start
 
@@ -168,6 +169,7 @@ enigma_m4/
 │   ├── USER_MANUAL.md
 │   ├── API_REFERENCE.md
 │   ├── ROADMAP.md
+│   ├── RELEASING.md
 │   └── screenshots/
 │       ├── enigma-m3-workflow.svg
 │       └── enigma-m4-stepping.svg
