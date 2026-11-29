@@ -50,6 +50,7 @@ async def _test_app_processes_both_directions_from_the_same_initial_positions():
 
         message.text = ciphertext
         app.query_one("#positions", Input).value = "A,A,A"
+        await pilot.pause()
         await pilot.click("#process")
         assert str(output.content) == "HELLO, WORLD!"
 
