@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="590" viewBox="0 0 1500 590" role="img" aria-labelledby="title description">
+  <title id="title">Enigma historical and cryptographic logo concepts</title>
+  <desc id="description">Three original exploratory logo directions: reciprocal rotor signal path, historic machine front panel, and reciprocal plugboard pairs. Concepts A and B were selected and combined in the D00 artwork.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; }
+      .ink { fill: #202A2B; }
+      .muted { fill: #667170; }
+      .paper { fill: #F4F0E7; }
+      .card { fill: #FFFCF5; }
+      .teal { fill: #28645F; }
+      .brass { fill: #A97935; }
+      .stroke-ink { stroke: #202A2B; }
+      .stroke-teal { stroke: #28645F; }
+      .stroke-brass { stroke: #A97935; }
+      .line { stroke: #D9D2C5; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="590" fill="#F4F0E7"/>
+  <text x="44" y="58" class="sans ink" font-size="28" font-weight="700">LOGO DIRECTIONS · HISTORICAL + CRYPTOGRAPHIC</text>
+  <text x="44" y="88" class="sans muted" font-size="16">Original vector sketches · A + B selected and combined in approved D00 artwork · no copied photographs.</text>
+  <line x1="44" y1="112" x2="1456" y2="112" class="line"/>
+
+  <g transform="translate(44 140)">
+    <rect width="450" height="386" rx="14" class="card" stroke="#D9D2C5" stroke-width="1.5"/>
+    <text x="24" y="38" class="sans teal" font-size="14" font-weight="700">A · SIGNAL LOOP</text>
+    <text x="24" y="65" class="sans ink" font-size="20" font-weight="700">Rotors + reflector</text>
+    <g fill="#FFFCF5" stroke-width="2">
+      <rect x="28" y="145" width="56" height="54" rx="8" class="stroke-brass"/>
+      <rect x="102" y="145" width="54" height="54" rx="27" class="stroke-teal"/>
+      <rect x="168" y="145" width="54" height="54" rx="27" class="stroke-brass"/>
+      <rect x="234" y="145" width="54" height="54" rx="27" class="stroke-ink"/>
+      <path d="M336 140c24 0 42 17 42 32s-18 32-42 32h-10" fill="none" class="stroke-brass" stroke-width="4"/>
+      <path d="M326 140c-24 0-42 17-42 32s18 32 42 32h10" fill="none" class="stroke-teal" stroke-width="4"/>
+    </g>
+    <path d="M84 172h18M156 172h12M222 172h12M288 172h28" fill="none" class="stroke-ink" stroke-width="3"/>
+    <path d="M326 204v36H55v-41" fill="none" class="stroke-teal" stroke-width="3"/>
+    <path d="M48 206l7-9 7 9" fill="none" class="stroke-teal" stroke-width="3"/>
+    <text x="56" y="178" class="sans ink" font-size="11" font-weight="700" text-anchor="middle">IN</text>
+    <text x="129" y="178" class="sans teal" font-size="12" font-weight="700" text-anchor="middle">III</text>
+    <text x="195" y="178" class="sans brass" font-size="12" font-weight="700" text-anchor="middle">II</text>
+    <text x="261" y="178" class="sans ink" font-size="12" font-weight="700" text-anchor="middle">I</text>
+    <text x="353" y="178" class="sans ink" font-size="11" font-weight="700" text-anchor="middle">REFLECT</text>
+    <text x="60" y="260" class="sans muted" font-size="14">A schematic signal path enters the rotor stack,</text>
+    <text x="60" y="281" class="sans muted" font-size="14">reaches the reflector and returns through it.</text>
+    <text x="24" y="344" class="sans brass" font-size="13" font-weight="700">Historical mechanism · reciprocal cipher</text>
+  </g>
+
+  <g transform="translate(525 140)">
+    <rect width="450" height="386" rx="14" class="card" stroke="#D9D2C5" stroke-width="1.5"/>
+    <text x="24" y="38" class="sans teal" font-size="14" font-weight="700">B · MACHINE FRONT</text>
+    <text x="24" y="65" class="sans ink" font-size="20" font-weight="700">Hardware + keyboard</text>
+    <rect x="68" y="108" width="314" height="142" rx="14" fill="#EDE7DB" stroke="#A97935" stroke-width="3"/>
+    <rect x="90" y="128" width="270" height="47" rx="7" fill="#202A2B"/>
+    <rect x="102" y="136" width="64" height="31" rx="4" fill="#FFFCF5"/>
+    <rect x="177" y="136" width="64" height="31" rx="4" fill="#FFFCF5"/>
+    <rect x="252" y="136" width="64" height="31" rx="4" fill="#FFFCF5"/>
+    <text x="134" y="157" class="sans ink" font-size="14" font-weight="700" text-anchor="middle">III</text>
+    <text x="209" y="157" class="sans ink" font-size="14" font-weight="700" text-anchor="middle">II</text>
+    <text x="284" y="157" class="sans ink" font-size="14" font-weight="700" text-anchor="middle">I</text>
+    <g fill="#FFFCF5" stroke="#28645F" stroke-width="1.5">
+      <rect x="105" y="190" width="40" height="19" rx="5"/><rect x="153" y="190" width="40" height="19" rx="5"/>
+      <rect x="201" y="190" width="40" height="19" rx="5"/><rect x="249" y="190" width="40" height="19" rx="5"/>
+      <rect x="129" y="215" width="40" height="19" rx="5"/><rect x="177" y="215" width="40" height="19" rx="5"/>
+      <rect x="225" y="215" width="40" height="19" rx="5"/>
+    </g>
+    <g class="sans teal" font-size="10" font-weight="700" text-anchor="middle">
+      <text x="125" y="204">Q</text><text x="173" y="204">W</text><text x="221" y="204">E</text><text x="269" y="204">R</text>
+      <text x="149" y="229">A</text><text x="197" y="229">S</text><text x="245" y="229">D</text>
+    </g>
+    <text x="38" y="275" class="sans muted" font-size="14">A simplified historic machine face with</text>
+    <text x="38" y="296" class="sans muted" font-size="14">rotor windows and keyboard.</text>
+    <text x="24" y="354" class="sans brass" font-size="13" font-weight="700">Period hardware · recognizable silhouette</text>
+  </g>
+
+  <g transform="translate(1006 140)">
+    <rect width="450" height="386" rx="14" class="card" stroke="#D9D2C5" stroke-width="1.5"/>
+    <text x="24" y="38" class="sans teal" font-size="14" font-weight="700">C · RECIPROCAL PAIRS</text>
+    <text x="24" y="65" class="sans ink" font-size="20" font-weight="700">Plugboard swaps</text>
+    <rect x="45" y="105" width="360" height="138" rx="14" fill="#F4F0E7" stroke="#A97935" stroke-width="2"/>
+    <text x="225" y="131" class="sans muted" font-size="12" font-weight="700" text-anchor="middle">STECKERBRETT · EXAMPLE PAIRS</text>
+    <g fill="#FFFCF5" stroke="#28645F" stroke-width="2">
+      <circle cx="139" cy="177" r="23"/><circle cx="311" cy="177" r="23"/>
+    </g>
+    <path d="M162 177c34 0 92 0 126 0" fill="none" stroke="#28645F" stroke-width="3"/>
+    <text x="139" y="183" class="sans ink" font-size="18" font-weight="700" text-anchor="middle">P</text>
+    <text x="311" y="183" class="sans ink" font-size="18" font-weight="700" text-anchor="middle">O</text>
+    <text x="225" y="183" class="sans brass" font-size="20" font-weight="700" text-anchor="middle">↔</text>
+    <path d="M162 218c34 0 92 0 126 0" fill="none" stroke="#A97935" stroke-width="3"/>
+    <circle cx="139" cy="218" r="20" fill="#FFFCF5" stroke="#A97935" stroke-width="2"/>
+    <circle cx="311" cy="218" r="20" fill="#FFFCF5" stroke="#A97935" stroke-width="2"/>
+    <text x="139" y="224" class="sans ink" font-size="18" font-weight="700" text-anchor="middle">M</text>
+    <text x="311" y="224" class="sans ink" font-size="18" font-weight="700" text-anchor="middle">L</text>
+    <text x="225" y="224" class="sans brass" font-size="20" font-weight="700" text-anchor="middle">↔</text>
+    <text x="34" y="292" class="sans muted" font-size="14">Paired letters are swapped both ways;</text>
+    <text x="34" y="313" class="sans muted" font-size="14">a compact motif for reciprocal substitution.</text>
+    <text x="24" y="354" class="sans brass" font-size="13" font-weight="700">Cryptographic idea · historical component</text>
+  </g>
+
+  <text x="44" y="560" class="sans muted" font-size="14">Exploratory concepts. A+B is approved as the D00 direction and rendered separately in the artwork assets.</text>
+</svg>

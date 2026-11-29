@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1030" viewBox="0 0 1480 1030" role="img" aria-labelledby="title description">
+  <title id="title">Enigma desktop dark-mode design</title>
+  <desc id="description">Approved D00 dark desktop design following Windows appearance by default, with optional manual Light/Dark override. Shows M3 setup, reciprocal message processing, M4 controls, and validation feedback. Runtime implementation is not included.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; }
+      .ink { fill: #F1EEE6; }
+      .muted { fill: #B8C0B9; }
+      .teal { fill: #80C8BA; }
+      .brass { fill: #D5A85F; }
+      .bg { fill: #181C1B; }
+      .surface { fill: #252D2B; }
+      .raised { fill: #303A37; }
+      .border { stroke: #495653; }
+      .field { fill: #202725; stroke: #53615C; stroke-width: 1.5; }
+      .title { font-size: 23px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 650; }
+      .body { font-size: 17px; }
+      .small { font-size: 13px; }
+    </style>
+  </defs>
+  <rect width="1480" height="1030" class="bg"/>
+  <text x="54" y="52" class="sans ink" font-size="29" font-weight="700">ENIGMA DESKTOP · DARK MODE</text>
+  <text x="54" y="82" class="sans muted" font-size="16">D00 design · follows Windows by default · Light/Dark override available</text>
+  <rect x="1092" y="34" width="334" height="42" rx="21" class="raised"/>
+  <circle cx="1165" cy="55" r="8" fill="#80C8BA"/>
+  <text x="1183" y="60" class="sans teal" font-size="14" font-weight="700">APPEARANCE · SYSTEM (DARK)</text>
+
+  <rect x="48" y="112" width="1384" height="690" rx="18" class="surface" stroke="#495653" stroke-width="2"/>
+  <path d="M48 174h1384" stroke="#495653" stroke-width="1.5"/>
+  <text x="78" y="152" class="sans ink" font-size="21" font-weight="750">ENIGMA</text>
+  <text x="184" y="152" class="sans muted" font-size="14">M3 / M4 historical cipher</text>
+  <rect x="1120" y="128" width="130" height="32" rx="16" class="raised"/>
+  <text x="1185" y="149" class="sans ink small" font-weight="650" text-anchor="middle">English ▾</text>
+  <text x="1388" y="149" class="sans teal small" text-anchor="end">Appearance ▾</text>
+
+  <rect x="76" y="198" width="326" height="574" rx="13" class="raised" stroke="#495653" stroke-width="1.5"/>
+  <text x="100" y="238" class="sans ink title">Machine setup</text>
+  <text x="100" y="268" class="sans muted small">Choose the machine settings before processing.</text>
+  <text x="100" y="309" class="sans ink label">Machine model</text>
+  <rect x="100" y="321" width="278" height="42" rx="7" class="field"/>
+  <rect x="105" y="326" width="130" height="32" rx="5" fill="#80C8BA"/>
+  <text x="170" y="348" class="sans" font-size="15" fill="#202A2B" font-weight="700" text-anchor="middle">M3</text>
+  <text x="302" y="348" class="sans muted" font-size="15" text-anchor="middle">M4</text>
+
+  <text x="100" y="401" class="sans ink label">Moving rotors <tspan class="muted small">(right to left)</tspan></text>
+  <g>
+    <rect x="100" y="414" width="84" height="42" rx="7" class="field"/>
+    <rect x="197" y="414" width="84" height="42" rx="7" class="field"/>
+    <rect x="294" y="414" width="84" height="42" rx="7" class="field"/>
+    <text x="142" y="441" class="sans ink body" text-anchor="middle">III</text>
+    <text x="239" y="441" class="sans ink body" text-anchor="middle">II</text>
+    <text x="336" y="441" class="sans ink body" text-anchor="middle">I</text>
+  </g>
+
+  <text x="100" y="493" class="sans ink label">Reflector</text>
+  <rect x="100" y="506" width="278" height="40" rx="7" class="field"/>
+  <text x="118" y="532" class="sans ink body">B ▾</text>
+  <text x="100" y="583" class="sans ink label">Start positions</text>
+  <rect x="100" y="596" width="278" height="40" rx="7" class="field"/>
+  <text x="118" y="622" class="sans ink body">A · A · A</text>
+  <path d="M100 662h278" stroke="#495653"/>
+  <text x="100" y="696" class="sans teal" font-size="15" font-weight="700">Advanced settings +</text>
+  <text x="100" y="735" class="sans muted small">Ring settings, plugboard, rotor trace</text>
+
+  <rect x="422" y="198" width="982" height="574" rx="13" class="raised" stroke="#495653" stroke-width="1.5"/>
+  <text x="452" y="238" class="sans ink title">Your message</text>
+  <text x="452" y="267" class="sans muted small">Enigma uses the same operation for encryption and decryption.</text>
+  <text x="452" y="309" class="sans ink label">Message</text>
+  <text x="930" y="309" class="sans ink label">Output</text>
+  <rect x="452" y="322" width="442" height="212" rx="9" class="field"/>
+  <rect x="930" y="322" width="442" height="212" rx="9" fill="#202725" stroke="#53615C" stroke-width="1.5"/>
+  <text x="476" y="363" class="sans muted small" font-weight="700">INPUT TEXT</text>
+  <text x="476" y="405" class="sans ink body">Hello, World!</text>
+  <text x="954" y="363" class="sans muted small" font-weight="700">PROCESSED RESULT</text>
+  <text x="954" y="405" class="sans ink body">ILBDA, AMTAZ!</text>
+  <rect x="452" y="558" width="152" height="48" rx="9" fill="#80C8BA"/>
+  <text x="528" y="589" class="sans" font-size="16" fill="#202A2B" font-weight="700" text-anchor="middle">Process</text>
+  <text x="632" y="588" class="sans teal" font-size="15" font-weight="650">Copy result</text>
+  <text x="452" y="642" class="sans ink small">To decrypt, enter the ciphertext with the same settings and original starting positions.</text>
+  <rect x="452" y="670" width="920" height="56" rx="8" fill="#202725"/>
+  <text x="472" y="695" class="sans teal small" font-weight="700">SETTINGS VALID</text>
+  <text x="472" y="715" class="sans muted small">M3 · starting positions A, A, A · positions advance only for A–Z letters</text>
+
+  <rect x="48" y="828" width="668" height="142" rx="14" class="surface" stroke="#495653" stroke-width="1.5"/>
+  <text x="76" y="864" class="sans ink label">M4-specific controls</text>
+  <text x="76" y="894" class="sans muted small">Shown only for M4 · Greek rotor and thin reflector</text>
+  <rect x="76" y="910" width="200" height="40" rx="7" class="field"/>
+  <text x="94" y="936" class="sans ink body">Beta ▾</text>
+  <rect x="296" y="910" width="200" height="40" rx="7" class="field"/>
+  <text x="314" y="936" class="sans ink body">Thin B ▾</text>
+  <text x="526" y="936" class="sans teal small" font-weight="700">M4</text>
+
+  <rect x="736" y="828" width="696" height="142" rx="14" class="surface" stroke="#495653" stroke-width="1.5"/>
+  <text x="764" y="864" class="sans ink label">Validation feedback · not color-only</text>
+  <rect x="764" y="884" width="640" height="62" rx="8" fill="#382A28" stroke="#7D5148" stroke-width="1.5"/>
+  <circle cx="790" cy="915" r="11" fill="#F3A092"/>
+  <text x="790" y="920" class="sans" font-size="14" fill="#382A28" font-weight="700" text-anchor="middle">!</text>
+  <text x="814" y="911" class="sans" font-size="15" fill="#F3A092" font-weight="700">M4 needs a thin reflector.</text>
+  <text x="814" y="932" class="sans" font-size="13" fill="#F1EEE6">Choose Thin B or Thin C, or switch back to M3.</text>
+
+  <text x="48" y="1008" class="sans muted" font-size="13">D00 design approved · appearance follows Windows unless manually overridden · runtime implementation remains out of scope.</text>
+</svg>
