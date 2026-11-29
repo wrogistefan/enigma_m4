@@ -1,10 +1,9 @@
-from enigma.core.rotor import Rotor
-from enigma.core.reflector import Reflector
-from enigma.core.plugboard import Plugboard
 from enigma.core.machine import EnigmaMachine
-
-from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III
+from enigma.core.plugboard import Plugboard
+from enigma.core.reflector import Reflector
+from enigma.core.rotor import Rotor
 from enigma.data.reflectors import REFLECTOR_B
+from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III
 
 
 def make_machine():
@@ -48,13 +47,10 @@ def test_reversibility_single_letter():
 
 
 # ---------------------------------------------------------
-# 3. Test: historical known-value test (I-II-III, Reflector B)
+# 3. Published M3 reference vector
 # ---------------------------------------------------------
-def test_historical_known_value():
+def test_m3_reference_vector_aaaaa_to_bdzgo():
+    """Canonical M3 reference vector, also used in Py-Enigma's tests."""
     machine = make_machine()
-
-    # With I-II-III, Reflector B, AAA, no plugboard:
-    # The first encrypted letter of "A" is historically known to be "B".
-    out = machine.encode_letter("A")
-
-    assert out == "B"
+    ciphertext = "".join(machine.encode_letter(char) for char in "AAAAA")
+    assert ciphertext == "BDZGO"

@@ -1,9 +1,9 @@
-from enigma.core.rotor import Rotor
-from enigma.core.reflector import Reflector
-from enigma.core.plugboard import Plugboard
 from enigma.core.machine import EnigmaMachine
-from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III
+from enigma.core.plugboard import Plugboard
+from enigma.core.reflector import Reflector
+from enigma.core.rotor import Rotor
 from enigma.data.reflectors import REFLECTOR_B
+from enigma.data.rotors import ROTOR_I, ROTOR_II, ROTOR_III
 
 
 def test_single_letter_encoding():
@@ -150,3 +150,31 @@ def test_encode_non_letter():
     assert machine.encode_letter("1") == "1"
     assert machine.encode_letter(" ") == " "
     assert machine.encode_letter("@") == "@"
+
+
+def test_non_letters_do_not_advance_the_rotors():
+    rotor_r = Rotor(*ROTOR_I, position="A")
+    rotor_m = Rotor(*ROTOR_II, position="A")
+    rotor_l = Rotor(*ROTOR_III, position="A")
+    machine = EnigmaMachine(
+        [rotor_r, rotor_m, rotor_l], Reflector(REFLECTOR_B), Plugboard()
+    )
+
+    assert machine.encode_letter(" ") == " "
+    assert machine.encode_letter("1") == "1"
+    assert (rotor_r.position, rotor_m.position, rotor_l.position) == ("A", "A", "A")
+    machine.encode_letter("A")
+    assert (rotor_r.position, rotor_m.position, rotor_l.position) == ("B", "A", "A")
+
+
+def test_machine_requires_three_or_four_rotors():
+    reflector = Reflector(REFLECTOR_B)
+    plugboard = Plugboard()
+
+    for rotors in ([], [Rotor(*ROTOR_I)], [Rotor(*ROTOR_I) for _ in range(5)]):
+        try:
+            EnigmaMachine(rotors, reflector, plugboard)
+        except ValueError as exc:
+            assert "three or four rotors" in str(exc)
+        else:
+            assert False, "Expected ValueError for unsupported rotor count"

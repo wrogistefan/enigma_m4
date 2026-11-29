@@ -11,25 +11,28 @@ The main entry point for using the Enigma simulator.
 #### Constructor
 
 ```python
-EnigmaMachine(rotors: list[Rotor], reflector: Reflector, plugboard: Plugboard)
+EnigmaMachine(rotors: Sequence[Rotor], reflector: Reflector, plugboard: Plugboard)
 ```
 
 **Parameters:**
-- `rotors` (list[Rotor]): List of rotors in order from right to left. For M3: [right, middle, left]. For M4: [right, middle, left, greek]
+- `rotors` (Sequence[Rotor]): Rotors in order from right to left. For M3: [right, middle, left]. For M4: [right, middle, left, greek]
 - `reflector` (Reflector): The reflector to use
 - `plugboard` (Plugboard): The plugboard configuration
+
+Exactly three rotors (M3) or four rotors (M4) are required.
 
 #### Methods
 
 ##### encode_letter(char: str) -> str
 
-Encrypts a single letter, advancing the rotors before encryption.
+Encodes one character. For A-Z, the moving rotors advance before encryption.
 
 **Parameters:**
 - `char` (str): Single character to encrypt (case-insensitive)
 
 **Returns:**
-- `str`: Encrypted character (uppercase), or original character if not A-Z
+- `str`: Encrypted character (uppercase), or uppercased input if not A-Z.
+  Non-A-Z input does not advance the rotors.
 
 **Example:**
 ```python
@@ -37,7 +40,7 @@ machine = EnigmaMachine([rotor_r, rotor_m, rotor_l], reflector, plugboard)
 result = machine.encode_letter("A")  # Returns encrypted letter
 ```
 
-##### step()
+##### step() -> None
 
 Advances the rotors according to Enigma stepping rules. Called automatically by `encode_letter()`.
 
@@ -55,17 +58,20 @@ Represents a single Enigma rotor with its wiring, notch, ring setting, and posit
 #### Constructor
 
 ```python
-Rotor(wiring: str, notch: str, ring_setting: int = 0, position: str = "A")
+Rotor(wiring: str, notch: str | None, ring_setting: int = 0, position: str = "A")
 ```
 
 **Parameters:**
-- `wiring` (str): 26-character string representing the rotor's internal wiring
-- `notch` (str): Letter position that triggers the next rotor to step (None for Greek rotors)
+- `wiring` (str): Permutation of all 26 uppercase letters
+- `notch` (str | None): Letter position that triggers the next rotor to step
+  (`None` for Greek rotors)
 - `ring_setting` (int): Ring offset (0-25), default 0
 - `position` (str): Initial rotor position (A-Z), default "A"
 
 **Raises:**
 - `ValueError`: If wiring is not exactly 26 characters
+- `ValueError`: If wiring is not a permutation of A-Z, or notch, position, or
+  ring settings are outside their valid ranges
 
 #### Methods
 
@@ -132,6 +138,7 @@ Reflector(wiring: str, involution: bool = True)
 
 **Validation:**
 - Must be exactly 26 characters
+- Must contain each letter A-Z exactly once
 - Must be an involution (paired mappings, no fixed points)
 - Each letter maps to exactly one other letter
 
@@ -233,7 +240,7 @@ ROTOR_VIII = ("FKQHTLXOCBJSPDZRAMEWNIUYGV", "Z")
 
 #### M4 Greek Rotors
 ```python
-ROTOR_BETA = ("LEYJVCNIXWPBQMDRTAKZGFUHOS", None)    # No notch
+ROTOR_BETA = ("LEYJVCNIXWPBQMDRTAKZGFUHOS", None)  # No notch
 ROTOR_GAMMA = ("FSOKANUERHMBTIYCWLQPZXVGJD", None)  # No notch
 ```
 
@@ -268,9 +275,9 @@ from enigma.data.reflectors import REFLECTOR_B
 
 # Create components
 rotors = [
-    Rotor(*ROTOR_I, position="A"),
+    Rotor(*ROTOR_III, position="A"),
     Rotor(*ROTOR_II, position="A"),
-    Rotor(*ROTOR_III, position="A")
+    Rotor(*ROTOR_I, position="A"),
 ]
 reflector = Reflector(REFLECTOR_B)
 plugboard = Plugboard()
@@ -291,10 +298,10 @@ from enigma.data.reflectors import REFLECTOR_B_THIN
 # Add Greek rotor
 greek_rotor = Rotor(*ROTOR_BETA, position="A")
 rotors = [
-    Rotor(*ROTOR_I, position="A"),
-    Rotor(*ROTOR_II, position="A"),
     Rotor(*ROTOR_III, position="A"),
-    greek_rotor
+    Rotor(*ROTOR_II, position="A"),
+    Rotor(*ROTOR_I, position="A"),
+    greek_rotor,
 ]
 reflector = Reflector(REFLECTOR_B_THIN)
 machine = EnigmaMachine(rotors, reflector, plugboard)
@@ -307,15 +314,24 @@ machine = EnigmaMachine(rotors, reflector, plugboard)
 rotors = [
     Rotor(*ROTOR_I, ring_setting=5, position="B"),
     Rotor(*ROTOR_II, ring_setting=10, position="C"),
-    Rotor(*ROTOR_III, ring_setting=15, position="D")
+    Rotor(*ROTOR_III, ring_setting=15, position="D"),
 ]
 
 # Complex plugboard
-plugboard = Plugboard({
-    "A": "Z", "B": "Y", "C": "X", "D": "W",
-    "E": "V", "F": "U", "G": "T", "H": "S",
-    "I": "R", "J": "Q"
-})
+plugboard = Plugboard(
+    {
+        "A": "Z",
+        "B": "Y",
+        "C": "X",
+        "D": "W",
+        "E": "V",
+        "F": "U",
+        "G": "T",
+        "H": "S",
+        "I": "R",
+        "J": "Q",
+    }
+)
 ```
 
 ## Error Handling

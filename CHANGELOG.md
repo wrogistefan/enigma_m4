@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- Regression tests for two published Kriegsmarine M4 message excerpts.
+- A roadmap for a Textual-based terminal interface.
+- CI coverage across Python 3.10-3.14 on Linux, Windows, and macOS, with a
+  100% coverage gate and built-wheel smoke test.
+
+### Improved
+- Rotor and reflector wiring validation and rotor setting range checks.
+- Machine configuration validation and non-letter handling; punctuation no longer
+  advances the rotors.
+- Documentation for rotor order, fresh-machine decryption, and current UI status.
+- Modern SPDX license metadata to keep package builds free of setuptools warnings.
+
 ## [0.4.0] — 2025-12-21
 ### Added
 - Full support for the Kriegsmarine Enigma M4 machine.

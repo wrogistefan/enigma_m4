@@ -2,22 +2,24 @@ class Reflector:
     """Represents an Enigma reflector (Umkehrwalze)."""
 
     def __init__(self, wiring: str, involution: bool = True) -> None:
-        if len(wiring) != 26:
+        if not isinstance(wiring, str) or len(wiring) != 26:
             raise ValueError("Reflector wiring must be 26 characters long.")
 
         self.wiring = wiring.upper()
+        if set(self.wiring) != set("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
+            raise ValueError(
+                "Reflector wiring must contain each letter A-Z exactly once."
+            )
+
         self.involution = involution
 
         if self.involution:
-            # Validate involution AND no fixed points
             for i, c in enumerate(self.wiring):
                 j = ord(c) - ord("A")
 
-                # 1. No letter may map to itself
                 if i == j:
                     raise ValueError("Reflector cannot map a letter to itself.")
 
-                # 2. Must be symmetric: wiring[wiring[i]] == i
                 if self.wiring[j] != chr(ord("A") + i):
                     raise ValueError("Reflector wiring must be an involution.")
 

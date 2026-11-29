@@ -1,11 +1,11 @@
-![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Python](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.14-blue)
 ![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 [![codecov](https://codecov.io/gh/wrogistefan/enigma_m4/branch/main/graph/badge.svg)](https://codecov.io/gh/wrogistefan/enigma_m4)
 
 # 🔐 Enigma Machine Simulator (M3 → M4)
 
-A clean, modular, historically accurate simulation of the German **Enigma M3** and **Kriegsmarine M4** cipher machines — implemented in modern Python, with full test coverage and historically faithful mechanics.
+A modular Python simulator for the German **Enigma M3** and **Kriegsmarine M4**. Its core mechanics are covered by unit tests and published reference vectors.
 
 This project emphasizes:
 
@@ -21,6 +21,7 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 
 - **[User Manual](docs/USER_MANUAL.md)** - Complete guide for using the simulator
 - **[API Reference](docs/API_REFERENCE.md)** - Detailed API documentation
+- **[Roadmap](docs/ROADMAP.md)** - Planned Textual terminal interface and milestones
 
 ## 🚀 Quick Start
 
@@ -34,9 +35,9 @@ from enigma.data.reflectors import REFLECTOR_B
 
 # Create components
 rotors = [
-    Rotor(*ROTOR_I, position="A"),
+    Rotor(*ROTOR_III, position="A"),
     Rotor(*ROTOR_II, position="A"),
-    Rotor(*ROTOR_III, position="A")
+    Rotor(*ROTOR_I, position="A"),
 ]
 reflector = Reflector(REFLECTOR_B)
 plugboard = Plugboard()
@@ -81,10 +82,10 @@ pip install -e .
 Supports all historically used formats:
 
 ```python
-{"A": "B"}                     # dict
-[("A", "B"), ("C", "D")]       # list of pairs
-"PO ML IU KZ"                  # Kriegsmarine format
-"A-B C-D"                      # dash format
+{"A": "B"}  # dict
+[("A", "B"), ("C", "D")]  # list of pairs
+"PO ML IU KZ"  # Kriegsmarine format
+"A-B C-D"  # dash format
 ```
 
 Up to **10 pairs**, matching real Enigma constraints.
@@ -151,7 +152,8 @@ enigma_m4/
 ├── LICENSE
 ├── docs/
 │   ├── USER_MANUAL.md
-│   └── API_REFERENCE.md
+│   ├── API_REFERENCE.md
+│   └── ROADMAP.md
 ├── src/
 │   └── enigma/
 │       ├── __init__.py
@@ -184,17 +186,17 @@ enigma_m4/
     ├── test_integration.py
     ├── test_integration_m4.py
     ├── test_integration_m4_historical.py
-    └── test_plugboard.py
 ```
 
 ---
 
 # 📖 Documentation
 
-For detailed usage instructions and API reference:
+For detailed usage, API information, and planned work:
 
 - **[📋 User Manual](docs/USER_MANUAL.md)** - Complete guide including installation, configuration, and examples
 - **[🔧 API Reference](docs/API_REFERENCE.md)** - Detailed documentation of all classes and methods
+- **[🗺 Roadmap](docs/ROADMAP.md)** - UI direction, milestones, and acceptance criteria
 
 ---
 
@@ -208,36 +210,21 @@ pytest -q
 
 The test suite includes:
 
-- unit tests for rotors, reflectors, plugboard  
-- M3 integration tests  
-- M4 integration tests  
-- historical canonical tests:
-  - Beta + Thin B → A → **B**
-  - Gamma + Thin C → A → **P**
-- reversibility tests  
-- ring setting tests  
-- plugboard tests  
-- Kriegsmarine‑style configuration tests  
+- unit tests for rotors, reflectors, and plugboard
+- M3 reference vector `AAAAA` → `BDZGO`
+- M4 integration, stepping, and reversibility tests
+- two published Kriegsmarine M4 message excerpts with documented key settings
+- validation tests for machine configuration and components
 
 ---
 
 # 🗺 Roadmap
 
-### ✅ Completed (v0.4.0)
-- Full M3 implementation  
-- Full M4 implementation  
-- Greek rotors (Beta/Gamma)  
-- Thin reflectors (Thin B/C)  
-- Historical plugboard formats  
-- Full stepping logic  
-- Comprehensive test suite  
+The M3/M4 core is implemented. The CLI and GUI packages are placeholders rather
+than working user interfaces. The next proposed interface is a keyboard-first
+[Textual TUI](docs/ROADMAP.md).
 
-### 🔜 Next
-- Add historical daily key sheets  
-- Add real U‑boat message examples  
-- Add CLI interface  
-- Add web demo  
-- Add visualization of rotor stepping  
+This is an educational historical simulator, not modern secure encryption software.
 
 ---
 

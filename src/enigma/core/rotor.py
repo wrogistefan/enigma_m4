@@ -5,15 +5,56 @@ class Rotor:
     """Represents a single Enigma rotor."""
 
     def __init__(
-        self, wiring: str, notch: str, ring_setting: int = 0, position: str = "A"
+        self,
+        wiring: str,
+        notch: str | None,
+        ring_setting: int = 0,
+        position: str = "A",
     ) -> None:
-        if len(wiring) != 26:
+        if not isinstance(wiring, str) or len(wiring) != 26:
             raise ValueError("Rotor wiring must be 26 characters long.")
 
         self.wiring = wiring.upper()
+        if set(self.wiring) != set("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
+            raise ValueError("Rotor wiring must contain each letter A-Z exactly once.")
+
+        if notch is not None:
+            self._validate_letter(notch, "notch")
         self.notch = notch.upper() if notch is not None else None
         self.ring_setting = ring_setting
-        self.position = position.upper()
+        self.position = position
+
+    @staticmethod
+    def _validate_letter(value: str, name: str) -> None:
+        if (
+            not isinstance(value, str)
+            or len(value) != 1
+            or value.upper() not in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        ):
+            raise ValueError(f"Rotor {name} must be a single letter from A to Z.")
+
+    @property
+    def ring_setting(self) -> int:
+        return self._ring_setting
+
+    @ring_setting.setter
+    def ring_setting(self, value: int) -> None:
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int)
+            or not 0 <= value <= 25
+        ):
+            raise ValueError("Rotor ring setting must be an integer from 0 to 25.")
+        self._ring_setting = value
+
+    @property
+    def position(self) -> str:
+        return self._position
+
+    @position.setter
+    def position(self, value: str) -> None:
+        self._validate_letter(value, "position")
+        self._position = value.upper()
 
     @staticmethod
     def _char_to_index(char: str) -> int:

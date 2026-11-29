@@ -100,6 +100,43 @@ def test_rotor_wiring_length_validation():
         assert False, "Expected ValueError for wrong wiring length"
 
 
+def test_rotor_wiring_must_be_a_permutation_of_the_alphabet():
+    try:
+        Rotor("A" * 26, "Q")
+    except ValueError as exc:
+        assert "each letter A-Z exactly once" in str(exc)
+    else:
+        assert False, "Expected ValueError for duplicate wiring letters"
+
+
+def test_rotor_rejects_invalid_notch_position_and_ring_setting():
+    wiring, notch = "EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q"
+
+    for kwargs in (
+        {"notch": "1"},
+        {"position": "AA"},
+        {"position": "1"},
+        {"ring_setting": -1},
+        {"ring_setting": 26},
+        {"ring_setting": 1.5},
+    ):
+        try:
+            Rotor(wiring, kwargs.pop("notch", notch), **kwargs)
+        except ValueError:
+            pass
+        else:
+            assert False, f"Expected ValueError for {kwargs}"
+
+
+def test_rotor_position_and_ring_setting_remain_valid_when_updated():
+    rotor = Rotor("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q")
+    rotor.position = "b"
+    rotor.ring_setting = 25
+
+    assert rotor.position == "B"
+    assert rotor.ring_setting == 25
+
+
 def test_rotor_encode_forward_non_letter():
     rotor = Rotor("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q")
     assert rotor.encode_forward("1") == "1"

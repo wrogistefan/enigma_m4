@@ -1,5 +1,7 @@
 from enigma.core.rotor import Rotor
 from enigma.data.rotors import (
+    ROTOR_BETA,
+    ROTOR_GAMMA,
     ROTOR_I,
     ROTOR_II,
     ROTOR_III,
@@ -8,8 +10,6 @@ from enigma.data.rotors import (
     ROTOR_VI,
     ROTOR_VII,
     ROTOR_VIII,
-    ROTOR_BETA,
-    ROTOR_GAMMA,
 )
 
 ALL_ROTORS = [
