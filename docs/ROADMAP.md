@@ -27,19 +27,18 @@ pass locally and in CI. CI tests Python 3.10-3.14 on Linux, Windows, and macOS,
 enforces 100% source coverage, and separately checks lint, formatting, typing,
 and built-wheel imports.
 
-### 1. UI boundary and interaction design — in progress
+### 1. UI boundary and interaction design — complete
 
 - Define a small configuration-to-machine factory so the UI does not duplicate
   rotor ordering, ring settings, or plugboard parsing.
 - Specify M3/M4 setup fields, input normalization, and how the initial rotor
   positions are restored for a new encryption/decryption run.
-- Add Textual as an optional extra only when implementation starts; core install
-  remains dependency-free.
+- Textual is an optional extra; core install remains independent of the UI.
 
 **Exit criteria:** configuration can be tested independently of widgets, and the
 M3/M4 settings flow is documented.
 
-### 2. Textual MVP
+### 2. Textual MVP — in progress
 
 - Add a launchable terminal app and an `enigma` command.
 - Provide machine selection (M3/M4), rotor selection and order, reflector, ring
@@ -59,8 +58,7 @@ and core reference vectors remain unchanged.
 - Add rotor-stepping visualization and grouped ciphertext as optional display
   features, without changing the default raw output.
 - Test narrow terminals, keyboard navigation, empty input, and invalid settings.
-- Document installation, launch, controls, and known limitations; publish the UI
-  dependency as an optional extra.
+- Validate the interface on narrow terminals and document known limitations.
 
 **Exit criteria:** documented setup works in a clean environment and the complete
 test/lint/type-check workflow passes.

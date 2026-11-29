@@ -51,6 +51,13 @@ cd enigma_m4
 pip install -e .
 ```
 
+Install the optional Textual terminal interface and launch it with:
+
+```bash
+python -m pip install "enigma-m4[ui]"
+enigma
+```
+
 ---
 
 # ✨ Features
@@ -65,6 +72,7 @@ pip install -e .
 - Rotor positions (Grundstellung)
 - Plugboard (Steckerbrett) with validation
 - Full reversibility (Enigma property)
+- Optional keyboard-first Textual terminal UI (`enigma-m4[ui]`)
 
 ### 🔌 Historical Plugboard
 Supports all historically used formats:
@@ -155,14 +163,10 @@ enigma_m4/
 │       │   ├── __init__.py
 │       │   ├── rotors.py
 │       │   └── reflectors.py
-│       └── utils/
+│       └── ui/
 │           ├── __init__.py
-│           ├── cli/
-│           │   ├── __init__.py
-│           │   └── main.py
-│           └── gui/
-│               ├── __init__.py
-│               └── app.py
+│           ├── app.py
+│           └── cli.py
 └── tests/
     ├── __init__.py
     ├── test_rotor.py
@@ -203,14 +207,15 @@ The test suite includes:
 - M4 integration, stepping, and reversibility tests
 - two published Kriegsmarine M4 message excerpts with documented key settings
 - validation tests for machine configuration and components
+- Textual Pilot tests for M3/M4 setup, encryption/decryption, and controls
 
 ---
 
 # 🗺 Roadmap
 
-The M3/M4 core is implemented. The CLI and GUI packages are placeholders rather
-than working user interfaces. The next proposed interface is a keyboard-first
-[Textual TUI](docs/ROADMAP.md).
+The M3/M4 core and the first keyboard-first [Textual terminal UI](docs/USER_MANUAL.md#textual-terminal-interface)
+are implemented. The UI is optional; installing or importing the simulator core
+does not require Textual.
 
 This is an educational historical simulator, not modern secure encryption software.
 

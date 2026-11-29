@@ -22,6 +22,34 @@ cd enigma_m4
 pip install -e .
 ```
 
+## Textual Terminal Interface
+
+The terminal UI is an optional dependency. Install it from PyPI with:
+
+```bash
+python -m pip install "enigma-m4[ui]"
+enigma
+```
+
+For a source checkout, install the extra with `python -m pip install -e ".[ui]"`.
+The base package and core API remain usable without Textual.
+
+The app starts with an M3 setup. Choose M3 or M4, enter the three moving rotor
+names from right to left (for example `III,II,I`), and provide matching
+comma-separated ring settings and start positions. For M4, also select Beta or
+Gamma, use a thin reflector, and add the Greek rotor's ring setting and position
+as the fourth values. Plugboard settings accept formats such as `PO ML` or
+`A-B C-D`.
+
+Enter a message and choose **Encrypt** or **Decrypt**. Each operation starts
+from the configured rotor positions; the displayed positions update to show
+where the machine ended. Spaces and punctuation are preserved and do not step
+the rotors. **Apply settings** validates the configuration without processing a
+message, and **Clear output** clears the result.
+
+Keyboard shortcuts: `Ctrl+E` encrypts, `Ctrl+D` decrypts, and `Ctrl+L` clears
+the output.
+
 ## Quick Start
 
 Here's a basic example to encrypt a message:
