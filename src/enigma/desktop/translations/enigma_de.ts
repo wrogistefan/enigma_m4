@@ -19,6 +19,7 @@
     <message><source>e.g. PO ML or A-B C-D</source><translation>z. B. PO ML oder A-B C-D</translation></message>
     <message><source>Advanced settings</source><translation>Erweiterte Einstellungen</translation></message>
     <message><source>Group ciphertext in blocks of five</source><translation>Geheimtext in Fünfergruppen gliedern</translation></message>
+    <message><source>Group in fives</source><translation>In Fünfergruppen</translation></message>
     <message><source>Show rotor stepping</source><translation>Rotorbewegung anzeigen</translation></message>
     <message><source>Message</source><translation>Nachricht</translation></message>
     <message><source>Processed output</source><translation>Ergebnis</translation></message>

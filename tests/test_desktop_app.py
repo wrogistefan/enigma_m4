@@ -244,6 +244,38 @@ def test_light_dark_override_and_responsive_reflow(window, qapp):
     assert message_position[:2] == (0, 1)
 
 
+def test_compact_layout_fits_narrow_windows_in_every_language(window, qapp):
+    compact_labels = {
+        "en": "Group in fives",
+        "pl": "Grupuj po pięć",
+        "de": "In Fünfergruppen",
+        "it": "Raggruppa a cinque",
+        "ja": "5文字ごとにまとめる",
+    }
+
+    window.resize(640, 400)
+    window.advanced_toggle.setChecked(True)
+    qapp.processEvents()
+
+    assert window.width() == 640
+    assert window.minimumWidth() <= 640
+    assert window.minimumHeight() <= 400
+    assert window.wordmark.size().width() == 200
+    assert window.body_grid.getItemPosition(
+        window.body_grid.indexOf(window.message_panel)
+    )[:2] == (1, 0)
+
+    for language_code, expected_label in compact_labels.items():
+        window.language_combo.setCurrentIndex(
+            window.language_combo.findData(language_code)
+        )
+        qapp.processEvents()
+
+        assert window.group_output_checkbox.text() == expected_label
+        assert window.group_output_checkbox.toolTip()
+        assert window.body.width() <= window.body_scroll_area.viewport().width()
+
+
 def test_light_and_dark_text_and_primary_actions_meet_wcag_aa():
     assert _contrast_ratio(_LIGHT_COLORS["text"], _LIGHT_COLORS["background"]) >= 4.5
     assert _contrast_ratio(_LIGHT_COLORS["muted"], _LIGHT_COLORS["background"]) >= 4.5
@@ -378,8 +410,9 @@ def test_help_disclaimer_and_accessible_names_follow_the_selected_language(
     window.language_combo.setCurrentIndex(window.language_combo.findData("ja"))
     qapp.processEvents()
 
-    assert window.minimumSize().width() == 880
-    assert window.minimumSize().height() == 600
+    available = qapp.primaryScreen().availableGeometry()
+    assert window.minimumSize().width() == min(640, max(320, available.width() - 24))
+    assert window.minimumSize().height() == min(400, max(260, available.height() - 64))
     assert "歴史学習用" in window.disclaimer_label.text()
     assert window.model_combo.accessibleName() == "機種"
     assert window.message_input.accessibleName() == "メッセージ"

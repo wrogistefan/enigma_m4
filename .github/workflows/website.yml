@@ -1,0 +1,96 @@
+name: Website
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+    inputs:
+      confirm_publication:
+        description: I have reviewed and approve publishing this website
+        required: true
+        type: boolean
+        default: false
+      allow_search_indexing:
+        description: Allow search engines to index the production website
+        required: true
+        type: boolean
+        default: false
+      site_url:
+        description: Public origin, required only when allowing search indexing
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Check and build website
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run test:site
+
+  deploy:
+    name: Publish approved site
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_publication
+    needs: validate
+    runs-on: ubuntu-latest
+    concurrency:
+      group: enigma-website-production
+      cancel-in-progress: false
+    environment:
+      name: production
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run lint
+      - name: Validate public site URL for indexing
+        if: inputs.allow_search_indexing
+        run: node scripts/check-public-url.mjs
+        env:
+          PUBLIC_SITE_URL: ${{ inputs.site_url }}
+      - run: npm run build
+        env:
+          PUBLIC_SITE_INDEXING: ${{ inputs.allow_search_indexing && 'true' || 'false' }}
+          PUBLIC_SITE_URL: ${{ inputs.site_url }}
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
