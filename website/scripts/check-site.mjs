@@ -28,6 +28,11 @@ const expectedLocales = {
     copyright: "Enigma M4のコントリビューター",
   },
 };
+const indexed = process.argv.includes("--indexed");
+const siteOrigin = new URL(
+  process.env.PUBLIC_SITE_URL ??
+    "https://enigma-m4-landing.lukasz-perek.workers.dev",
+).origin;
 
 for (const [locale, labels] of Object.entries(expectedLocales)) {
   const route = locale === "en" ? "index.html" : `${locale}/index.html`;
@@ -48,12 +53,26 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
   );
   assert.ok(html.includes(labels.copyright), `${locale} translated footer`);
   assert.ok(html.includes('href="/favicon.svg"'), `${locale} project favicon`);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(
+    html,
+    indexed
+      ? /<meta name="robots" content="index, follow"/
+      : /<meta name="robots" content="noindex, nofollow"/,
+  );
+  assert.ok(
+    html.includes(
+      `<link rel="canonical" href="${siteOrigin}/${locale === "en" ? "" : `${locale}/`}">`,
+    ),
+    `${locale} canonical URL`,
+  );
   assert.ok(
     html.includes('hreflang="x-default"'),
     `${locale} default language link`,
   );
-  assert.ok(html.includes(`href="/${locale === "en" ? "" : `${locale}/`}"`));
+  assert.ok(
+    html.includes(`<option value="${locale === "en" ? "/" : `/${locale}/`}"`),
+    `${locale} language switch option`,
+  );
   assert.ok(html.includes("M4"), `${locale} machine content`);
 
   if (locale !== "en") {
@@ -76,7 +95,29 @@ const robots = await readFile(
   new URL("../dist/robots.txt", import.meta.url),
   "utf8",
 );
-assert.equal(robots, "User-agent: *\nDisallow: /\n");
+assert.equal(
+  robots,
+  indexed
+    ? `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`
+    : "User-agent: *\nDisallow: /\n",
+);
+
+const sitemap = await readFile(
+  new URL("../dist/sitemap.xml", import.meta.url),
+  "utf8",
+);
+assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+for (const locale of Object.keys(expectedLocales)) {
+  const path = locale === "en" ? "/" : `/${locale}/`;
+  assert.ok(
+    sitemap.includes(`<loc>${siteOrigin}${path}</loc>`),
+    `${locale} sitemap URL`,
+  );
+  assert.ok(
+    sitemap.includes(`hreflang="${locale}"`),
+    `${locale} sitemap language alternate`,
+  );
+}
 
 console.log(
   `Verified localized static pages: ${Object.keys(expectedLocales).join(", ")}`,

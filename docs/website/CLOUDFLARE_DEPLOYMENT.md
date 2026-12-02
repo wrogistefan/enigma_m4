@@ -17,7 +17,7 @@ npm run build
 npm run preview
 ```
 
-The five routes are `/` (English), `/pl/`, `/it/`, `/de/`, and `/ja/`. Builds are `noindex` by default, including `robots.txt`.
+The five routes are `/` (English), `/pl/`, `/it/`, `/de/`, and `/ja/`. Local and validation builds default to `noindex`; the production workflow defaults to indexing enabled.
 
 ## One-time Cloudflare and GitHub setup
 
@@ -30,6 +30,6 @@ The five routes are `/` (English), `/pl/`, `/it/`, `/de/`, and `/ja/`. Builds ar
 
 Before publishing, review the rendered site, all translations, images, and release-status wording. In GitHub Actions, manually run the **Website** workflow from the reviewed `main` branch. Set `confirm_publication` to true; leaving it false runs validation only. The production environment's required reviewer must approve the deployment.
 
-`allow_search_indexing` defaults to false. Keep it false to publish with `noindex` metadata and a disallowing `robots.txt`. Set it to true only when the public site is ready to appear in search results, and provide `site_url` as the HTTPS origin (for example, the assigned `workers.dev` URL). This enables absolute canonical and language-alternate URLs. The URL is validated before deployment.
+`allow_search_indexing` defaults to true. The site includes `/sitemap.xml` with all five language routes and reciprocal `hreflang` alternates. When indexing is enabled, `robots.txt` allows crawlers and advertises the sitemap. Set `allow_search_indexing` to false to publish with `noindex` metadata and a disallowing `robots.txt`. `site_url` defaults to the current `workers.dev` origin; if the public origin changes, supply its HTTPS origin so canonical URLs and the sitemap remain accurate. The URL is validated before deployment.
 
 The workflow builds and validates the site before running [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/). The Worker serves the static `dist/` output on `workers.dev`; it does not use a custom domain, database, or runtime API.

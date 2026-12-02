@@ -16,9 +16,7 @@ const robots =
   import.meta.env.PUBLIC_SITE_INDEXING === "true"
     ? "index, follow"
     : "noindex, nofollow";
-const siteOrigin = import.meta.env.PUBLIC_SITE_URL
-  ? new URL(import.meta.env.PUBLIC_SITE_URL).origin
-  : undefined;
+const siteOrigin = Astro.site?.origin;
 const getAbsoluteHref = (href: string) =>
   siteOrigin ? new URL(href, `${siteOrigin}/`).toString() : href;
 ---
@@ -35,17 +33,8 @@ const getAbsoluteHref = (href: string) =>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={page.title} />
     <meta property="og:description" content={page.description} />
-    {
-      siteOrigin && (
-        <>
-          <link rel="canonical" href={getAbsoluteHref(Astro.url.pathname)} />
-          <meta
-            property="og:url"
-            content={getAbsoluteHref(Astro.url.pathname)}
-          />
-        </>
-      )
-    }
+    <link rel="canonical" href={getAbsoluteHref(Astro.url.pathname)} />
+    <meta property="og:url" content={getAbsoluteHref(Astro.url.pathname)} />
     {
       languageLinks.map((language) => (
         <link
