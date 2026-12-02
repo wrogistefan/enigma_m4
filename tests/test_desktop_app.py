@@ -412,9 +412,7 @@ def test_help_disclaimer_and_accessible_names_follow_the_selected_language(
 
     available = qapp.primaryScreen().availableGeometry()
     assert window.minimumSize().width() == min(640, max(320, available.width() - 24))
-    assert window.minimumSize().height() == min(
-        400, max(260, available.height() - 64)
-    )
+    assert window.minimumSize().height() == min(400, max(260, available.height() - 64))
     assert "歴史学習用" in window.disclaimer_label.text()
     assert window.model_combo.accessibleName() == "機種"
     assert window.message_input.accessibleName() == "メッセージ"
