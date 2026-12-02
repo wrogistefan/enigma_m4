@@ -19,10 +19,11 @@ Approved for the D00 design direction:
 - The A+B wordmark and simplified rotor-window app icon are approved and
   integrated in both themes.
 
-The general two-column hierarchy, minimum size of 880 x 600 DIP, one-column
-reflow below 1120 DIP, five supported languages, immediate language changes,
-system appearance behavior, keyboard navigation and PySide6 architecture are
-approved.
+The general two-column hierarchy, comfortable minimum size of 880 x 600 DIP,
+compact minimum size of 640 x 400 DIP (bounded by the available screen area),
+one-column reflow below 1120 DIP, five supported languages, immediate language
+changes, system appearance behavior, keyboard navigation and PySide6
+architecture are approved.
 
 ## Product intent
 
@@ -77,9 +78,13 @@ Manual language changes apply immediately without restarting the application.
   successful processing without obscuring the result.
 
 The mockups are visual state boards rather than fixed pixel specifications.
-The desktop starts with a two-column hierarchy. Its minimum usable size is
-880 x 600 device-independent pixels (DIP); below 1120 DIP wide, settings move
-above the message workspace and the content may scroll vertically.
+The desktop starts with a two-column hierarchy. Its comfortable size is
+880 x 600 device-independent pixels (DIP), with a compact minimum of 640 x 400
+DIP when the available screen area permits. Below 1120 DIP wide, settings move
+above the message workspace; below 760 DIP, form labels wrap, action buttons
+reflow and content may scroll vertically. The minimum size is bounded by the
+available screen area so high-DPI displays with limited effective resolution
+do not force the window off-screen.
 
 ## Approved D00 visual system
 

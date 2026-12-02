@@ -96,6 +96,7 @@ class MainWindow(QMainWindow):
         self._last_trace_text = ""
         self._trace_requested = False
         self._narrow_layout = False
+        self._compact_layout = False
         self._current_model = "M3"
 
         self._activate_language(self._language_request, refresh=False)
@@ -106,8 +107,20 @@ class MainWindow(QMainWindow):
             self._on_system_palette_changed
         )
         self._application.paletteChanged.connect(self._on_system_palette_changed)
-        self.setMinimumSize(880, 600)
-        self.resize(1240, 800)
+        screen = self._application.primaryScreen()
+        if screen is None:
+            available_width, available_height = 1264, 864
+        else:
+            available = screen.availableGeometry()
+            available_width = max(320, available.width() - 24)
+            available_height = max(260, available.height() - 64)
+        minimum_width = min(640, available_width)
+        minimum_height = min(400, available_height)
+        self.setMinimumSize(minimum_width, minimum_height)
+        self.resize(
+            min(1240, available_width),
+            min(800, available_height),
+        )
 
     def _activate_language(
         self, language_request: str, *, refresh: bool = True
@@ -168,6 +181,7 @@ class MainWindow(QMainWindow):
         preferences.setFieldGrowthPolicy(
             QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
         )
+        self._header_preferences = preferences
         self.language_combo = QComboBox(header)
         self.language_combo.setObjectName("languageCombo")
         self.language_combo.setAccessibleName(self.tr("Language"))
@@ -231,6 +245,7 @@ class MainWindow(QMainWindow):
         settings_layout = QVBoxLayout(self.settings_panel)
         form = QFormLayout()
         form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
+        self._settings_form = form
 
         self.model_combo = QComboBox(self.settings_panel)
         self.model_combo.setObjectName("machineModel")
@@ -280,6 +295,7 @@ class MainWindow(QMainWindow):
         advanced_form.setFieldGrowthPolicy(
             QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
         )
+        self._advanced_form = advanced_form
 
         self.rings_input = QLineEdit("0,0,0", self.advanced_panel)
         self.rings_input.setObjectName("ringSettings")
@@ -336,6 +352,7 @@ class MainWindow(QMainWindow):
         self.output_label.setBuddy(self.output)
         self.positions_label = QLabel(self.message_panel)
         self.positions_label.setObjectName("finalPositions")
+        self.positions_label.setWordWrap(True)
         self.status_label = QLabel(self.message_panel)
         self.status_label.setObjectName("status")
         self.status_label.setWordWrap(True)
@@ -353,7 +370,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.trace_output)
         layout.addWidget(self.status_label)
 
-        actions = QHBoxLayout()
+        actions = QGridLayout()
+        actions.setHorizontalSpacing(8)
+        actions.setVerticalSpacing(8)
+        self._actions_layout = actions
         self.process_button = QPushButton(self.message_panel)
         self.process_button.setObjectName("processButton")
         self.process_button.setAccessibleName(self.tr("Process"))
@@ -368,15 +388,21 @@ class MainWindow(QMainWindow):
         self.reset_button = QPushButton(self.message_panel)
         self.reset_button.setObjectName("resetButton")
         self.reset_button.setAccessibleName(self.tr("Reset settings"))
-        actions.addWidget(self.process_button)
-        actions.addWidget(self.copy_button)
-        actions.addWidget(self.clear_button)
-        actions.addWidget(self.reset_button)
+        self._action_buttons = (
+            self.process_button,
+            self.copy_button,
+            self.clear_button,
+            self.reset_button,
+        )
+        for column, button in enumerate(self._action_buttons):
+            actions.addWidget(button, 0, column)
+            actions.setColumnStretch(column, 1)
         layout.addLayout(actions)
         self.body_grid.addWidget(self.message_panel, 0, 1)
 
     def _form_label(self, source: str, buddy: QWidget) -> QLabel:
         label = QLabel(self.tr(source), self.settings_panel)
+        label.setWordWrap(True)
         label.setBuddy(buddy)
         return label
 
@@ -421,10 +447,12 @@ class MainWindow(QMainWindow):
         self.greek_combo.setItemText(1, self.tr("Gamma"))
         self.plugboard_input.setPlaceholderText(self.tr("e.g. PO ML or A-B C-D"))
         self.advanced_toggle.setText(self.tr("Advanced settings"))
-        self.group_output_checkbox.setText(
+        self.show_trace_checkbox.setText(self.tr("Show rotor stepping"))
+        self.group_output_checkbox.setAccessibleName(
             self.tr("Group ciphertext in blocks of five")
         )
-        self.show_trace_checkbox.setText(self.tr("Show rotor stepping"))
+        self.show_trace_checkbox.setAccessibleName(self.tr("Show rotor stepping"))
+        self._refresh_compact_option_text()
         self.message_label.setText(self.tr("Message"))
         self.output_label.setText(self.tr("Processed output"))
         self.process_button.setText(self.tr("Process"))
@@ -448,6 +476,53 @@ class MainWindow(QMainWindow):
         self._populate_language_combo()
         self._populate_appearance_combo()
         self._update_model_controls()
+
+    def _refresh_compact_option_text(self) -> None:
+        full_label = self.tr("Group ciphertext in blocks of five")
+        compact_label = self.tr("Group in fives")
+        self.group_output_checkbox.setText(
+            compact_label if self._compact_layout else full_label
+        )
+        self.group_output_checkbox.setToolTip(
+            full_label if self._compact_layout else ""
+        )
+
+    def _update_compact_layout(self, compact: bool) -> None:
+        if compact == self._compact_layout:
+            return
+
+        self._compact_layout = compact
+        if compact:
+            self.wordmark.setFixedSize(200, 73)
+        else:
+            self.wordmark.setFixedSize(320, 116)
+        row_policy = (
+            QFormLayout.RowWrapPolicy.WrapAllRows
+            if compact
+            else QFormLayout.RowWrapPolicy.DontWrapRows
+        )
+        self._header_preferences.setRowWrapPolicy(row_policy)
+        self._settings_form.setRowWrapPolicy(row_policy)
+        self._advanced_form.setRowWrapPolicy(row_policy)
+
+        for button in self._action_buttons:
+            self._actions_layout.removeWidget(button)
+        columns = 2 if compact else len(self._action_buttons)
+        for index, button in enumerate(self._action_buttons):
+            self._actions_layout.addWidget(
+                button,
+                index // columns,
+                index % columns,
+            )
+        for column in range(len(self._action_buttons)):
+            self._actions_layout.setColumnStretch(
+                column,
+                int(column < columns),
+            )
+
+        self._refresh_compact_option_text()
+        self.settings_panel.updateGeometry()
+        self.message_panel.updateGeometry()
 
     def _populate_language_combo(self) -> None:
         selected = self._language_request
@@ -856,7 +931,9 @@ class MainWindow(QMainWindow):
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
-        narrow = event.size().width() < 1120
+        width = event.size().width()
+        self._update_compact_layout(width < 760)
+        narrow = width < 1120
         if narrow == self._narrow_layout:
             return
         self._narrow_layout = narrow
