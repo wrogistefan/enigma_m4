@@ -25,6 +25,7 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 - **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/CHANGELOG.md)** - Version history and 1.0.1 highlights
 - **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/ROADMAP.md)** - Completed milestones and future direction
 - **[Release and publishing guide](https://github.com/wrogistefan/enigma_m4/blob/main/docs/RELEASING.md)** - Maintainer steps for GitHub and PyPI releases
+- **[Project website](website/README.md)** - Multilingual Astro landing page and deployment workflow
 
 ## 🚀 Quick Start
 
