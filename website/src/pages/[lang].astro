@@ -1,0 +1,17 @@
+---
+import LandingPage from "../components/LandingPage.astro";
+import { getContent, locales } from "../content";
+
+export function getStaticPaths() {
+  return locales
+    .filter((locale) => locale !== "en")
+    .map((locale) => ({
+      params: { lang: locale },
+      props: { locale },
+    }));
+}
+
+const { locale } = Astro.props;
+---
+
+<LandingPage locale={locale} page={getContent(locale)} />
