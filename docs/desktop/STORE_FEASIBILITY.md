@@ -1,6 +1,6 @@
 # Microsoft Store distribution feasibility
 
-**Assessment date:** 2026-12-02  
+**Assessment date:** 2026-12-02
 **Scope:** D06, issue [#21](https://github.com/wrogistefan/enigma_m4/issues/21)
 
 This is a distribution feasibility assessment, not legal advice or approval to
