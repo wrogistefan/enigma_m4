@@ -22,12 +22,12 @@ on:
         description: Allow search engines to index the production website
         required: true
         type: boolean
-        default: false
+        default: true
       site_url:
         description: Public origin, required only when allowing search indexing
         required: false
         type: string
-        default: ""
+        default: "https://enigma-m4-landing.lukasz-perek.workers.dev"
 
 permissions:
   contents: read
@@ -89,6 +89,9 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_SITE_INDEXING: ${{ inputs.allow_search_indexing && 'true' || 'false' }}
+          PUBLIC_SITE_URL: ${{ inputs.site_url }}
+      - run: node scripts/check-site.mjs ${{ inputs.allow_search_indexing && '--indexed' || '' }}
+        env:
           PUBLIC_SITE_URL: ${{ inputs.site_url }}
       - run: npm run deploy
         env:
