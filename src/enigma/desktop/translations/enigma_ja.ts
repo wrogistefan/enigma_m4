@@ -19,6 +19,7 @@
     <message><source>e.g. PO ML or A-B C-D</source><translation>例: PO ML または A-B C-D</translation></message>
     <message><source>Advanced settings</source><translation>詳細設定</translation></message>
     <message><source>Group ciphertext in blocks of five</source><translation>暗号文を5文字ごとに区切る</translation></message>
+    <message><source>Group in fives</source><translation>5文字ごとにまとめる</translation></message>
     <message><source>Show rotor stepping</source><translation>ローターの回転を表示</translation></message>
     <message><source>Message</source><translation>メッセージ</translation></message>
     <message><source>Processed output</source><translation>処理結果</translation></message>
