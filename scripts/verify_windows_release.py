@@ -8,8 +8,6 @@ import json
 import re
 from pathlib import Path
 
-import tomllib
-
 ROOT = Path(__file__).resolve().parents[1]
 TAG_PATTERN = re.compile(r"v(?P<version>\d+\.\d+\.\d+)\Z")
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40,64}\Z")
@@ -78,6 +76,8 @@ def verify_artifacts(
 
 
 def main() -> None:
+    import tomllib
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact-dir", type=Path, required=True)
     parser.add_argument("--tag", required=True)
