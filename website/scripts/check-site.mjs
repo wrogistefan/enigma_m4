@@ -107,15 +107,30 @@ const sitemap = await readFile(
   "utf8",
 );
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-for (const locale of Object.keys(expectedLocales)) {
+assert.match(sitemap, /<urlset\b[^>]*>\n/);
+assert.match(sitemap, /<\/url>\n\s*<url>/);
+const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length);
+for (const [index, locale] of Object.keys(expectedLocales).entries()) {
   const path = locale === "en" ? "/" : `/${locale}/`;
   assert.ok(
-    sitemap.includes(`<loc>${siteOrigin}${path}</loc>`),
+    sitemapEntries[index].includes(`<loc>${siteOrigin}${path}</loc>`),
     `${locale} sitemap URL`,
   );
+  assert.equal(
+    (sitemapEntries[index].match(/<xhtml:link\b/g) ?? []).length,
+    Object.keys(expectedLocales).length + 1,
+    `${locale} sitemap alternate count`,
+  );
+  for (const alternateLocale of Object.keys(expectedLocales)) {
+    assert.ok(
+      sitemapEntries[index].includes(`hreflang="${alternateLocale}"`),
+      `${locale} sitemap ${alternateLocale} alternate`,
+    );
+  }
   assert.ok(
-    sitemap.includes(`hreflang="${locale}"`),
-    `${locale} sitemap language alternate`,
+    sitemapEntries[index].includes('hreflang="x-default"'),
+    `${locale} sitemap x-default alternate`,
   );
 }
 

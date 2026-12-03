@@ -20,20 +20,24 @@ export const GET: APIRoute = ({ site }) => {
 
   const entries = localizedPaths
     .map((path) => {
-      const alternates = localizedPaths
-        .map((alternatePath, index) => {
-          const href = new URL(alternatePath, site);
-          return `<xhtml:link rel="alternate" hreflang="${locales[index]}" href="${escapeXml(href.href)}" />`;
-        })
-        .join("");
+      const alternates = localizedPaths.map((alternatePath, index) => {
+        const href = new URL(alternatePath, site);
+        return `    <xhtml:link rel="alternate" hreflang="${locales[index]}" href="${escapeXml(href.href)}" />`;
+      });
       const defaultHref = escapeXml(new URL("/", site).href);
 
-      return `<url><loc>${escapeXml(new URL(path, site).href)}</loc>${alternates}<xhtml:link rel="alternate" hreflang="x-default" href="${defaultHref}" /></url>`;
+      return [
+        "  <url>",
+        `    <loc>${escapeXml(new URL(path, site).href)}</loc>`,
+        ...alternates,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultHref}" />`,
+        "  </url>",
+      ].join("\n");
     })
-    .join("");
+    .join("\n");
 
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries}</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`,
     {
       headers: {
         "Content-Type": "application/xml; charset=utf-8",
