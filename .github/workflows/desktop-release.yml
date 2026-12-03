@@ -1,0 +1,140 @@
+name: Desktop release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing, validated version tag (for example v1.1.0)
+        required: true
+        type: string
+      installer_run_id:
+        description: Successful Windows installer workflow run ID for that tag
+        required: true
+        type: string
+      clean_machine_test_passed:
+        description: I verified this exact installer on a clean Windows 11 x64 machine
+        required: true
+        type: boolean
+        default: false
+      confirm_publication:
+        description: I approve publishing the Windows installer and checksum
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Verify and publish tested installer
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      inputs.clean_machine_test_passed &&
+      inputs.confirm_publication
+    runs-on: ubuntu-latest
+    environment:
+      name: desktop-release
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify source tag and installer workflow run
+        id: source
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          INSTALLER_RUN_ID: ${{ inputs.installer_run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a stable version tag, got $RELEASE_TAG." >&2
+            exit 1
+          fi
+          if [[ ! "$INSTALLER_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Installer run ID must be numeric." >&2
+            exit 1
+          fi
+          git fetch origin main --quiet
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = "tag"
+          tag_commit=$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")
+          git merge-base --is-ancestor "$tag_commit" origin/main
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          test "$RELEASE_TAG" = "v$version"
+
+          gh run view "$INSTALLER_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --json workflowName,event,headSha,status,conclusion \
+            > "$RUNNER_TEMP/installer-run.json"
+          run_workflow=$(jq -r '.workflowName' "$RUNNER_TEMP/installer-run.json")
+          run_event=$(jq -r '.event' "$RUNNER_TEMP/installer-run.json")
+          run_commit=$(jq -r '.headSha' "$RUNNER_TEMP/installer-run.json")
+          run_status=$(jq -r '.status' "$RUNNER_TEMP/installer-run.json")
+          run_conclusion=$(jq -r '.conclusion' "$RUNNER_TEMP/installer-run.json")
+          test "$run_workflow" = "Windows installer"
+          test "$run_event" = "push"
+          test "$run_commit" = "$tag_commit"
+          test "$run_status" = "completed"
+          test "$run_conclusion" = "success"
+          echo "commit=$tag_commit" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Download the exact validated installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: enigma-windows-installer-${{ steps.source.outputs.commit }}
+          path: release-assets
+          run-id: ${{ inputs.installer_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify checksum and build provenance
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          python scripts/verify_windows_release.py \
+            --artifact-dir release-assets \
+            --tag "$RELEASE_TAG" \
+            --source-commit "$SOURCE_COMMIT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_VERSION: ${{ steps.source.outputs.version }}
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "A release already exists for $RELEASE_TAG." >&2
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          ## Windows desktop app
+
+          Download **Enigma M4 ${RELEASE_VERSION}** for Windows 11 x64 using the installer below. Verify it against the included SHA-256 file before running it. See the [beginner-friendly download guide](https://github.com/${GITHUB_REPOSITORY}/blob/${RELEASE_TAG}/docs/desktop/WINDOWS_DOWNLOAD.md).
+
+          This per-user installer works offline and includes English, Polish, German, Italian, and Japanese. It is unsigned; Windows may show an unknown-publisher or SmartScreen warning. Read the download guide and decide whether you trust the source before proceeding.
+
+          The app is an educational historical Enigma M3/M4 simulator, not modern encryption software.
+
+          Validated source commit: \`${SOURCE_COMMIT}\`
+          EOF
+          gh release create "$RELEASE_TAG" \
+            "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe" \
+            "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe.sha256" \
+            "release-assets/provenance.json" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Enigma M3/M4 ${RELEASE_VERSION}" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

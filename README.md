@@ -2,7 +2,7 @@
 ![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 [![codecov](https://codecov.io/gh/wrogistefan/enigma_m4/branch/main/graph/badge.svg)](https://codecov.io/gh/wrogistefan/enigma_m4)
-![Version](https://img.shields.io/badge/version-1.0.1-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 
 # 🔐 Enigma Machine Simulator (M3 → M4)
 
@@ -20,10 +20,10 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 
 ## 📚 Documentation
 
-- **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md)** - Complete guide for using the simulator
-- **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/API_REFERENCE.md)** - Detailed API documentation
-- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/CHANGELOG.md)** - Version history and 1.0.1 highlights
-- **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/ROADMAP.md)** - Completed milestones and future direction
+- **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md)** - Complete guide for using the simulator
+- **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/main/docs/API_REFERENCE.md)** - Detailed API documentation
+- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/main/CHANGELOG.md)** - Version history and 1.1.0 highlights
+- **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/main/docs/ROADMAP.md)** - Completed milestones and future direction
 - **[Release and publishing guide](https://github.com/wrogistefan/enigma_m4/blob/main/docs/RELEASING.md)** - Maintainer steps for GitHub and PyPI releases
 - **[Project website](website/README.md)** - Multilingual Astro landing page and deployment workflow
 
@@ -37,7 +37,7 @@ ciphertext = config.process_text("HELLO")
 ```
 
 `MachineConfig` validates M3/M4 settings and starts each message operation from
-the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md).
+the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md).
 
 The optional Windows desktop app is available with
 `python -m pip install "enigma-m4[desktop]"`, then launch it with
@@ -45,8 +45,10 @@ The optional Windows desktop app is available with
 Textual interface. The desktop app follows the system language by default,
 supports English, Polish, German, Italian, and Japanese, and remembers an
 explicit language choice without saving message text.
-The Windows installer is currently available only as a short-lived,
-unsigned validation artifact; it is not offered for public download.
+Download the Windows desktop installer from
+[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest).
+It is an unsigned Windows 11 x64 installer; review the
+[download and safety guide](docs/desktop/WINDOWS_DOWNLOAD.md) before installing.
 
 ## Screenshots
 
@@ -62,6 +64,12 @@ and per-key rotor stepping are optional and off by default.
 ![Enigma M4 terminal interface showing thin reflector configuration, grouped output, and rotor trace](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.1/docs/screenshots/enigma-m4-stepping.svg)
 
 ### Desktop application
+
+The Windows app is distributed as a direct download from
+[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest).
+It works offline, supports Windows 11 x64, and includes English, Polish,
+German, Italian, and Japanese. The installer is unsigned and may show a
+Windows security warning; see the [download guide](docs/desktop/WINDOWS_DOWNLOAD.md).
 
 **M3 — light theme**
 

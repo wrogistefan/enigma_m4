@@ -8,6 +8,20 @@ This simulator models the Enigma M3 (Heer/Luftwaffe) and M4 (Kriegsmarine) machi
 
 ## Installation
 
+### Windows desktop app
+
+Download the Windows 11 x64 installer from
+[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest).
+The installer includes the runtime and works offline; Python is not required.
+It is unsigned and may trigger a Windows security warning. Read the
+[Windows download and safety guide](desktop/WINDOWS_DOWNLOAD.md), including
+the SHA-256 verification steps, before installing.
+
+The installer installs per-user. To update, run the installer from a newer
+release. Uninstall from **Settings > Apps > Installed apps** or the Start Menu.
+
+### Python package
+
 Install from PyPI:
 
 ```bash

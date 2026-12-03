@@ -2,10 +2,12 @@
 
 ## Status and support target
 
-The Windows installer is currently a validation artifact, not a public
-download. It targets Windows 11 x64, installs per user without administrator
+The installer targets Windows 11 x64, installs per user without administrator
 rights, and includes the Qt runtime, local artwork, and all four non-English
-translation catalogs. English is the built-in source language.
+translation catalogs. English is the built-in source language. Release
+publication is separate from build validation; follow the
+[Windows download guide](WINDOWS_DOWNLOAD.md) and
+[release procedure](../RELEASING.md#publishing-the-windows-desktop-app).
 The installer enforces NT build 20348 so the Windows Server 2022 build runner
 can validate installation; regular Windows 10 desktop builds are below this
 floor.
@@ -13,11 +15,11 @@ floor.
 The installer is unsigned. An unsigned build may trigger Windows SmartScreen
 or an unknown-publisher warning, and some managed devices may block it.
 On 2026-12-03, the maintainer approved public direct distribution without a
-certificate and accepted this risk. Publish the installer with its SHA-256
-checksum and build provenance; signing can be reassessed separately for a
-future Microsoft Store route. The workflow currently uploads short-lived
-validation artifacts only and does not create a GitHub Release. Do not publish
-a download until clean Windows 11 install/use/uninstall validation is recorded.
+certificate and accepted this risk. Every public download must include its
+SHA-256 checksum and build provenance. The Windows build workflow creates a
+90-day validation artifact; a separate, manually confirmed release workflow
+publishes the exact tested artifact. Signing can be reassessed separately for
+a future Microsoft Store route.
 
 ## Build locally
 
