@@ -11,10 +11,13 @@ can validate installation; regular Windows 10 desktop builds are below this
 floor.
 
 The installer is unsigned. An unsigned build may trigger Windows SmartScreen
-or an unknown-publisher warning. The workflow uploads short-lived validation
-artifacts only; it does not create a GitHub Release. Do not publish a download
-until the signing decision is approved and clean Windows 11 validation is
-recorded.
+or an unknown-publisher warning, and some managed devices may block it.
+On 2026-12-03, the maintainer approved public direct distribution without a
+certificate and accepted this risk. Publish the installer with its SHA-256
+checksum and build provenance; signing can be reassessed separately for a
+future Microsoft Store route. The workflow currently uploads short-lived
+validation artifacts only and does not create a GitHub Release. Do not publish
+a download until clean Windows 11 install/use/uninstall validation is recorded.
 
 ## Build locally
 
@@ -64,6 +67,26 @@ and retain that manual install/use/uninstall evidence before offering the
 installer publicly. Record whether SmartScreen appears and, if it does, the
 exact warning text.
 
+## Manual Windows 11 check
+
+On 2026-12-03, installer `1.0.1` from
+[workflow run 47066931205](https://github.com/wrogistefan/enigma_m4/actions/runs/47066931205)
+at source commit `52d2cbb5af3558221f4d688754e8e049ede4af5e` was installed to a
+temporary directory on Windows 11 Home, build 26300. Its SHA-256 was
+`82157702a27171506bdf5fc82ae18b4917adb04ec44fd9c70190ec4a71b0cd17`;
+Authenticode reported `NotSigned`. No SmartScreen prompt was observed during
+this test; this does not predict whether other users will see one.
+
+The existing Enigma installation was present, so this was not a clean-machine
+test. The temporary installation's Start Menu shortcut pointed to the test
+directory, the app launched in the system-selected Polish language, and the M3
+round trip produced `AAAAA` → `BDZGO` → `AAAAA`. The test copy was uninstalled;
+the original installation, shortcuts, settings, and uninstall registration were
+preserved. The desktop shortcut option was left unchecked to avoid replacing
+the existing shortcut. M4 and all five languages passed the automated package
+smoke test in the same workflow run. A manual clean Windows 11 VM test remains
+required before public distribution.
+
 ## Licensing and signing
 
 The installer presents the project MIT license and third-party notices. It
@@ -74,5 +97,7 @@ the notice records the corresponding Qt and PySide6 source locations.
 
 No signing certificate or signing secret is configured. The installer and
 application executable are unsigned, and no signing credentials are stored in
-the repository. Public distribution remains blocked pending explicit approval
-of the unsigned-download risk or an approved signing setup.
+the repository. The maintainer has explicitly approved the unsigned-download
+risk for direct distribution. This does not imply Microsoft Store approval or
+publication; Store signing and submission requirements remain a separate
+decision.
