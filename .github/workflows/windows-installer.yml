@@ -5,11 +5,15 @@ on:
     paths:
       - ".github/workflows/windows-installer.yml"
       - "docs/desktop/WINDOWS_INSTALLER.md"
+      - "docs/desktop/WINDOWS_DOWNLOAD.md"
+      - "docs/RELEASING.md"
       - "packaging/windows/**"
       - "pyproject.toml"
       - "scripts/build_windows_installer.py"
+      - "scripts/verify_windows_release.py"
       - "src/enigma/desktop/**"
       - "tests/test_desktop_package.py"
+      - "tests/test_windows_release.py"
   push:
     branches: [main]
     tags: ["v*"]
@@ -192,4 +196,4 @@ jobs:
             build/installer/*.sha256
             build/installer/provenance.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90

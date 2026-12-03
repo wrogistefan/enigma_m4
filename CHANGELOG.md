@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.1.0] — Unreleased
+
+### Added
+- A native Windows desktop application with an installer, offline language
+  catalogs, and beginner-friendly release documentation.
+- A gated Windows release process that verifies the installer checksum,
+  provenance, source tag, and clean-machine test before publication.
+
 ## [1.0.1] — 2026-11-29
 
 ### Fixed

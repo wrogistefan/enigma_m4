@@ -213,7 +213,7 @@ def main() -> None:
         "nuitka": importlib.metadata.version("Nuitka"),
         "inno_setup": INNO_SETUP_VERSION,
         "architecture": "x86_64",
-        "signature_status": "unsigned; validation artifact only",
+        "signature_status": "unsigned",
         "size_bytes": installer_size,
         "sha256": installer_hash,
     }
