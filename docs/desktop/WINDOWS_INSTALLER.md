@@ -62,10 +62,9 @@ bundled art and Qt plugins, and checks reversible M3 and M4 processing. The
 workflow then uninstalls the app and confirms the shortcut is removed while
 the user's saved language preference remains.
 
-This automated runner check is not a manual clean Windows 11 VM test. Perform
-and retain that manual install/use/uninstall evidence before offering the
-installer publicly. Record whether SmartScreen appears and, if it does, the
-exact warning text.
+This automated runner check is not a substitute for a manual clean Windows 11
+test. The manual clean-machine result is recorded below. A missing SmartScreen
+prompt in one test does not predict whether other users will see one.
 
 ## Manual Windows 11 check
 
@@ -84,8 +83,19 @@ round trip produced `AAAAA` → `BDZGO` → `AAAAA`. The test copy was uninstall
 the original installation, shortcuts, settings, and uninstall registration were
 preserved. The desktop shortcut option was left unchecked to avoid replacing
 the existing shortcut. M4 and all five languages passed the automated package
-smoke test in the same workflow run. A manual clean Windows 11 VM test remains
-required before public distribution.
+smoke test in the same workflow run. The separate clean-machine test below
+completes the manual validation requirement.
+
+On 2026-12-03, the maintainer also reported a successful install/use/uninstall
+test on a separate physical machine with a clean Windows 11 installation.
+It ran Windows 11 Home, version 10.0.26300, build 26300. The tested installer
+was version `1.0.1` from
+[workflow run 47071566254](https://github.com/wrogistefan/enigma_m4/actions/runs/47071566254),
+with SHA-256
+`3bfcf8c8d6c0154c9f3d9b77e7021732a4f4d119d653fdce42e5f6478c1316b1`.
+Installation, launch, basic encryption/decryption, and uninstall passed. No
+SmartScreen prompt was observed. This was a clean physical machine rather than
+a VM.
 
 ## Licensing and signing
 
