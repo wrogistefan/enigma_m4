@@ -67,6 +67,26 @@ and retain that manual install/use/uninstall evidence before offering the
 installer publicly. Record whether SmartScreen appears and, if it does, the
 exact warning text.
 
+## Manual Windows 11 check
+
+On 2026-12-03, installer `1.0.1` from
+[workflow run 47066931205](https://github.com/wrogistefan/enigma_m4/actions/runs/47066931205)
+at source commit `52d2cbb5af3558221f4d688754e8e049ede4af5e` was installed to a
+temporary directory on Windows 11 Home, build 26300. Its SHA-256 was
+`82157702a27171506bdf5fc82ae18b4917adb04ec44fd9c70190ec4a71b0cd17`;
+Authenticode reported `NotSigned`. No SmartScreen prompt was observed during
+this test; this does not predict whether other users will see one.
+
+The existing Enigma installation was present, so this was not a clean-machine
+test. The temporary installation's Start Menu shortcut pointed to the test
+directory, the app launched in the system-selected Polish language, and the M3
+round trip produced `AAAAA` → `BDZGO` → `AAAAA`. The test copy was uninstalled;
+the original installation, shortcuts, settings, and uninstall registration were
+preserved. The desktop shortcut option was left unchecked to avoid replacing
+the existing shortcut. M4 and all five languages passed the automated package
+smoke test in the same workflow run. A manual clean Windows 11 VM test remains
+required before public distribution.
+
 ## Licensing and signing
 
 The installer presents the project MIT license and third-party notices. It
