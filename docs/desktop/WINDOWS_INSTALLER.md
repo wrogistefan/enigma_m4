@@ -11,10 +11,13 @@ can validate installation; regular Windows 10 desktop builds are below this
 floor.
 
 The installer is unsigned. An unsigned build may trigger Windows SmartScreen
-or an unknown-publisher warning. The workflow uploads short-lived validation
-artifacts only; it does not create a GitHub Release. Do not publish a download
-until the signing decision is approved and clean Windows 11 validation is
-recorded.
+or an unknown-publisher warning, and some managed devices may block it.
+On 2026-12-03, the maintainer approved public direct distribution without a
+certificate and accepted this risk. Publish the installer with its SHA-256
+checksum and build provenance; signing can be reassessed separately for a
+future Microsoft Store route. The workflow currently uploads short-lived
+validation artifacts only and does not create a GitHub Release. Do not publish
+a download until clean Windows 11 install/use/uninstall validation is recorded.
 
 ## Build locally
 
@@ -74,5 +77,7 @@ the notice records the corresponding Qt and PySide6 source locations.
 
 No signing certificate or signing secret is configured. The installer and
 application executable are unsigned, and no signing credentials are stored in
-the repository. Public distribution remains blocked pending explicit approval
-of the unsigned-download risk or an approved signing setup.
+the repository. The maintainer has explicitly approved the unsigned-download
+risk for direct distribution. This does not imply Microsoft Store approval or
+publication; Store signing and submission requirements remain a separate
+decision.
