@@ -112,15 +112,33 @@ const sitemap = await readFile(
   new URL("../dist/sitemap.xml", import.meta.url),
   "utf8",
 );
+const sourceSitemap = await readFile(
+  new URL("../public/sitemap.xml", import.meta.url),
+  "utf8",
+);
+assert.equal(sitemap, sourceSitemap, "sitemap copied without changes");
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
 assert.match(
   sitemap,
-  /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\n/,
+  /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\r?\n/,
 );
 assert.doesNotMatch(sitemap, /<xhtml:link\b/);
-assert.match(sitemap, /<\/url>\n\s*<url>/);
+assert.match(sitemap, /<\/url>\r?\n\s*<url>/);
 const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
 assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length);
+const sitemapUrls = sitemapEntries.map((entry) => {
+  const match = entry.match(/<loc>([^<]+)<\/loc>/);
+  assert.ok(match, "sitemap entry has a URL");
+  assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  assert.match(entry, /<changefreq>weekly<\/changefreq>/);
+  assert.match(entry, /<priority>1\.0<\/priority>/);
+  return match[1];
+});
+assert.equal(
+  new Set(sitemapUrls).size,
+  sitemapUrls.length,
+  "unique sitemap URLs",
+);
 for (const [index, locale] of Object.keys(expectedLocales).entries()) {
   const path = locale === "en" ? "/" : `/${locale}/`;
   assert.ok(
