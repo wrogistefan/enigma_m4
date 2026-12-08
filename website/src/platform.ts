@@ -63,7 +63,7 @@ const basePlatform = {
         blocks: [
           {
             title: "Available now / Enigma M3 & M4",
-            body: "Use the Python library, terminal interface or offline Windows app. Windows release 1.1.1 includes the improved settings layout and shows the Greek rotor only for M4.",
+            body: "Use the Python library, terminal interface or offline Windows app. Windows release 1.1.2 includes the improved settings layout and shows the Greek rotor only for M4. Version 1.1.2 corrects simultaneous-notch stepping and restores both M and Z turnover windows for rotors VI–VIII. Ciphertext produced with earlier erroneous stepping may require the original version for recovery.",
             href: "/projects/",
             action: "Use the available tools",
           },
@@ -98,9 +98,9 @@ const basePlatform = {
         blocks: [
           {
             title: "Windows / Enigma M3 & M4",
-            body: "Version 1.1.1 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
+            body: "Version 1.1.2 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
             href: desktopRelease.url,
-            action: "Download Windows release 1.1.1",
+            action: "Download Windows release 1.1.2",
           },
           {
             title: "Before installing",

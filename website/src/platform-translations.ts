@@ -49,7 +49,7 @@ export const translations = {
         blocks: [
           [
             "Jetzt verfügbar / Enigma M3 und M4",
-            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Windows-Version 1.1.1 enthält übersichtlichere Einstellungen und zeigt den griechischen Rotor nur für M4.",
+            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Windows-Version 1.1.2 enthält übersichtlichere Einstellungen und zeigt den griechischen Rotor nur für M4. Version 1.1.2 korrigiert die Rotorbewegung bei gleichzeitigen Kerben und berücksichtigt für VI–VIII beide Übertragungspositionen M und Z. Für mit dem früheren fehlerhaften Mechanismus erzeugte Geheimtexte kann die ursprüngliche Version erforderlich sein.",
             "Verfügbare Werkzeuge nutzen",
           ],
           [
@@ -62,7 +62,7 @@ export const translations = {
           ],
           [
             "Parallel / Windows-Bedienbarkeit",
-            "In 1.1.1 enthalten: größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle zum Modell passenden Einstellungen ohne erweiterte Ansicht. Windows wird weiterhin als EXE-Installationsprogramm bereitgestellt.",
+            "In 1.1.2 enthalten: größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle zum Modell passenden Einstellungen ohne erweiterte Ansicht. Windows wird weiterhin als EXE-Installationsprogramm bereitgestellt.",
           ],
           [
             "Später / Über die historische Maschine hinaus",
@@ -82,8 +82,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3 und M4",
-            "Version 1.1.1 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
-            "Windows-Version 1.1.1 herunterladen",
+            "Version 1.1.2 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
+            "Windows-Version 1.1.2 herunterladen",
           ],
           [
             "Vor der Installation",
@@ -146,7 +146,7 @@ export const translations = {
         blocks: [
           [
             "Disponibile ora / Enigma M3 e M4",
-            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows 1.1.1 include impostazioni più chiare e mostra il rotore greco solo per M4.",
+            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows 1.1.2 include impostazioni più chiare e mostra il rotore greco solo per M4. La versione 1.1.2 corregge l’avanzamento con tacche simultanee e ripristina entrambe le posizioni di scatto M e Z dei rotori VI–VIII. Per decifrare testi prodotti dal precedente meccanismo errato potrebbe essere necessaria la versione originale.",
             "Usa gli strumenti disponibili",
           ],
           [
@@ -179,8 +179,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3 e M4",
-            "La versione 1.1.1 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
-            "Scarica la versione Windows 1.1.1",
+            "La versione 1.1.2 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
+            "Scarica la versione Windows 1.1.2",
           ],
           [
             "Prima dell'installazione",
@@ -243,7 +243,7 @@ export const translations = {
         blocks: [
           [
             "現在利用可能 / Enigma M3・M4",
-            "Pythonライブラリ、ターミナル画面、オフラインのWindowsアプリを利用できます。Windows版1.1.1では設定画面が改善され、ギリシャ文字ローターはM4でのみ表示されます。",
+            "Pythonライブラリ、ターミナル画面、オフラインのWindowsアプリを利用できます。Windows版1.1.2では設定画面が改善され、ギリシャ文字ローターはM4でのみ表示されます。 バージョン1.1.2では、切り欠きが同時に作用する場合の回転を修正し、VI〜VIIIの繰り上がり位置MとZの両方に対応しました。以前の誤った回転処理で生成された暗号文の復号には、元のバージョンが必要になる場合があります。",
             "利用できるツールを見る",
           ],
           [
@@ -276,8 +276,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3・M4",
-            "バージョン1.1.1はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
-            "Windows版1.1.1をダウンロード",
+            "バージョン1.1.2はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
+            "Windows版1.1.2をダウンロード",
           ],
           [
             "インストールの前に",
