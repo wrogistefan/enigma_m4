@@ -2,7 +2,7 @@ from __future__ import annotations
 
 
 class Rotor:
-    """Represents a single Enigma rotor."""
+    """An Enigma rotor; notch contains distinct turnover window letters or None."""
 
     def __init__(
         self,
@@ -18,8 +18,16 @@ class Rotor:
         if set(self.wiring) != set("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
             raise ValueError("Rotor wiring must contain each letter A-Z exactly once.")
 
-        if notch is not None:
-            self._validate_letter(notch, "notch")
+        if notch is not None and (
+            not isinstance(notch, str)
+            or not notch
+            or any(
+                c not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+                for c in notch
+            )
+            or len(set(notch.upper())) != len(notch)
+        ):
+            raise ValueError("Rotor notch must contain distinct letters from A to Z.")
         self.notch = notch.upper() if notch is not None else None
         self.ring_setting = ring_setting
         self.position = position
@@ -102,12 +110,9 @@ class Rotor:
         index = (self._char_to_index(self.position) + 1) % 26
         self.position = self._index_to_char(index)
 
-        if self.notch is None:
-            return False
-
-        return self.position == self.notch
+        return self.at_notch()
 
     def at_notch(self) -> bool:
         if self.notch is None:
             return False
-        return self.position == self.notch
+        return self.position in self.notch

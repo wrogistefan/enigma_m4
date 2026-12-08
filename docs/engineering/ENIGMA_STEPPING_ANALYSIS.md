@@ -1,8 +1,37 @@
-# Enigma stepping: findings for joint analysis
+# Enigma stepping: findings and corrective patch
 
-Status: investigation only. The owner requested joint analysis before any cipher
-fix. No core source, rotor constants, compatibility contract or executable is
-changed by the article-publication work.
+Status: the owner authorized the corrective patch after reviewing this analysis.
+The source patch implements both findings below. Public Windows release 1.1.1
+still has the defects; a new installer has not yet been validated or published.
+The original investigation below describes the pre-patch behavior.
+
+## Implemented correction and evidence
+
+- `EnigmaMachine.step()` advances the middle rotor once for R OR M.
+- VI/VII/VIII expose both turnover windows as `MZ`; `Rotor.at_notch()` uses
+  membership. The public constructor signature, single-letter/None inputs,
+  right-to-left configuration order and zero-based rings remain compatible.
+- `.notch` is now observably multi-letter for naval rotors. External consumers
+  assuming length one must adapt. `Rotor.step()` still reports whether the
+  **new** position is at a notch; machine carry uses **old** positions.
+- Literal regressions cover the four pawl cases, normal double-stepping, Hamer's
+  sequence, both naval boundaries before/on/after in right and middle slots,
+  nonzero rings, validation and stationary M4 Greek rotors.
+- Before correction, the new mechanical suite produced 32 failures / 76 passes;
+  after correction all 108 cases passed. Existing historical naval message
+  excerpts also passed in the full 338-test run with 100% configured coverage.
+- Independent py-enigma 1.0.2 comparisons matched 28,080 per-key cipher/window
+  pairs across 27 configurations. Committed fixtures retain 52 characters per
+  case; see [fixture provenance](../../tests/fixtures/README.md).
+- With the 27 committed cipher fixtures included, the final local suite passed
+  **365 tests**, retaining 100% configured coverage on Windows / Python 3.13.11.
+  Ruff lint, Ruff formatting and Mypy passed. These are local results, not a
+  report that the remote Python/OS matrix has completed.
+
+This verifies the identified defects and sampled configurations. It is not a
+claim of exhaustive equivalence to every surviving machine, mechanical fault,
+variant or operator procedure. CI and exact-installer validation remain separate
+release gates. See the changelog for the changed-ciphertext compatibility warning.
 
 ## The mechanical rule
 
@@ -50,7 +79,7 @@ pass: both encryption and decryption repeat the same erroneous state sequence.
 The narrow proposed correction is to calculate `move_middle = R or M`, then
 advance each selected rotor exactly once. Keep the existing pre-step snapshot,
 stepping-before-electrical-path order, initial-state semantics and Greek behavior.
-This proposal is not implemented here.
+This correction is implemented by the authorized source patch.
 
 ## Finding 2: naval rotors have two turnover windows
 
@@ -87,7 +116,7 @@ for names, positions, expected in cases:
 The observed mismatches are recorded as investigation evidence, not tests that
 passed. No existing release has been relabeled as corrected.
 
-## Compatibility choices to discuss
+## Compatibility choices considered
 
 1. **Smallest representation change:** retain the `notch: str | None` constructor
    and two-item rotor constants, but allow a validated string of distinct letters
@@ -111,7 +140,7 @@ sequence. Recommend an explicit release note rather than preserving incorrect
 stepping as the default. Do not add a legacy mode without a demonstrated need.
 There is no persisted-message data format to migrate: the app does not save text.
 
-## Proposed verification before a future patch
+## Verification scope
 
 - Literal simultaneous-notch case AEV → BFW, including exact one-step counts.
 - The article's ADU → ADV → AEW → BFX sequence with I–II–III left to right.
@@ -137,11 +166,12 @@ producing the wrong state sequence while self-consistency tests still pass.
 Use synthetic messages and independent references; do not upload user ciphertext
 or add message persistence. Test success does not establish cryptographic security.
 
-## Decisions for the next discussion
+## Decision and release boundary
 
-- Agree the mechanical truth table and literal examples above.
-- Choose the turnover representation and its compatibility policy.
-- Agree the scope of a future patch and release note for changed boundary output.
+- The owner authorized correction of the two historical-fidelity defects.
+- The patch uses representation option 1, with explicit compatibility notes.
+- A future Windows patch must use a new version and pass the existing exact
+  installer validation workflow; the previous 1.1.1 test does not cover it.
 
 The approved educational article can be published independently: it describes
 correct hardware behavior and does not claim that every current simulator edge

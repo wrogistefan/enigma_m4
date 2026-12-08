@@ -30,13 +30,12 @@ class EnigmaMachine:
         right_at_notch = r.at_notch()
         middle_at_notch = m.at_notch()
 
-        # Double-step: middle steps if it is at its own notch
+        # Decide from the pre-keypress state; each pawl advances at most once.
         if middle_at_notch:
-            m.step()
             left.step()
 
-        # Normal turnover: middle steps if right is at its notch
-        if right_at_notch:
+        # Double-stepping occurs on successive keypresses, never twice on one.
+        if right_at_notch or middle_at_notch:
             m.step()
 
         # Right rotor always steps

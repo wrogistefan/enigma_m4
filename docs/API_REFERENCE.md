@@ -112,8 +112,9 @@ Advances the rotors according to Enigma stepping rules. Called automatically by 
 
 **Behavior:**
 - Right rotor always steps
-- Middle rotor steps if right rotor is at its notch
-- Middle rotor also steps if it is at its own notch (double-stepping)
+- Middle rotor steps once if the right OR middle rotor is at a notch before
+  the keypress, even when both conditions are true
+- Double-stepping means middle movement on consecutive keypresses
 - Left rotor steps only when middle rotor is at its notch
 - Greek rotor (M4) never steps
 
@@ -129,8 +130,9 @@ Rotor(wiring: str, notch: str | None, ring_setting: int = 0, position: str = "A"
 
 **Parameters:**
 - `wiring` (str): Permutation of all 26 uppercase letters
-- `notch` (str | None): Letter position that triggers the next rotor to step
-  (`None` for Greek rotors)
+- `notch` (str | None): Nonempty string of distinct turnover window letters,
+  normalized to uppercase (`"Q"` for I, `"MZ"` for VI/VII/VIII,
+  `None` for Greek rotors). Ring settings do not shift these window letters.
 - `ring_setting` (int): Ring offset (0-25), default 0
 - `position` (str): Initial rotor position (A-Z), default "A"
 
@@ -286,7 +288,9 @@ Returns list of current plugboard pairs.
 
 ### Rotors
 
-All rotor constants are tuples of `(wiring: str, notch: str)`.
+All rotor constants are tuples of `(wiring: str, notch: str | None)`.
+Consumers must allow multiple notch letters and use membership rather than
+single-letter equality. Single-letter and `None` constructor calls remain valid.
 
 #### M3 Rotors
 ```python
@@ -299,9 +303,9 @@ ROTOR_V = ("VZBRGITYUPSDNHLXAWMJQOFECK", "Z")
 
 #### Kriegsmarine Rotors
 ```python
-ROTOR_VI = ("JPGVOUMFYQBENHZRDKASXLICTW", "Z")
-ROTOR_VII = ("NZJHGRCXMYSWBOUFAIVLPEKQDT", "Z")
-ROTOR_VIII = ("FKQHTLXOCBJSPDZRAMEWNIUYGV", "Z")
+ROTOR_VI = ("JPGVOUMFYQBENHZRDKASXLICTW", "MZ")
+ROTOR_VII = ("NZJHGRCXMYSWBOUFAIVLPEKQDT", "MZ")
+ROTOR_VIII = ("FKQHTLXOCBJSPDZRAMEWNIUYGV", "MZ")
 ```
 
 #### M4 Greek Rotors

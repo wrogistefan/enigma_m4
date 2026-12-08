@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Advance the middle rotor only once when both moving pawls engage on the same
+  keypress. Double-stepping still occurs across successive keypresses.
+- Restore both M and Z turnover windows for naval rotors VI, VII and VIII,
+  independently of ring settings, in M3 and M4 and through every UI adapter.
+- Add literal mechanical regressions and independent M3/M4 cipher fixtures.
+
+### Compatibility
+
+- Ciphertext crossing the corrected boundaries can differ from 1.1.1 and earlier.
+  Old ciphertext produced with erroneous stepping may require the original
+  version for recovery; resetting initial settings alone cannot repair it.
+- `Rotor` keeps its constructor signature and `step()` return meaning. `notch`
+  now accepts distinct turnover letters; VI/VII/VIII constants contain `MZ`.
+  Consumers assuming a single-letter `.notch` must use membership instead.
+  No saved-message format or settings migration is required.
+
 ### Changed
 
 - Add the owner-approved Enigma foundations article in all five website languages,
