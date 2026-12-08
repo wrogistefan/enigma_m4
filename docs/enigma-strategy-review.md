@@ -104,7 +104,7 @@ Required behavior:
 
 - Remove the Advanced settings button, state, and hidden panel.
 - Expose every setting from startup; allow vertical scrolling instead of compression.
-- Keep the Greek rotor visible but disabled for M3, labeled as an M4 setting. M4 has a stationary Greek rotor, not a fourth moving rotor.
+- Show the Greek rotor selector and label only for M4 (updated after owner review). M4 has a stationary Greek rotor, not a fourth moving rotor.
 - Put labels above expanding fields; account for text metrics, padding, and selector arrows.
 - Reduce decorative header space and unnecessary gaps.
 - Keep input, output, final positions, status, and actions distinct. Encryption/decryption share one operation.

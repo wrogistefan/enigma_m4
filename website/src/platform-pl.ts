@@ -51,7 +51,7 @@ export default {
         },
         {
           title: "Następnie / Pierwsza ścieżka edukacyjna",
-          body: "Powtarzane litery, stan początkowy i ruch wirników: przewidywanie, eksperyment i wyjaśnienie. Pierwsze nowe materiały przygotowujemy po polsku i angielsku.",
+          body: "Powtarzane litery, stan początkowy i ruch wirników: przewidywanie, eksperyment i wyjaśnienie. Nowe materiały edukacyjne mają być dostępne we wszystkich pięciu obsługiwanych językach.",
         },
         {
           title: "Równolegle / Wygodniejszy Windows",

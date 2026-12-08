@@ -1,0 +1,305 @@
+// Each section follows the same block order as the English source.
+export interface PlatformTranslation {
+  eyebrow: string;
+  home: string;
+  nav: [string, string, string];
+  pages: {
+    title: string;
+    intro: string;
+    blocks: [string, string, string?][];
+  }[];
+}
+
+export const translations = {
+  de: {
+    eyebrow: "ENIGMA / OFFENES LERNEN",
+    home: "Startseite",
+    nav: ["Über das Projekt", "Entwicklungsplan", "Projekte"],
+    pages: [
+      {
+        title: "Verstehe das System. Erprobe es in der Praxis.",
+        intro:
+          "Enigma entwickelt sich zu einer offenen Lernplattform für Kryptografie, Cybersicherheit, Netzwerke und Computersysteme. Ein funktionierender historischer Simulator ist unser Ausgangspunkt. Lernen durch Experimente ist unser Ziel.",
+        blocks: [
+          [
+            "Von Neugier zu Verständnis",
+            "Sage das Ergebnis voraus, ändere eine Einstellung, beobachte und erkläre. Jede Lernerfahrung soll mit einer Fähigkeit enden, die du selbstständig demonstrieren kannst.",
+          ],
+          [
+            "Geschichte als Ausgangspunkt",
+            "Der Enigma-M3/M4-Simulator verbindet Computergeschichte mit praktischer Untersuchung. Er bleibt ein unterstütztes Projekt der größeren Plattform. Quellcode und Offline-Werkzeuge sind bereits verfügbar.",
+            "Projekt entdecken",
+          ],
+          [
+            "Ein offener Ansatz",
+            "Lies den Code, wiederhole ein Experiment oder verbessere eine Erklärung. Das Projekt ist Open Source. Beiträge zu Code, Barrierefreiheit, Lernmaterialien und Übersetzungen sind willkommen.",
+            "Quellcode und Mitarbeit",
+          ],
+          [
+            "Klare Grenzen",
+            "Die historische Enigma ist ein Lernmodell und kein Schutz für heutige Daten. Neue Lektionen und Browserexperimente sind in Entwicklung. Wir unterscheiden verfügbare Werkzeuge von Zukunftsplänen.",
+            "Nächste Schritte ansehen",
+          ],
+        ],
+      },
+      {
+        title: "Eine Plattform wächst durch nützliche Lernerfahrungen.",
+        intro:
+          "Die Lernwebsite hat Priorität, begleitet von einem kleinen Windows-Update zur Bedienbarkeit. Dies sind Entwicklungspläne, kein Katalog fertiger Kurse.",
+        blocks: [
+          [
+            "Jetzt verfügbar / Enigma M3 und M4",
+            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Die veröffentlichte Windows-Version ist 1.1.0. Die neuen GUI-Verbesserungen sind noch nicht in diesem Installationsprogramm enthalten.",
+            "Verfügbare Werkzeuge nutzen",
+          ],
+          [
+            "Jetzt / Ein übersichtlicher Lernort",
+            "Wir verbessern Navigation, Projektinformationen und Barrierefreiheit, damit du verfügbare Angebote erkennst und einen ersten Schritt wählen kannst.",
+          ],
+          [
+            "Als Nächstes / Der erste Lernpfad",
+            "Untersuche wiederholte Buchstaben, Anfangszustand und Rotorbewegung durch Vorhersagen, Experimente und Erklärungen. Neue Lernmaterialien sollen in allen fünf Sprachen verfügbar sein.",
+          ],
+          [
+            "Parallel / Windows-Bedienbarkeit",
+            "Größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle Maschineneinstellungen ohne erweiterte Ansicht. Das nächste Update bleibt ein EXE-Installationsprogramm.",
+          ],
+          [
+            "Später / Über die historische Maschine hinaus",
+            "Authentifizierung, Netzwerke, Linux, Betriebssysteme und Sicherheitsgrundlagen. Weitere Projekte und Unterrichtsmaterialien folgen mit vollständigen Lernpfaden.",
+          ],
+          [
+            "Die Entwicklung verfolgen",
+            "Der öffentliche Tracker dokumentiert Umfang und Abhängigkeiten. Microsoft Store und MSIX sind zurückgestellt. Sie blockieren weder Lerninhalte noch Windows-EXE-Updates.",
+            "Entwicklung auf GitHub verfolgen",
+          ],
+        ],
+      },
+      {
+        title: "Werkzeuge zum Erkunden, Prüfen und Weiterentwickeln.",
+        intro:
+          "Beginne mit Enigma M3/M4: einem historischen Simulator als Python-Bibliothek, tastaturorientierter Terminal-App und Windows-App für den Offline-Betrieb. Browserlabore sind geplant, aber noch nicht verfügbar.",
+        blocks: [
+          [
+            "Windows / Enigma M3 und M4",
+            "Version 1.1.0 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
+            "Windows-Version 1.1.0 herunterladen",
+          ],
+          [
+            "Vor der Installation",
+            "Anleitungen zu Prüfsummen, Installation, Aktualisierung und Deinstallation sowie eine Erklärung der Windows-Signaturwarnungen.",
+            "Download-Anleitung lesen",
+          ],
+          [
+            "Python-Bibliothek",
+            "Installiere enigma-m4, um Maschinen zu konfigurieren und Nachrichten in deinem Python-Projekt zu verarbeiten. Jeder unabhängige Vorgang beginnt mit den festgelegten Anfangspositionen.",
+            "API erkunden",
+          ],
+          [
+            "Terminal / Textual",
+            "Installiere das optionale Paket enigma-m4[ui] und starte enigma. Konfiguriere die Maschine, verarbeite Nachrichten und untersuche Rotorbewegungen mit der Tastatur.",
+            "Benutzerhandbuch lesen",
+          ],
+          [
+            "Verantwortungsvoll experimentieren",
+            "Enigma bietet keine moderne sichere Verschlüsselung. Nutze synthetische Beispielnachrichten. Gleiche Einstellungen und Anfangspositionen ermöglichen es, die reziproke Funktionsweise zu untersuchen.",
+          ],
+        ],
+      },
+    ],
+  },
+  it: {
+    eyebrow: "ENIGMA / APPRENDIMENTO APERTO",
+    home: "Pagina iniziale",
+    nav: ["Il progetto", "Piano di sviluppo", "Progetti"],
+    pages: [
+      {
+        title: "Comprendi il sistema. Mettilo alla prova.",
+        intro:
+          "Enigma sta diventando una piattaforma educativa aperta dedicata a crittografia, sicurezza informatica, reti e sistemi informatici. Partiamo da un simulatore storico funzionante e puntiamo a imparare attraverso gli esperimenti.",
+        blocks: [
+          [
+            "Dalla curiosità alla comprensione",
+            "Prevedi il risultato, modifica un'impostazione, osserva e spiega. Ogni esperienza dovrebbe portarti a una capacità che sai dimostrare autonomamente.",
+          ],
+          [
+            "La storia come punto di partenza",
+            "Il simulatore Enigma M3/M4 unisce la storia dell'informatica all'indagine pratica. Resta un progetto supportato all'interno di una piattaforma più ampia. Codice sorgente e strumenti offline sono già disponibili.",
+            "Esplora il progetto",
+          ],
+          [
+            "Un approccio aperto",
+            "Leggi il codice, riproduci un esperimento o migliora una spiegazione. Il progetto è open source. Sono benvenuti contributi al codice, all'accessibilità, alla didattica e alle traduzioni.",
+            "Codice e contributi",
+          ],
+          [
+            "Limiti chiari",
+            "L'Enigma storica è un modello educativo, non una protezione per i dati moderni. Nuove lezioni ed esperimenti nel browser sono in sviluppo. Distinguiamo gli strumenti disponibili dai piani futuri.",
+            "Scopri i prossimi passi",
+          ],
+        ],
+      },
+      {
+        title: "Una piattaforma che cresce con esperienze utili.",
+        intro:
+          "La priorità è il sito educativo, insieme a un piccolo aggiornamento dell'usabilità su Windows. Questi sono piani di sviluppo, non un catalogo di corsi completati.",
+        blocks: [
+          [
+            "Disponibile ora / Enigma M3 e M4",
+            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows pubblicata è la 1.1.0. I nuovi miglioramenti della GUI non sono ancora inclusi in quell'installer.",
+            "Usa gli strumenti disponibili",
+          ],
+          [
+            "Ora / Uno spazio più chiaro per imparare",
+            "Miglioriamo navigazione, informazioni sui progetti e accessibilità per aiutarti a capire cosa è disponibile e scegliere il primo passo.",
+          ],
+          [
+            "Poi / Il primo percorso didattico",
+            "Esplora lettere ripetute, stato iniziale e movimento dei rotori attraverso previsioni, esperimenti e spiegazioni. I nuovi materiali didattici dovranno essere disponibili in tutte e cinque le lingue.",
+          ],
+          [
+            "In parallelo / Usabilità su Windows",
+            "Campi più ampi, etichette tradotte più chiare e tutte le impostazioni della macchina senza aprire opzioni avanzate. Il prossimo aggiornamento resterà un installer EXE.",
+          ],
+          [
+            "In futuro / Oltre la macchina storica",
+            "Autenticazione, reti, Linux, sistemi operativi e fondamenti di sicurezza. Aggiungeremo progetti e materiali per le lezioni quando i percorsi saranno completi.",
+          ],
+          [
+            "Segui lo sviluppo",
+            "Il tracker pubblico descrive ambito e dipendenze. Microsoft Store e MSIX sono rimandati e non bloccano né i contenuti educativi né gli aggiornamenti Windows EXE.",
+            "Apri il piano su GitHub",
+          ],
+        ],
+      },
+      {
+        title: "Strumenti da esplorare, analizzare e sviluppare.",
+        intro:
+          "Inizia con Enigma M3/M4: un simulatore storico disponibile come libreria Python, app da terminale orientata alla tastiera e applicazione Windows offline. I laboratori nel browser sono previsti, ma non ancora disponibili.",
+        blocks: [
+          [
+            "Windows / Enigma M3 e M4",
+            "La versione 1.1.0 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
+            "Scarica la versione Windows 1.1.0",
+          ],
+          [
+            "Prima dell'installazione",
+            "Istruzioni per verificare la somma di controllo, installare, aggiornare e disinstallare, con una spiegazione degli avvisi di Windows sulla firma.",
+            "Leggi la guida al download",
+          ],
+          [
+            "Libreria Python",
+            "Installa enigma-m4 per configurare macchine ed elaborare messaggi nel tuo progetto Python. Ogni operazione indipendente parte dalle posizioni iniziali configurate.",
+            "Esplora l'API",
+          ],
+          [
+            "Terminale / Textual",
+            "Installa il pacchetto opzionale enigma-m4[ui] e avvia enigma. Configura la macchina, elabora messaggi e osserva il movimento dei rotori dalla tastiera.",
+            "Leggi il manuale",
+          ],
+          [
+            "Sperimenta responsabilmente",
+            "Enigma non offre una cifratura sicura moderna. Usa messaggi di esempio sintetici. Impostazioni e posizioni iniziali uguali permettono di esplorarne il funzionamento reciproco.",
+          ],
+        ],
+      },
+    ],
+  },
+  ja: {
+    eyebrow: "ENIGMA / 開かれた学び",
+    home: "ホーム",
+    nav: ["プロジェクトについて", "開発計画", "プロジェクト"],
+    pages: [
+      {
+        title: "仕組みを理解し、実際に試す。",
+        intro:
+          "Enigmaは、暗号、サイバーセキュリティ、ネットワーク、コンピューターシステムを学ぶオープンな教育プラットフォームへと発展しています。動作する歴史的シミュレーターを出発点に、実験を通じた学習を目指します。",
+        blocks: [
+          [
+            "好奇心から理解へ",
+            "結果を予想し、設定を一つ変え、観察して説明する。それぞれの学習体験を、自分の力で実演できる技能につなげたいと考えています。",
+          ],
+          [
+            "歴史を出発点に",
+            "Enigma M3/M4シミュレーターは、コンピューターの歴史と実践的な探究をつなぎます。より大きなプラットフォームの一部として、今後も保守を続けます。ソースコードとオフラインツールは現在利用できます。",
+            "プロジェクトを見る",
+          ],
+          [
+            "開かれた取り組み",
+            "コードを読み、実験を再現し、説明を改善できます。オープンソースのプロジェクトとして、コード、アクセシビリティ、教材、翻訳への貢献を歓迎します。",
+            "ソースコードと参加方法",
+          ],
+          [
+            "できることの境界",
+            "歴史的なEnigmaは学習用モデルであり、現代のデータを保護するものではありません。新しいレッスンやブラウザー実験は開発中です。利用できるツールと将来の計画を区別して紹介します。",
+            "今後の計画を見る",
+          ],
+        ],
+      },
+      {
+        title: "役立つ学習体験を一つずつ積み重ねる。",
+        intro:
+          "教育用ウェブサイトを優先し、並行してWindowsアプリの使いやすさを改善します。ここに示すのは開発計画であり、完成した講座の一覧ではありません。",
+        blocks: [
+          [
+            "現在利用可能 / Enigma M3・M4",
+            "Pythonライブラリ、ターミナル画面、オフラインのWindowsアプリを利用できます。公開済みのWindows版は1.1.0です。新しいGUIの改善は、このインストーラーにはまだ含まれていません。",
+            "利用できるツールを見る",
+          ],
+          [
+            "現在 / わかりやすい学習の入口",
+            "ナビゲーション、プロジェクト情報、アクセシビリティを改善します。利用できるものを把握し、最初の一歩を選びやすくします。",
+          ],
+          [
+            "次の段階 / 最初の学習コース",
+            "同じ文字の繰り返し、初期状態、ローターの動きを、予想・実験・説明を通じて学びます。新しい教材は、対応する五つの言語すべてで提供する方針です。",
+          ],
+          [
+            "並行して / Windowsの操作性",
+            "設定欄を広げ、翻訳されたラベルを読みやすくし、詳細設定を開かずにすべての機械設定を使えるようにします。次の更新もEXEインストーラーで提供します。",
+          ],
+          [
+            "将来 / 歴史的な機械の先へ",
+            "認証、ネットワーク、Linux、オペレーティングシステム、セキュリティの基礎へと広げます。学習コースが整い次第、実践プロジェクトや授業用教材を追加します。",
+          ],
+          [
+            "開発状況を追う",
+            "公開トラッカーで作業範囲と依存関係を確認できます。Microsoft StoreとMSIXへの対応は延期していますが、教材やWindows EXEの更新は進めます。",
+            "GitHubで開発計画を見る",
+          ],
+        ],
+      },
+      {
+        title: "探究し、確かめ、発展させるツール。",
+        intro:
+          "まずはEnigma M3/M4から。歴史的シミュレーターを、Pythonライブラリ、キーボード中心のターミナルアプリ、オフラインのWindowsアプリとして利用できます。ブラウザーの実習環境は計画段階で、まだ利用できません。",
+        blocks: [
+          [
+            "Windows / Enigma M3・M4",
+            "バージョン1.1.0はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
+            "Windows版1.1.0をダウンロード",
+          ],
+          [
+            "インストールの前に",
+            "チェックサムの確認、インストール、更新、アンインストールの手順と、Windowsの署名に関する警告の説明を確認できます。",
+            "ダウンロード手順を読む",
+          ],
+          [
+            "Pythonライブラリ",
+            "enigma-m4をインストールすると、自分のPythonプロジェクトで機械を設定し、メッセージを処理できます。独立した処理は毎回、設定された初期位置から始まります。",
+            "APIを調べる",
+          ],
+          [
+            "ターミナル / Textual",
+            "オプションのenigma-m4[ui]をインストールし、enigmaを起動します。キーボードで機械の設定、メッセージの処理、ローターの動きの確認ができます。",
+            "ユーザーマニュアルを読む",
+          ],
+          [
+            "適切な用途で実験する",
+            "Enigmaは現代の安全な暗号ではありません。架空の例文を使ってください。同じ設定と初期位置で、暗号化と復号に同じ操作を使う仕組みを調べられます。",
+          ],
+        ],
+      },
+    ],
+  },
+} satisfies Record<"de" | "it" | "ja", PlatformTranslation>;

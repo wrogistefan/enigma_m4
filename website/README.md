@@ -33,11 +33,13 @@ this performs no DNS change or publication.
 ## Shared page shell
 
 About, Roadmap and Projects are available at `/about/`, `/roadmap/`, `/projects/`
-and their `/pl/` equivalents. `src/platform.ts` holds their typed English copy,
+and their `/pl/`, `/de/`, `/it/` and `/ja/` equivalents. `src/platform.ts` holds their typed English copy,
 route registry and equivalent-language links; `src/platform-pl.ts` holds Polish
-copy. The catch-all route renders only these explicit published paths. Other
-existing language homepages remain available without implying untranslated
-platform pages exist. New lessons and browser labs are not yet published.
+copy. `src/platform-translations.ts` provides German, Italian and Japanese copy;
+build-time checks enforce matching section and block counts and translated actions.
+All 20 published pages have five equivalent-language links and sitemap entries.
+New lessons and browser labs are not yet published. New public content and release
+information must be updated in all five languages before deployment.
 
 `src/layouts/SiteLayout.astro` owns document metadata, the skip link, and shared
 chrome. `SiteHeader.astro` and `SiteFooter.astro` preserve the active locale;

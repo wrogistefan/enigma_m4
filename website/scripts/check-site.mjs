@@ -158,7 +158,7 @@ assert.match(
 assert.doesNotMatch(sitemap, /<xhtml:link\b/);
 assert.match(sitemap, /<\/url>\r?\n\s*<url>/);
 const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length + 6);
+assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length * 4);
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);
   assert.ok(match, "sitemap entry has a URL");
@@ -184,9 +184,9 @@ console.log(
   `Verified localized static pages: ${Object.keys(expectedLocales).join(", ")}`,
 );
 
-for (const locale of ["en", "pl"]) {
+for (const locale of Object.keys(expectedLocales)) {
   for (const section of ["about", "roadmap", "projects"]) {
-    const path = `${locale === "en" ? "/" : "/pl/"}${section}/`;
+    const path = `${locale === "en" ? "/" : `/${locale}/`}${section}/`;
     const html = await readFile(
       new URL(`../dist${path}index.html`, import.meta.url),
       "utf8",
@@ -217,8 +217,8 @@ for (const locale of ["en", "pl"]) {
       sitemapUrls.includes(`${siteOrigin}${path}`),
       `${path} indexed route`,
     );
-    for (const alternate of ["en", "pl"]) {
-      const target = `${alternate === "en" ? "/" : "/pl/"}${section}/`;
+    for (const alternate of Object.keys(expectedLocales)) {
+      const target = `${alternate === "en" ? "/" : `/${alternate}/`}${section}/`;
       assert.ok(
         html.includes(`hreflang="${alternate}" href="${siteOrigin}${target}"`),
         `${path} equivalent-language URL`,
@@ -229,9 +229,19 @@ for (const locale of ["en", "pl"]) {
       );
     }
     assert.ok(
-      !html.includes('hreflang="de"'),
-      `${path} no nonexistent translation`,
+      html.includes(expectedLocales[locale].skip),
+      `${path} translated shell`,
     );
+    if (locale !== "en") {
+      assert.ok(
+        !html.includes("Understand the system. Test it in practice."),
+        `${path} no English content fallback`,
+      );
+      assert.ok(
+        !html.includes("Download Windows release 1.1.0"),
+        `${path} translated download action`,
+      );
+    }
     for (const match of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
       const target = new URL(match[1], siteOrigin).pathname;
       const file = target.endsWith("/") ? `${target}index.html` : target;
@@ -239,4 +249,6 @@ for (const locale of ["en", "pl"]) {
     }
   }
 }
-console.log("Verified platform pages: about, roadmap, projects (en/pl)");
+console.log(
+  "Verified platform pages: about, roadmap, projects (all five locales)",
+);

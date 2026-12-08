@@ -8,13 +8,13 @@
 
 ## Download and verify
 
-1. Open the [latest Enigma M4 release](https://github.com/wrogistefan/enigma_m4/releases/latest). A Windows installer is listed after the first desktop release has been published.
+1. Open the [latest Enigma M4 release](https://github.com/wrogistefan/enigma_m4/releases/latest). Download the installer from its release assets.
 2. Download `Enigma-M4-Setup-<version>-x64.exe` and its matching `.sha256`
    file from that release.
 3. In PowerShell, calculate the installer hash:
 
    ```powershell
-   Get-FileHash .\Enigma-M4-Setup-1.1.0-x64.exe -Algorithm SHA256
+   Get-FileHash .\Enigma-M4-Setup-1.1.1-x64.exe -Algorithm SHA256
    ```
 
 4. Compare the `Hash` value with the SHA-256 value in the matching `.sha256`

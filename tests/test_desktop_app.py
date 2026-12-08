@@ -11,8 +11,9 @@ import pytest
 pytest.importorskip("PySide6")
 
 from PySide6.QtCore import QSettings, Qt
+from PySide6.QtGui import QFont, QFontDatabase
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QPushButton
+from PySide6.QtWidgets import QApplication, QPushButton, QStyle, QStyleOptionComboBox
 
 from enigma.desktop.app import _DARK_COLORS, _LIGHT_COLORS, MainWindow
 
@@ -34,10 +35,24 @@ def _contrast_ratio(foreground: str, background: str) -> float:
 
 
 @pytest.fixture(scope="session")
-def qapp():
+def qapp(tmp_path_factory):
     application = QApplication.instance() or QApplication([])
     application.setOrganizationName("EnigmaM4Tests")
     application.setApplicationName("EnigmaM4DesktopTests")
+    # Windows offscreen can otherwise use a missing-glyph fallback font,
+    # which makes text-width assertions unrepresentative of the native UI.
+    if sys.platform == "win32":
+        font_path = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts/segoeui.ttf"
+        assert QFontDatabase.addApplicationFont(str(font_path)) >= 0
+        application.setFont(QFont("Segoe UI", 10))
+    # Keep persistence tests out of the user's registry and configuration files.
+    settings_directory = tmp_path_factory.mktemp("desktop-settings")
+    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
+    QSettings.setPath(
+        QSettings.Format.IniFormat,
+        QSettings.Scope.UserScope,
+        str(settings_directory),
+    )
     settings = QSettings()
     settings.clear()
     settings.sync()
@@ -89,13 +104,16 @@ def test_m3_round_trip_uses_the_same_process_button(window, qapp):
     assert window.output.toPlainText() == "AAAAA"
 
 
-def test_m4_controls_and_defaults_appear_only_for_m4(window, qapp):
-    assert window.greek_combo.isHidden()
+def test_m4_controls_are_visible_and_enabled_only_for_m4(window, qapp):
+    assert not window.greek_combo.isVisible()
+    assert not window._greek_label.isVisible()
+    assert not window.greek_combo.isEnabled()
     window.model_combo.setCurrentIndex(window.model_combo.findData("M4"))
-    window.advanced_toggle.setChecked(True)
     qapp.processEvents()
 
-    assert not window.greek_combo.isHidden()
+    assert window.greek_combo.isVisible()
+    assert window._greek_label.isVisible()
+    assert window.greek_combo.isEnabled()
     assert window.reflector_combo.currentData() == "B-THIN"
     assert window.positions_input.text() == "A,A,A,A"
     assert window.rings_input.text() == "0,0,0,0"
@@ -104,6 +122,13 @@ def test_m4_controls_and_defaults_appear_only_for_m4(window, qapp):
     click(qapp, window.process_button)
     assert window.output.toPlainText() == "B"
     assert window.positions_label.text().endswith("B, A, A, A")
+
+    window.model_combo.setCurrentIndex(window.model_combo.findData("M3"))
+    qapp.processEvents()
+    assert not window.greek_combo.isVisible()
+    assert not window._greek_label.isVisible()
+    assert window.positions_input.text() == "A,A,A"
+    assert window.rings_input.text() == "0,0,0"
 
     window.message_input.setPlainText("B")
     click(qapp, window.process_button)
@@ -232,7 +257,6 @@ def test_light_dark_override_and_responsive_reflow(window, qapp):
     assert settings_position[:2] == (0, 0)
     assert message_position[:2] == (1, 0)
 
-    window.advanced_toggle.setChecked(True)
     qapp.processEvents()
     assert window.body_scroll_area.verticalScrollBar().maximum() > 0
 
@@ -254,13 +278,12 @@ def test_compact_layout_fits_narrow_windows_in_every_language(window, qapp):
     }
 
     window.resize(640, 400)
-    window.advanced_toggle.setChecked(True)
     qapp.processEvents()
 
     assert window.width() == 640
     assert window.minimumWidth() <= 640
     assert window.minimumHeight() <= 400
-    assert window.wordmark.size().width() == 200
+    assert window.wordmark.size().width() == 180
     assert window.body_grid.getItemPosition(
         window.body_grid.indexOf(window.message_panel)
     )[:2] == (1, 0)
@@ -287,13 +310,73 @@ def test_light_and_dark_text_and_primary_actions_meet_wcag_aa():
     assert _contrast_ratio(_DARK_COLORS["background"], _DARK_COLORS["teal"]) >= 4.5
 
 
+@pytest.mark.parametrize("language", ["en", "pl", "de", "it", "ja"])
+@pytest.mark.parametrize("model", ["M3", "M4"])
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("size", [(640, 400), (900, 700), (1240, 800)])
+def test_settings_are_visible_and_selected_values_fit(
+    window, qapp, language, model, theme, size
+):
+    window.resize(*size)
+    window.language_combo.setCurrentIndex(window.language_combo.findData(language))
+    window.model_combo.setCurrentIndex(window.model_combo.findData(model))
+    window.appearance_combo.setCurrentIndex(window.appearance_combo.findData(theme))
+    qapp.processEvents()
+    # Theme polish and translated combo contents enqueue a second layout pass.
+    qapp.processEvents()
+
+    assert window.greek_combo.isEnabled() == (model == "M4")
+    assert window.greek_combo.isVisible() == (model == "M4")
+    assert window._greek_label.isVisible() == (model == "M4")
+    for field in (
+        window.model_combo,
+        window.rotor_order,
+        window.reflector_combo,
+        window.positions_input,
+        window.rings_input,
+        window.plugboard_input,
+        window.group_output_checkbox,
+        window.show_trace_checkbox,
+    ):
+        # A field may be below the scroll viewport, but never hidden in a section.
+        assert field.isVisible()
+        assert field.geometry().right() < window.settings_panel.width()
+
+    for combo in (window.model_combo, window.reflector_combo, window.greek_combo):
+        if not combo.isVisible():
+            continue
+        assert combo.width() == window.rotor_order.width()
+
+    for combo in (
+        window.model_combo,
+        window.reflector_combo,
+        window.greek_combo,
+        window.language_combo,
+        window.appearance_combo,
+    ):
+        if not combo.isVisible():
+            continue
+        option = QStyleOptionComboBox()
+        combo.initStyleOption(option)
+        text_rect = combo.style().subControlRect(
+            QStyle.ComplexControl.CC_ComboBox,
+            option,
+            QStyle.SubControl.SC_ComboBoxEditField,
+            combo,
+        )
+        assert text_rect.width() >= combo.fontMetrics().horizontalAdvance(
+            combo.currentText()
+        ), (language, model, theme, size, combo.objectName())
+    assert window.body.width() <= window.body_scroll_area.viewport().width()
+
+
 def test_reset_language_and_model_labels_are_translated(window, qapp):
     window.language_combo.setCurrentIndex(window.language_combo.findData("pl"))
     window.model_combo.setCurrentIndex(window.model_combo.findData("M4"))
-    window.advanced_toggle.setChecked(True)
     qapp.processEvents()
 
-    assert window.advanced_toggle.text() == "Ustawienia zaawansowane"
+    assert window.rings_input.isVisible()
+    assert window.plugboard_input.isVisible()
     assert window.reflector_combo.currentText() == "Wąski B"
     assert window.process_button.text() == "Przetwórz"
 
@@ -321,6 +404,10 @@ def test_explicit_language_preference_persists_without_saving_message_text(qapp)
             sys.executable,
             "-c",
             (
+                "from PySide6.QtCore import QSettings; "
+                "QSettings.setDefaultFormat(QSettings.Format.IniFormat); "
+                "QSettings.setPath(QSettings.Format.IniFormat, "
+                f"QSettings.Scope.UserScope, {str(Path(settings.fileName()).parents[1])!r}); "
                 "from PySide6.QtWidgets import QApplication; "
                 "app=QApplication([]); "
                 "app.setOrganizationName('EnigmaM4Tests'); "
