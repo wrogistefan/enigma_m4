@@ -12,6 +12,11 @@ This roadmap is the delivery priority when earlier implementation plans differ.
 Repository documentation and GitHub communication use English; intentional
 product and learning translations remain supported.
 
+The owner approved publication of the first five-language Enigma foundations
+article on 2026-12-08. It covers history, signal flow, settings and double-stepping.
+The discovered core fidelity defects are investigation-only for now: see
+[the joint stepping analysis](engineering/ENIGMA_STEPPING_ANALYSIS.md).
+
 ## GitHub delivery tracker
 
 The active roadmap is tracked in [#43](https://github.com/wrogistefan/enigma_m4/issues/43).

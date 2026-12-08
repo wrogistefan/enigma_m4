@@ -220,4 +220,9 @@ export const publishedPages = [
       modified: "2026-12-08",
     })),
   ),
+  ...locales.map((locale) => ({
+    locale,
+    href: `${homeHref(locale)}learn/enigma/`,
+    modified: "2026-12-08",
+  })),
 ];

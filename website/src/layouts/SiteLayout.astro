@@ -12,6 +12,7 @@ interface Props {
   description?: string;
   languageLinks?: LanguageLink[];
   defaultHref?: string;
+  noindex?: boolean;
 }
 const {
   locale,
@@ -20,9 +21,10 @@ const {
   description = page.description,
   languageLinks = homeLanguageLinks,
   defaultHref = "/",
+  noindex = false,
 } = Astro.props;
 const robots =
-  import.meta.env.PUBLIC_SITE_INDEXING === "true"
+  !noindex && import.meta.env.PUBLIC_SITE_INDEXING === "true"
     ? "index, follow"
     : "noindex, nofollow";
 const getAbsoluteHref = (href: string) =>

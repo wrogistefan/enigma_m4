@@ -1,0 +1,22 @@
+---
+interface Props {
+  refs: number[];
+}
+const { refs } = Astro.props;
+---
+
+<span class="source-links"
+  >{refs.map((number) => <a href={`#source-${number}`}>[{number}]</a>)}</span
+>
+<style>
+  .source-links {
+    display: inline-flex;
+    gap: 0.45rem;
+    margin-inline-start: 0.4rem;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    color: var(--teal);
+  }
+</style>

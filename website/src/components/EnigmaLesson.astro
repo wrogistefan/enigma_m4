@@ -1,0 +1,568 @@
+---
+import { getContent, type Locale } from "../content";
+import { homeHref } from "../navigation";
+import {
+  enigmaLessons,
+  lessonLanguages,
+  lessonHref,
+  sources,
+  steppingRows,
+  steppingPseudocode,
+} from "../learning/enigma";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SourceLinks from "./SourceLinks.astro";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = enigmaLessons[locale];
+const l = copy.signalLabels;
+const outgoing = [
+  ["x", l[0]],
+  ["S", l[1]],
+  ["ETW", l[2]],
+  ["R", l[3]],
+  ["M", l[4]],
+  ["L", l[5]],
+  ["U", l[6]],
+];
+const returning = [
+  ["U", l[6]],
+  ["L⁻¹", l[5]],
+  ["M⁻¹", l[4]],
+  ["R⁻¹", l[3]],
+  ["ETW⁻¹", l[2]],
+  ["S", l[1]],
+  ["y", l[7]],
+];
+const chapterIds = [
+  "history",
+  "signal",
+  "settings",
+  "mathematics",
+  "stepping",
+  "practice",
+  "sources",
+] as const;
+---
+
+<SiteLayout
+  locale={locale}
+  page={getContent(locale)}
+  title={`${copy.title} — Enigma`}
+  description={copy.subtitle}
+  languageLinks={lessonLanguages}
+  defaultHref={lessonHref("en")}
+>
+  <main id="main" class="lesson page-width">
+    <a class="back-link" href={`${homeHref(locale)}#learn`}
+      >← {getContent(locale).navigation.learn}</a
+    >
+    <header class="lesson-header">
+      <p class="eyebrow">ENIGMA / 001</p>
+      <h1>{copy.title}</h1>
+      <p class="hero-intro">{copy.subtitle}</p>
+      <p class="lesson-meta">{copy.meta}</p>
+    </header>
+    <div class="lesson-layout">
+      <nav class="lesson-toc" aria-label={copy.contents}>
+        <p class="eyebrow">{copy.contents}</p>
+        <ol>
+          {
+            chapterIds.map((id) => (
+              <li>
+                <a href={`#${id}`}>{copy.headings[id]}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <article>
+        <aside class="learning-goals" aria-labelledby="goals-heading">
+          <h2 id="goals-heading">{copy.goalsTitle}</h2>
+          <ul>{copy.goals.map((goal) => <li>{goal}</li>)}</ul>
+        </aside>
+        <section id="history" aria-labelledby="history-heading">
+          <h2 id="history-heading">{copy.headings.history}</h2>
+          <ol class="history-line">
+            {
+              copy.history.map((event) => (
+                <li>
+                  <>
+                    <span class="eyebrow">{event.date}</span>
+                    <h3>{event.title}</h3>
+                    <p>
+                      {event.body}
+                      <SourceLinks refs={event.refs} />
+                    </p>
+                  </>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+        <section id="signal" aria-labelledby="signal-heading">
+          <h2 id="signal-heading">{copy.headings.signal}</h2>
+          {copy.signal.map((text) => <p>{text}</p>)}
+          <p><SourceLinks refs={[6, 8]} /></p>
+          <figure class="diagram">
+            <h3>{copy.diagramTitle}</h3>
+            <p class="eyebrow">{copy.forward}</p>
+            <ol class="signal-flow">
+              {
+                outgoing.map(([symbol, label]) => (
+                  <li>
+                    <>
+                      <strong>{symbol}</strong>
+                      <span>{label}</span>
+                    </>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="eyebrow">{copy.backward}</p>
+            <ol class="signal-flow return-flow">
+              {
+                returning.map(([symbol, label]) => (
+                  <li>
+                    <>
+                      <strong>{symbol}</strong>
+                      <span>{label}</span>
+                    </>
+                  </li>
+                ))
+              }
+            </ol>
+            <figcaption>{copy.diagramCaption}</figcaption>
+          </figure>
+          <p>{copy.workedExample}</p>
+          <div class="equation">
+            A → A → A → C → D → F → S<br />S → S → E → B → B → B → B
+          </div>
+          <aside class="note">
+            <p><strong>M4 / </strong>{copy.m4}<SourceLinks refs={[5, 8]} /></p>
+          </aside>
+        </section>
+        <section id="settings" aria-labelledby="settings-heading">
+          <h2 id="settings-heading">{copy.headings.settings}</h2>
+          <p>{copy.settingsIntro}<SourceLinks refs={[5, 8]} /></p>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-labelledby="settings-heading"
+          >
+            <table>
+              <thead
+                ><tr
+                  >{
+                    copy.settingHeaders.map((label) => (
+                      <th scope="col">{label}</th>
+                    ))
+                  }</tr
+                ></thead
+              ><tbody
+                >{
+                  copy.settings.map(([name, body, example]) => (
+                    <tr>
+                      <>
+                        <th scope="row">{name}</th>
+                        <td>{body}</td>
+                        <td>{example}</td>
+                      </>
+                    </tr>
+                  ))
+                }</tbody
+              >
+            </table>
+          </div>
+        </section>
+        <section id="mathematics" aria-labelledby="mathematics-heading">
+          <h2 id="mathematics-heading">{copy.headings.mathematics}</h2>
+          <p>{copy.mathematics[0]}</p>
+          <div class="equation">
+            sₜ = T(sₜ₋₁) <span aria-hidden="true"> · </span> yₜ = Eₛₜ(xₜ)
+          </div>
+          <p>{copy.mathematics[1]}<SourceLinks refs={[6, 9]} /></p>
+          <figure class="formula">
+            <div class="equation">
+              E = S ∘ R⁻¹ ∘ M⁻¹ ∘ L⁻¹ ∘ U ∘ L ∘ M ∘ R ∘ S
+            </div><figcaption>{copy.formulaCaption}</figcaption>
+          </figure>
+          <p>{copy.rotorFormula}</p>
+          <p>{copy.mathematics[2]}</p>
+        </section>
+        <section id="stepping" aria-labelledby="stepping-heading">
+          <h2 id="stepping-heading">{copy.headings.stepping}</h2>
+          {copy.stepping.map((text) => <p>{text}</p>)}
+          <p><SourceLinks refs={[7, 8]} /></p>
+          <figure class="diagram decision-diagram">
+            <h3>{copy.algorithmTitle}</h3><ol>
+              {
+                copy.decisionLabels.map((label, index) => (
+                  <li>
+                    <span class="step-number">{index + 1}</span>
+                    {label}
+                  </li>
+                ))
+              }
+            </ol><figcaption>{copy.algorithmCaption}</figcaption>
+          </figure>
+          <p>{copy.orderNote}</p>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-labelledby="timeline-title"
+          >
+            <table class="stepping-table">
+              <caption id="timeline-title">{copy.timelineTitle}</caption><thead
+                ><tr
+                  >{
+                    copy.timelineHeaders.map((label) => (
+                      <th scope="col">{label}</th>
+                    ))
+                  }</tr
+                ></thead
+              ><tbody
+                >{
+                  steppingRows.map((state, index) => (
+                    <tr>
+                      <>
+                        <th scope="row">{index}</th>
+                        <td>
+                          <code>{state}</code>
+                        </td>
+                        <td>{copy.timelineReasons[index]}</td>
+                      </>
+                    </tr>
+                  ))
+                }</tbody
+              >
+            </table>
+          </div>
+          <aside class="note"><p>{copy.odometer}</p></aside>
+          <pre><code>{steppingPseudocode}</code></pre>
+          <h3>{copy.pitfallsTitle}</h3>
+          <ul>{copy.pitfalls.map((text) => <li>{text}</li>)}</ul>
+        </section>
+        <section id="practice" aria-labelledby="practice-heading">
+          <h2 id="practice-heading">{copy.headings.practice}</h2>
+          <p>{copy.practiceIntro}</p>
+          {
+            copy.exercises.map((exercise, index) => (
+              <div class="exercise">
+                <>
+                  <h3>
+                    {index + 1}. {exercise.question}
+                  </h3>
+                  <details>
+                    <>
+                      <summary>{copy.reveal}</summary>
+                      <p>{exercise.answer}</p>
+                    </>
+                  </details>
+                </>
+              </div>
+            ))
+          }
+        </section>
+        <section id="sources" aria-labelledby="sources-heading">
+          <h2 id="sources-heading">{copy.headings.sources}</h2>
+          <p>{copy.sourcesIntro}</p>
+          <ol class="bibliography">
+            {
+              sources.map((source, index) => (
+                <li id={`source-${index + 1}`}>
+                  <p>
+                    {source.author}. <a href={source.url}>{source.title}</a>.{" "}
+                    {source.detail}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="rights">{copy.rights}</p>
+        </section>
+      </article>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  .lesson {
+    padding-block: 2rem 5rem;
+  }
+  .back-link {
+    color: var(--teal);
+  }
+  .lesson-header {
+    max-width: 860px;
+    padding-block: 2.5rem;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0.8rem 0 1.3rem;
+    overflow-wrap: anywhere;
+  }
+  .lesson-meta,
+  figcaption,
+  .rights {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .lesson-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  article {
+    min-width: 0;
+    max-width: 790px;
+    font-size: 1.05rem;
+  }
+  .lesson-toc {
+    position: sticky;
+    top: 1.5rem;
+    font-size: 0.9rem;
+  }
+  .lesson-toc ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .lesson-toc a {
+    text-decoration: none;
+  }
+  section {
+    scroll-margin-top: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    line-height: 1.2;
+    margin-bottom: 1.3rem;
+  }
+  h3 {
+    font-size: 1.12rem;
+    line-height: 1.4;
+    margin-block: 0.6rem;
+  }
+  p {
+    margin-block: 1rem;
+  }
+  li + li {
+    margin-top: 0.8rem;
+  }
+  .learning-goals,
+  .diagram,
+  .note,
+  .exercise {
+    background: var(--card);
+    padding: 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+  }
+  .learning-goals h2 {
+    font-size: 1.4rem;
+  }
+  .history-line {
+    list-style: none;
+    padding: 0 0 0 1.4rem;
+    border-left: 2px solid var(--brass);
+  }
+  .history-line li {
+    margin-block: 0 2rem;
+  }
+  figure {
+    margin: 1.5rem 0;
+  }
+  .signal-flow {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .signal-flow li {
+    margin: 0;
+    position: relative;
+    border: 1px solid var(--teal);
+    border-radius: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 0.7rem 0.2rem;
+    gap: 0.4rem;
+  }
+  .signal-flow li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -0.7rem;
+    top: 0.7rem;
+    color: var(--teal);
+  }
+  .signal-flow strong {
+    font-family: ui-monospace, monospace;
+    font-size: 1.05rem;
+  }
+  .signal-flow span {
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+  }
+  .return-flow li {
+    border-style: dashed;
+  }
+  .decision-diagram ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.2rem;
+  }
+  .decision-diagram li {
+    position: relative;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .decision-diagram li:not(:last-child)::after {
+    content: "↓";
+    position: absolute;
+    left: 0.65rem;
+    bottom: -1.35rem;
+  }
+  .step-number {
+    border: 1px solid var(--teal);
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    margin-block: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  td,
+  th {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  thead {
+    background: var(--card);
+  }
+  tbody th {
+    min-width: 130px;
+  }
+  caption {
+    text-align: left;
+    font-weight: 650;
+    padding: 1rem;
+  }
+  .stepping-table code {
+    white-space: nowrap;
+    letter-spacing: 0.15em;
+    font-size: 1.2rem;
+  }
+  .equation {
+    background: var(--card);
+    padding: 1rem;
+    border-left: 3px solid var(--teal);
+    font-family: ui-monospace, monospace;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: #202a2b;
+    color: #fffcf5;
+    padding: 1.2rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    font-size: 0.82rem;
+  }
+  .exercise {
+    margin-block: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--teal);
+    text-decoration: underline;
+    padding-block: 0.5rem;
+  }
+  summary:focus-visible,
+  .table-scroll:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+  .bibliography {
+    padding-left: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .bibliography li {
+    scroll-margin-top: 2rem;
+  }
+  @media (max-width: 950px) {
+    .lesson-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .lesson-toc {
+      position: static;
+    }
+    .lesson-toc ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 550px) {
+    .lesson-toc ol {
+      grid-template-columns: 1fr;
+    }
+    .signal-flow {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .signal-flow li {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 0.5rem;
+    }
+    .signal-flow li:not(:last-child)::after {
+      content: "↓";
+      right: auto;
+      left: calc(50% - 0.4rem);
+      top: auto;
+      bottom: -1.3rem;
+    }
+    .signal-flow span {
+      font-size: 0.9rem;
+    }
+    .learning-goals,
+    .diagram,
+    .note,
+    .exercise {
+      padding: 1rem;
+    }
+    td,
+    th {
+      padding: 0.65rem;
+    }
+  }
+</style>

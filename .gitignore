@@ -17,3 +17,6 @@ dist/
 .coverage
 coverage.xml
 htmlcov/
+
+# Local Microsoft Store submission artwork (not publication assets)
+/local-store-assets/

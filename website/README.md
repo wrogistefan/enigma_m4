@@ -32,13 +32,22 @@ this performs no DNS change or publication.
 
 ## Shared page shell
 
+The owner-approved Enigma foundations article is available at `/learn/enigma/` and its four
+localized equivalents. Content lives in
+`src/learning/`; `scripts/check-enigma-lesson.mjs` verifies citations, examples,
+locale equivalents and published metadata. See
+`../docs/website/review/ENIGMA_LESSON_REVIEW.md` for sources, rights, validation
+and reproduced simulator fidelity findings. All five article routes are registered
+in the sitemap and follow the build's indexing setting.
+
 About, Roadmap and Projects are available at `/about/`, `/roadmap/`, `/projects/`
 and their `/pl/`, `/de/`, `/it/` and `/ja/` equivalents. `src/platform.ts` holds their typed English copy,
 route registry and equivalent-language links; `src/platform-pl.ts` holds Polish
 copy. `src/platform-translations.ts` provides German, Italian and Japanese copy;
 build-time checks enforce matching section and block counts and translated actions.
-All 20 published pages have five equivalent-language links and sitemap entries.
-New lessons and browser labs are not yet published. New public content and release
+All 25 published pages have five equivalent-language links and sitemap entries.
+The article is a first educational reference, not a complete learning path;
+browser labs remain planned. New public content and release
 information must be updated in all five languages before deployment.
 
 `src/layouts/SiteLayout.astro` owns document metadata, the skip link, and shared
