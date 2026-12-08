@@ -103,13 +103,13 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
   assert.ok(html.includes("M4"), `${locale} machine content`);
   assert.ok(
     html.includes(
-      'href="https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0"',
+      'href="https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.1"',
     ),
     `${locale} published desktop release link`,
   );
   assert.ok(
     html.includes(
-      'href="https://github.com/wrogistefan/enigma_m4/blob/v1.1.0/docs/desktop/WINDOWS_DOWNLOAD.md"',
+      'href="https://github.com/wrogistefan/enigma_m4/blob/v1.1.1/docs/desktop/WINDOWS_DOWNLOAD.md"',
     ),
     `${locale} release-matched verification guide`,
   );
@@ -238,7 +238,7 @@ for (const locale of Object.keys(expectedLocales)) {
         `${path} no English content fallback`,
       );
       assert.ok(
-        !html.includes("Download Windows release 1.1.0"),
+        !html.includes("Download Windows release 1.1.1"),
         `${path} translated download action`,
       );
     }

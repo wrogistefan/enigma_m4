@@ -5,10 +5,10 @@ export type Locale = (typeof locales)[number];
 // Published release verified against GitHub on 2026-12-08. Keep links pinned
 // together so the installer guidance describes the offered release.
 export const desktopRelease = {
-  version: "1.1.0",
-  url: "https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0",
+  version: "1.1.1",
+  url: "https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.1",
   guideUrl:
-    "https://github.com/wrogistefan/enigma_m4/blob/v1.1.0/docs/desktop/WINDOWS_DOWNLOAD.md",
+    "https://github.com/wrogistefan/enigma_m4/blob/v1.1.1/docs/desktop/WINDOWS_DOWNLOAD.md",
 } as const;
 
 export interface PageContent {

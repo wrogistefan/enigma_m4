@@ -99,6 +99,26 @@ Installation, launch, basic encryption/decryption, and uninstall passed. No
 SmartScreen prompt was observed. This was a clean physical machine rather than
 a VM.
 
+## Version 1.1.1 validation and publication
+
+On 2026-12-08 the maintainer reported that all requested checks passed for the
+exact 1.1.1 candidate: clean Windows 11 x64 installation, launch, M3/M4 use and
+uninstall, plus upgrade from 1.1.0 while preserving the language preference.
+The reported Windows version was `6300.10075`; this string is recorded verbatim,
+not independently normalized or verified. This is a maintainer-reported result.
+
+- Source tag: `v1.1.1`
+- Source commit: `6f7473a8d938e45702d47c2841da95ab199a5f98`
+- [Installer run 48114559767](https://github.com/wrogistefan/enigma_m4/actions/runs/48114559767)
+- SHA-256: `1063e40bfb86b8432bbc158345cfc8e8b843553bfab1b39bea136777909fd448`
+- [Publication run 48117172922](https://github.com/wrogistefan/enigma_m4/actions/runs/48117172922)
+- [Published release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.1)
+
+The tag-triggered build installed, smoke-tested without Python on PATH and
+uninstalled successfully. Checksum, provenance and source-tag agreement were
+verified locally before publication. The release asset's SHA-256 matches the
+tested candidate. The installer remains unsigned.
+
 ## Licensing and signing
 
 The installer presents the project MIT license and third-party notices. It

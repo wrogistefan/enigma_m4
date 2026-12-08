@@ -2,7 +2,8 @@
 
 Status: GUI and version 1.1.1 release preparation approved by the owner on
 2026-12-08, after hiding the Greek rotor selector and label for M3. The published
-installer remains 1.1.0 until candidate validation and publication complete.
+installer is now 1.1.1, published after the owner reported all requested manual
+tests passed on Windows `6300.10075` (version string as reported).
 
 ## Proposed appearance
 
@@ -46,13 +47,13 @@ Release preparation: all 230 tests passed locally with the configured 100%
 coverage gate (the existing configuration excludes desktop UI from coverage).
 The Textual interaction tests now settle layout before measuring click positions
 and assert that clicks hit their intended button. All 15 Textual tests passed
-locally after this change; remote Windows/Python 3.11 verification is pending.
+locally after this change; remote Windows/Python 3.11 verification also passed.
 
 The local preview launcher is `build/gui-review/review.py`. It uses separate
 INI preferences so it does not change installed-app language settings. The
 launcher and its preference files are local ignored build artifacts.
 
-## Release preparation after GUI approval
+## Release sequence (completed for 1.1.1)
 
 1. Put the approved GUI patch and regression tests in a focused desktop PR.
 2. Resolve or reproduce the existing Textual click-test CI failure before the

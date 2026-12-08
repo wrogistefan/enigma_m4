@@ -61,9 +61,8 @@ blocked with 403; browser access and browser fetch checks succeeded.
 
 Windows GUI was approved on 2026-12-08. Screenshots and the candidate release
 checklist are in [the GUI review](desktop/review/GUI_UPDATE_1_1_1.md).
-The 1.1.1 candidate is being prepared; the public installer remains 1.1.0 until
-exact-artifact validation. The earlier Textual click-test CI failure is being
-rechecked before release.
+Version 1.1.1 is published after exact-artifact validation. The earlier Textual
+click-test synchronization issue was corrected and Windows/Python 3.11 passed.
 
 ## Decisions and completed work
 
@@ -135,8 +134,9 @@ Acceptance:
 
 Target: **v1.1.1**. The owner approved the corrected GUI and release preparation
 on 2026-12-08. Package metadata is bumped; exact-installer validation remains required.
-Current published version remains v1.1.0. Local GUI changes are not already
-included in the downloadable installer.
+Published version is now v1.1.1. The GUI changes are included in the downloadable
+EXE. Owner-reported clean-machine and upgrade tests passed; the exact candidate
+was published by desktop release workflow run 48117172922 on 2026-12-08.
 
 Scope already implemented locally:
 
@@ -148,7 +148,7 @@ Scope already implemented locally:
 - [x] Add translated control geometry tests and isolate test preferences.
 - [x] Update usage/design documentation.
 
-Remaining release sequence:
+Completed release sequence for 1.1.1 (retain for future patches):
 
 1. Review the GUI on native Windows: keyboard, expanded selectors, scrolling,
    light/dark themes, translated text, and scaling. Record what was actually tested.
