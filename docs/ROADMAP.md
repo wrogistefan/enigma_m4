@@ -145,7 +145,7 @@ Acceptance:
 
 Target: **v1.1.1**. The owner approved the corrected GUI and release preparation
 on 2026-12-08. Package metadata is bumped; exact-installer validation remains required.
-Published version is now v1.1.1. The GUI changes are included in the downloadable
+The GUI update shipped in v1.1.1 and is retained in v1.1.2. These changes are included in the downloadable
 EXE. Owner-reported clean-machine and upgrade tests passed; the exact candidate
 was published by desktop release workflow run 48117172922 on 2026-12-08.
 
