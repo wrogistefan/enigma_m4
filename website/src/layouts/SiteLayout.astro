@@ -1,0 +1,69 @@
+---
+import type { Locale, PageContent } from "../content";
+import { homeLanguageLinks, type LanguageLink } from "../navigation";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+  page: PageContent;
+  title?: string;
+  description?: string;
+  languageLinks?: LanguageLink[];
+  defaultHref?: string;
+}
+const {
+  locale,
+  page,
+  title = page.title,
+  description = page.description,
+  languageLinks = homeLanguageLinks,
+  defaultHref = "/",
+} = Astro.props;
+const robots =
+  import.meta.env.PUBLIC_SITE_INDEXING === "true"
+    ? "index, follow"
+    : "noindex, nofollow";
+const getAbsoluteHref = (href: string) =>
+  new URL(href, Astro.site ?? Astro.url.origin).toString();
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f0e7" />
+    <meta name="robots" content={robots} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={getAbsoluteHref(Astro.url.pathname)} />
+    <meta property="og:url" content={getAbsoluteHref(Astro.url.pathname)} />
+    {
+      languageLinks.map((language) => (
+        <link
+          rel="alternate"
+          hreflang={language.code}
+          href={getAbsoluteHref(language.href)}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={getAbsoluteHref(defaultHref)}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{page.skipToContent}</a>
+    <SiteHeader locale={locale} page={page} languageLinks={languageLinks} />
+    <slot />
+    <SiteFooter locale={locale} page={page} />
+  </body>
+</html>

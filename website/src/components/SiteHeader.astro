@@ -1,0 +1,78 @@
+---
+import { getContent, type Locale, type PageContent } from "../content";
+import { homeHref, type LanguageLink } from "../navigation";
+import { isPlatformLocale, platform, sections, sectionHref } from "../platform";
+interface Props {
+  locale: Locale;
+  page: PageContent;
+  languageLinks: LanguageLink[];
+}
+const { locale, page, languageLinks } = Astro.props;
+---
+
+<header class="site-header">
+  <a class="brand" href={homeHref(locale)} aria-label={page.title}>
+    <img src="/images/enigma-wordmark.svg" alt="Enigma M3 / M4" />
+  </a>
+  <nav class="main-nav" aria-label={page.navigation.label}>
+    <a href={`${homeHref(locale)}#machine`}>{page.navigation.machine}</a>
+    <a href={`${homeHref(locale)}#learn`}>{page.navigation.learn}</a>
+    <a href={`${homeHref(locale)}#get-started`}>{page.navigation.getStarted}</a>
+    {
+      isPlatformLocale(locale) &&
+        sections.map((section) => (
+          <a
+            href={sectionHref(locale, section)}
+            aria-current={
+              Astro.url.pathname === sectionHref(locale, section)
+                ? "page"
+                : undefined
+            }
+          >
+            {platform[locale].nav[section]}
+          </a>
+        ))
+    }
+    <a class="nav-github" href="https://github.com/wrogistefan/enigma_m4">
+      {page.navigation.github}<span aria-hidden="true"> ↗</span>
+    </a>
+  </nav>
+  <label class="language-picker">
+    <span class="visually-hidden">{page.footer.language}</span>
+    <select aria-label={page.footer.language} id="language-picker">
+      {
+        languageLinks.map((language) => (
+          <option value={language.href} selected={language.code === locale}>
+            {language.label}
+          </option>
+        ))
+      }
+    </select>
+  </label>
+</header>
+<noscript>
+  <nav class="language-fallback" aria-label={page.footer.language}>
+    {
+      languageLinks.map((language) => (
+        <a
+          href={language.href}
+          lang={language.code}
+          aria-current={language.code === locale ? "page" : undefined}
+        >
+          {getContent(language.code).languageName}
+        </a>
+      ))
+    }
+  </nav>
+</noscript>
+
+<script>
+  const languagePicker =
+    document.querySelector<HTMLSelectElement>("#language-picker");
+
+  languagePicker?.addEventListener("change", () => {
+    if (languagePicker.value) {
+      window.location.assign(languagePicker.value);
+    }
+  });
+</script>

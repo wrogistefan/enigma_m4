@@ -47,6 +47,27 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
     `${locale} route language`,
   );
   assert.ok(html.includes(labels.skip), `${locale} translated skip link`);
+  const home = locale === "en" ? "/" : `/${locale}/`;
+  assert.ok(
+    html.includes(`class="brand" href="${home}"`),
+    `${locale} header brand preserves language`,
+  );
+  assert.ok(
+    html.includes(`class="footer-brand" href="${home}"`),
+    `${locale} footer brand preserves language`,
+  );
+  for (const section of ["machine", "learn", "get-started"]) {
+    assert.ok(
+      html.includes(`href="${home}#${section}"`),
+      `${locale} navigation targets its localized home`,
+    );
+    assert.ok(html.includes(`id="${section}"`), `${locale} section exists`);
+  }
+  assert.match(
+    html,
+    /<noscript>[\s\S]*class="language-fallback"[\s\S]*<\/noscript>/,
+    `${locale} language navigation works without JavaScript`,
+  );
   assert.ok(
     html.includes(`aria-label="${labels.navigation}"`),
     `${locale} navigation`,
@@ -80,6 +101,23 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
     `${locale} language switch option`,
   );
   assert.ok(html.includes("M4"), `${locale} machine content`);
+  assert.ok(
+    html.includes(
+      'href="https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0"',
+    ),
+    `${locale} published desktop release link`,
+  );
+  assert.ok(
+    html.includes(
+      'href="https://github.com/wrogistefan/enigma_m4/blob/v1.1.0/docs/desktop/WINDOWS_DOWNLOAD.md"',
+    ),
+    `${locale} release-matched verification guide`,
+  );
+  assert.ok(html.includes("Windows 11 x64"), `${locale} supported platform`);
+  assert.ok(
+    html.includes("SHA-256"),
+    `${locale} installer verification guidance`,
+  );
 
   if (locale !== "en") {
     assert.ok(
@@ -112,11 +150,6 @@ const sitemap = await readFile(
   new URL("../dist/sitemap.xml", import.meta.url),
   "utf8",
 );
-const sourceSitemap = await readFile(
-  new URL("../public/sitemap.xml", import.meta.url),
-  "utf8",
-);
-assert.equal(sitemap, sourceSitemap, "sitemap copied without changes");
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
 assert.match(
   sitemap,
@@ -125,7 +158,7 @@ assert.match(
 assert.doesNotMatch(sitemap, /<xhtml:link\b/);
 assert.match(sitemap, /<\/url>\r?\n\s*<url>/);
 const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length);
+assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length + 6);
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);
   assert.ok(match, "sitemap entry has a URL");
@@ -150,3 +183,60 @@ for (const [index, locale] of Object.keys(expectedLocales).entries()) {
 console.log(
   `Verified localized static pages: ${Object.keys(expectedLocales).join(", ")}`,
 );
+
+for (const locale of ["en", "pl"]) {
+  for (const section of ["about", "roadmap", "projects"]) {
+    const path = `${locale === "en" ? "/" : "/pl/"}${section}/`;
+    const html = await readFile(
+      new URL(`../dist${path}index.html`, import.meta.url),
+      "utf8",
+    );
+    assert.ok(html.includes(`<html lang="${locale}">`), `${path} language`);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="${siteOrigin}${path}">`),
+      `${path} canonical`,
+    );
+    assert.ok(html.includes('id="main"'), `${path} main landmark`);
+    assert.equal(
+      (html.match(/<h1\b/g) ?? []).length,
+      1,
+      `${path} single main heading`,
+    );
+    if (locale === "pl") {
+      assert.ok(
+        html.includes("Strona główna"),
+        `${path} Polish characters preserved`,
+      );
+      assert.doesNotMatch(
+        html,
+        /<h[12][^>]*>[^<]*\?/,
+        `${path} headings are not encoding-corrupted`,
+      );
+    }
+    assert.ok(
+      sitemapUrls.includes(`${siteOrigin}${path}`),
+      `${path} indexed route`,
+    );
+    for (const alternate of ["en", "pl"]) {
+      const target = `${alternate === "en" ? "/" : "/pl/"}${section}/`;
+      assert.ok(
+        html.includes(`hreflang="${alternate}" href="${siteOrigin}${target}"`),
+        `${path} equivalent-language URL`,
+      );
+      assert.ok(
+        html.includes(`<option value="${target}"`),
+        `${path} language switch preserves section`,
+      );
+    }
+    assert.ok(
+      !html.includes('hreflang="de"'),
+      `${path} no nonexistent translation`,
+    );
+    for (const match of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
+      const target = new URL(match[1], siteOrigin).pathname;
+      const file = target.endsWith("/") ? `${target}index.html` : target;
+      await readFile(new URL(`../dist${file}`, import.meta.url));
+    }
+  }
+}
+console.log("Verified platform pages: about, roadmap, projects (en/pl)");

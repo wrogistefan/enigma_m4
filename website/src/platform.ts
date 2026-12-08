@@ -1,0 +1,155 @@
+import polishPlatform from "./platform-pl";
+import { desktopRelease, locales, type Locale } from "./content";
+import { homeHref, type LanguageLink } from "./navigation";
+
+export const sections = ["about", "roadmap", "projects"] as const;
+export type Section = (typeof sections)[number];
+export const platformLocales = ["en", "pl"] as const;
+export type PlatformLocale = (typeof platformLocales)[number];
+interface SectionContent {
+  title: string;
+  intro: string;
+  blocks: { title: string; body: string; href?: string; action?: string }[];
+}
+interface PlatformContent {
+  eyebrow: string;
+  home: string;
+  nav: Record<Section, string>;
+  pages: Record<Section, SectionContent>;
+}
+export const platform: Record<PlatformLocale, PlatformContent> = {
+  en: {
+    eyebrow: "ENIGMA / OPEN LEARNING",
+    home: "Home",
+    nav: { about: "About", roadmap: "Roadmap", projects: "Projects" },
+    pages: {
+      about: {
+        title: "Understand the system. Test it in practice.",
+        intro:
+          "Enigma is growing into an open educational platform for cryptography, cybersecurity, networks and computer systems. Our starting point is a working historical simulator; our direction is learning through experiments.",
+        blocks: [
+          {
+            title: "From curiosity to understanding",
+            body: "Predict what will happen, change one setting, observe the result and explain it. We want every learning experience to end with something you can demonstrate independently.",
+          },
+          {
+            title: "History as a starting point",
+            body: "The Enigma M3/M4 simulator connects computer history with hands-on investigation. It remains a supported project within a wider platform, with source code and offline tools available today.",
+            href: "/projects/",
+            action: "Explore the project",
+          },
+          {
+            title: "An open approach",
+            body: "Read the code, reproduce an experiment or improve an explanation. The project is open source. Contributions to code, accessibility, teaching and translations are welcome.",
+            href: "https://github.com/wrogistefan/enigma_m4",
+            action: "Source and contributions",
+          },
+          {
+            title: "Clear boundaries",
+            body: "Historical Enigma is an educational model, not protection for modern data. New lessons and browser experiments are in development; we show available tools separately from future plans.",
+            href: "/roadmap/",
+            action: "See what comes next",
+          },
+        ],
+      },
+      roadmap: {
+        title: "A platform built one useful experience at a time.",
+        intro:
+          "Our priority is the educational website, alongside a small Windows usability update. These are development plans, not a catalog of finished courses.",
+        blocks: [
+          {
+            title: "Available now / Enigma M3 & M4",
+            body: "Use the Python library, terminal interface or offline Windows app. The published Windows release is 1.1.0; the new GUI improvements are not yet in that installer.",
+            href: "/projects/",
+            action: "Use the available tools",
+          },
+          {
+            title: "Now / A clearer home for learning",
+            body: "Improve navigation, project information and accessibility. Make it easy to understand what is available and choose a first step.",
+          },
+          {
+            title: "Next / The first learning journey",
+            body: "Explore repeated letters, initial state and rotor stepping through predictions, experiments and explanations. The first new learning materials will be in English and Polish.",
+          },
+          {
+            title: "Alongside / Windows usability",
+            body: "Larger settings fields, clearer translated labels and all machine settings available without opening Advanced settings. The next update will remain an EXE installer.",
+          },
+          {
+            title: "Later / Beyond the historical machine",
+            body: "Extend into authentication, networking, Linux, operating systems and security fundamentals. Add useful projects and classroom materials as complete learning paths become ready.",
+          },
+          {
+            title: "Follow the work",
+            body: "The public tracker records scope and dependencies. Microsoft Store and MSIX work is deferred; it does not block learning content or Windows EXE updates.",
+            href: "https://github.com/wrogistefan/enigma_m4/issues/43",
+            action: "Open the development tracker",
+          },
+        ],
+      },
+      projects: {
+        title: "Tools you can explore, inspect and build on.",
+        intro:
+          "Start with Enigma M3/M4: a historical simulator available as a Python library, a keyboard-first terminal app and an offline Windows application. Browser labs are planned, not available yet.",
+        blocks: [
+          {
+            title: "Windows / Enigma M3 & M4",
+            body: "Version 1.1.0 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
+            href: desktopRelease.url,
+            action: "Download Windows release 1.1.0",
+          },
+          {
+            title: "Before installing",
+            body: "Find checksum verification, installation, update and uninstall instructions, plus an explanation of Windows signing warnings.",
+            href: desktopRelease.guideUrl,
+            action: "Read the download guide",
+          },
+          {
+            title: "Python library",
+            body: "Install enigma-m4 to configure machines and process messages in your own Python project. Every independent operation starts from the configured initial positions.",
+            href: "https://github.com/wrogistefan/enigma_m4/blob/main/docs/API_REFERENCE.md",
+            action: "Explore the API",
+          },
+          {
+            title: "Terminal / Textual",
+            body: "Install the optional enigma-m4[ui] package and launch enigma. Configure the machine, process a message and inspect rotor stepping from the keyboard.",
+            href: "https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md",
+            action: "Read the user manual",
+          },
+          {
+            title: "Experiment responsibly",
+            body: "Enigma is not modern secure encryption. Use synthetic example messages. Matching settings and starting positions let you explore its reciprocal operation.",
+          },
+        ],
+      },
+    },
+  },
+  pl: polishPlatform,
+};
+export function isPlatformLocale(locale: Locale): locale is PlatformLocale {
+  return platformLocales.some((supported) => supported === locale);
+}
+export function sectionHref(locale: PlatformLocale, section: Section): string {
+  return `${homeHref(locale)}${section}/`;
+}
+export function sectionLanguages(section: Section): LanguageLink[] {
+  return platformLocales.map((code) => ({
+    code,
+    label: code === "en" ? "English" : "Polski",
+    href: sectionHref(code, section),
+  }));
+}
+export const publishedPages = [
+  ...locales.map((locale) => ({
+    locale,
+    href: homeHref(locale),
+    modified: "2026-12-08",
+  })),
+  ...platformLocales.flatMap((locale) =>
+    sections.map((section) => ({
+      locale,
+      href: sectionHref(locale, section),
+      modified: "2026-12-08",
+    })),
+  ),
+];

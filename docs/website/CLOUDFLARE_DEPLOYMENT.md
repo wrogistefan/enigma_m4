@@ -30,7 +30,38 @@ The five routes are `/` (English), `/pl/`, `/it/`, `/de/`, and `/ja/`. Local and
 
 Before publishing, review the rendered site, all translations, images, and release-status wording. In GitHub Actions, manually run the **Website** workflow from the reviewed `main` branch. Set `confirm_publication` to true; leaving it false runs validation only. The production environment's required reviewer must approve the deployment.
 
-`allow_search_indexing` defaults to true. The site includes `/sitemap.xml` as a static file copied from `website/public/sitemap.xml`, with all five language routes, `lastmod`, `changefreq`, and `priority`. Reciprocal `hreflang` alternates remain in the HTML pages. When indexing is enabled, `robots.txt` allows crawlers and advertises the sitemap. Set `allow_search_indexing` to false to publish with `noindex` metadata and a disallowing `robots.txt`. `site_url` defaults to the current `workers.dev` origin; if the public origin changes, supply its HTTPS origin for canonical URLs and update the addresses in `website/public/sitemap.xml` to match. Maintain `lastmod` manually using the date of the last meaningful page update; adding or removing language routes also requires updating the static sitemap. The URL is validated before deployment.
+`allow_search_indexing` defaults to true. The site generates `/sitemap.xml`
+at build time from `website/src/pages/sitemap.xml.ts`, using Astro's configured
+site origin and supported locale routes. The output remains a static asset
+with `lastmod`, `changefreq`, and `priority`; reciprocal `hreflang` alternates
+remain in the HTML. When indexing is enabled, `robots.txt` allows crawlers and
+advertises the sitemap. Set `allow_search_indexing` to false for `noindex`
+metadata and a disallowing `robots.txt`.
+
+`site_url` still defaults to the current workers.dev origin. For a new host,
+set the approved HTTPS origin: canonical, OG, robots, and sitemap derive from
+that build configuration. Update `lastModified` in the sitemap source only
+when page content changes meaningfully. Never edit generated `dist/` output.
+The workflow validates the URL before an indexed production build.
+
+### Publishing to enigma.edu.pl
+
+The owner confirmed on 2026-12-08 that domain/Cloudflare automation is connected.
+Use the existing Website workflow; no new deployment service or DNS migration
+workstream is required. Preserve the current production approval controls.
+
+1. Validate the candidate website locally and review the rendered pages.
+2. In the existing workflow, set `site_url` to `https://enigma.edu.pl` and use
+   the intended production indexing setting. CI also checks custom-origin output
+   without publishing or changing DNS.
+3. Publish through that workflow and allow the existing Cloudflare automation
+   to handle the configured hosting/domain integration.
+4. Verify the live HTTPS response, assets, locale paths, canonical/alternate
+   metadata, robots, and sitemap. Preserve English `/` and existing locale routes.
+
+Owner-confirmed wiring is recorded separately from an independently checked
+production response. Do not edit generated `dist/` output or create a second
+publication mechanism.
 
 The workflow builds and validates the site before running [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/). The Worker serves the static `dist/` output on `workers.dev`; it does not use a custom domain, database, or runtime API.
 
@@ -41,4 +72,4 @@ The Worker runs before static assets only for `/sitemap.xml` and `/robots.txt` a
 
 In Cloudflare, select **Workers & Pages > enigma-m4-landing > Observability** and filter for `crawler_asset_response`. After verifying a controlled request appears, resubmit `/sitemap.xml` in Search Console and compare new events and response statuses. Resubmission does not force an immediate Google fetch. Browser Integrity Check blocks on the Cloudflare-managed `workers.dev` zone occur before the Worker and do not appear in Worker logs, so absence of an event does not prove that Google made no attempt.
 
-To remove diagnostics, remove `main`, the `ASSETS` binding, `run_worker_first`, and `observability` from `website/wrangler.jsonc` and deploy through the normal workflow. The sitemap itself remains a static public file.
+To remove diagnostics, remove `main`, the `ASSETS` binding, `run_worker_first`, and `observability` from `website/wrangler.jsonc` and deploy through the normal workflow. The sitemap remains a statically generated asset; its source is `src/pages/sitemap.xml.ts`.

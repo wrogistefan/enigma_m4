@@ -1,0 +1,35 @@
+---
+import type { Locale, PageContent } from "../content";
+import { homeHref } from "../navigation";
+import { isPlatformLocale, sectionHref } from "../platform";
+interface Props {
+  locale: Locale;
+  page: PageContent;
+}
+const { locale, page } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="page-width footer-top">
+    <a class="footer-brand" href={homeHref(locale)}
+      >ENIGMA <span>M3 / M4</span></a
+    >
+    <p>{page.footer.disclaimer}</p>
+  </div>
+  <div class="page-width footer-bottom">
+    <span>© {new Date().getFullYear()} {page.footer.copyright}</span>
+    <nav aria-label={page.footer.projectLinks}>
+      <a href="https://github.com/wrogistefan/enigma_m4">{page.footer.source}</a
+      >
+      <a
+        href={isPlatformLocale(locale)
+          ? sectionHref(locale, "roadmap")
+          : "https://github.com/wrogistefan/enigma_m4/blob/main/docs/ROADMAP.md"}
+        >{page.footer.roadmap}</a
+      >
+      <a href="https://github.com/wrogistefan/enigma_m4/issues"
+        >{page.footer.contribute}</a
+      >
+    </nav>
+  </div>
+</footer>
