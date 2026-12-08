@@ -1,0 +1,713 @@
+[
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "ZLEFVNMCBGHFUTDFBLYREJIFEVRDGTCJBOTWYIGKFZAALAGIGAHN",
+    "final_windows": "BQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "SXBLGJLUCFQTSDFXFPTSQCUBRFKQXCFEKOFAVWGERXONXKTKTHFP",
+    "final_windows": "BDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "TXEACDMRCXMIPMSQAWBVDQHBDMZSRGSMYDVAJOJBQLOZAUJPXJTE",
+    "final_windows": "BJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "PHIGCPEWYZXQGLHRAYRAGTXQIJVEANITNIDPQONCNTHHAERQDNTT",
+    "final_windows": "QBQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "FIZAAQQCTEROYEKVBGBCXOAUTKWVYVKJTJCIETSJYSRFMXDXAFUW",
+    "final_windows": "QBDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "GRQUSKHCVZSDSBKLOCKGFJFOROUKFOOHJZFLCZCJKRFIWDOMAUDJ",
+    "final_windows": "QBJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "OSRZPJZEHLOAXUSEZBNCMUASFMIWOEYRSAAVLZNEXDOOWFOQPTDO",
+    "final_windows": "QBQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "RAKVKAUCMEZUFWVBLNFIPAYUFBHMFVKHDAWCZUTTYMPGGBXOPWTO",
+    "final_windows": "QBDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VI",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "VEHEWCXCXHQDTUTEEPRQLHCWLCGZLSQQRRACIQRQKIAIXYXNALXG",
+    "final_windows": "QBJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "VIII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "RRVCRZBKUOFZTVEYEUZFFGHARPUUSTZOSMXDSWUXCWIAWMNGFBAP",
+    "final_windows": "BQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "VIII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "TZGFNWDKZYEXNFSFBICCHPFBBDCARIGDENHNDVPYDRVBKZYHEHAO",
+    "final_windows": "BDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "QFZAFRVWFMBSIYIELDJGBKKDSYJUHTYJPWPSXHVRVLHYNCXJGGMO",
+    "final_windows": "BJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "VIII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "OKORCBRPTNAFKGBFUVNNTOLDIYGJEAYSLTJROXIIJCJMHXWREPTK",
+    "final_windows": "QBQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "VIII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "ZCEJJHCVCUXAVQWGXTGDMBPIEEGCBCPUAISSUZECSVBDVMAQGDTD",
+    "final_windows": "QBDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "FDSLXWXOWSXVVIVLBYLYZZRHAOORJPGCXYHKLASAKAKZVNNIKLKC",
+    "final_windows": "QBJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "VIII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "YTEYUMLJJREVUWQVGFNSHTIWIAHMLYOVBRVBOXTBZEDYNXXNONID",
+    "final_windows": "QBQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "VIII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "GWBWAHIGYWZZEIVRVBKQAHHUEEEKNCSSFRGRTCDPGITVAOAZOONQ",
+    "final_windows": "QBDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VII",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "XVYISXIBSQZCXLGDNFBPMUBBMQOHTJRGXSZXMJIXYOVJUFQXAYVV",
+    "final_windows": "QBJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "LSBQQPEFWXQFNCDQFAGXVSXPZPQMQMCBKNMYXBKPEHJCGCICUZGD",
+    "final_windows": "BQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "PEXCPVBWJGMGQGAUOGRHYHUADHGNGUYNEEZRGNFAMBTMUPKAEARU",
+    "final_windows": "BDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3
+      ],
+      "greek_rotor": null,
+      "reflector": "B",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "XCFOWIMZMPRTHOMHTDLPKXVCEUJVQPLADZNBAJROALSZXGGRJYJN",
+    "final_windows": "BJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "MMYSKSSYYADTFGUMTJCUSKNDAJGGFPTOSRUGLXQWTSKMBMJXHWPM",
+    "final_windows": "QBQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "WIZUJEHXGZGHTTKCMEVUSGEPUUYETYIVRTNFBVZPKENSEVORGTHY",
+    "final_windows": "QBDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "BETA",
+      "reflector": "B-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "VGMVBGRLXWQJRGELCOWSBHTIUXHKEXJQMIXEPADHWXUIOAFLSUXB",
+    "final_windows": "QBJV"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "M",
+        "M",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "SXFMGUSANTZXQBBJRFQFDOANGXFKPGOQEQFHVWWRANBQLLWNMHQA",
+    "final_windows": "QBQM"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "VII",
+        "I"
+      ],
+      "positions": [
+        "Z",
+        "Z",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "YZBMOSHMKHFYIWRSRENMMEAIRWYMLBTSUBRLHWIEEHDDELSSCFUV",
+    "final_windows": "QBDZ"
+  },
+  {
+    "config": {
+      "rotor_names": [
+        "VIII",
+        "II",
+        "I"
+      ],
+      "positions": [
+        "V",
+        "E",
+        "A",
+        "Q"
+      ],
+      "ring_settings": [
+        25,
+        12,
+        3,
+        7
+      ],
+      "greek_rotor": "GAMMA",
+      "reflector": "C-THIN",
+      "plugboard": "AT BL DF GJ HM NW OP QY RZ VX"
+    },
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ciphertext": "CXKIPSNNSGWYOKTOZIYIGOTJFAHKUJZLLVXRXDHXDZJKEOQNXBNF",
+    "final_windows": "QBJV"
+  }
+]

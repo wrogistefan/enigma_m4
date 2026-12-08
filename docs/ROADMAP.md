@@ -14,8 +14,10 @@ product and learning translations remain supported.
 
 The owner approved publication of the first five-language Enigma foundations
 article on 2026-12-08. It covers history, signal flow, settings and double-stepping.
-The discovered core fidelity defects are investigation-only for now: see
-[the joint stepping analysis](engineering/ENIGMA_STEPPING_ANALYSIS.md).
+The owner authorized a focused core fidelity patch after reviewing
+[the stepping analysis](engineering/ENIGMA_STEPPING_ANALYSIS.md). Source corrections
+and regression tests are prepared; public EXE 1.1.1 remains unchanged until a new
+version completes CI and exact-installer validation.
 
 ## GitHub delivery tracker
 
