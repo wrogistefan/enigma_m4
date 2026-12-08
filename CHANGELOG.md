@@ -24,7 +24,8 @@
 
 ## [1.1.2] — 2026-12-08
 
-Release candidate: publication and exact-installer validation are separate gates.
+Published on PyPI and as a Windows EXE after full CI and owner-reported validation
+of the exact tagged installer on Windows `26.300.10075` (reported verbatim).
 
 ### Fixed
 

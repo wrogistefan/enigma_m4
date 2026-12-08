@@ -1,8 +1,8 @@
 # Release 1.1.2: historical stepping corrections
 
-Status: owner-authorized release preparation. The full source-patch matrix passed;
-the new Windows candidate, clean-machine test, PyPI publication and website
-publication are separate gates, not completed by this document.
+Status: Windows EXE and PyPI 1.1.2 are published. The owner reported all requested
+tests passed for the exact tagged installer on Windows `26.300.10075` (verbatim).
+Website publication is tracked separately in #64.
 
 Tracker: [#64](https://github.com/wrogistefan/enigma_m4/issues/64).
 Mechanical findings, sources and compatibility:
@@ -30,6 +30,21 @@ for recovery; this must remain visible in release notes.
   patch completed its ARM64 matrix before merging.
 
 ## Exact Windows candidate checklist
+
+Completed: the owner confirmed all tests below passed for installer run
+[48159742608](https://github.com/wrogistefan/enigma_m4/actions/runs/48159742608),
+artifact 16215053869. This is owner-reported manual validation, separate from CI.
+Windows edition was not supplied; no additional version details are inferred.
+
+- Source/tag: `ac576406b0ed8a94a1eb1e9a7703cd9c3ed71d5b`, `v1.1.2`.
+- Installer: `Enigma-M4-Setup-1.1.2-x64.exe`, 22,784,559 bytes.
+- SHA-256: `debecfa87ba1066d3355eb4361c5ec92e14ba90ef5a96b73e3362e2f2de2d742`.
+- Windows publication: [workflow 48161527114](https://github.com/wrogistefan/enigma_m4/actions/runs/48161527114).
+- PyPI publication: [workflow 48159745492](https://github.com/wrogistefan/enigma_m4/actions/runs/48159745492).
+  Both public Python artifacts were downloaded and their SHA-256 values verified;
+  a clean venv installed the public wheel and passed M3/M4/mechanical smoke checks.
+
+Retained checklist for audit and future releases:
 
 Record tag, source commit, workflow/artifact IDs, installer SHA-256 and the
 reported Windows edition/version/build before confirming desktop publication.

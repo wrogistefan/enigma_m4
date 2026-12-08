@@ -2,7 +2,7 @@
 
 Status: GUI and version 1.1.1 release preparation approved by the owner on
 2026-12-08, after hiding the Greek rotor selector and label for M3. The published
-installer is now 1.1.1, published after the owner reported all requested manual
+GUI update shipped as 1.1.1 after the owner reported all requested manual
 tests passed on Windows `6300.10075` (version string as reported).
 
 ## Proposed appearance

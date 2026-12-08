@@ -41,7 +41,7 @@ export default {
       blocks: [
         {
           title: "Dostępne / Enigma M3 i M4",
-          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Wydanie Windows 1.1.1 zawiera czytelniejszy układ ustawień i pokazuje wirnik grecki tylko dla M4.",
+          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Wydanie Windows 1.1.2 zawiera czytelniejszy układ ustawień i pokazuje wirnik grecki tylko dla M4. Wersja 1.1.2 poprawia krok przy jednoczesnych wycięciach i przywraca oba punkty obrotu M i Z dla wirników VI–VIII. Odczyt szyfrogramów utworzonych przez wcześniejszy błędny mechanizm może wymagać pierwotnej wersji aplikacji.",
           href: "/pl/projects/",
           action: "Poznaj dostępne narzędzia",
         },
@@ -76,9 +76,9 @@ export default {
       blocks: [
         {
           title: "Windows / Enigma M3 i M4",
-          body: "Wersja 1.1.1 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
+          body: "Wersja 1.1.2 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
           href: desktopRelease.url,
-          action: "Pobierz wydanie Windows 1.1.1",
+          action: "Pobierz wydanie Windows 1.1.2",
         },
         {
           title: "Przed instalacją",
