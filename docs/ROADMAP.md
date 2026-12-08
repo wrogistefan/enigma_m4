@@ -17,10 +17,10 @@ article on 2026-12-08. It covers history, signal flow, settings and double-stepp
 The owner authorized a focused core fidelity patch after reviewing
 [the stepping analysis](engineering/ENIGMA_STEPPING_ANALYSIS.md). Source corrections
 and regression tests are merged after the full patch CI passed. Release 1.1.2
-is tracked in [#64](https://github.com/wrogistefan/enigma_m4/issues/64); public EXE
-1.1.1 remains unchanged until the new version completes release CI and
-exact-installer validation. The five-language website update is prepared and
-will follow verified publication, rather than advertise unavailable assets.
+is tracked in [#64](https://github.com/wrogistefan/enigma_m4/issues/64) and is now
+published on PyPI and as a Windows EXE after full CI and owner-reported testing
+of the exact tagged installer. The website update covers all five languages;
+its deployment result is recorded in the release tracker.
 
 ## GitHub delivery tracker
 
@@ -71,7 +71,8 @@ blocked with 403; browser access and browser fetch checks succeeded.
 
 Windows GUI was approved on 2026-12-08. Screenshots and the candidate release
 checklist are in [the GUI review](desktop/review/GUI_UPDATE_1_1_1.md).
-Version 1.1.1 is published after exact-artifact validation. The earlier Textual
+Version 1.1.1 shipped the approved GUI; 1.1.2 adds historical stepping corrections
+and is now the current Windows/PyPI release. The earlier Textual
 click-test synchronization issue was corrected and Windows/Python 3.11 passed.
 
 ## Decisions and completed work
