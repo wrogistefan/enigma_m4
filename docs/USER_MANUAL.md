@@ -68,6 +68,13 @@ default** to follow the operating-system language again. The desktop app saves
 only this language preference, never message text. It is an educational
 historical simulator, not software for modern secure encryption.
 
+All machine settings are visible from startup; there is no Advanced settings
+section. Labels sit above full-width fields, and the workspace switches to a
+single column in narrower windows. Scroll vertically to reach the remaining
+settings on shorter screens. The Greek rotor stays visible but is disabled for
+M3. Output grouping and the stepping-trace switch are always available; the
+trace result is shown only when requested.
+
 The app starts with an M3 setup. Choose M3 or M4, enter the three moving rotor
 names from right to left (for example `III,II,I`), and provide matching
 comma-separated ring settings and start positions. For M4, also select Beta or

@@ -4,6 +4,9 @@
 
 ### Changed
 
+- Complete About, Roadmap and Projects in all five supported website languages,
+  including equivalent-page navigation and sitemap coverage.
+
 - Add substantive About, Roadmap and Projects pages in English and Polish,
   with navigation, equivalent-language switching and published-route sitemap entries.
 
@@ -16,7 +19,27 @@
 - Check indexed enigma.edu.pl output in the existing website CI workflow.
 
 
-## [1.1.0] — Unreleased
+## [1.1.1] — Release candidate
+
+GUI and release preparation approved on 2026-12-08. Publication follows validation
+of the exact tagged installer; this heading does not mean the installer is public.
+
+### Changed
+
+- Remove Advanced settings; expose all applicable machine settings from startup.
+- Put labels above full-width fields, reduce header artwork, and use two-column
+  actions to accommodate translated labels.
+- Show the Greek rotor selector and its label only for M4, hiding both for M3.
+
+### Fixed
+
+- Prevent translated selector text from being squeezed by content-based sizing.
+- Isolate desktop test preferences from the user's registry and add geometry
+  coverage across five languages, both models, themes and window sizes.
+- Settle Textual layout before calculating test click coordinates and assert
+  that simulated clicks reach their target.
+
+## [1.1.0] — 2026-12-03
 
 ### Added
 - A native Windows desktop application with an installer, offline language

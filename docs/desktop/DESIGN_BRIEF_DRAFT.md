@@ -2,8 +2,10 @@
 
 **Status:** D00 design package approved. D02 implements the PySide6 desktop MVP;
 D03 adds persistent language selection, localized validation and accessibility
-polish. D04 adds a Windows installer build and validation workflow. Public
-download remains blocked pending signing approval and clean-VM evidence.
+polish. D04 adds a Windows installer build and validation workflow. The first public
+Windows EXE release is available as v1.1.0. The current GUI usability patch is
+approved by the owner on 2026-12-08 and follows the existing EXE release process
+as version 1.1.1; MSIX is deferred. Exact-installer validation remains pending.
 
 ## Approval boundary
 
@@ -11,8 +13,9 @@ Approved for the D00 design direction:
 
 - Archival-laboratory visual direction: warm paper, ink, restrained brass and
   teal; educational, not militaristic.
-- Progressive disclosure: essential settings first, specialist settings behind
-  an expandable section.
+- All machine settings are visible from startup, with labels above expanding
+  fields. This supersedes the earlier progressive-disclosure decision following
+  the platform strategy approval on 2026-12-08.
 - Windows 11 as the initial target version for the proposed desktop release.
 - Light/dark appearance should follow the Windows setting.
 - Users may optionally override the system appearance with Light or Dark.
@@ -68,9 +71,11 @@ Manual language changes apply immediately without restarting the application.
 - **Machine setup:** plain-language names and short help. Keep machine model,
   moving rotors, reflector and start positions easy to find. Explain that
   settings are ordered right to left where that matters.
-- **Advanced settings:** collapsed initially; contains ring settings,
-  plugboard and optional stepping trace. Reveal the M4 Greek rotor and thin
-  reflector controls only when M4 is selected.
+- **Complete configuration:** ring settings, plugboard, output grouping and the
+  stepping-trace switch are always available. The Greek rotor selector and label
+  appear only for M4; valid reflector choices follow the selected model. The
+  trace result itself appears only when requested. There is no Advanced settings
+  toggle. Action buttons use two columns so translated labels have enough room.
 - **Message workspace:** input and processed output share the main visual
   focus. Keep **Process** as the only operation action. Provide clear/copy
   affordances as secondary actions.

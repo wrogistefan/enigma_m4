@@ -1,10 +1,14 @@
 import polishPlatform from "./platform-pl";
-import { desktopRelease, locales, type Locale } from "./content";
+import { desktopRelease, getContent, locales, type Locale } from "./content";
+import {
+  translations,
+  type PlatformTranslation,
+} from "./platform-translations";
 import { homeHref, type LanguageLink } from "./navigation";
 
 export const sections = ["about", "roadmap", "projects"] as const;
 export type Section = (typeof sections)[number];
-export const platformLocales = ["en", "pl"] as const;
+export const platformLocales = locales;
 export type PlatformLocale = (typeof platformLocales)[number];
 interface SectionContent {
   title: string;
@@ -17,7 +21,7 @@ interface PlatformContent {
   nav: Record<Section, string>;
   pages: Record<Section, SectionContent>;
 }
-export const platform: Record<PlatformLocale, PlatformContent> = {
+const basePlatform = {
   en: {
     eyebrow: "ENIGMA / OPEN LEARNING",
     home: "Home",
@@ -69,7 +73,7 @@ export const platform: Record<PlatformLocale, PlatformContent> = {
           },
           {
             title: "Next / The first learning journey",
-            body: "Explore repeated letters, initial state and rotor stepping through predictions, experiments and explanations. The first new learning materials will be in English and Polish.",
+            body: "Explore repeated letters, initial state and rotor stepping through predictions, experiments and explanations. New learning materials should be available in all five supported languages.",
           },
           {
             title: "Alongside / Windows usability",
@@ -126,6 +130,70 @@ export const platform: Record<PlatformLocale, PlatformContent> = {
   },
   pl: polishPlatform,
 };
+
+function translatePlatform(
+  locale: Locale,
+  translation: PlatformTranslation,
+): PlatformContent {
+  if (translation.pages.length !== sections.length) {
+    throw new Error(`${locale}: incomplete platform sections`);
+  }
+  return {
+    eyebrow: translation.eyebrow,
+    home: translation.home,
+    nav: Object.fromEntries(
+      sections.map((section, index) => [section, translation.nav[index]]),
+    ) as Record<Section, string>,
+    pages: Object.fromEntries(
+      sections.map((section, index) => {
+        const source = basePlatform.en.pages[section];
+        const page = translation.pages[index];
+        if (page.blocks.length !== source.blocks.length) {
+          throw new Error(`${locale}/${section}: incomplete translated blocks`);
+        }
+        return [
+          section,
+          {
+            title: page.title,
+            intro: page.intro,
+            blocks: source.blocks.map((block, blockIndex) => {
+              const original = block as SectionContent["blocks"][number];
+              const [title, body, action] = page.blocks[blockIndex];
+              if (
+                !title ||
+                !body ||
+                Boolean(original.action) !== Boolean(action)
+              ) {
+                throw new Error(
+                  `${locale}/${section}/${blockIndex}: incomplete translation`,
+                );
+              }
+              return {
+                title,
+                body,
+                ...(original.href
+                  ? {
+                      href: original.href.startsWith("/")
+                        ? `${homeHref(locale)}${original.href.slice(1)}`
+                        : original.href,
+                      action,
+                    }
+                  : {}),
+              };
+            }),
+          },
+        ];
+      }),
+    ) as Record<Section, SectionContent>,
+  };
+}
+
+export const platform: Record<PlatformLocale, PlatformContent> = {
+  ...basePlatform,
+  de: translatePlatform("de", translations.de),
+  it: translatePlatform("it", translations.it),
+  ja: translatePlatform("ja", translations.ja),
+};
 export function isPlatformLocale(locale: Locale): locale is PlatformLocale {
   return platformLocales.some((supported) => supported === locale);
 }
@@ -135,7 +203,7 @@ export function sectionHref(locale: PlatformLocale, section: Section): string {
 export function sectionLanguages(section: Section): LanguageLink[] {
   return platformLocales.map((code) => ({
     code,
-    label: code === "en" ? "English" : "Polski",
+    label: getContent(code).languageName,
     href: sectionHref(code, section),
   }));
 }

@@ -6,12 +6,20 @@ from pathlib import Path
 
 import pytest
 from textual.containers import Vertical, VerticalScroll
+from textual.pilot import Pilot
 from textual.widgets import Button, Checkbox, Input, Select, Static, TextArea
 
 from enigma import MachineConfig
 from enigma.ui.app import EnigmaApp
 from enigma.ui.cli import main as cli_main
 from enigma.ui.formatting import group_ciphertext
+
+
+async def click_button(pilot: Pilot, selector: str) -> None:
+    # Settle input-driven layout before Pilot calculates mouse coordinates.
+    await pilot.pause()
+    assert await pilot.click(selector, offset=(2, 1))
+    await pilot.pause()
 
 
 def test_app_processes_both_directions_from_the_same_initial_positions():
@@ -25,7 +33,7 @@ async def _test_app_processes_both_directions_from_the_same_initial_positions():
         output = app.query_one("#output", Static)
 
         message.text = "Hello, World!"
-        await pilot.click("#apply-settings")
+        await click_button(pilot, "#apply-settings")
         assert "valid" in str(app.query_one("#status", Static).content)
         assert not app.query_one("#group-output", Checkbox).value
         assert not app.query_one("#trace-panel", Vertical).display
@@ -44,7 +52,7 @@ async def _test_app_processes_both_directions_from_the_same_initial_positions():
         assert not hasattr(app, "action_encrypt")
         assert not hasattr(app, "action_decrypt")
 
-        await pilot.click("#process")
+        await click_button(pilot, "#process")
         ciphertext = str(output.content)
         assert ciphertext == "ILBDA, AMTAZ!"
 
@@ -53,7 +61,7 @@ async def _test_app_processes_both_directions_from_the_same_initial_positions():
         await pilot.press("ctrl+r")
         assert str(output.content) == "HELLO, WORLD!"
 
-        await pilot.click("#clear-output")
+        await click_button(pilot, "#clear-output")
         assert output.content == ""
 
 
@@ -96,7 +104,7 @@ async def _test_app_validates_and_runs_m4_configuration():
         app.query_one("#positions", Input).value = "A,A,A,A"
         app.query_one("#message", TextArea).text = "A"
 
-        await pilot.click("#process")
+        await click_button(pilot, "#process")
 
         assert str(app.query_one("#output", Static).content) == "B"
         assert str(app.query_one("#rotor-positions", Static).content).endswith(
@@ -113,14 +121,14 @@ async def _test_app_shows_actionable_configuration_errors_and_clears_output():
         app = pilot.app
         app.query_one("#rotor-order", Input).value = "I,I,II"
 
-        await pilot.click("#apply-settings")
+        await click_button(pilot, "#apply-settings")
 
         status = app.query_one("#status", Static)
         assert "Each moving rotor must be selected only once" in str(status.content)
         assert status.has_class("error")
 
         app.query_one("#output", Static).update("OLD OUTPUT")
-        await pilot.click("#clear-output")
+        await click_button(pilot, "#clear-output")
         assert str(app.query_one("#output", Static).content) == ""
         assert "cleared" in str(status.content)
 
@@ -134,7 +142,7 @@ async def _test_app_reports_invalid_ring_settings_without_exiting():
         app = pilot.app
         app.query_one("#ring-settings", Input).value = "0,invalid,0"
 
-        await pilot.click("#process")
+        await click_button(pilot, "#process")
 
         status = str(app.query_one("#status", Static).content)
         assert "comma-separated integers" in status
@@ -149,7 +157,7 @@ async def _test_app_reports_missing_select_and_empty_list_values():
     async with EnigmaApp().run_test(size=(120, 50)) as pilot:
         app = pilot.app
         app.query_one("#positions", Input).value = ""
-        await pilot.click("#apply-settings")
+        await click_button(pilot, "#apply-settings")
         assert "Start positions must be comma-separated values" in str(
             app.query_one("#status", Static).content
         )
@@ -168,7 +176,7 @@ async def _test_optional_grouping_and_rotor_step_trace():
         app.query_one("#show-stepping", Checkbox).value = True
         await pilot.pause()
 
-        await pilot.click("#process")
+        await click_button(pilot, "#process")
         await pilot.pause()
 
         expected = group_ciphertext(MachineConfig().process_text(message))

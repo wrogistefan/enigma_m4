@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
     QPlainTextEdit,
     QPushButton,
     QScrollArea,
-    QToolButton,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -172,7 +172,7 @@ class MainWindow(QMainWindow):
         header_layout.setContentsMargins(0, 0, 0, 0)
         self.wordmark = QSvgWidget(header)
         self.wordmark.setObjectName("wordmark")
-        self.wordmark.setFixedSize(320, 116)
+        self.wordmark.setFixedSize(220, 80)
         self.wordmark.setAccessibleName("Enigma M3/M4")
         header_layout.addWidget(self.wordmark)
         header_layout.addStretch(1)
@@ -192,6 +192,8 @@ class MainWindow(QMainWindow):
         self._appearance_label = QLabel(header)
         preferences.addRow(self._language_label, self.language_combo)
         preferences.addRow(self._appearance_label, self.appearance_combo)
+        for combo in (self.language_combo, self.appearance_combo):
+            combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         header_layout.addLayout(preferences)
         root.addWidget(header)
 
@@ -226,7 +228,6 @@ class MainWindow(QMainWindow):
         self.language_combo.currentIndexChanged.connect(self._on_language_changed)
         self.appearance_combo.currentIndexChanged.connect(self._apply_theme)
         self.model_combo.currentIndexChanged.connect(self._update_model_controls)
-        self.advanced_toggle.toggled.connect(self._toggle_advanced)
         self.show_trace_checkbox.toggled.connect(self._toggle_trace)
         self.process_button.clicked.connect(self._process_message)
         self.copy_button.clicked.connect(self._copy_output)
@@ -243,9 +244,8 @@ class MainWindow(QMainWindow):
         self.settings_panel.setObjectName("settingsPanel")
         self.settings_panel.setAccessibleName(self.tr("Machine settings"))
         settings_layout = QVBoxLayout(self.settings_panel)
-        form = QFormLayout()
-        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
-        self._settings_form = form
+        settings_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        form = QVBoxLayout()
 
         self.model_combo = QComboBox(self.settings_panel)
         self.model_combo.setObjectName("machineModel")
@@ -270,42 +270,25 @@ class MainWindow(QMainWindow):
         self._positions_label = self._form_label(
             "Start positions (right to left)", self.positions_input
         )
-        form.addRow(self._machine_label, self.model_combo)
-        form.addRow(self._rotor_label, self.rotor_order)
-        form.addRow(self._reflector_label, self.reflector_combo)
-        form.addRow(self._positions_label, self.positions_input)
+        form.addWidget(self._machine_label)
+        form.addWidget(self.model_combo)
+        form.addWidget(self._rotor_label)
+        form.addWidget(self.rotor_order)
+        form.addWidget(self._reflector_label)
+        form.addWidget(self.reflector_combo)
+        form.addWidget(self._positions_label)
+        form.addWidget(self.positions_input)
         settings_layout.addLayout(form)
 
-        self.advanced_toggle = QToolButton(self.settings_panel)
-        self.advanced_toggle.setObjectName("advancedToggle")
-        self.advanced_toggle.setCheckable(True)
-        self.advanced_toggle.setToolButtonStyle(
-            Qt.ToolButtonStyle.ToolButtonTextBesideIcon
-        )
-        self.advanced_toggle.setArrowType(Qt.ArrowType.RightArrow)
-        settings_layout.addWidget(
-            self.advanced_toggle, alignment=Qt.AlignmentFlag.AlignLeft
-        )
-
-        self.advanced_panel = QWidget(self.settings_panel)
-        self.advanced_panel.setObjectName("advancedPanel")
-        advanced_layout = QVBoxLayout(self.advanced_panel)
-        advanced_layout.setContentsMargins(0, 0, 0, 0)
-        advanced_form = QFormLayout()
-        advanced_form.setFieldGrowthPolicy(
-            QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
-        )
-        self._advanced_form = advanced_form
-
-        self.rings_input = QLineEdit("0,0,0", self.advanced_panel)
+        self.rings_input = QLineEdit("0,0,0", self.settings_panel)
         self.rings_input.setObjectName("ringSettings")
         self.rings_input.setAccessibleName(self.tr("Ring settings"))
-        self.greek_combo = QComboBox(self.advanced_panel)
+        self.greek_combo = QComboBox(self.settings_panel)
         self.greek_combo.setObjectName("greekRotor")
         self.greek_combo.setAccessibleName(self.tr("Greek rotor"))
         self.greek_combo.addItem("Beta", "BETA")
         self.greek_combo.addItem("Gamma", "GAMMA")
-        self.plugboard_input = QLineEdit(self.advanced_panel)
+        self.plugboard_input = QLineEdit(self.settings_panel)
         self.plugboard_input.setObjectName("plugboard")
         self.plugboard_input.setAccessibleName(self.tr("Plugboard pairs"))
         self.plugboard_input.setPlaceholderText("e.g. PO ML or A-B C-D")
@@ -316,19 +299,21 @@ class MainWindow(QMainWindow):
         self._plugboard_label = self._form_label(
             "Plugboard pairs", self.plugboard_input
         )
-        advanced_form.addRow(self._rings_label, self.rings_input)
-        advanced_form.addRow(self._greek_label, self.greek_combo)
-        advanced_form.addRow(self._plugboard_label, self.plugboard_input)
-        advanced_layout.addLayout(advanced_form)
+        form.addWidget(self._rings_label)
+        form.addWidget(self.rings_input)
+        form.addWidget(self._greek_label)
+        form.addWidget(self.greek_combo)
+        form.addWidget(self._plugboard_label)
+        form.addWidget(self.plugboard_input)
 
-        self.group_output_checkbox = QCheckBox(self.advanced_panel)
+        self.group_output_checkbox = QCheckBox(self.settings_panel)
         self.group_output_checkbox.setObjectName("groupOutput")
-        self.show_trace_checkbox = QCheckBox(self.advanced_panel)
+        self.show_trace_checkbox = QCheckBox(self.settings_panel)
         self.show_trace_checkbox.setObjectName("showTrace")
-        advanced_layout.addWidget(self.group_output_checkbox)
-        advanced_layout.addWidget(self.show_trace_checkbox)
-        settings_layout.addWidget(self.advanced_panel)
-        self.advanced_panel.hide()
+        settings_layout.addWidget(self.group_output_checkbox)
+        settings_layout.addWidget(self.show_trace_checkbox)
+        for combo in (self.model_combo, self.reflector_combo, self.greek_combo):
+            combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.body_grid.addWidget(self.settings_panel, 0, 0)
 
     def _build_message_panel(self) -> None:
@@ -395,8 +380,8 @@ class MainWindow(QMainWindow):
             self.reset_button,
         )
         for column, button in enumerate(self._action_buttons):
-            actions.addWidget(button, 0, column)
-            actions.setColumnStretch(column, 1)
+            actions.addWidget(button, column // 2, column % 2)
+            actions.setColumnStretch(column % 2, 1)
         layout.addLayout(actions)
         self.body_grid.addWidget(self.message_panel, 0, 1)
 
@@ -446,7 +431,6 @@ class MainWindow(QMainWindow):
         self.greek_combo.setItemText(0, self.tr("Beta"))
         self.greek_combo.setItemText(1, self.tr("Gamma"))
         self.plugboard_input.setPlaceholderText(self.tr("e.g. PO ML or A-B C-D"))
-        self.advanced_toggle.setText(self.tr("Advanced settings"))
         self.show_trace_checkbox.setText(self.tr("Show rotor stepping"))
         self.group_output_checkbox.setAccessibleName(
             self.tr("Group ciphertext in blocks of five")
@@ -493,32 +477,15 @@ class MainWindow(QMainWindow):
 
         self._compact_layout = compact
         if compact:
-            self.wordmark.setFixedSize(200, 73)
+            self.wordmark.setFixedSize(180, 65)
         else:
-            self.wordmark.setFixedSize(320, 116)
+            self.wordmark.setFixedSize(220, 80)
         row_policy = (
             QFormLayout.RowWrapPolicy.WrapAllRows
             if compact
             else QFormLayout.RowWrapPolicy.DontWrapRows
         )
         self._header_preferences.setRowWrapPolicy(row_policy)
-        self._settings_form.setRowWrapPolicy(row_policy)
-        self._advanced_form.setRowWrapPolicy(row_policy)
-
-        for button in self._action_buttons:
-            self._actions_layout.removeWidget(button)
-        columns = 2 if compact else len(self._action_buttons)
-        for index, button in enumerate(self._action_buttons):
-            self._actions_layout.addWidget(
-                button,
-                index // columns,
-                index % columns,
-            )
-        for column in range(len(self._action_buttons)):
-            self._actions_layout.setColumnStretch(
-                column,
-                int(column < columns),
-            )
 
         self._refresh_compact_option_text()
         self.settings_panel.updateGeometry()
@@ -574,6 +541,7 @@ class MainWindow(QMainWindow):
             self._adjust_rotor_values(self.positions_input, "A", target_count)
             self._adjust_rotor_values(self.rings_input, "0", target_count)
             self._current_model = model
+        self.greek_combo.setEnabled(is_m4)
         self.greek_combo.setVisible(is_m4)
         self._greek_label.setVisible(is_m4)
         current_reflector = self.reflector_combo.currentData()
@@ -606,12 +574,6 @@ class MainWindow(QMainWindow):
         elif target_count == 3 and len(values) == 4:
             values.pop()
         input_widget.setText(",".join(values))
-
-    def _toggle_advanced(self, expanded: bool) -> None:
-        self.advanced_panel.setVisible(expanded)
-        self.advanced_toggle.setArrowType(
-            Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow
-        )
 
     def _toggle_trace(self, enabled: bool) -> None:
         self.trace_output.setVisible(enabled and self._trace_requested)
@@ -799,7 +761,6 @@ class MainWindow(QMainWindow):
         self.plugboard_input.clear()
         self.group_output_checkbox.setChecked(False)
         self.show_trace_checkbox.setChecked(False)
-        self.advanced_toggle.setChecked(False)
         self._clear_messages()
         self._set_status(self.tr("Machine settings reset."))
 
@@ -891,7 +852,7 @@ class MainWindow(QMainWindow):
                 selection-background-color: {colors["teal"]};
             }}
             QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus,
-            QPushButton:focus, QCheckBox:focus, QToolButton:focus {{
+            QPushButton:focus, QCheckBox:focus {{
                 border: 2px solid {colors["teal"]};
             }}
             QLabel#helpLabel, QLabel#finalPositions, QLabel#disclaimerLabel {{
