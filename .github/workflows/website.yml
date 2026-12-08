@@ -53,6 +53,15 @@ jobs:
       - run: npm run check
       - run: npm run test:site
 
+      - name: Validate custom-domain metadata without publishing
+        run: |
+          node scripts/check-public-url.mjs
+          npm run build
+          node scripts/check-site.mjs --indexed
+        env:
+          PUBLIC_SITE_URL: https://enigma.edu.pl
+          PUBLIC_SITE_INDEXING: "true"
+
   deploy:
     name: Publish approved site
     if: >-

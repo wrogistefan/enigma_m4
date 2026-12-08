@@ -2,6 +2,15 @@ export const locales = ["en", "pl", "it", "de", "ja"] as const;
 
 export type Locale = (typeof locales)[number];
 
+// Published release verified against GitHub on 2026-12-08. Keep links pinned
+// together so the installer guidance describes the offered release.
+export const desktopRelease = {
+  version: "1.1.0",
+  url: "https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0",
+  guideUrl:
+    "https://github.com/wrogistefan/enigma_m4/blob/v1.1.0/docs/desktop/WINDOWS_DOWNLOAD.md",
+} as const;
+
 export interface PageContent {
   languageName: string;
   title: string;
@@ -54,7 +63,8 @@ export interface PageContent {
     terminalBody: string;
     desktop: string;
     desktopBody: string;
-    comingSoon: string;
+    downloadAction: string;
+    downloadGuide: string;
   };
   footer: {
     copyright: string;
@@ -128,8 +138,9 @@ export const content: Record<Locale, PageContent> = {
         "Install the optional Textual interface for a keyboard-first workflow.",
       desktop: "Windows desktop app",
       desktopBody:
-        "A visual desktop interface is being prepared. Public download will be announced after release approval and final checks.",
-      comingSoon: "Public download coming later",
+        "The offline Windows 11 x64 app includes all five interface languages. The installer is unsigned; read the download guide and verify its SHA-256 before running it.",
+      downloadAction: "Download for Windows",
+      downloadGuide: "Download and verification guide",
     },
     footer: {
       copyright: "Enigma M4 contributors",
@@ -202,8 +213,9 @@ export const content: Record<Locale, PageContent> = {
         "Zainstaluj opcjonalny interfejs Textual i pracuj głównie z klawiaturą.",
       desktop: "Aplikacja Windows",
       desktopBody:
-        "Przygotowujemy graficzną aplikację desktopową. Informacja o publicznym pobraniu pojawi się po zatwierdzeniu wydania i końcowych testach.",
-      comingSoon: "Publiczne pobranie będzie dostępne później",
+        "Aplikacja dla Windows 11 x64 działa offline i zawiera pięć języków interfejsu. Instalator jest niepodpisany; przed uruchomieniem przeczytaj instrukcję pobierania i sprawdź sumę SHA-256.",
+      downloadAction: "Pobierz dla Windows",
+      downloadGuide: "Instrukcja pobierania i weryfikacji",
     },
     footer: {
       copyright: "Współtwórcy Enigmy M4",
@@ -277,8 +289,9 @@ export const content: Record<Locale, PageContent> = {
         "Installa l'interfaccia opzionale Textual per un flusso di lavoro da tastiera.",
       desktop: "App desktop per Windows",
       desktopBody:
-        "L'interfaccia desktop è in preparazione. Il download pubblico sarà annunciato dopo l'approvazione e i controlli finali.",
-      comingSoon: "Download pubblico in arrivo",
+        "L'app per Windows 11 x64 funziona offline e include cinque lingue. Il programma di installazione non è firmato: leggi la guida e verifica il checksum SHA-256 prima di eseguirlo.",
+      downloadAction: "Scarica per Windows",
+      downloadGuide: "Guida al download e alla verifica",
     },
     footer: {
       copyright: "Contributori di Enigma M4",
@@ -352,8 +365,9 @@ export const content: Record<Locale, PageContent> = {
         "Installieren Sie die optionale Textual-Oberfläche für einen tastaturorientierten Ablauf.",
       desktop: "Windows-Desktop-App",
       desktopBody:
-        "Eine grafische Desktop-App ist in Vorbereitung. Der öffentliche Download folgt nach Freigabe und abschließender Prüfung.",
-      comingSoon: "Öffentlicher Download folgt",
+        "Die App für Windows 11 x64 funktioniert offline und enthält fünf Sprachen. Das Installationsprogramm ist nicht signiert. Lesen Sie die Anleitung und prüfen Sie vor dem Start die SHA-256-Prüfsumme.",
+      downloadAction: "Für Windows herunterladen",
+      downloadGuide: "Anleitung zum Download und zur Prüfung",
     },
     footer: {
       copyright: "Mitwirkende an Enigma M4",
@@ -426,8 +440,9 @@ export const content: Record<Locale, PageContent> = {
         "キーボード中心の操作には、オプションのTextual UIをインストールします。",
       desktop: "Windowsデスクトップアプリ",
       desktopBody:
-        "デスクトップアプリを準備中です。公開ダウンロードは承認と最終確認の後に案内します。",
-      comingSoon: "公開ダウンロードは準備中",
+        "Windows 11 x64向けアプリはオフラインで動作し、5言語に対応しています。インストーラーは未署名です。実行前にダウンロード手順を読み、SHA-256チェックサムを確認してください。",
+      downloadAction: "Windows版をダウンロード",
+      downloadGuide: "ダウンロードと検証の手順",
     },
     footer: {
       copyright: "Enigma M4のコントリビューター",

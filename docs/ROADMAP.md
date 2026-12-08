@@ -1,74 +1,245 @@
-# Enigma UI Roadmap
+# Enigma development roadmap
 
-## Direction
+Updated: 2026-12-08. Owner-approved direction: **website first, a small Windows
+EXE usability update alongside it, Microsoft Store/MSIX deferred**.
 
-Build a keyboard-first terminal UI with [Textual](https://textual.textualize.io/)
-as the first interactive interface. This fits the Python-only project, supports
-keyboard-driven workflows, and can be exercised with Textual's app testing tools.
-It is a better first step than a web UI here: it avoids a separate frontend and
-server while the core interaction model is still being established.
+Enigma is becoming an educational platform for cryptography, cybersecurity,
+authentication, networks, Linux, operating systems, computer history, and open
+source. M3/M4 remains its first substantial educational module.
 
-Keep the simulator core independent of Textual. Treat the UI as an adapter over
-the existing machine components; importing the core must never require the UI
-dependency. A web or desktop interface can be considered later if user needs
-justify another frontend.
+The [strategy review](enigma-strategy-review.md) supplies the broader vision.
+This roadmap is the delivery priority when earlier implementation plans differ.
+Repository documentation and GitHub communication use English; intentional
+product and learning translations remain supported.
 
-## Milestones
+## GitHub delivery tracker
 
-### 0. Core reliability — complete locally
+The active roadmap is tracked in [#43](https://github.com/wrogistefan/enigma_m4/issues/43).
+All tasks include scope, dependencies, acceptance criteria, and delivery constraints.
+Issues remain open until their delivery criteria are met; local implementation
+is not equivalent to merged or published work.
 
-- Validate rotor and reflector wiring, rotor positions, ring settings, and M3/M4
-  rotor counts at construction time.
-- Keep reference tests for canonical M3 behavior and published M4 message traffic.
-- Make the manuals, API reference, and project claims match current behavior.
+| Package | GitHub issue |
+| --- | --- |
+| W01.1 | [#44 ? Extract the localized site shell and reusable styles](https://github.com/wrogistefan/enigma_m4/issues/44) |
+| W01.2 | [#45 ? Define learning content schemas and published-route registry](https://github.com/wrogistefan/enigma_m4/issues/45) |
+| W01.3 | [#46 ? Add substantive About, Roadmap and Projects pages](https://github.com/wrogistefan/enigma_m4/issues/46) |
+| D01.1 | [#47 ? Finalize the readable Windows GUI patch](https://github.com/wrogistefan/enigma_m4/issues/47) |
+| D01.2 | [#48 ? Build and publish the Windows GUI EXE patch](https://github.com/wrogistefan/enigma_m4/issues/48) |
+| W02.1 | [#49 ? Write the first PL/EN learning path and transfer tasks](https://github.com/wrogistefan/enigma_m4/issues/49) |
+| W02.2 | [#50 ? Prototype and implement a bounded browser experiment](https://github.com/wrogistefan/enigma_m4/issues/50) |
+| W02.3 | [#51 ? Connect the learning journey, local progress and learner pilot](https://github.com/wrogistefan/enigma_m4/issues/51) |
+| W03.1 | [#52 ? Redesign Home around the available educational platform](https://github.com/wrogistefan/enigma_m4/issues/52) |
+| W01.P | [#53 ? Publish and verify the website foundation and first journey](https://github.com/wrogistefan/enigma_m4/issues/53) |
+| W04.1 | [#54 ? Deliver a second subject and independent project](https://github.com/wrogistefan/enigma_m4/issues/54) |
+| W04.2 | [#55 ? Add glossary, proportionate search and editorial workflow](https://github.com/wrogistefan/enigma_m4/issues/55) |
+| W05.1 | [#56 ? Prepare classroom scenarios and offline teaching resources](https://github.com/wrogistefan/enigma_m4/issues/56) |
+| W05.2 | [#57 ? Expand reviewed paths and improve evidence-based retention](https://github.com/wrogistefan/enigma_m4/issues/57) |
+| W05.C | [#58 ? Evaluate accounts, groups and remote labs only after proven need](https://github.com/wrogistefan/enigma_m4/issues/58) |
 
-**Exit criteria:** unit tests, reference vectors, lint, formatting, and type checks
-pass locally and in CI. CI tests Python 3.10-3.14 on Linux, Windows, and macOS,
-enforces 100% source coverage, and separately checks lint, formatting, typing,
-and built-wheel imports.
+Current delivery: W01.1 / #44, shared localized shell and styles. Implementation
+is on a focused website branch; default and custom-origin checks are required.
+Local W01.1 checks passed: Astro, Prettier, default/custom-origin site checks,
+and two Worker tests. Chrome viewport checks covered all five locales at
+320/390/1280 px with no horizontal overflow after fixing the narrow-body floor
+and long headings. Polish mobile and German desktop screenshots were inspected.
+This does not constitute a full accessibility audit or a production publication.
 
-### 1. UI boundary and interaction design — complete
+## Decisions and completed work
 
-- Define a small configuration-to-machine factory so the UI does not duplicate
-  rotor ordering, ring settings, or plugboard parsing.
-- Specify M3/M4 setup fields, input normalization, and how the initial rotor
-  positions are restored for each message-processing operation.
-- Textual is an optional extra; core install remains independent of the UI.
+- The first Windows release is delivered: [v1.1.0](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0)
+  provides the EXE installer, checksum, and provenance. Do not reopen first-release
+  feasibility work as a prerequisite for ongoing development.
+- Legacy desktop roadmap #15 and first-download task #22 were closed as completed.
+- Research PR #31 was closed without merging; Store task #21 was closed as not
+  planned in the current delivery scope. Store issues are being handled separately
+  by the owner. This does not claim Store certification or distribution is complete.
+- Continue distributing desktop updates as Inno Setup EXE installers through the
+  existing build/release workflows. MSIX is outside the active backlog.
+- The owner confirms Cloudflare/domain automation is connected. Publish the site
+  through the **existing Website workflow**; do not create a second deployment
+  mechanism or make DNS migration a separate development milestone.
+- Keep production `site_url` set to `https://enigma.edu.pl` in that workflow.
+  Preserve its checks and production controls; verify the deployed result after
+  publication rather than inferring it from a successful local build.
 
-**Exit criteria:** configuration can be tested independently of widgets, and the
-M3/M4 settings flow is documented.
+## Delivery order
 
-### 2. Textual MVP — complete
+| Order | Work package | Outcome | Complexity |
+| --- | --- | --- | --- |
+| 1 | W01: website foundation and navigation | A scalable, localized platform shell | Medium |
+| Alongside W01 | D01: Windows GUI patch | Small, readable EXE update without engine changes | Small–medium |
+| 2 | W02: first complete learning journey | Useful learning before installation or registration | Large |
+| 3 | W03: platform homepage and project presentation | Enigma identity extends beyond M3/M4 | Medium |
+| 4 | W04: second subject and reusable content system | Demonstrated value beyond historical cryptography | Large |
+| Later | W05: retention, educator resources, broader catalog | Sustainable, repeatable learning | Large |
 
-- Add a launchable terminal app and an `enigma` command.
-- Provide machine selection (M3/M4), rotor selection and order, reflector, ring
-  settings, start positions, and plugboard configuration.
-- Provide message input, one reciprocal process action, clear output, and
-  visible current rotor positions.
-- Preserve spaces and punctuation without stepping; process only A-Z as key
-  presses and explain this behavior in the interface.
-- Show actionable validation errors without terminating the app.
+Work packages should use focused branches/PRs. Separate website changes from the
+desktop patch release so neither blocks the other's validation or publication.
+Indicative timing assumes one primary engineer and periodic editorial review;
+reduce lesson count rather than remove validation.
 
-**Exit criteria:** an installed user can configure a machine and run a complete
-message through the terminal; widget flows are covered by Textual Pilot tests,
-and core reference vectors remain unchanged.
+## W01 — website foundation (next, approximately 1–2 weeks)
 
-### 3. Usability and release — complete
+Goal: turn the single landing page into a maintainable platform structure.
+Impact: navigation and content can grow without duplicating whole pages.
 
-- Add rotor-stepping visualization and grouped ciphertext as optional display
-  features, without changing the default raw output.
-- Validate narrow terminals, keyboard navigation, empty input, and invalid
-  settings; document install, controls, and known limitations.
-- Verify optional-extra installation and the built `enigma` entry point in a
-  clean environment.
+Recommended implementation order:
 
-**Exit criteria:** documented setup works in a clean environment and the complete
-test/lint/type-check workflow passes.
+1. Extract the document layout, localized header/footer, shared visual tokens,
+   and reusable cards from `LandingPage.astro`, preserving current routes.
+2. Introduce page-level translation keys and locale-aware links. Brand links and
+   navigation preserve the selected language. Avoid selector clipping.
+3. Add substantive About and Roadmap pages plus Learn and Projects entry pages.
+   Projects initially contains M3/M4; Learn contains the actual first learning
+   unit when ready. Do not publish empty subject/category pages.
+4. Define the lesson/path/project model: stable ID, locale, title, outcome,
+   duration, level, prerequisites, steps, assessment, next step, sources,
+   author/reviewer, update date, publication status, and relationships.
+5. Generate sitemap entries from published routes as routes expand. Check
+   canonical/alternate links, internal destinations, and missing translations.
+6. Publish the validated website through the existing workflow and verify the
+   live pages, metadata, assets, and locale paths.
 
-## Design constraints
+Acceptance:
 
-- Keep M3/M4 mechanics in `enigma.core`; UI code must not implement cipher rules.
-- Use a fresh machine initialized to the same settings for each independent
-  message operation.
-- Keep terminal formatting and Textual-specific types out of the public core API.
-- This remains an educational historical simulator, not secure modern encryption.
+- Existing `/`, `/pl/`, `/it/`, `/de/`, `/ja/` remain compatible.
+- Published navigation has real destinations and keyboard/mobile support.
+- Long translated labels, zoom, focus, contrast, and reflow are checked.
+- Astro, formatting, generated-site checks, and Worker tests pass.
+- Indexed custom-origin checks use `https://enigma.edu.pl`; previews retain
+  their intended indexing settings.
+- No separate hosting infrastructure, account system, or server API is introduced.
+
+## D01 — small Windows GUI EXE update (parallel, approximately 2–5 working days)
+
+Target: **v1.1.1**, provisional until versioning and release preparation.
+Current published version remains v1.1.0. Local GUI changes are not already
+included in the downloadable installer.
+
+Scope already implemented locally:
+
+- [x] Remove Advanced settings and hidden configuration state.
+- [x] Expose rings, plugboard, grouping, and trace controls from startup.
+- [x] Keep the Greek rotor visible but disabled for M3.
+- [x] Put labels above full-width fields; shrink decorative header artwork.
+- [x] Use two-column actions for longer translations.
+- [x] Add translated control geometry tests and isolate test preferences.
+- [x] Update usage/design documentation.
+
+Remaining release sequence:
+
+1. Review the GUI on native Windows: keyboard, expanded selectors, scrolling,
+   light/dark themes, translated text, and scaling. Record what was actually tested.
+2. Prepare patch-version metadata and release notes; preserve core/API/CLI behavior,
+   installer identity, per-user updates, languages, and preference compatibility.
+3. Open a focused desktop PR and pass existing required checks.
+4. After merge, tag the patch version and build its EXE with the existing Windows
+   installer workflow. Check upgrade from 1.1.0, installed M3/M4 behavior,
+   resources, version metadata, checksum, provenance, and uninstall.
+5. Validate the exact candidate artifact on supported Windows; publish it through
+   the existing desktop release workflow, then update website links and screenshots
+   to match the published version.
+
+Acceptance: EN/PL/DE/IT/JA, M3/M4, light/dark, narrow/wide windows, and
+100/125/150/200% scale. Selected text fits; all configuration is accessible;
+reference results remain unchanged. Preserve current signing disclosure—this
+patch does not introduce signing purchases, MSIX, auto-update services, or Store submission.
+
+Recorded local baseline: 230 Python tests passed; the desktop/localization/package
+subset passed 98 tests at each of 125/150/200% scale. Ruff and mypy passed.
+These are local results, not native accessibility certification or a published patch.
+
+## W02 — first complete learning journey (approximately weeks 2–6)
+
+Goal: learners achieve a meaningful result inside the website, without an account.
+Impact: the project becomes an educational experience instead of a download page.
+
+Order:
+
+1. Build the first PL/EN path around repeated input, initial state, and rotor
+   stepping. Use explicit goals, prerequisites, predictions, and explanations.
+2. Implement a bounded browser experiment. Time-box the choice between reusing
+   Python in a browser runtime and a reference-tested web model; measure startup
+   cost and document maintenance trade-offs. Do not introduce a processing API
+   merely to avoid this decision.
+3. Complete predict → experiment → explain → transfer task → next step.
+   A changed-condition task must test understanding rather than repeated clicks.
+4. Add local progress with reset and an honest device-specific storage explanation.
+   Do not automatically persist entered simulator messages.
+5. Test first-use tasks with learners, improve obstacles, and publish through
+   the existing workflow.
+
+Acceptance: a 5–10-minute first experience works on mobile and keyboard; reference
+vectors and input semantics agree with the existing simulator; simulation has an
+equivalent textual explanation. Lesson content remains readable without JavaScript.
+No registration wall, remote lab, or unimplemented capability is advertised.
+
+## W03 — platform homepage and project pages (approximately weeks 4–8)
+
+Goal: communicate Enigma's wider identity using real available content.
+Impact: visitors understand both the educational offer and how to start.
+
+Order: lead with a learning outcome → make the working lesson the main action →
+show available paths with time/level → feature M3/M4 as a module → explain the
+platform and contribution options → maintain clear desktop download guidance.
+
+Keep the current visual strengths—paper, ink, teal—while adding readable diagrams
+and experimental panels. Preserve M3/M4 artwork within its project context.
+Future subjects belong on the roadmap until they have meaningful content.
+
+Acceptance: visitors identify a first step and its result; localization preserves
+context; mobile/zoom/keyboard checks pass; release links describe the actual shipped
+EXE. Validate performance with measurements before making speed claims.
+
+## W04 — second subject and reusable curriculum (approximately months 2–3)
+
+Goal: demonstrate that Enigma teaches more than its historical simulator.
+Impact: repeat visits and connections between concepts.
+
+Choose authentication or DNS/HTTP using learner evidence. Deliver a second
+coherent path, a reusable lesson/lab template, glossary links, and a small final
+project with clear acceptance criteria. Introduce search when enough material
+exists to justify it. Add a content-review and correction process.
+
+Acceptance: learners transfer a concept to a new task; published materials have
+sources and review dates; content maintenance stays manageable. Review modern
+security claims against current primary documentation during authoring.
+
+## W05 — broader platform (approximately months 3–12)
+
+Expand toward cryptography, authentication, networking, Linux, operating systems,
+and security fundamentals through 2–4 complete paths rather than many empty
+categories. Integrate computer history and open-source contribution tasks.
+
+Prioritize teacher-ready 45/90-minute scenarios, offline resources, independently
+built projects, retrieval questions, and useful next steps. Add more curriculum
+languages only with review capacity; preserve existing product translations.
+
+Accounts, synchronized progress, groups, and remote execution remain conditional
+on demonstrated need. Remote labs require separate threat analysis, isolation,
+egress/resource/cost limits, cleanup, and operational ownership. They are not
+prerequisites for a strong educational website.
+
+## Verification and release policy
+
+- Keep Astro and the existing Website workflow/Cloudflare automation.
+- Keep EXE packaging and existing desktop workflows; Store/MSIX stays deferred.
+- Preserve core/API/CLI contracts, right-to-left order, zero-based rings, and
+  fresh initial state for independent message processing.
+- Use synthetic examples; never put messages, credentials, or answers in logs/URLs.
+- Version future export/progress formats and plan migrations before changes.
+- Distinguish implemented locally, validated, merged, and published.
+
+Current website baseline: Astro and Prettier passed; default non-indexed output
+passed checks for five locales and two Worker tests; the indexed enigma.edu.pl
+build also passed. A custom-origin check was added to CI; its remote execution
+has not been observed. Domain wiring is owner-confirmed, not independently
+reverified here.
+
+## Success measures
+
+Primary: learners complete a unit and solve a changed-condition task. Supporting
+evidence: time to first experiment, observed first-task completion, voluntary
+feedback, teacher reuse, independent projects, review backlog, and operating cost.
+Do not equate views, account counts, scroll completion, or streaks with learning.

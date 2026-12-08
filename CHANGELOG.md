@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Begin the website-first platform roadmap with linked GitHub delivery issues.
+- Extract shared localized page layout, header, footer, navigation and styles.
+- Preserve locale when following brand/navigation links and provide language
+  links without JavaScript; wrap narrow navigation and long headings.
+- Link all website locales to the published Windows release and its matching
+  verification guide; derive sitemap URLs from the configured site origin.
+- Check indexed enigma.edu.pl output in the existing website CI workflow.
+
+
 ## [1.1.0] — Unreleased
 
 ### Added

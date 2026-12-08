@@ -6,6 +6,11 @@
 
 # 🔐 Enigma Machine Simulator (M3 → M4)
 
+Enigma is evolving into an open educational platform for cryptography,
+cybersecurity, networking, and computer systems. M3/M4 remains a supported
+module. See the [approved strategy](docs/enigma-strategy-review.md) and
+[delivery roadmap](docs/ROADMAP.md) for the phased plan and current status.
+
 A modular Python simulator for the German **Enigma M3** and **Kriegsmarine M4**. Its core mechanics are covered by unit tests and published reference vectors.
 
 This project emphasizes:

@@ -47,6 +47,27 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
     `${locale} route language`,
   );
   assert.ok(html.includes(labels.skip), `${locale} translated skip link`);
+  const home = locale === "en" ? "/" : `/${locale}/`;
+  assert.ok(
+    html.includes(`class="brand" href="${home}"`),
+    `${locale} header brand preserves language`,
+  );
+  assert.ok(
+    html.includes(`class="footer-brand" href="${home}"`),
+    `${locale} footer brand preserves language`,
+  );
+  for (const section of ["machine", "learn", "get-started"]) {
+    assert.ok(
+      html.includes(`href="${home}#${section}"`),
+      `${locale} navigation targets its localized home`,
+    );
+    assert.ok(html.includes(`id="${section}"`), `${locale} section exists`);
+  }
+  assert.match(
+    html,
+    /<noscript>[\s\S]*class="language-fallback"[\s\S]*<\/noscript>/,
+    `${locale} language navigation works without JavaScript`,
+  );
   assert.ok(
     html.includes(`aria-label="${labels.navigation}"`),
     `${locale} navigation`,
@@ -80,6 +101,23 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
     `${locale} language switch option`,
   );
   assert.ok(html.includes("M4"), `${locale} machine content`);
+  assert.ok(
+    html.includes(
+      'href="https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0"',
+    ),
+    `${locale} published desktop release link`,
+  );
+  assert.ok(
+    html.includes(
+      'href="https://github.com/wrogistefan/enigma_m4/blob/v1.1.0/docs/desktop/WINDOWS_DOWNLOAD.md"',
+    ),
+    `${locale} release-matched verification guide`,
+  );
+  assert.ok(html.includes("Windows 11 x64"), `${locale} supported platform`);
+  assert.ok(
+    html.includes("SHA-256"),
+    `${locale} installer verification guidance`,
+  );
 
   if (locale !== "en") {
     assert.ok(
@@ -112,11 +150,6 @@ const sitemap = await readFile(
   new URL("../dist/sitemap.xml", import.meta.url),
   "utf8",
 );
-const sourceSitemap = await readFile(
-  new URL("../public/sitemap.xml", import.meta.url),
-  "utf8",
-);
-assert.equal(sitemap, sourceSitemap, "sitemap copied without changes");
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
 assert.match(
   sitemap,
