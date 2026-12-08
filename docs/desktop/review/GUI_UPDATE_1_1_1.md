@@ -42,6 +42,12 @@ After the owner-requested M3 visibility correction, all 81 desktop tests and
 Ruff checks passed. Coverage includes M3/M4 switching and translated layouts
 in both themes at three window sizes. The three screenshots above were refreshed.
 
+Release preparation: all 230 tests passed locally with the configured 100%
+coverage gate (the existing configuration excludes desktop UI from coverage).
+The Textual interaction tests now settle layout before measuring click positions
+and assert that clicks hit their intended button. All 15 Textual tests passed
+locally after this change; remote Windows/Python 3.11 verification is pending.
+
 The local preview launcher is `build/gui-review/review.py`. It uses separate
 INI preferences so it does not change installed-app language settings. The
 launcher and its preference files are local ignored build artifacts.

@@ -36,6 +36,8 @@ of the exact tagged installer; this heading does not mean the installer is publi
 - Prevent translated selector text from being squeezed by content-based sizing.
 - Isolate desktop test preferences from the user's registry and add geometry
   coverage across five languages, both models, themes and window sizes.
+- Settle Textual layout before calculating test click coordinates and assert
+  that simulated clicks reach their target.
 
 ## [1.1.0] — 2026-12-03
 
