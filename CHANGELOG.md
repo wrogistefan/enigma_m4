@@ -4,6 +4,9 @@
 
 ### Changed
 
+- Add the owner-approved Enigma foundations article in all five website languages,
+  with original signal diagrams, settings, double-stepping examples and references.
+
 - Complete About, Roadmap and Projects in all five supported website languages,
   including equivalent-page navigation and sitemap coverage.
 

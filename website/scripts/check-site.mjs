@@ -158,7 +158,7 @@ assert.match(
 assert.doesNotMatch(sitemap, /<xhtml:link\b/);
 assert.match(sitemap, /<\/url>\r?\n\s*<url>/);
 const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length * 4);
+assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length * 5);
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);
   assert.ok(match, "sitemap entry has a URL");

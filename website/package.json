@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint": "prettier --plugin prettier-plugin-astro --check .",
-    "test:site": "npm run build && node scripts/check-site.mjs && node --test scripts/check-worker.mjs",
+    "test:site": "npm run build && node scripts/check-site.mjs && node scripts/check-enigma-lesson.mjs && node --test scripts/check-worker.mjs",
     "deploy": "wrangler deploy"
   },
   "dependencies": {

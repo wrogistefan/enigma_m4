@@ -1,0 +1,15 @@
+---
+import { locales, type Locale } from "../../../content";
+import EnigmaLesson from "../../../components/EnigmaLesson.astro";
+export function getStaticPaths() {
+  return locales
+    .filter((locale) => locale !== "en")
+    .map((locale) => ({ params: { lang: locale }, props: { locale } }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<EnigmaLesson locale={locale} />
