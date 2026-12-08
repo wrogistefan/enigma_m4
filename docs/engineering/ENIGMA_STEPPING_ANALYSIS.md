@@ -28,6 +28,12 @@ The original investigation below describes the pre-patch behavior.
   Ruff lint, Ruff formatting and Mypy passed. These are local results, not a
   report that the remote Python/OS matrix has completed.
 
+The full patch CI matrix subsequently passed in
+[run 48153599049, attempt 2](https://github.com/wrogistefan/enigma_m4/actions/runs/48153599049/attempts/2).
+Four macOS jobs were retried after GitHub reported unavailable ARM64 runner
+capacity; no test failure was suppressed. Patch PR #63 is merged. Version 1.1.2
+is being prepared separately; installer validation/publication is still pending.
+
 This verifies the identified defects and sampled configurations. It is not a
 claim of exhaustive equivalence to every surviving machine, mechanical fault,
 variant or operator procedure. CI and exact-installer validation remain separate

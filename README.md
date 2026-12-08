@@ -2,7 +2,7 @@
 ![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 [![codecov](https://codecov.io/gh/wrogistefan/enigma_m4/branch/main/graph/badge.svg)](https://codecov.io/gh/wrogistefan/enigma_m4)
-![Version](https://img.shields.io/badge/version-1.1.1-blue)
+![Version](https://img.shields.io/badge/version-1.1.2-blue)
 
 # 🔐 Enigma Machine Simulator (M3 → M4)
 
@@ -27,7 +27,7 @@ It is both a **learning tool** and a **professional portfolio project** demonstr
 
 - **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md)** - Complete guide for using the simulator
 - **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/main/docs/API_REFERENCE.md)** - Detailed API documentation
-- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/main/CHANGELOG.md)** - Version history and 1.1.1 usability improvements
+- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/main/CHANGELOG.md)** - Version history and 1.1.2 historical stepping corrections
 - **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/main/docs/ROADMAP.md)** - Completed milestones and future direction
 - **[Release and publishing guide](https://github.com/wrogistefan/enigma_m4/blob/main/docs/RELEASING.md)** - Maintainer steps for GitHub and PyPI releases
 - **[Project website](website/README.md)** - Multilingual Astro landing page and deployment workflow

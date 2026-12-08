@@ -14,7 +14,7 @@
 3. In PowerShell, calculate the installer hash:
 
    ```powershell
-   Get-FileHash .\Enigma-M4-Setup-1.1.1-x64.exe -Algorithm SHA256
+   Get-FileHash .\Enigma-M4-Setup-1.1.2-x64.exe -Algorithm SHA256
    ```
 
 4. Compare the `Hash` value with the SHA-256 value in the matching `.sha256`
