@@ -4,6 +4,9 @@
 
 ### Changed
 
+- Add substantive About, Roadmap and Projects pages in English and Polish,
+  with navigation, equivalent-language switching and published-route sitemap entries.
+
 - Begin the website-first platform roadmap with linked GitHub delivery issues.
 - Extract shared localized page layout, header, footer, navigation and styles.
 - Preserve locale when following brand/navigation links and provide language

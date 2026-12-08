@@ -158,7 +158,7 @@ assert.match(
 assert.doesNotMatch(sitemap, /<xhtml:link\b/);
 assert.match(sitemap, /<\/url>\r?\n\s*<url>/);
 const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length);
+assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length + 6);
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);
   assert.ok(match, "sitemap entry has a URL");
@@ -183,3 +183,60 @@ for (const [index, locale] of Object.keys(expectedLocales).entries()) {
 console.log(
   `Verified localized static pages: ${Object.keys(expectedLocales).join(", ")}`,
 );
+
+for (const locale of ["en", "pl"]) {
+  for (const section of ["about", "roadmap", "projects"]) {
+    const path = `${locale === "en" ? "/" : "/pl/"}${section}/`;
+    const html = await readFile(
+      new URL(`../dist${path}index.html`, import.meta.url),
+      "utf8",
+    );
+    assert.ok(html.includes(`<html lang="${locale}">`), `${path} language`);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="${siteOrigin}${path}">`),
+      `${path} canonical`,
+    );
+    assert.ok(html.includes('id="main"'), `${path} main landmark`);
+    assert.equal(
+      (html.match(/<h1\b/g) ?? []).length,
+      1,
+      `${path} single main heading`,
+    );
+    if (locale === "pl") {
+      assert.ok(
+        html.includes("Strona główna"),
+        `${path} Polish characters preserved`,
+      );
+      assert.doesNotMatch(
+        html,
+        /<h[12][^>]*>[^<]*\?/,
+        `${path} headings are not encoding-corrupted`,
+      );
+    }
+    assert.ok(
+      sitemapUrls.includes(`${siteOrigin}${path}`),
+      `${path} indexed route`,
+    );
+    for (const alternate of ["en", "pl"]) {
+      const target = `${alternate === "en" ? "/" : "/pl/"}${section}/`;
+      assert.ok(
+        html.includes(`hreflang="${alternate}" href="${siteOrigin}${target}"`),
+        `${path} equivalent-language URL`,
+      );
+      assert.ok(
+        html.includes(`<option value="${target}"`),
+        `${path} language switch preserves section`,
+      );
+    }
+    assert.ok(
+      !html.includes('hreflang="de"'),
+      `${path} no nonexistent translation`,
+    );
+    for (const match of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
+      const target = new URL(match[1], siteOrigin).pathname;
+      const file = target.endsWith("/") ? `${target}index.html` : target;
+      await readFile(new URL(`../dist${file}`, import.meta.url));
+    }
+  }
+}
+console.log("Verified platform pages: about, roadmap, projects (en/pl)");

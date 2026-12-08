@@ -1,6 +1,7 @@
 ---
 import type { Locale, PageContent } from "../content";
 import { homeHref } from "../navigation";
+import { isPlatformLocale, sectionHref } from "../platform";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -21,7 +22,9 @@ const { locale, page } = Astro.props;
       <a href="https://github.com/wrogistefan/enigma_m4">{page.footer.source}</a
       >
       <a
-        href="https://github.com/wrogistefan/enigma_m4/blob/main/docs/ROADMAP.md"
+        href={isPlatformLocale(locale)
+          ? sectionHref(locale, "roadmap")
+          : "https://github.com/wrogistefan/enigma_m4/blob/main/docs/ROADMAP.md"}
         >{page.footer.roadmap}</a
       >
       <a href="https://github.com/wrogistefan/enigma_m4/issues"

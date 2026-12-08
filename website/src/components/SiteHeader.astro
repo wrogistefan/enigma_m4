@@ -1,6 +1,7 @@
 ---
 import { getContent, type Locale, type PageContent } from "../content";
 import { homeHref, type LanguageLink } from "../navigation";
+import { isPlatformLocale, platform, sections, sectionHref } from "../platform";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -17,6 +18,21 @@ const { locale, page, languageLinks } = Astro.props;
     <a href={`${homeHref(locale)}#machine`}>{page.navigation.machine}</a>
     <a href={`${homeHref(locale)}#learn`}>{page.navigation.learn}</a>
     <a href={`${homeHref(locale)}#get-started`}>{page.navigation.getStarted}</a>
+    {
+      isPlatformLocale(locale) &&
+        sections.map((section) => (
+          <a
+            href={sectionHref(locale, section)}
+            aria-current={
+              Astro.url.pathname === sectionHref(locale, section)
+                ? "page"
+                : undefined
+            }
+          >
+            {platform[locale].nav[section]}
+          </a>
+        ))
+    }
     <a class="nav-github" href="https://github.com/wrogistefan/enigma_m4">
       {page.navigation.github}<span aria-hidden="true"> ↗</span>
     </a>

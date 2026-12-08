@@ -45,6 +45,12 @@ and two Worker tests. Chrome viewport checks covered all five locales at
 and long headings. Polish mobile and German desktop screenshots were inspected.
 This does not constitute a full accessibility audit or a production publication.
 
+Visible W01 progress: About, Roadmap and Projects pages are implemented in EN/PL,
+with six new routes, locale-preserving navigation, page-specific alternates and
+published sitemap entries. Eleven pages pass generated-site checks. The route
+registry portion of #45 is implemented; the full learning metadata model remains
+outstanding. #44/#46 are not closed by local implementation alone.
+
 ## Decisions and completed work
 
 - The first Windows release is delivered: [v1.1.0](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.0)

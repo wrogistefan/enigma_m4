@@ -1,0 +1,108 @@
+import { desktopRelease } from "./content";
+
+export default {
+  eyebrow: "ENIGMA / OTWARTA EDUKACJA",
+  home: "Strona główna",
+  nav: { about: "O projekcie", roadmap: "Plan rozwoju", projects: "Projekty" },
+  pages: {
+    about: {
+      title: "Zrozum system. Sprawdź go w praktyce.",
+      intro:
+        "Enigma rozwija się w otwartą platformę edukacyjną o kryptografii, cyberbezpieczeństwie, sieciach i systemach komputerowych. Zaczynamy od działającego symulatora historycznego, a naszym kierunkiem jest nauka przez eksperymenty.",
+      blocks: [
+        {
+          title: "Od ciekawości do zrozumienia",
+          body: "Przewiduj wynik, zmieniaj jedno ustawienie, obserwuj i wyjaśniaj. Chcemy, aby każde doświadczenie kończyło się umiejętnością, którą potrafisz pokazać samodzielnie.",
+        },
+        {
+          title: "Historia jako punkt wyjścia",
+          body: "Symulator Enigmy M3/M4 łączy historię komputerów z praktycznym badaniem mechanizmów. Pozostaje wspieranym projektem większej platformy. Kod i narzędzia offline są dostępne już teraz.",
+          href: "/pl/projects/",
+          action: "Poznaj projekt",
+        },
+        {
+          title: "Otwarte podejście",
+          body: "Czytaj kod, odtwarzaj eksperymenty i poprawiaj wyjaśnienia. Projekt jest open source. Możesz pomagać w programowaniu, dostępności, materiałach edukacyjnych i tłumaczeniach.",
+          href: "https://github.com/wrogistefan/enigma_m4",
+          action: "Kod i współtworzenie",
+        },
+        {
+          title: "Jasne granice",
+          body: "Historyczna Enigma jest modelem edukacyjnym, nie ochroną współczesnych danych. Nowe lekcje i eksperymenty przeglądarkowe są w przygotowaniu. Oddzielamy dostępne narzędzia od planów.",
+          href: "/pl/roadmap/",
+          action: "Zobacz kolejne kroki",
+        },
+      ],
+    },
+    roadmap: {
+      title: "Platforma, która rośnie dzięki użytecznym doświadczeniom.",
+      intro:
+        "Priorytetem jest strona edukacyjna, a obok niej mała aktualizacja wygody aplikacji Windows. To plan rozwoju, a nie katalog ukończonych kursów.",
+      blocks: [
+        {
+          title: "Dostępne / Enigma M3 i M4",
+          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Opublikowane wydanie Windows to 1.1.0. Nowe poprawki GUI nie są jeszcze częścią tego instalatora.",
+          href: "/pl/projects/",
+          action: "Poznaj dostępne narzędzia",
+        },
+        {
+          title: "Teraz / Czytelne miejsce do nauki",
+          body: "Poprawiamy nawigację, informacje o projektach i dostępność. Chcemy ułatwić wybór pierwszego kroku i pokazać, z czego można korzystać już dziś.",
+        },
+        {
+          title: "Następnie / Pierwsza ścieżka edukacyjna",
+          body: "Powtarzane litery, stan początkowy i ruch wirników: przewidywanie, eksperyment i wyjaśnienie. Pierwsze nowe materiały przygotowujemy po polsku i angielsku.",
+        },
+        {
+          title: "Równolegle / Wygodniejszy Windows",
+          body: "Większe pola ustawień, czytelniejsze tłumaczenia i cała konfiguracja bez rozwijania ustawień zaawansowanych. Kolejna aktualizacja nadal będzie instalatorem EXE.",
+        },
+        {
+          title: "Dalej / Poza historyczną maszyną",
+          body: "Uwierzytelnianie, sieci, Linux, systemy operacyjne i podstawy bezpieczeństwa. Kolejne projekty i materiały na zajęcia będą pojawiać się wraz z gotowymi ścieżkami nauki.",
+        },
+        {
+          title: "Śledź prace",
+          body: "Publiczny tracker opisuje zakres i zależności zadań. Microsoft Store i MSIX są odłożone; nie blokują materiałów edukacyjnych ani aktualizacji Windows EXE.",
+          href: "https://github.com/wrogistefan/enigma_m4/issues/43",
+          action: "Otwórz plan prac na GitHubie",
+        },
+      ],
+    },
+    projects: {
+      title: "Narzędzia, które możesz poznać i rozbudować.",
+      intro:
+        "Zacznij od Enigmy M3/M4: historycznego symulatora dostępnego jako biblioteka Python, interfejs terminalowy i aplikacja Windows offline. Laboratoria przeglądarkowe są planowane, jeszcze nie są dostępne.",
+      blocks: [
+        {
+          title: "Windows / Enigma M3 i M4",
+          body: "Wersja 1.1.0 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
+          href: desktopRelease.url,
+          action: "Pobierz wydanie Windows 1.1.0",
+        },
+        {
+          title: "Przed instalacją",
+          body: "Weryfikacja sumy kontrolnej, instalacja, aktualizacja i usuwanie aplikacji oraz wyjaśnienie ostrzeżeń Windows o podpisie.",
+          href: desktopRelease.guideUrl,
+          action: "Przeczytaj instrukcję pobierania",
+        },
+        {
+          title: "Biblioteka Python",
+          body: "Zainstaluj enigma-m4, konfiguruj maszyny i przetwarzaj wiadomości we własnym projekcie. Każda niezależna operacja zaczyna się od ustawionych pozycji początkowych.",
+          href: "https://github.com/wrogistefan/enigma_m4/blob/main/docs/API_REFERENCE.md",
+          action: "Poznaj API",
+        },
+        {
+          title: "Terminal / Textual",
+          body: "Zainstaluj opcjonalny pakiet enigma-m4[ui] i uruchom enigma. Konfiguruj maszynę, przetwarzaj wiadomości i obserwuj ruch wirników z klawiatury.",
+          href: "https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md",
+          action: "Otwórz podręcznik",
+        },
+        {
+          title: "Eksperymentuj świadomie",
+          body: "Enigma nie zapewnia współczesnego bezpiecznego szyfrowania. Używaj przykładowych wiadomości. Te same ustawienia i pozycje początkowe pozwalają badać wzajemność maszyny.",
+        },
+      ],
+    },
+  },
+};

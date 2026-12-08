@@ -1,0 +1,55 @@
+---
+import { getContent } from "../content";
+import { homeHref } from "../navigation";
+import {
+  platform,
+  sectionLanguages,
+  sectionHref,
+  type PlatformLocale,
+  type Section,
+} from "../platform";
+import SiteLayout from "../layouts/SiteLayout.astro";
+interface Props {
+  locale: PlatformLocale;
+  section: Section;
+}
+const { locale, section } = Astro.props;
+const copy = platform[locale];
+const content = copy.pages[section];
+---
+
+<SiteLayout
+  locale={locale}
+  page={getContent(locale)}
+  title={`${copy.nav[section]} — Enigma`}
+  description={content.intro}
+  languageLinks={sectionLanguages(section)}
+  defaultHref={sectionHref("en", section)}
+>
+  <main id="main" class="platform-page page-width">
+    <a class="back-link" href={homeHref(locale)}>&larr; {copy.home}</a>
+    <header class="platform-intro">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1>{content.title}</h1>
+      <p class="hero-intro">{content.intro}</p>
+    </header>
+    <div class="platform-grid">
+      {
+        content.blocks.map((block, index) => (
+          <article class="platform-card">
+            <span class="eyebrow" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h2>{block.title}</h2>
+            <p>{block.body}</p>
+            {block.href && (
+              <a href={block.href}>
+                {block.action} <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </main>
+</SiteLayout>

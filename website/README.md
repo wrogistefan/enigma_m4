@@ -32,6 +32,13 @@ this performs no DNS change or publication.
 
 ## Shared page shell
 
+About, Roadmap and Projects are available at `/about/`, `/roadmap/`, `/projects/`
+and their `/pl/` equivalents. `src/platform.ts` holds their typed English copy,
+route registry and equivalent-language links; `src/platform-pl.ts` holds Polish
+copy. The catch-all route renders only these explicit published paths. Other
+existing language homepages remain available without implying untranslated
+platform pages exist. New lessons and browser labs are not yet published.
+
 `src/layouts/SiteLayout.astro` owns document metadata, the skip link, and shared
 chrome. `SiteHeader.astro` and `SiteFooter.astro` preserve the active locale;
 `src/navigation.ts` defines localized home URLs. Shared styling lives in

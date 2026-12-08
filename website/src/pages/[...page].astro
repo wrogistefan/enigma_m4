@@ -1,0 +1,24 @@
+---
+import PlatformPage from "../components/PlatformPage.astro";
+import {
+  platformLocales,
+  sections,
+  type PlatformLocale,
+  type Section,
+} from "../platform";
+export function getStaticPaths() {
+  return platformLocales.flatMap((locale) =>
+    sections.map((section) => ({
+      params: { page: `${locale === "en" ? "" : `${locale}/`}${section}` },
+      props: { locale, section },
+    })),
+  );
+}
+interface Props {
+  locale: PlatformLocale;
+  section: Section;
+}
+const { locale, section } = Astro.props;
+---
+
+<PlatformPage locale={locale} section={section} />
