@@ -63,7 +63,7 @@ const basePlatform = {
         blocks: [
           {
             title: "Available now / Enigma M3 & M4",
-            body: "Use the Python library, terminal interface or offline Windows app. The published Windows release is 1.1.0; the new GUI improvements are not yet in that installer.",
+            body: "Use the Python library, terminal interface or offline Windows app. Windows release 1.1.1 includes the improved settings layout and shows the Greek rotor only for M4.",
             href: "/projects/",
             action: "Use the available tools",
           },
@@ -77,7 +77,7 @@ const basePlatform = {
           },
           {
             title: "Alongside / Windows usability",
-            body: "Larger settings fields, clearer translated labels and all machine settings available without opening Advanced settings. The next update will remain an EXE installer.",
+            body: "Delivered in 1.1.1: larger settings fields, clearer translated labels and all applicable machine settings available without opening Advanced settings. Windows distribution remains an EXE installer.",
           },
           {
             title: "Later / Beyond the historical machine",
@@ -98,9 +98,9 @@ const basePlatform = {
         blocks: [
           {
             title: "Windows / Enigma M3 & M4",
-            body: "Version 1.1.0 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
+            body: "Version 1.1.1 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
             href: desktopRelease.url,
-            action: "Download Windows release 1.1.0",
+            action: "Download Windows release 1.1.1",
           },
           {
             title: "Before installing",

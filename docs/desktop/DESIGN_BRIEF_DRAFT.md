@@ -5,7 +5,8 @@ D03 adds persistent language selection, localized validation and accessibility
 polish. D04 adds a Windows installer build and validation workflow. The first public
 Windows EXE release is available as v1.1.0. The current GUI usability patch is
 approved by the owner on 2026-12-08 and follows the existing EXE release process
-as version 1.1.1; MSIX is deferred. Exact-installer validation remains pending.
+as version 1.1.1; MSIX is deferred. The exact installer passed owner-reported
+clean-machine and upgrade validation and was published on 2026-12-08.
 
 ## Approval boundary
 

@@ -19,10 +19,10 @@
 - Check indexed enigma.edu.pl output in the existing website CI workflow.
 
 
-## [1.1.1] — Release candidate
+## [1.1.1] — 2026-12-08
 
-GUI and release preparation approved on 2026-12-08. Publication follows validation
-of the exact tagged installer; this heading does not mean the installer is public.
+Published as a Windows EXE update after owner-reported clean-machine and upgrade
+validation of the exact tagged installer. Python package publication is separate.
 
 ### Changed
 

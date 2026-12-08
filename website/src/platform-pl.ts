@@ -41,7 +41,7 @@ export default {
       blocks: [
         {
           title: "Dostępne / Enigma M3 i M4",
-          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Opublikowane wydanie Windows to 1.1.0. Nowe poprawki GUI nie są jeszcze częścią tego instalatora.",
+          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Wydanie Windows 1.1.1 zawiera czytelniejszy układ ustawień i pokazuje wirnik grecki tylko dla M4.",
           href: "/pl/projects/",
           action: "Poznaj dostępne narzędzia",
         },
@@ -55,7 +55,7 @@ export default {
         },
         {
           title: "Równolegle / Wygodniejszy Windows",
-          body: "Większe pola ustawień, czytelniejsze tłumaczenia i cała konfiguracja bez rozwijania ustawień zaawansowanych. Kolejna aktualizacja nadal będzie instalatorem EXE.",
+          body: "Dostarczone w 1.1.1: większe pola ustawień, czytelniejsze tłumaczenia i cała konfiguracja danego modelu bez rozwijania ustawień zaawansowanych. Wersja Windows pozostaje instalatorem EXE.",
         },
         {
           title: "Dalej / Poza historyczną maszyną",
@@ -76,9 +76,9 @@ export default {
       blocks: [
         {
           title: "Windows / Enigma M3 i M4",
-          body: "Wersja 1.1.0 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
+          body: "Wersja 1.1.1 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
           href: desktopRelease.url,
-          action: "Pobierz wydanie Windows 1.1.0",
+          action: "Pobierz wydanie Windows 1.1.1",
         },
         {
           title: "Przed instalacją",

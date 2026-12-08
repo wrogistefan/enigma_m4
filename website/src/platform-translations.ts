@@ -49,7 +49,7 @@ export const translations = {
         blocks: [
           [
             "Jetzt verfügbar / Enigma M3 und M4",
-            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Die veröffentlichte Windows-Version ist 1.1.0. Die neuen GUI-Verbesserungen sind noch nicht in diesem Installationsprogramm enthalten.",
+            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Windows-Version 1.1.1 enthält übersichtlichere Einstellungen und zeigt den griechischen Rotor nur für M4.",
             "Verfügbare Werkzeuge nutzen",
           ],
           [
@@ -62,7 +62,7 @@ export const translations = {
           ],
           [
             "Parallel / Windows-Bedienbarkeit",
-            "Größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle Maschineneinstellungen ohne erweiterte Ansicht. Das nächste Update bleibt ein EXE-Installationsprogramm.",
+            "In 1.1.1 enthalten: größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle zum Modell passenden Einstellungen ohne erweiterte Ansicht. Windows wird weiterhin als EXE-Installationsprogramm bereitgestellt.",
           ],
           [
             "Später / Über die historische Maschine hinaus",
@@ -82,8 +82,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3 und M4",
-            "Version 1.1.0 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
-            "Windows-Version 1.1.0 herunterladen",
+            "Version 1.1.1 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
+            "Windows-Version 1.1.1 herunterladen",
           ],
           [
             "Vor der Installation",
@@ -146,7 +146,7 @@ export const translations = {
         blocks: [
           [
             "Disponibile ora / Enigma M3 e M4",
-            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows pubblicata è la 1.1.0. I nuovi miglioramenti della GUI non sono ancora inclusi in quell'installer.",
+            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows 1.1.1 include impostazioni più chiare e mostra il rotore greco solo per M4.",
             "Usa gli strumenti disponibili",
           ],
           [
@@ -159,7 +159,7 @@ export const translations = {
           ],
           [
             "In parallelo / Usabilità su Windows",
-            "Campi più ampi, etichette tradotte più chiare e tutte le impostazioni della macchina senza aprire opzioni avanzate. Il prossimo aggiornamento resterà un installer EXE.",
+            "Disponibile nella 1.1.1: campi più ampi, etichette tradotte più chiare e tutte le impostazioni del modello senza aprire opzioni avanzate. La versione Windows resta un installer EXE.",
           ],
           [
             "In futuro / Oltre la macchina storica",
@@ -179,8 +179,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3 e M4",
-            "La versione 1.1.0 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
-            "Scarica la versione Windows 1.1.0",
+            "La versione 1.1.1 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
+            "Scarica la versione Windows 1.1.1",
           ],
           [
             "Prima dell'installazione",
@@ -243,7 +243,7 @@ export const translations = {
         blocks: [
           [
             "現在利用可能 / Enigma M3・M4",
-            "Pythonライブラリ、ターミナル画面、オフラインのWindowsアプリを利用できます。公開済みのWindows版は1.1.0です。新しいGUIの改善は、このインストーラーにはまだ含まれていません。",
+            "Pythonライブラリ、ターミナル画面、オフラインのWindowsアプリを利用できます。Windows版1.1.1では設定画面が改善され、ギリシャ文字ローターはM4でのみ表示されます。",
             "利用できるツールを見る",
           ],
           [
@@ -256,7 +256,7 @@ export const translations = {
           ],
           [
             "並行して / Windowsの操作性",
-            "設定欄を広げ、翻訳されたラベルを読みやすくし、詳細設定を開かずにすべての機械設定を使えるようにします。次の更新もEXEインストーラーで提供します。",
+            "1.1.1で対応済み：設定欄を広げ、翻訳されたラベルを読みやすくし、詳細設定を開かずに各モデルの設定を使えるようにしました。Windows版は引き続きEXEインストーラーで提供します。",
           ],
           [
             "将来 / 歴史的な機械の先へ",
@@ -276,8 +276,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3・M4",
-            "バージョン1.1.0はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
-            "Windows版1.1.0をダウンロード",
+            "バージョン1.1.1はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
+            "Windows版1.1.1をダウンロード",
           ],
           [
             "インストールの前に",
