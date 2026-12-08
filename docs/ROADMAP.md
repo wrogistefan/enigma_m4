@@ -16,8 +16,11 @@ The owner approved publication of the first five-language Enigma foundations
 article on 2026-12-08. It covers history, signal flow, settings and double-stepping.
 The owner authorized a focused core fidelity patch after reviewing
 [the stepping analysis](engineering/ENIGMA_STEPPING_ANALYSIS.md). Source corrections
-and regression tests are prepared; public EXE 1.1.1 remains unchanged until a new
-version completes CI and exact-installer validation.
+and regression tests are merged after the full patch CI passed. Release 1.1.2
+is tracked in [#64](https://github.com/wrogistefan/enigma_m4/issues/64); public EXE
+1.1.1 remains unchanged until the new version completes release CI and
+exact-installer validation. The five-language website update is prepared and
+will follow verified publication, rather than advertise unavailable assets.
 
 ## GitHub delivery tracker
 

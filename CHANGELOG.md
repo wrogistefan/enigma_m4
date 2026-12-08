@@ -2,24 +2,6 @@
 
 ## [Unreleased]
 
-### Fixed
-
-- Advance the middle rotor only once when both moving pawls engage on the same
-  keypress. Double-stepping still occurs across successive keypresses.
-- Restore both M and Z turnover windows for naval rotors VI, VII and VIII,
-  independently of ring settings, in M3 and M4 and through every UI adapter.
-- Add literal mechanical regressions and independent M3/M4 cipher fixtures.
-
-### Compatibility
-
-- Ciphertext crossing the corrected boundaries can differ from 1.1.1 and earlier.
-  Old ciphertext produced with erroneous stepping may require the original
-  version for recovery; resetting initial settings alone cannot repair it.
-- `Rotor` keeps its constructor signature and `step()` return meaning. `notch`
-  now accepts distinct turnover letters; VI/VII/VIII constants contain `MZ`.
-  Consumers assuming a single-letter `.notch` must use membership instead.
-  No saved-message format or settings migration is required.
-
 ### Changed
 
 - Add the owner-approved Enigma foundations article in all five website languages,
@@ -38,6 +20,29 @@
 - Link all website locales to the published Windows release and its matching
   verification guide; derive sitemap URLs from the configured site origin.
 - Check indexed enigma.edu.pl output in the existing website CI workflow.
+
+
+## [1.1.2] — 2026-12-08
+
+Release candidate: publication and exact-installer validation are separate gates.
+
+### Fixed
+
+- Advance the middle rotor only once when both moving pawls engage on the same
+  keypress. Double-stepping still occurs across successive keypresses.
+- Restore both M and Z turnover windows for naval rotors VI, VII and VIII,
+  independently of ring settings, in M3 and M4 and through every UI adapter.
+- Add literal mechanical regressions and independent M3/M4 cipher fixtures.
+
+### Compatibility
+
+- Ciphertext crossing the corrected boundaries can differ from 1.1.1 and earlier.
+  Old ciphertext produced with erroneous stepping may require the original
+  version for recovery; resetting initial settings alone cannot repair it.
+- `Rotor` keeps its constructor signature and `step()` return meaning. `notch`
+  now accepts distinct turnover letters; VI/VII/VIII constants contain `MZ`.
+  Consumers assuming a single-letter `.notch` must use membership instead.
+  No saved-message format or settings migration is required.
 
 
 ## [1.1.1] — 2026-12-08
