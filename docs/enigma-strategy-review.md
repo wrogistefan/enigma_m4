@@ -206,7 +206,7 @@ Retain paper, ink, teal. Use brass/rotor motifs particularly in history; extend 
 
 Mission: help people understand computers, networks, and security through accessible experiments, verifiable explanations, and independently built projects.
 
-Positioning: for learners seeking understanding rather than memorized procedures, Enigma connects interactive models, history of ideas, and reproducible practical work. Initially offer complete PL/EN paths, with a Central European ambition.
+Positioning: for learners seeking understanding rather than memorized procedures, Enigma connects interactive models, history of ideas, and reproducible practical work. Offer complete EN/PL/DE/IT/JA paths, with a Central European ambition. The owner confirmed five-language parity on 2026-12-08; this supersedes the initial PL/EN-first proposal.
 
 ### Audiences
 
@@ -235,7 +235,7 @@ Each unit needs goal, time, prerequisites, experiment, assessment, explanation, 
 | Operating systems | Memory, isolation, privileges | What separates two programs? |
 | Security fundamentals | Assets, adversaries, risk, boundaries | What assumptions protect an application? |
 
-History/open source connect pillars through sources, code reading, and contribution tasks. New curriculum starts PL/EN with review. Preserve existing IT/DE/JA; expand only with capacity. Preserve lesson context on language switching; never silently substitute English under a Polish URL. Verify current security material against primary sources when authoring. AI cannot replace review.
+History/open source connect pillars through sources, code reading, and contribution tasks. Publish new curriculum with review in all five languages: EN/PL/DE/IT/JA. Limit the number of new units to keep translations current. Preserve lesson context on language switching; never silently substitute English under a localized URL. Verify current security material against primary sources when authoring. AI cannot replace review.
 
 ### M3/M4's role
 
@@ -360,7 +360,7 @@ Decision gates: improve entry before categories; revise experiments if learners 
 | Prettier route to GitHub | Assess independent completion/explanation |
 | GUI clipping returns | Sizing/matrix/native review |
 | Web/Python divergence | Shared examples/vectors/contracts |
-| Five-language overload | PL/EN expansion, preserve existing locales |
+| Five-language overload | Smaller publishing batches, complete five-language review |
 | Lab abuse/cost | Local models, later reviewed isolation |
 | Maintainer overload | Process, reviewers, bounded queue |
 | Conflicting status | Verified releases/editorial consistency |

@@ -5,6 +5,9 @@
 - Write repository documentation, code comments, development plans, commit/PR
   descriptions, and GitHub discussions in English.
 - Preserve intentional product translations and localized learning content.
+- Public website content must stay complete and current in EN/PL/DE/IT/JA.
+  Update equivalent routes, navigation, release facts and metadata together;
+  reduce publishing scope rather than silently fall back to English.
 - Explain work to the owner in Polish when requested by their collaboration preferences.
 - Follow `docs/enigma-strategy-review.md` and `docs/ROADMAP.md`; distinguish
   implemented, tested, published, planned, and conditional work.

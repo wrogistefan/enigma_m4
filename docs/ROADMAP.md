@@ -26,7 +26,7 @@ is not equivalent to merged or published work.
 | W01.3 | [#46 ? Add substantive About, Roadmap and Projects pages](https://github.com/wrogistefan/enigma_m4/issues/46) |
 | D01.1 | [#47 ? Finalize the readable Windows GUI patch](https://github.com/wrogistefan/enigma_m4/issues/47) |
 | D01.2 | [#48 ? Build and publish the Windows GUI EXE patch](https://github.com/wrogistefan/enigma_m4/issues/48) |
-| W02.1 | [#49 ? Write the first PL/EN learning path and transfer tasks](https://github.com/wrogistefan/enigma_m4/issues/49) |
+| W02.1 | [#49 ? Write the first five-language learning path and transfer tasks](https://github.com/wrogistefan/enigma_m4/issues/49) |
 | W02.2 | [#50 ? Prototype and implement a bounded browser experiment](https://github.com/wrogistefan/enigma_m4/issues/50) |
 | W02.3 | [#51 ? Connect the learning journey, local progress and learner pilot](https://github.com/wrogistefan/enigma_m4/issues/51) |
 | W03.1 | [#52 ? Redesign Home around the available educational platform](https://github.com/wrogistefan/enigma_m4/issues/52) |
@@ -46,7 +46,7 @@ and long headings. Polish mobile and German desktop screenshots were inspected.
 This does not constitute a full accessibility audit or a production publication.
 
 Visible W01 progress: About, Roadmap and Projects pages are implemented in EN/PL/DE/IT/JA,
-with six new routes, locale-preserving navigation, page-specific alternates and
+with fifteen section routes, locale-preserving navigation, page-specific alternates and
 published sitemap entries. Twenty pages pass generated-site checks. The route
 registry portion of #45 is implemented; the full learning metadata model remains
 outstanding. #44/#46 are not closed by local implementation alone.
@@ -178,7 +178,7 @@ Impact: the project becomes an educational experience instead of a download page
 
 Order:
 
-1. Build the first PL/EN path around repeated input, initial state, and rotor
+1. Build the first EN/PL/DE/IT/JA path around repeated input, initial state, and rotor
    stepping. Use explicit goals, prerequisites, predictions, and explanations.
 2. Implement a bounded browser experiment. Time-box the choice between reusing
    Python in a browser runtime and a reference-tested web model; measure startup
