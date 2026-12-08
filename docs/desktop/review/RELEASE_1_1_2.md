@@ -23,6 +23,11 @@ for recovery; this must remain visible in release notes.
   in the source distribution.
 - The full source-patch matrix passed in run 48153599049, attempt 2. Four macOS
   jobs were retried for unavailable ARM64 runner capacity, not failed tests.
+- Release CI repeated the ARM64 capacity problem. The macOS matrix now uses
+  GitHub's documented `macos-26-intel` runner, preserving all five Python versions,
+  tests and the coverage gate. This validates Intel macOS; it does not claim a
+  fresh full ARM64 matrix for the release metadata commit. The original source
+  patch completed its ARM64 matrix before merging.
 
 ## Exact Windows candidate checklist
 
