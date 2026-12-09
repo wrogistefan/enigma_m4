@@ -1,3 +1,8 @@
+import re
+from dataclasses import replace
+from pathlib import Path
+
+from enigma.config import MachineConfig
 from enigma.core.machine import EnigmaMachine
 from enigma.core.plugboard import Plugboard
 from enigma.core.reflector import Reflector
@@ -11,6 +16,72 @@ from enigma.data.rotors import (
     ROTOR_III,
     ROTOR_IV,
 )
+
+
+def test_m4_u534_message_key_and_plaintext():
+    """Verify the public U-534 vector through the shared configuration API.
+
+    https://www.cryptomuseum.com/crypto/enigma/msg/p1030681.htm
+    The settings list correctly says NAEM; NEAM in the prose is a typo.
+    Source settings are left-to-right, whereas our API is right-to-left.
+    The repeated DUHF TETO indicators are not part of the encrypted body.
+    """
+    basic = MachineConfig(
+        rotor_names=("VIII", "VI", "V"),
+        greek_rotor="BETA",
+        reflector="C-THIN",
+        ring_settings=(11, 4, 15, 4),
+        plugboard="AE BF CM DQ HU JN LX PR SZ VW",
+        positions=tuple("MEAN"),
+    )
+    assert basic.process_text("QEOB") == "CDSZ"
+
+    message = replace(basic, positions=tuple("ZSDC"))
+    ciphertext = (
+        "LANO TCTO UARB BFPM HPHG CZXT DYGA HGUF XGEW KBLK GJWL QXXT "
+        "GPJJ AVTO CKZF SLPP QIHZ FXOE BWII EKFZ LCLO AQJU LJOY HSSM BBGW HZAN "
+        "VOII PYRB RTDJ QDJJ OQKC XWDN BBTY VXLY TAPG VEAT XSON PNYN QFUD BBHH "
+        "VWEP YEYD OHNL XKZD NWRH DUWU JUMW WVII WZXI VIUQ DRHY MNCY EFUA PNHO "
+        "TKHK GDNP SAKN UAGH JZSM JBMH VTRE QEDG XHLZ WIFU SKDQ VELN MIMI THBH "
+        "DBWV HDFY HJOQ IHOR TDJD BWXE MEAY XGYQ XOHF DMYU XXNO JAZR SGHP LWML "
+        "RECW WUTL RTTV LBHY OORG LGOW UXNX HMHY FAAC QEKT HSJW"
+    ).replace(" ", "")
+    plaintext = (
+        "KRKRALLEXXFOLGENDESISTSOFORTBEKANNTZUGEBENXXICHHABEFOLGELNBEBEFEHLERH"
+        "ALTENXXJANSTERLEDESBISHERIGXNREICHSMARSCHALLSJGOERINGJSETZTDERFUEHRER"
+        "SIEYHVRRGRZSSADMIRALYALSSEINENNACHFOLGEREINXSCHRIFTLSCHEVOLLMACHTUNTE"
+        "RWEGSXABSOFORTSOLLENSIESAEMTLICHEMASSNAHMENVERFUEGENYDIESICHAUSDERGEG"
+        "ENWAERTIGENLAGEERGEBENXGEZXREICHSLEITEIKKTULPEKKJBORMANNJXXOBXDXMMMDU"
+        "RNHFKSTXKOMXADMXUUUBOOIEXKP"
+    )
+    assert message.process_text(ciphertext) == plaintext
+    assert message.process_text(plaintext) == ciphertext
+
+
+def test_website_historical_exercise_matches_reference():
+    """Keep the guide's copyable public vector usable in the actual simulator."""
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "website/src/learning/historical-message.ts"
+    ).read_text(encoding="utf-8")
+    blocks = {}
+    for name in ("historicalCiphertext", "historicalPlaintext"):
+        match = re.search(r"export const " + name + r" = `([^`]+)`", source)
+        assert match is not None
+        blocks[name] = "".join(match.group(1).split())
+    config = MachineConfig(
+        rotor_names=("VIII", "VI", "V"),
+        greek_rotor="BETA",
+        reflector="C-THIN",
+        ring_settings=(11, 4, 15, 4),
+        positions=tuple("ZSDC"),
+        plugboard="AE BF CM DQ HU JN LX PR SZ VW",
+    )
+    assert len(blocks["historicalCiphertext"]) == 372
+    assert (
+        config.process_text(blocks["historicalCiphertext"])
+        == blocks["historicalPlaintext"]
+    )
 
 
 def make_m4(

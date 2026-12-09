@@ -2,6 +2,7 @@
 import { desktopRelease, type Locale, type PageContent } from "../content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { enigmaLessons, lessonHref } from "../learning/enigma";
+import DesktopScreenshots from "./DesktopScreenshots.astro";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -90,6 +91,7 @@ const { locale, page } = Astro.props;
         <img src="/images/enigma-m3-workflow.svg" alt="" loading="lazy" />
         <figcaption>{page.machine.imageAlt}</figcaption>
       </figure>
+      <DesktopScreenshots locale={locale} />
     </section>
 
     <section class="learn-section" id="learn">

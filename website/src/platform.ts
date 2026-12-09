@@ -211,7 +211,7 @@ export const publishedPages = [
   ...locales.map((locale) => ({
     locale,
     href: homeHref(locale),
-    modified: "2026-12-08",
+    modified: "2026-12-09",
   })),
   ...platformLocales.flatMap((locale) =>
     sections.map((section) => ({
@@ -223,6 +223,6 @@ export const publishedPages = [
   ...locales.map((locale) => ({
     locale,
     href: `${homeHref(locale)}learn/enigma/`,
-    modified: "2026-12-08",
+    modified: "2026-12-09",
   })),
 ];
