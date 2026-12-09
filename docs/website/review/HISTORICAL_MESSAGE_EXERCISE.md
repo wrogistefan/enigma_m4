@@ -1,7 +1,26 @@
 # Historical M4 message exercise
 
-Date: 2026-12-09. Status: owner approved the exercise and desktop screenshots
-for publication. Production publication and verification are pending.
+Date: 2026-12-09. Status: owner approved the exercise and desktop screenshots;
+published and verified on enigma.edu.pl.
+
+## Production publication
+
+[PR #67](https://github.com/wrogistefan/enigma_m4/pull/67) merged as
+`1cacabab767cafc5333829b413a9d4dcbaf4b7ce`. All project CI checks passed.
+The existing [Website run 48361300102](https://github.com/wrogistefan/enigma_m4/actions/runs/48361300102)
+completed validation and publication successfully with indexing enabled and
+`site_url=https://enigma.edu.pl`.
+
+An isolated Chrome session verified HTTP 200 on all five homepages and all five
+lesson pages, with matching language, canonical URLs, alternate-language links,
+indexing metadata, author copyright and new content. Both 372-letter exercise
+blocks and the corrected basic setting were present. All ten published GUI
+images returned HTTP 200 and their SHA-256 hashes matched the approved local
+assets. Robots allows crawling; the sitemap uses the production origin and
+contains the lesson routes and updated modification dates.
+
+Full local regression before publication: 367 Python tests passed on Windows /
+Python 3.13, with 100% coverage under the existing gate (desktop UI excluded).
 
 The existing Enigma lesson now includes a U-534 P1030681 practical exercise in
 EN/PL/DE/IT/JA, with a matching contents entry. The shared footer credits
@@ -43,7 +62,7 @@ modern cryptographic security.
   Polish desktop/mobile and Japanese mobile exercise screenshots were inspected.
 
 This is not a native screen-reader review or independent linguistic review.
-No production publication was performed. The local Astro server is available at
+The pre-publication local Astro preview is available at
 <http://127.0.0.1:4322/pl/learn/enigma/#historical-message> for owner acceptance.
 
 ## Desktop screenshots follow-up
