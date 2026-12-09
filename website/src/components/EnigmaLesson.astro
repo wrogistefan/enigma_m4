@@ -11,6 +11,8 @@ import {
 } from "../learning/enigma";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SourceLinks from "./SourceLinks.astro";
+import HistoricalMessage from "./HistoricalMessage.astro";
+import { historicalMessages } from "../learning/historical-message";
 interface Props {
   locale: Locale;
 }
@@ -42,6 +44,7 @@ const chapterIds = [
   "mathematics",
   "stepping",
   "practice",
+  "historical-message",
   "sources",
 ] as const;
 ---
@@ -71,7 +74,11 @@ const chapterIds = [
           {
             chapterIds.map((id) => (
               <li>
-                <a href={`#${id}`}>{copy.headings[id]}</a>
+                <a href={`#${id}`}>
+                  {id === "historical-message"
+                    ? historicalMessages[locale].title
+                    : copy.headings[id]}
+                </a>
               </li>
             ))
           }
@@ -267,6 +274,7 @@ const chapterIds = [
             ))
           }
         </section>
+        <HistoricalMessage locale={locale} />
         <section id="sources" aria-labelledby="sources-heading">
           <h2 id="sources-heading">{copy.headings.sources}</h2>
           <p>{copy.sourcesIntro}</p>

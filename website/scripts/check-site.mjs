@@ -5,27 +5,27 @@ const expectedLocales = {
   en: {
     skip: "Skip to content",
     navigation: "Main navigation",
-    copyright: "Enigma M4 contributors",
+    copyright: "Łukasz Perek",
   },
   pl: {
     skip: "Przejdź do treści",
     navigation: "Nawigacja główna",
-    copyright: "Współtwórcy Enigmy M4",
+    copyright: "Łukasz Perek",
   },
   it: {
     skip: "Vai al contenuto",
     navigation: "Navigazione principale",
-    copyright: "Contributori di Enigma M4",
+    copyright: "Łukasz Perek",
   },
   de: {
     skip: "Zum Inhalt springen",
     navigation: "Hauptnavigation",
-    copyright: "Mitwirkende an Enigma M4",
+    copyright: "Łukasz Perek",
   },
   ja: {
     skip: "本文へ移動",
     navigation: "メインナビゲーション",
-    copyright: "Enigma M4のコントリビューター",
+    copyright: "Łukasz Perek",
   },
 };
 const indexed = process.argv.includes("--indexed");
@@ -73,6 +73,19 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
     `${locale} navigation`,
   );
   assert.ok(html.includes(labels.copyright), `${locale} translated footer`);
+  for (const variant of ["m3-light", "m4-dark"]) {
+    const screenshot = `/images/enigma-gui-${locale}-${variant}.png`;
+    assert.ok(html.includes(`src="${screenshot}"`), `${locale} GUI ${variant}`);
+    assert.ok(
+      html.includes(`href="${screenshot}"`),
+      `${locale} full-size GUI ${variant}`,
+    );
+    const png = await readFile(
+      new URL(`../dist${screenshot}`, import.meta.url),
+    );
+    assert.equal(png.readUInt32BE(16), 1280, `${locale} screenshot width`);
+    assert.equal(png.readUInt32BE(20), 960, `${locale} screenshot height`);
+  }
   assert.ok(html.includes('href="/favicon.svg"'), `${locale} project favicon`);
   assert.match(
     html,

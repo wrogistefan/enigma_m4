@@ -55,9 +55,54 @@ for (const locale of locales) {
     "mathematics",
     "stepping",
     "practice",
+    "historical-message",
     "sources",
   ]) {
     assert.ok(html.includes(`id="${id}"`), `${path} ${id} section`);
+  }
+  assert.ok(html.includes("Łukasz Perek"), `${path} author copyright`);
+  assert.ok(!html.includes("NEAM"), `${path} no misspelled basic setting`);
+  for (const setting of [
+    "VIII,VI,V",
+    "11,4,15,4",
+    "M,E,A,N",
+    "Z,S,D,C",
+    "C-THIN",
+    "QEOB",
+    "CDSZ",
+  ]) {
+    assert.ok(html.includes(setting), `${path} historical setting ${setting}`);
+  }
+  for (const kind of ["ciphertext", "plaintext"]) {
+    const block = html.match(
+      new RegExp(
+        `<pre[^>]*data-historical-${kind}[^>]*><code[^>]*>([\\s\\S]*?)</code></pre>`,
+      ),
+    );
+    assert.ok(block, `${path} copyable historical ${kind}`);
+    assert.equal(
+      block[1].replace(/\s/g, "").length,
+      372,
+      `${path} complete historical ${kind}`,
+    );
+    if (kind === "ciphertext") {
+      assert.ok(
+        block[1].startsWith("LANO TCTO"),
+        `${path} body starts at LANO`,
+      );
+      assert.ok(block[1].endsWith("QEKT HSJW"), `${path} body ends at HSJW`);
+      assert.ok(!block[1].includes("DUHF"), `${path} indicators removed`);
+    }
+  }
+  for (let index = 0; index < 26; index++) {
+    const letter = String.fromCharCode(65 + index);
+    assert.match(
+      html,
+      new RegExp(
+        `<th scope="row"[^>]*>${letter}</th>\\s*<td[^>]*>${index}</td>`,
+      ),
+      `${path} ring ${letter}=${index}`,
+    );
   }
   for (let number = 1; number <= 10; number++) {
     assert.ok(

@@ -1,0 +1,112 @@
+---
+import type { Locale } from "../content";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const translations: Record<
+  Locale,
+  { title: string; captions: [string, string]; enlarge: string }
+> = {
+  en: {
+    title: "The desktop interface, too",
+    captions: [
+      "M3 in the light theme: settings, a sample message and its output.",
+      "M4 in the dark theme: the additional Greek rotor and all machine settings.",
+    ],
+    enlarge: "Open the full-size screenshot",
+  },
+  pl: {
+    title: "Zobacz również interfejs desktopowy",
+    captions: [
+      "M3 w jasnym motywie: ustawienia, przykładowa wiadomość i jej wynik.",
+      "M4 w ciemnym motywie: dodatkowy wirnik grecki i komplet ustawień maszyny.",
+    ],
+    enlarge: "Otwórz zrzut w pełnym rozmiarze",
+  },
+  de: {
+    title: "Auch die Desktop-Oberfläche entdecken",
+    captions: [
+      "M3 im hellen Design: Einstellungen, eine Beispielnachricht und ihr Ergebnis.",
+      "M4 im dunklen Design: die zusätzliche griechische Walze und alle Maschineneinstellungen.",
+    ],
+    enlarge: "Bildschirmfoto in voller Größe öffnen",
+  },
+  it: {
+    title: "Scopri anche l’interfaccia desktop",
+    captions: [
+      "M3 con tema chiaro: impostazioni, un messaggio di esempio e il risultato.",
+      "M4 con tema scuro: il rotore greco aggiuntivo e tutte le impostazioni della macchina.",
+    ],
+    enlarge: "Apri la schermata a dimensione intera",
+  },
+  ja: {
+    title: "デスクトップ版の画面も確認する",
+    captions: [
+      "ライトテーマのM3：設定、サンプルメッセージ、処理結果。",
+      "ダークテーマのM4：追加のギリシャ文字ローターと機械の全設定。",
+    ],
+    enlarge: "原寸大のスクリーンショットを開く",
+  },
+};
+const copy = translations[locale];
+---
+
+<div class="desktop-screenshots" id="desktop-screenshots">
+  <h3>{copy.title}</h3>
+  {
+    ["m3-light", "m4-dark"].map((variant, index) => {
+      const src = `/images/enigma-gui-${locale}-${variant}.png`;
+      return (
+        <figure>
+          <a href={src} aria-label={`${copy.enlarge}: ${copy.captions[index]}`}>
+            <img
+              src={src}
+              alt={copy.captions[index]}
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>
+            {copy.captions[index]} <a href={src}>{copy.enlarge} →</a>
+          </figcaption>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<style>
+  .desktop-screenshots {
+    margin-top: 2.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+  h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+  }
+  figure {
+    margin: 1.5rem 0 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--card);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+  }
+  figcaption {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  figcaption a {
+    display: inline-block;
+  }
+</style>

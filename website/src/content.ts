@@ -143,7 +143,7 @@ export const content: Record<Locale, PageContent> = {
       downloadGuide: "Download and verification guide",
     },
     footer: {
-      copyright: "Enigma M4 contributors",
+      copyright: "Łukasz Perek",
       disclaimer:
         "Educational historical simulator. Enigma is not suitable for protecting modern data.",
       source: "Source code",
@@ -218,7 +218,7 @@ export const content: Record<Locale, PageContent> = {
       downloadGuide: "Instrukcja pobierania i weryfikacji",
     },
     footer: {
-      copyright: "Współtwórcy Enigmy M4",
+      copyright: "Łukasz Perek",
       disclaimer:
         "Edukacyjny symulator historyczny. Enigma nie nadaje się do ochrony współczesnych danych.",
       source: "Kod źródłowy",
@@ -294,7 +294,7 @@ export const content: Record<Locale, PageContent> = {
       downloadGuide: "Guida al download e alla verifica",
     },
     footer: {
-      copyright: "Contributori di Enigma M4",
+      copyright: "Łukasz Perek",
       disclaimer:
         "Simulatore storico a scopo didattico. Enigma non protegge i dati moderni.",
       source: "Codice sorgente",
@@ -370,7 +370,7 @@ export const content: Record<Locale, PageContent> = {
       downloadGuide: "Anleitung zum Download und zur Prüfung",
     },
     footer: {
-      copyright: "Mitwirkende an Enigma M4",
+      copyright: "Łukasz Perek",
       disclaimer:
         "Historischer Simulator zu Bildungszwecken. Enigma schützt keine modernen Daten.",
       source: "Quellcode",
@@ -445,7 +445,7 @@ export const content: Record<Locale, PageContent> = {
       downloadGuide: "ダウンロードと検証の手順",
     },
     footer: {
-      copyright: "Enigma M4のコントリビューター",
+      copyright: "Łukasz Perek",
       disclaimer:
         "教育目的の歴史的シミュレーターです。現代のデータ保護には使用できません。",
       source: "ソースコード",
