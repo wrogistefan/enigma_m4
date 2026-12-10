@@ -1,9 +1,14 @@
 ---
 import HistoricalArticle from "../../../components/HistoricalArticle.astro";
 import { articleAvailable } from "../../../articles";
+import WorkedArticle from "../../../components/WorkedArticle.astro";
+import {
+  workedAvailable,
+  workedSlug,
+} from "../../../articles/how-enigma-worked";
 import { locales, type Locale } from "../../../content";
 export function getStaticPaths() {
-  return articleAvailable
+  const historical = articleAvailable
     ? locales
         .filter((locale) => locale !== "en")
         .map((locale) => ({
@@ -11,6 +16,15 @@ export function getStaticPaths() {
           props: { locale },
         }))
     : [];
+  const worked = workedAvailable
+    ? locales
+        .filter((locale) => locale !== "en")
+        .map((locale) => ({
+          params: { lang: locale, article: workedSlug },
+          props: { locale },
+        }))
+    : [];
+  return [...historical, ...worked];
 }
 interface Props {
   locale: Locale;
@@ -18,4 +32,10 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<HistoricalArticle locale={locale} />
+{
+  Astro.params.article === workedSlug ? (
+    <WorkedArticle locale={locale} />
+  ) : (
+    <HistoricalArticle locale={locale} />
+  )
+}

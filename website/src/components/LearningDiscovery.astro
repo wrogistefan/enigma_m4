@@ -1,6 +1,11 @@
 ---
 import type { Locale } from "../content";
 import { articleHref, articleAvailable, getArticle } from "../articles";
+import {
+  getWorkedArticle,
+  workedAvailable,
+  workedHref,
+} from "../articles/how-enigma-worked";
 import { discovery } from "../learning/discovery";
 import { enigmaLessons, lessonHref } from "../learning/enigma";
 interface Props {
@@ -39,6 +44,22 @@ const copy = discovery[locale];
         <p class="eyebrow" id="articles-heading">
           {copy.latest}
         </p>
+        {workedAvailable && (
+          <div class="new-reading">
+            <p class="series-label">{getWorkedArticle(locale).copy.series}</p>
+            <h2>
+              <a href={workedHref(locale)}>
+                {getWorkedArticle(locale).copy.title}
+              </a>
+            </h2>
+            <p class="reading-description">
+              {getWorkedArticle(locale).copy.subtitle}
+            </p>
+            <a class="reading-action" href={workedHref(locale)}>
+              {copy.readArticle} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )}
         <p class="series-label">{getArticle(locale).copy.series}</p>
         <h2>
           <a href={articleHref(locale)}>{getArticle(locale).copy.title}</a>
@@ -103,6 +124,11 @@ const copy = discovery[locale];
   }
   .latest-reading {
     border-top: 4px solid var(--teal);
+  }
+  .new-reading {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
   }
   .foundation-reading {
     border-top: 4px solid var(--brass);

@@ -1,11 +1,23 @@
 ---
 import HistoricalArticle from "../../components/HistoricalArticle.astro";
 import { articleAvailable } from "../../articles";
+import WorkedArticle from "../../components/WorkedArticle.astro";
+import { workedAvailable, workedSlug } from "../../articles/how-enigma-worked";
 export function getStaticPaths() {
-  return articleAvailable
+  const historical = articleAvailable
     ? [{ params: { article: "was-enigma-really-broken" } }]
     : [];
+  return [
+    ...historical,
+    ...(workedAvailable ? [{ params: { article: workedSlug } }] : []),
+  ];
 }
 ---
 
-<HistoricalArticle locale="en" />
+{
+  Astro.params.article === workedSlug ? (
+    <WorkedArticle locale="en" />
+  ) : (
+    <HistoricalArticle locale="en" />
+  )
+}
