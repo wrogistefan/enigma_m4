@@ -1,0 +1,43 @@
+---
+import type { Locale } from "../content";
+import { bibliography, bibliographyCopy } from "../articles/bibliography";
+interface Props {
+  locale: Locale;
+  title: string;
+}
+const { locale, title } = Astro.props;
+const copy = bibliographyCopy[locale];
+const groups = ["primary", "books", "academic", "institutions"];
+---
+
+<section aria-labelledby="bibliography">
+  <h2 id="bibliography">{title}</h2>
+  <p>{copy.accessed}</p>
+  {
+    groups.map((group, index) => (
+      <section>
+        <h3>{copy.groups[index]}</h3>
+        {group === "academic" && <p>{copy.academic}</p>}
+        <ul class="article-sources">
+          {bibliography
+            .filter((source) => source.group === group)
+            .map((source) => (
+              <li id={source.id}>
+                <strong>{source.id.toUpperCase()}.</strong> {source.author}.{" "}
+                <cite>{source.title}</cite>.{" "}
+                {source.publication || copy.undated}{" "}
+                <a href={source.href}>{copy.source}</a>.
+                {"scan" in source && (
+                  <>
+                    {" "}
+                    <a href={source.scan}>{copy.scan}</a>.
+                  </>
+                )}
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="source-note">{copy.limits}</p>
+</section>

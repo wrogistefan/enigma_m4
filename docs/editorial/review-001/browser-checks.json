@@ -1,0 +1,499 @@
+{
+  "base": "http://127.0.0.1:4322",
+  "layout_checks": [
+    {
+      "route": "/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/about/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/roadmap/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/projects/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/learn/enigma/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/learn/was-enigma-really-broken/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/about/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/roadmap/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/projects/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/learn/enigma/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/learn/was-enigma-really-broken/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/about/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/roadmap/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/projects/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/learn/enigma/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/learn/was-enigma-really-broken/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/pl/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/pl/about/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/pl/roadmap/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/pl/projects/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/pl/learn/enigma/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/pl/learn/was-enigma-really-broken/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/pl/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pl/about/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pl/roadmap/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pl/projects/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pl/learn/enigma/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pl/learn/was-enigma-really-broken/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pl/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/pl/about/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/pl/roadmap/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/pl/projects/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/pl/learn/enigma/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/pl/learn/was-enigma-really-broken/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/de/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/de/about/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/de/roadmap/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/de/projects/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/de/learn/enigma/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/de/learn/was-enigma-really-broken/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/de/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/de/about/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/de/roadmap/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/de/projects/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/de/learn/enigma/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/de/learn/was-enigma-really-broken/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/de/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/de/about/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/de/roadmap/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/de/projects/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/de/learn/enigma/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/de/learn/was-enigma-really-broken/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/it/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/it/about/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/it/roadmap/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/it/projects/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/it/learn/enigma/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/it/learn/was-enigma-really-broken/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/it/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/it/about/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/it/roadmap/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/it/projects/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/it/learn/enigma/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/it/learn/was-enigma-really-broken/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/it/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/it/about/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/it/roadmap/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/it/projects/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/it/learn/enigma/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/it/learn/was-enigma-really-broken/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/ja/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/ja/about/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/ja/roadmap/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/ja/projects/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/ja/learn/enigma/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/ja/learn/was-enigma-really-broken/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/ja/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/ja/about/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/ja/roadmap/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/ja/projects/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/ja/learn/enigma/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/ja/learn/was-enigma-really-broken/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/ja/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/ja/about/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/ja/roadmap/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/ja/projects/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/ja/learn/enigma/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/ja/learn/was-enigma-really-broken/",
+      "width": 1280,
+      "overflow": false
+    }
+  ],
+  "functional_checks": [
+    {
+      "locale": "en",
+      "skip_link": true,
+      "citation": true,
+      "language_picker_all_targets": true,
+      "root_font_200_percent_no_overflow": true,
+      "dark_preference_reduced_motion_content": true
+    },
+    {
+      "locale": "pl",
+      "skip_link": true,
+      "citation": true,
+      "language_picker_all_targets": true,
+      "root_font_200_percent_no_overflow": true,
+      "dark_preference_reduced_motion_content": true
+    },
+    {
+      "locale": "de",
+      "skip_link": true,
+      "citation": true,
+      "language_picker_all_targets": true,
+      "root_font_200_percent_no_overflow": true,
+      "dark_preference_reduced_motion_content": true
+    },
+    {
+      "locale": "it",
+      "skip_link": true,
+      "citation": true,
+      "language_picker_all_targets": true,
+      "root_font_200_percent_no_overflow": true,
+      "dark_preference_reduced_motion_content": true
+    },
+    {
+      "locale": "ja",
+      "skip_link": true,
+      "citation": true,
+      "language_picker_all_targets": true,
+      "root_font_200_percent_no_overflow": true,
+      "dark_preference_reduced_motion_content": true
+    }
+  ],
+  "no_javascript_all_locales": true,
+  "browser_errors": []
+}

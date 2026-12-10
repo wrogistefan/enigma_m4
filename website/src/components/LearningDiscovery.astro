@@ -1,0 +1,162 @@
+---
+import type { Locale } from "../content";
+import { articleHref, articleAvailable, getArticle } from "../articles";
+import { discovery } from "../learning/discovery";
+import { enigmaLessons, lessonHref } from "../learning/enigma";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = discovery[locale];
+---
+
+<section class="reading-intro page-width" aria-labelledby="hero-title">
+  <p class="eyebrow">{copy.eyebrow}</p>
+  <h1 id="hero-title">{copy.heading}</h1>
+  <p class="hero-intro">{copy.intro}</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href={lessonHref(locale)}
+      >{copy.openLesson} <span aria-hidden="true">→</span></a
+    >
+    {
+      articleAvailable && (
+        <a class="button button-secondary" href={articleHref(locale)}>
+          {copy.readArticle} <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<div class="reading-shelf page-width" id="reading">
+  {
+    articleAvailable && (
+      <section
+        class="reading-card latest-reading"
+        id="articles"
+        aria-labelledby="articles-heading"
+      >
+        <p class="eyebrow" id="articles-heading">
+          {copy.latest}
+        </p>
+        <p class="series-label">{getArticle(locale).copy.series}</p>
+        <h2>
+          <a href={articleHref(locale)}>{getArticle(locale).copy.title}</a>
+        </h2>
+        <p class="reading-description">{copy.articleDescription}</p>
+        <a class="reading-action" href={articleHref(locale)}>
+          {copy.readArticle}
+          <span aria-hidden="true"> →</span>
+        </a>
+      </section>
+    )
+  }
+  <section
+    class="reading-card foundation-reading"
+    id="learn"
+    aria-labelledby="learn-heading"
+  >
+    <p class="eyebrow" id="learn-heading">{copy.foundations}</p>
+    <h2><a href={lessonHref(locale)}>{enigmaLessons[locale].title}</a></h2>
+    <p class="reading-description">{copy.lessonDescription}</p>
+    <ul class="reading-topics">
+      {copy.topics.map((topic) => <li>{topic}</li>)}
+    </ul>
+    <a class="reading-action" href={lessonHref(locale)}
+      >{copy.openLesson}<span aria-hidden="true"> →</span></a
+    >
+  </section>
+</div>
+
+<style>
+  .reading-intro {
+    padding-block: 48px 32px;
+  }
+  h1 {
+    max-width: 930px;
+    font-size: clamp(2.4rem, 5vw, 4.3rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+  .hero-intro {
+    max-width: 720px;
+    margin-bottom: 22px;
+  }
+  .reading-shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: 0 56px;
+    scroll-margin-top: 24px;
+  }
+  .reading-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    scroll-margin-top: 24px;
+  }
+  .latest-reading {
+    border-top: 4px solid var(--teal);
+  }
+  .foundation-reading {
+    border-top: 4px solid var(--brass);
+  }
+  .reading-card:only-child {
+    grid-column: 1 / -1;
+  }
+  .reading-card .eyebrow {
+    margin-bottom: 16px;
+  }
+  .series-label {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  .reading-description {
+    color: var(--muted);
+  }
+  .reading-action {
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .reading-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 0;
+    margin: 0 0 16px;
+    list-style: none;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .reading-intro {
+      padding-block: 32px 28px;
+    }
+    .reading-shelf {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding-bottom: 36px;
+    }
+  }
+</style>

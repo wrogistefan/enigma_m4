@@ -20,6 +20,8 @@ Historical and educational content for Enigma.edu.pl must comply with
 [the editorial policy](docs/enigma-editorial-policy.md).
 Contributors and agents generating historical content, educational materials,
 timelines, biographies, or article drafts must follow that document.
+Every article must also include the localized SEO package, internal link
+suggestions and sourced FAQ required by that policy and its article workflow.
 
 ## Compatibility and security
 

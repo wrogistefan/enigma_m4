@@ -1,0 +1,21 @@
+---
+import HistoricalArticle from "../../../components/HistoricalArticle.astro";
+import { articleAvailable } from "../../../articles";
+import { locales, type Locale } from "../../../content";
+export function getStaticPaths() {
+  return articleAvailable
+    ? locales
+        .filter((locale) => locale !== "en")
+        .map((locale) => ({
+          params: { lang: locale, article: "was-enigma-really-broken" },
+          props: { locale },
+        }))
+    : [];
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<HistoricalArticle locale={locale} />

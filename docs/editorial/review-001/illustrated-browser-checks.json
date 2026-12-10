@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "locale": "en",
+      "width": 320,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "javascript": false,
+      "photos": 5,
+      "timelineEvents": 4
+    },
+    {
+      "locale": "pl",
+      "width": 320,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "pl",
+      "width": 390,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "pl",
+      "width": 1280,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "pl",
+      "javascript": false,
+      "photos": 5,
+      "timelineEvents": 4
+    },
+    {
+      "locale": "de",
+      "width": 320,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "de",
+      "width": 390,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "de",
+      "width": 1280,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "de",
+      "javascript": false,
+      "photos": 5,
+      "timelineEvents": 4
+    },
+    {
+      "locale": "it",
+      "width": 320,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "it",
+      "width": 390,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "it",
+      "width": 1280,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "it",
+      "javascript": false,
+      "photos": 5,
+      "timelineEvents": 4
+    },
+    {
+      "locale": "ja",
+      "width": 320,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "ja",
+      "width": 390,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "ja",
+      "width": 1280,
+      "photos": 5,
+      "figures": 5,
+      "overflow": false
+    },
+    {
+      "locale": "ja",
+      "javascript": false,
+      "photos": 5,
+      "timelineEvents": 4
+    }
+  ],
+  "errors": []
+}

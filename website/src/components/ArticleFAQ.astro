@@ -1,0 +1,87 @@
+---
+import type { Locale } from "../content";
+import seo from "../articles/seo.json";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = seo[locale];
+const citations = [
+  [
+    ["p1", "554–559"],
+    ["p2", "III–VI"],
+  ],
+  [
+    ["p1", "549–559"],
+    ["i1", "206–211"],
+  ],
+  [
+    ["p2", "36–54"],
+    ["i5", "M4"],
+  ],
+  [
+    ["i3", "Bombe"],
+    ["p2", "42–43"],
+  ],
+];
+---
+
+<section id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{copy.faqTitle}</h2>
+  {
+    copy.faq.map((item, index) => (
+      <details>
+        <summary>{item.question}</summary>
+        <p>
+          {item.answer}{" "}
+          <span class="faq-sources">
+            {citations[index].map(([id, locator]) => (
+              <a href={`#${id}`}>
+                [{id.toUpperCase()}: {locator}]
+              </a>
+            ))}
+          </span>
+        </p>
+      </details>
+    ))
+  }
+</section>
+<nav class="article-internal-links" aria-label={copy.internalLinksTitle}>
+  <h2>{copy.internalLinksTitle}</h2>
+  <ul>
+    {
+      copy.internalLinks.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+<style>
+  details {
+    margin-block: 14px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--card);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  summary:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+  }
+  details p {
+    margin-block: 16px 0;
+  }
+  .faq-sources {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.85em;
+  }
+</style>

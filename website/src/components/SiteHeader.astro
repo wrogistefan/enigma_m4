@@ -2,12 +2,16 @@
 import { getContent, type Locale, type PageContent } from "../content";
 import { homeHref, type LanguageLink } from "../navigation";
 import { isPlatformLocale, platform, sections, sectionHref } from "../platform";
+import { discovery } from "../learning/discovery";
+import { lessonHref } from "../learning/enigma";
+import { articleAvailable } from "../articles";
 interface Props {
   locale: Locale;
   page: PageContent;
   languageLinks: LanguageLink[];
 }
 const { locale, page, languageLinks } = Astro.props;
+const copy = discovery[locale];
 ---
 
 <header class="site-header">
@@ -15,27 +19,45 @@ const { locale, page, languageLinks } = Astro.props;
     <img src="/images/enigma-wordmark.svg" alt="Enigma M3 / M4" />
   </a>
   <nav class="main-nav" aria-label={page.navigation.label}>
-    <a href={`${homeHref(locale)}#machine`}>{page.navigation.machine}</a>
-    <a href={`${homeHref(locale)}#learn`}>{page.navigation.learn}</a>
-    <a href={`${homeHref(locale)}#get-started`}>{page.navigation.getStarted}</a>
     {
-      isPlatformLocale(locale) &&
-        sections.map((section) => (
-          <a
-            href={sectionHref(locale, section)}
-            aria-current={
-              Astro.url.pathname === sectionHref(locale, section)
-                ? "page"
-                : undefined
-            }
-          >
-            {platform[locale].nav[section]}
-          </a>
-        ))
+      articleAvailable && (
+        <a class="nav-reading" href={`${homeHref(locale)}#articles`}>
+          {copy.articles}
+        </a>
+      )
     }
-    <a class="nav-github" href="https://github.com/wrogistefan/enigma_m4">
-      {page.navigation.github}<span aria-hidden="true"> ↗</span>
-    </a>
+    <a
+      class="nav-reading"
+      href={lessonHref(locale)}
+      aria-current={Astro.url.pathname === lessonHref(locale)
+        ? "page"
+        : undefined}>{copy.learn}</a
+    >
+    <a href={`${homeHref(locale)}#get-started`}>{copy.simulator}</a>
+    <details class="project-nav">
+      <summary>{copy.project}</summary>
+      <div class="project-menu">
+        <a href={`${homeHref(locale)}#machine`}>{page.navigation.machine}</a>
+        {
+          isPlatformLocale(locale) &&
+            sections.map((section) => (
+              <a
+                href={sectionHref(locale, section)}
+                aria-current={
+                  Astro.url.pathname === sectionHref(locale, section)
+                    ? "page"
+                    : undefined
+                }
+              >
+                {platform[locale].nav[section]}
+              </a>
+            ))
+        }
+        <a class="nav-github" href="https://github.com/wrogistefan/enigma_m4">
+          {page.navigation.github}<span aria-hidden="true"> ↗</span>
+        </a>
+      </div>
+    </details>
   </nav>
   <label class="language-picker">
     <span class="visually-hidden">{page.footer.language}</span>
@@ -76,3 +98,46 @@ const { locale, page, languageLinks } = Astro.props;
     }
   });
 </script>
+
+<style>
+  .nav-reading {
+    font-weight: 750;
+    color: var(--teal);
+  }
+  .project-nav {
+    position: relative;
+  }
+  summary {
+    cursor: pointer;
+    padding-block: 8px;
+  }
+  summary:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+  }
+  .project-menu {
+    position: absolute;
+    z-index: 5;
+    inset-inline-end: 0;
+    top: 100%;
+    display: grid;
+    gap: 4px;
+    min-width: 190px;
+    width: max-content;
+    max-width: min(260px, 85vw);
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(32 42 43 / 12%);
+  }
+  .project-menu a {
+    display: block;
+    padding: 8px 12px;
+  }
+  @media (max-width: 620px) {
+    .project-menu {
+      inset-inline-end: 0;
+    }
+  }
+</style>

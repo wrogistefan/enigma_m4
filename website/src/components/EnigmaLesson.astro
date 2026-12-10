@@ -10,6 +10,8 @@ import {
   steppingPseudocode,
 } from "../learning/enigma";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import RelatedReading from "./RelatedReading.astro";
+import { discovery } from "../learning/discovery";
 import SourceLinks from "./SourceLinks.astro";
 import HistoricalMessage from "./HistoricalMessage.astro";
 import { historicalMessages } from "../learning/historical-message";
@@ -58,8 +60,8 @@ const chapterIds = [
   defaultHref={lessonHref("en")}
 >
   <main id="main" class="lesson page-width">
-    <a class="back-link" href={`${homeHref(locale)}#learn`}
-      >← {getContent(locale).navigation.learn}</a
+    <a class="back-link" href={`${homeHref(locale)}#reading`}
+      >← {discovery[locale].browse}</a
     >
     <header class="lesson-header">
       <p class="eyebrow">ENIGMA / 001</p>
@@ -294,6 +296,7 @@ const chapterIds = [
         </section>
       </article>
     </div>
+    <RelatedReading locale={locale} current="lesson" />
   </main>
 </SiteLayout>
 

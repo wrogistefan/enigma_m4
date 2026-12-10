@@ -442,6 +442,8 @@ h1 {
 }
 
 .screenshot-card figcaption {
+  min-width: 0;
+  overflow-wrap: anywhere;
   max-width: 250px;
   color: var(--muted);
   font-family: var(--serif);
@@ -507,6 +509,8 @@ h1 {
 
 .start-card {
   display: flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
   min-height: 286px;
   flex-direction: column;
   align-items: flex-start;
@@ -514,6 +518,10 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--card);
+}
+
+.start-card > * {
+  max-width: 100%;
 }
 
 .start-index {
@@ -723,7 +731,7 @@ h1 {
   .machine-grid,
   .learn-inner,
   .start-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .machine-card {
@@ -732,7 +740,7 @@ h1 {
   }
 
   .screenshot-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: 10px;
   }
