@@ -1,0 +1,330 @@
+{
+  "checkedAt": "2026-12-10T15:46:38.966458+00:00",
+  "origin": "https://enigma.edu.pl",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "locale": "en",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "locale": "en",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/roadmap/",
+      "status": 200,
+      "locale": "en",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/projects/",
+      "status": 200,
+      "locale": "en",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/learn/enigma/",
+      "status": 200,
+      "locale": "en",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "en",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/pl/",
+      "status": 200,
+      "locale": "pl",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/pl/about/",
+      "status": 200,
+      "locale": "pl",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/pl/roadmap/",
+      "status": 200,
+      "locale": "pl",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/pl/projects/",
+      "status": 200,
+      "locale": "pl",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/pl/learn/enigma/",
+      "status": 200,
+      "locale": "pl",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/pl/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "pl",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/de/",
+      "status": 200,
+      "locale": "de",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/de/about/",
+      "status": 200,
+      "locale": "de",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/de/roadmap/",
+      "status": 200,
+      "locale": "de",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/de/projects/",
+      "status": 200,
+      "locale": "de",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/de/learn/enigma/",
+      "status": 200,
+      "locale": "de",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/de/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "de",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/it/",
+      "status": 200,
+      "locale": "it",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/it/about/",
+      "status": 200,
+      "locale": "it",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/it/roadmap/",
+      "status": 200,
+      "locale": "it",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/it/projects/",
+      "status": 200,
+      "locale": "it",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/it/learn/enigma/",
+      "status": 200,
+      "locale": "it",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/it/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "it",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/ja/",
+      "status": 200,
+      "locale": "ja",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/ja/about/",
+      "status": 200,
+      "locale": "ja",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/ja/roadmap/",
+      "status": 200,
+      "locale": "ja",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/ja/projects/",
+      "status": 200,
+      "locale": "ja",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/ja/learn/enigma/",
+      "status": 200,
+      "locale": "ja",
+      "indexed": true,
+      "canonical": true
+    },
+    {
+      "path": "/ja/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "ja",
+      "indexed": true,
+      "canonical": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/_astro/EnigmaLesson.BCNeji2t.css",
+      "status": 200
+    },
+    {
+      "path": "/_astro/HistoricalArticle.DabU5zSX.css",
+      "status": 200
+    },
+    {
+      "path": "/_astro/SiteLayout._zvmdJgN.css",
+      "status": 200
+    },
+    {
+      "path": "/_astro/bombe.BY9-DIvx_1YX5F0.webp",
+      "status": 200
+    },
+    {
+      "path": "/_astro/cryptologists.PaCccjJa_s5b11.webp",
+      "status": 200
+    },
+    {
+      "path": "/_astro/m3.OwWRyt3i_h1Gml.webp",
+      "status": 200
+    },
+    {
+      "path": "/_astro/m4.tEz99BX1_ir1vz.webp",
+      "status": 200
+    },
+    {
+      "path": "/_astro/sheets.zcVmGwGq_1Lsej4.webp",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-de-m3-light.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-de-m4-dark.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-en-m3-light.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-en-m4-dark.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-it-m3-light.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-it-m4-dark.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-ja-m3-light.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-ja-m4-dark.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-pl-m3-light.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-gui-pl-m4-dark.png",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-m3-workflow.svg",
+      "status": 200
+    },
+    {
+      "path": "/images/enigma-wordmark.svg",
+      "status": 200
+    }
+  ],
+  "originals": [
+    {
+      "id": "cryptologists",
+      "url": "/_astro/cryptologists.PaCccjJa.jpg",
+      "sha256Verified": true
+    },
+    {
+      "id": "m3",
+      "url": "/_astro/m3.OwWRyt3i.png",
+      "sha256Verified": true
+    },
+    {
+      "id": "m4",
+      "url": "/_astro/m4.tEz99BX1.jpg",
+      "sha256Verified": true
+    },
+    {
+      "id": "sheets",
+      "url": "/_astro/sheets.zcVmGwGq.jpg",
+      "sha256Verified": true
+    },
+    {
+      "id": "bombe",
+      "url": "/_astro/bombe.BY9-DIvx.jpg",
+      "sha256Verified": true
+    }
+  ],
+  "sitemap": {
+    "status": 200,
+    "urls": 30,
+    "robotsAllowsIndexing": true
+  }
+}

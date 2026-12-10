@@ -24,6 +24,13 @@ its deployment result is recorded in the release tracker.
 
 ## GitHub delivery tracker
 
+On 2026-12-10, the first historical-series article, “Was Enigma Really Broken?”,
+was published in EN/PL/DE/IT/JA with licensed illustrations, a sourced FAQ and
+localized SEO metadata. The home page now prioritizes articles and the existing
+foundations lesson. [Publication evidence](editorial/001-publication.md) records
+the successful workflow and live checks. Every future article must include the
+SEO/FAQ package specified by the editorial policy and article workflow.
+
 The active roadmap is tracked in [#43](https://github.com/wrogistefan/enigma_m4/issues/43).
 All tasks include scope, dependencies, acceptance criteria, and delivery constraints.
 Issues remain open until their delivery criteria are met; local implementation
