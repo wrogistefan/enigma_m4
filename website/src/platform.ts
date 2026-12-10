@@ -1,5 +1,6 @@
 import polishPlatform from "./platform-pl";
 import publication from "./articles/publication.json";
+import workedPublication from "./articles/how-enigma-worked/publication.json";
 import { desktopRelease, getContent, locales, type Locale } from "./content";
 import {
   translations,
@@ -231,6 +232,13 @@ export const publishedPages = [
         locale,
         href: `${homeHref(locale)}learn/${publication.slug}/`,
         modified: publication.modified,
+      }))
+    : []),
+  ...(workedPublication.status === "published"
+    ? locales.map((locale) => ({
+        locale,
+        href: `${homeHref(locale)}learn/${workedPublication.slug}/`,
+        modified: workedPublication.modified,
       }))
     : []),
 ];

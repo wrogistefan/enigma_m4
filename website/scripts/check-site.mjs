@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import workedPublication from "../src/articles/how-enigma-worked/publication.json" with { type: "json" };
 import { readFile } from "node:fs/promises";
 const publication = JSON.parse(
   await readFile(
@@ -220,7 +221,9 @@ const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
 assert.equal(
   sitemapEntries.length,
   Object.keys(expectedLocales).length *
-    (publication.status === "published" ? 6 : 5),
+    (5 +
+      Number(publication.status === "published") +
+      Number(workedPublication.status === "published")),
 );
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);
