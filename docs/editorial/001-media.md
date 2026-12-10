@@ -1,7 +1,7 @@
 # Article 001: Selected Media
 
-Status: selected, embedded and visually accepted by the owner on 2026-12-10;
-not published.
+Status: selected, owner-approved, published and live-verified on 2026-12-10.
+See [the publication record](001-publication.md).
 License statements were inspected during AI-assisted preparation on 2026-12-10.
 This records source evidence, not independent legal or historical review.
 
@@ -46,4 +46,5 @@ is applied. The M4 download is the Commons 960-pixel rendition, not the full ori
 All captions, alternative text, transformation notices and diagram labels are
 localized in `website/src/articles/media.ts`. Historical citations point to the
 existing article bibliography. The owner accepted both text and illustrations in
-the project conversation; publication and deployed verification are not performed.
+the project conversation. Publication and deployed source-file hash verification
+are recorded in the publication record.

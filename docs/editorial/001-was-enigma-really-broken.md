@@ -1,6 +1,6 @@
 # Historical Series 001: Was Enigma Really Broken?
 
-Status: **owner-approved publication candidate with SEO package; deployment pending**.
+Status: **published and live-verified on 2026-12-10**.
 This starts the historical series and does not replace the existing Enigma
 foundations lesson. Branch: `content/was-enigma-really-broken`.
 
@@ -22,7 +22,8 @@ foundations lesson. Branch: `content/was-enigma-really-broken`.
 - Home-page discovery and navigation revision: **approved in the project conversation, 2026-12-10**.
 - Image selection: five photographs and an original HTML/CSS timeline embedded;
   item-level license records are retained in the [media register](001-media.md).
-- Publication and deployed verification: **not performed**.
+- Publication and deployed verification: **completed** through the existing
+  Website workflow; see [the publication record](001-publication.md).
 - Owner publication authorization: **explicitly granted after SEO preparation,
   2026-12-10**. The requested SEO package and sourced FAQ are in all five languages;
   see [the package export](001-seo.md).
@@ -99,16 +100,20 @@ text and timeline labels are complete in EN/PL/DE/IT/JA. The original selection
 briefs remain as reusable licensing guidance. See the [media register](001-media.md)
 for individual sources, licenses, uncertainty and delivery changes.
 
-## Acceptance Gates
+## Approval and Publication Record
 
-- [ ] Human reviewer checks every factual claim against the actual source passage.
-- [ ] Human reviewer reconciles primary chronology and critical archival scans.
-- [ ] Human language reviewers approve EN/PL/DE/IT/JA, including captions and notes.
-- [x] Owner accepts the article text.
-- [x] Owner accepts the illustrated local preview.
-- [ ] Selected media are cleared, or owner explicitly approves a text-only article.
-- [ ] Approved publication change updates five routes, sitemap and status together.
-- [ ] Existing deployment succeeds and live result is checked.
+- The project owner accepted the text, illustrations and five-language navigation
+  in the project conversation, then requested the shared-credit clarification.
+- The owner explicitly authorized publication after SEO preparation. The complete
+  localized package and FAQ were added before deployment. This records the
+  owner's editorial decision without inventing separate specialist attestations.
+- Selected media have item-level license records, visible credits and delivery
+  notices. Five source-file hashes were verified again from the deployed site.
+- The approved publication change includes all five article routes in navigation
+  and sitemap. All 20 applicable PR checks succeeded; two optional checks skipped.
+- The existing Website deployment succeeded and live checks passed. The
+  [publication record](001-publication.md) links the exact commit, workflow and
+  verification report. The source assessment above retains its stated limits.
 
 ## Executed Technical Validation
 

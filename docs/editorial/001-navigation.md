@@ -1,6 +1,6 @@
 # Learning Discovery and Navigation
 
-Status: owner-approved local revision; not published. Owner approved the article
+Status: owner-approved, published and live-verified. Owner approved the article
 text, illustrations and revised navigation on 2026-12-10.
 Branch: `content/was-enigma-really-broken`. No simulator behaviour changes.
 
@@ -52,6 +52,7 @@ Executed on 2026-12-10:
   [Polish desktop](review-001/navigation-pl-1280.png),
   [Polish mobile](review-001/navigation-pl-390.png).
 
-These are local technical checks, not native screen-reader certification or
-deployed verification. Text and illustration approvals are recorded separately
-in the article record; the owner accepted this navigation in the project conversation.
+These are local technical checks, not native screen-reader certification.
+Subsequent deployed verification is recorded in [the publication record](001-publication.md).
+Text and illustration approvals are recorded separately in the article record;
+the owner accepted this navigation in the project conversation.
