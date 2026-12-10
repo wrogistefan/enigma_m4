@@ -2,6 +2,8 @@
 import type { Locale, PageContent } from "../content";
 import { homeHref } from "../navigation";
 import { isPlatformLocale, sectionHref } from "../platform";
+import { discovery } from "../learning/discovery";
+import { articleAvailable } from "../articles";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -19,6 +21,14 @@ const { locale, page } = Astro.props;
   <div class="page-width footer-bottom">
     <span>© {new Date().getFullYear()} {page.footer.copyright}</span>
     <nav aria-label={page.footer.projectLinks}>
+      {
+        articleAvailable && (
+          <a href={`${homeHref(locale)}#articles`}>
+            {discovery[locale].articles}
+          </a>
+        )
+      }
+      <a href={`${homeHref(locale)}#learn`}>{discovery[locale].learn}</a>
       <a href="https://github.com/wrogistefan/enigma_m4">{page.footer.source}</a
       >
       <a

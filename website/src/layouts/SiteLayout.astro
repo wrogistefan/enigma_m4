@@ -13,6 +13,9 @@ interface Props {
   languageLinks?: LanguageLink[];
   defaultHref?: string;
   noindex?: boolean;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: "website" | "article";
 }
 const {
   locale,
@@ -22,6 +25,9 @@ const {
   languageLinks = homeLanguageLinks,
   defaultHref = "/",
   noindex = false,
+  ogTitle = title,
+  ogDescription = description,
+  ogType = "website",
 } = Astro.props;
 const robots =
   !noindex && import.meta.env.PUBLIC_SITE_INDEXING === "true"
@@ -40,9 +46,9 @@ const getAbsoluteHref = (href: string) =>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f4f0e7" />
     <meta name="robots" content={robots} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <link rel="canonical" href={getAbsoluteHref(Astro.url.pathname)} />
     <meta property="og:url" content={getAbsoluteHref(Astro.url.pathname)} />
     {

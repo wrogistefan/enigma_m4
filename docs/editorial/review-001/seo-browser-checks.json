@@ -1,0 +1,135 @@
+{
+  "checks": [
+    {
+      "locale": "en",
+      "width": 320,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "javascript": false,
+      "faq": true
+    },
+    {
+      "locale": "pl",
+      "width": 320,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "pl",
+      "width": 390,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "pl",
+      "width": 1280,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "pl",
+      "javascript": false,
+      "faq": true
+    },
+    {
+      "locale": "de",
+      "width": 320,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "de",
+      "width": 390,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "de",
+      "width": 1280,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "de",
+      "javascript": false,
+      "faq": true
+    },
+    {
+      "locale": "it",
+      "width": 320,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "it",
+      "width": 390,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "it",
+      "width": 1280,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "it",
+      "javascript": false,
+      "faq": true
+    },
+    {
+      "locale": "ja",
+      "width": 320,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "ja",
+      "width": 390,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "ja",
+      "width": 1280,
+      "faqKeyboard": true,
+      "metadata": true,
+      "overflow": false
+    },
+    {
+      "locale": "ja",
+      "javascript": false,
+      "faq": true
+    }
+  ],
+  "errors": []
+}

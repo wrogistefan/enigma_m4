@@ -1,0 +1,11 @@
+---
+import HistoricalArticle from "../../components/HistoricalArticle.astro";
+import { articleAvailable } from "../../articles";
+export function getStaticPaths() {
+  return articleAvailable
+    ? [{ params: { article: "was-enigma-really-broken" } }]
+    : [];
+}
+---
+
+<HistoricalArticle locale="en" />

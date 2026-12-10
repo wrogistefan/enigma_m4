@@ -1,0 +1,191 @@
+---
+import { getContent, type Locale } from "../content";
+import { homeHref } from "../navigation";
+import {
+  articleHref,
+  articleLanguages,
+  articlePublished,
+  getArticle,
+} from "../articles";
+import ArticleFAQ from "./ArticleFAQ.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import RelatedReading from "./RelatedReading.astro";
+import { discovery } from "../learning/discovery";
+import ArticleBibliography from "./ArticleBibliography.astro";
+import ArticleIllustration from "./ArticleIllustration.astro";
+import { isIllustrationId } from "../articles/media";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { article, appendix, copy, seo } = getArticle(locale);
+// Render only trusted repository Markdown; markers place shared localized media.
+const parts = (await article.compiledContent()).split(
+  /<div data-article-illustration="([a-z-]+)"><\/div>/,
+);
+const Appendix = appendix.Content;
+const headings = [
+  ...article.getHeadings().filter((heading) => heading.depth === 2),
+  { slug: "faq", text: seo.faqTitle },
+  { slug: "bibliography", text: copy.bibliography },
+  ...appendix.getHeadings().filter((heading) => heading.depth === 2),
+];
+---
+
+<SiteLayout
+  locale={locale}
+  page={getContent(locale)}
+  title={seo.seoTitle}
+  description={seo.metaDescription}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogType="article"
+  languageLinks={articleLanguages}
+  defaultHref={articleHref("en")}
+  noindex={!articlePublished}
+>
+  <main id="main" class="historical-article page-width">
+    <a class="back-link" href={`${homeHref(locale)}#reading`}
+      >← {discovery[locale].browse}</a
+    >
+    <header class="article-header">
+      <p class="eyebrow">{copy.series}</p>
+      <h1>{copy.title}</h1>
+      <p class="hero-intro">{copy.subtitle}</p>
+      {
+        !articlePublished && (
+          <aside class="article-review" role="note">
+            {copy.reviewNotice}
+          </aside>
+        )
+      }
+    </header>
+    <div class="article-layout">
+      <nav class="article-toc" aria-label={copy.contents}>
+        <p class="eyebrow">{copy.contents}</p>
+        <ol>
+          {
+            headings.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <article class="article-prose" aria-label={copy.title}>
+        {
+          parts.map((part, index) => {
+            if (index % 2 === 0) return <Fragment set:html={part} />;
+            if (!isIllustrationId(part))
+              throw new Error(`Unknown illustration: ${part}`);
+            return <ArticleIllustration locale={locale} id={part} />;
+          })
+        }
+        <ArticleFAQ locale={locale} />
+        <ArticleBibliography locale={locale} title={copy.bibliography} />
+        <Appendix />
+      </article>
+    </div>
+    <RelatedReading locale={locale} current="article" />
+  </main>
+</SiteLayout>
+
+<style>
+  .historical-article {
+    padding-block: 36px 88px;
+  }
+  .article-header {
+    max-width: 930px;
+    padding-block: 32px 48px;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+    line-height: 1.08;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .article-review {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-inline-start: 3px solid var(--teal);
+    background: var(--card);
+    color: var(--muted);
+  }
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(170px, 230px) minmax(0, 760px);
+    align-items: start;
+    gap: clamp(24px, 4vw, 64px);
+  }
+  .article-toc {
+    position: sticky;
+    top: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    overflow-wrap: anywhere;
+  }
+  .article-toc ol {
+    padding-inline-start: 20px;
+  }
+  .article-toc li {
+    margin-block: 12px;
+  }
+  .article-toc a {
+    color: var(--teal);
+    text-underline-offset: 0.2em;
+  }
+  .article-prose {
+    min-width: 0;
+    font-size: 1.08rem;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+  .article-prose :global(h2) {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    line-height: 1.25;
+  }
+  .article-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .article-prose :global(h3) {
+    margin-top: 32px;
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+  .article-prose :global(a) {
+    color: var(--teal);
+    text-underline-offset: 0.15em;
+  }
+  .article-prose :global(li) {
+    margin-block: 14px;
+  }
+  .article-prose :global([id]) {
+    scroll-margin-top: 24px;
+  }
+  .article-prose :global(.article-sources),
+  .article-prose :global(.source-note) {
+    font-size: 0.95rem;
+  }
+  .article-prose :global(.contains-task-list) {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  @media (max-width: 850px) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .article-toc {
+      position: static;
+    }
+    .article-toc ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 26px;
+    }
+  }
+</style>

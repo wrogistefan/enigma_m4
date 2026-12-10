@@ -1,0 +1,205 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "../content";
+import {
+  photos,
+  mediaCopy,
+  mediaLicense,
+  type IllustrationId,
+  type PhotoId,
+} from "../articles/media";
+interface Props {
+  locale: Locale;
+  id: IllustrationId;
+}
+const { locale, id } = Astro.props;
+const copy = mediaCopy[locale];
+const photoIds: PhotoId[] =
+  id === "timeline" ? [] : id === "machines" ? ["m3", "m4"] : [id];
+const refs = {
+  cryptologists: ["p1"],
+  machines: ["p2", "i5"],
+  sheets: ["p1"],
+  bombe: ["i3"],
+  timeline: ["p2", "i6"],
+}[id];
+const dates = ["1942-02-01", "1942-12", "1943-03-10", "1943"];
+---
+
+<figure class:list={["article-illustration", id]} id={`media-${id}`}>
+  {
+    id === "timeline" ? (
+      <div class="timeline-panel">
+        <p class="eyebrow">{copy.timelineTitle}</p>
+        <ol class="access-timeline">
+          {copy.timelineEvents.map(([title, body], index) => (
+            <li>
+              <time datetime={dates[index]}>{copy.timelineDates[index]}</time>
+              <strong>{title}</strong>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : (
+      <div class:list={["photographs", { paired: id === "machines" }]}>
+        {photoIds.map((photoId) => {
+          const photo = photos[photoId];
+          const license = mediaLicense(photoId);
+          const width = Math.min(photo.width, 1200);
+          return (
+            <div class="photograph" data-media-id={photoId}>
+              <a href={photo.src}>
+                <Image
+                  src={photo}
+                  alt={copy.alt[photoId]}
+                  width={width}
+                  widths={[Math.min(390, width), width]}
+                  sizes={
+                    id === "machines"
+                      ? "(max-width: 580px) 90vw, 360px"
+                      : "(max-width: 850px) 90vw, 760px"
+                  }
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <p class="image-credit">
+                <cite>{license.title}</cite> · {license.creator} ·{" "}
+                <a href={license.source}>{copy.source}</a> ·{" "}
+                <a href={license.licenseUrl} rel="license">
+                  {license.license}
+                </a>
+                .<span>{copy.changes}</span>
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    )
+  }
+  <figcaption>
+    {copy.captions[id]}
+    <span class="media-sources">
+      {refs.map((ref) => <a href={`#${ref}`}>[{ref.toUpperCase()}]</a>)}
+    </span>
+    {id === "bombe" && <span class="image-credit">{copy.acknowledgement}</span>}
+    {
+      id === "timeline" && (
+        <span class="image-credit">
+          {copy.diagramCredit}{" "}
+          <a
+            href="https://github.com/wrogistefan/enigma_m4/blob/main/LICENSE"
+            rel="license"
+          >
+            MIT
+          </a>
+        </span>
+      )
+    }
+  </figcaption>
+</figure>
+
+<style>
+  .article-illustration {
+    margin: 40px 0;
+    padding: clamp(14px, 2vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    break-inside: avoid;
+  }
+  .photographs {
+    display: grid;
+    gap: 24px;
+  }
+  .paired {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photograph {
+    min-width: 0;
+  }
+  .photograph > a {
+    display: block;
+  }
+  .photograph :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+  }
+  .cryptologists .photographs {
+    max-width: 540px;
+    margin-inline: auto;
+  }
+  .paired .photograph :global(img) {
+    height: 390px;
+    object-fit: contain;
+    background: var(--paper);
+  }
+  .image-credit {
+    display: block;
+    margin: 10px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .image-credit span {
+    display: block;
+  }
+  figcaption {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .media-sources {
+    display: inline-flex;
+    gap: 8px;
+    margin-inline-start: 8px;
+  }
+  .access-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0 8px;
+    border-inline-start: 2px solid var(--teal);
+  }
+  .access-timeline li {
+    position: relative;
+    padding: 0 0 20px 24px;
+  }
+  .access-timeline li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+  time {
+    display: block;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  strong {
+    display: block;
+    margin-block: 4px;
+  }
+  .access-timeline p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 580px) {
+    .paired {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .paired .photograph :global(img) {
+      height: auto;
+      max-height: 480px;
+    }
+  }
+</style>

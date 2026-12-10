@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+const publication = JSON.parse(
+  await readFile(
+    new URL("../src/articles/publication.json", import.meta.url),
+    "utf8",
+  ),
+);
 
 const expectedLocales = {
   en: {
@@ -48,6 +54,46 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
   );
   assert.ok(html.includes(labels.skip), `${locale} translated skip link`);
   const home = locale === "en" ? "/" : `/${locale}/`;
+  assert.ok(html.includes('id="reading"'), `${locale}: reading selection`);
+  assert.ok(
+    html.indexOf('id="reading"') < html.indexOf('id="machine"'),
+    `${locale}: educational content precedes simulator presentation`,
+  );
+  const intro = html.match(
+    /<section class="reading-intro[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(
+    intro?.includes(`href="${home}learn/enigma/"`),
+    `${locale}: lesson accessible directly from introduction`,
+  );
+  const mainNav = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(
+    mainNav?.includes(`href="${home}learn/enigma/"`),
+    `${locale}: direct lesson in primary navigation`,
+  );
+  assert.ok(
+    mainNav?.includes('<details class="project-nav"'),
+    `${locale}: secondary project links grouped without JavaScript`,
+  );
+  const editorialPreview =
+    publication.status === "published" ||
+    process.env.PUBLIC_EDITORIAL_PREVIEW === "true";
+  assert.equal(
+    html.includes('id="articles"'),
+    editorialPreview,
+    `${locale}: article selection follows publication gate`,
+  );
+  if (editorialPreview) {
+    assert.ok(
+      intro?.includes(`href="${home}learn/was-enigma-really-broken/"`),
+      `${locale}: latest article directly accessible`,
+    );
+    assert.ok(
+      mainNav.indexOf(`${home}#articles`) <
+        mainNav.indexOf(`${home}#get-started`),
+      `${locale}: articles precede simulator navigation`,
+    );
+  }
   assert.ok(
     html.includes(`class="brand" href="${home}"`),
     `${locale} header brand preserves language`,
@@ -171,7 +217,11 @@ assert.match(
 assert.doesNotMatch(sitemap, /<xhtml:link\b/);
 assert.match(sitemap, /<\/url>\r?\n\s*<url>/);
 const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-assert.equal(sitemapEntries.length, Object.keys(expectedLocales).length * 5);
+assert.equal(
+  sitemapEntries.length,
+  Object.keys(expectedLocales).length *
+    (publication.status === "published" ? 6 : 5),
+);
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);
   assert.ok(match, "sitemap entry has a URL");

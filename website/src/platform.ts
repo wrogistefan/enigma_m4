@@ -1,4 +1,5 @@
 import polishPlatform from "./platform-pl";
+import publication from "./articles/publication.json";
 import { desktopRelease, getContent, locales, type Locale } from "./content";
 import {
   translations,
@@ -211,18 +212,25 @@ export const publishedPages = [
   ...locales.map((locale) => ({
     locale,
     href: homeHref(locale),
-    modified: "2026-12-09",
+    modified: "2026-12-10",
   })),
   ...platformLocales.flatMap((locale) =>
     sections.map((section) => ({
       locale,
       href: sectionHref(locale, section),
-      modified: "2026-12-08",
+      modified: "2026-12-10",
     })),
   ),
   ...locales.map((locale) => ({
     locale,
     href: `${homeHref(locale)}learn/enigma/`,
-    modified: "2026-12-09",
+    modified: "2026-12-10",
   })),
+  ...(publication.status === "published"
+    ? locales.map((locale) => ({
+        locale,
+        href: `${homeHref(locale)}learn/${publication.slug}/`,
+        modified: publication.modified,
+      }))
+    : []),
 ];

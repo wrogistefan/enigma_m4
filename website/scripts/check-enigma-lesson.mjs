@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+const publication = JSON.parse(
+  await readFile(
+    new URL("../src/articles/publication.json", import.meta.url),
+    "utf8",
+  ),
+);
 
 const locales = ["en", "pl", "de", "it", "ja"];
 const sitemap = await readFile(
@@ -21,6 +27,20 @@ for (const locale of locales) {
     "utf8",
   );
   assert.ok(html.includes(`<html lang="${locale}">`), `${path} language`);
+  assert.ok(
+    html.includes(`href="${home(locale)}#reading"`),
+    `${path}: return to reading selection`,
+  );
+  const related = html.match(
+    /<nav class="related-reading"[\s\S]*?<\/nav>/,
+  )?.[0];
+  assert.ok(related, `${path}: onward reading navigation`);
+  assert.equal(
+    related.includes(`href="${home(locale)}learn/was-enigma-really-broken/"`),
+    publication.status === "published" ||
+      process.env.PUBLIC_EDITORIAL_PREVIEW === "true",
+    `${path}: related article follows publication gate`,
+  );
   assert.ok(html.includes(titles[locale]), `${path} translated title`);
   assert.ok(
     html.includes(
@@ -34,7 +54,8 @@ for (const locale of locales) {
   );
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${path} single h1`);
   assert.equal(
-    (html.match(/<details\b/g) ?? []).length,
+    (html.match(/<main\b[\s\S]*?<\/main>/)?.[0].match(/<details\b/g) ?? [])
+      .length,
     3,
     `${path} exercises available without JavaScript`,
   );

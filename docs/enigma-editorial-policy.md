@@ -8,6 +8,7 @@ and drafts. It covers Enigma, cryptography, World War II codebreaking, and the
 contribution of Polish cryptologists in its international context.
 
 Contributors, editors, reviewers, and coding agents must follow this policy.
+Use the [article workflow](enigma-article-workflow.md) to apply it to each article.
 Historical accuracy takes precedence over readability or marketing. Apply the
 same standards to all published language versions (EN/PL/DE/IT/JA); translations
 must preserve qualifications, citations, and attribution.
@@ -166,9 +167,35 @@ not impersonate archival evidence. AI assistance does not remove copyright,
 licensing, attribution, or review obligations. Do not submit private data,
 credentials, or unpublished user messages to AI tools.
 
+## SEO and Article Delivery Requirements
+
+After generating every article, also generate a complete package for every
+supported language:
+
+- SEO title: at most 60 Unicode characters, including any site-name suffix.
+- Meta description: at most 160 Unicode characters.
+- Suggested URL slug: concise and descriptive; retain established published URLs
+  unless a reviewed redirect plan justifies a change.
+- Keywords: a relevant editorial topic list, without keyword stuffing.
+- Internal link suggestions: descriptive labels and existing localized routes,
+  with verified anchors where used.
+- FAQ section: clear questions and concise, sourced answers visible in the
+  article; apply the same historical verification and translation requirements.
+- OpenGraph title and OpenGraph description: accurate, localized sharing text.
+
+Save this package with the article's versioned sources and editorial record.
+Apply the title, description and OpenGraph fields to the rendered page, verify
+lengths automatically, and review canonical URLs, language alternates, indexing
+and sitemap membership before publication. Keywords are editorial aids, not a
+promise of search ranking. Do not promise FAQ rich-result eligibility.
+Historical accuracy takes precedence over SEO wording.
+
 ## Review Checklist
 
 Before publishing, the editor must confirm:
+
+- [ ] Every language has the required SEO package, compliant title/description
+      lengths, verified internal links and a sourced, visible FAQ.
 
 - [ ] Facts, names, dates, chronology, and technical descriptions are verified.
 - [ ] Documented facts, interpretations, uncertainty, and disputed claims are

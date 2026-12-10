@@ -1,8 +1,8 @@
 ---
 import { desktopRelease, type Locale, type PageContent } from "../content";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { enigmaLessons, lessonHref } from "../learning/enigma";
 import DesktopScreenshots from "./DesktopScreenshots.astro";
+import LearningDiscovery from "./LearningDiscovery.astro";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -12,50 +12,7 @@ const { locale, page } = Astro.props;
 
 <SiteLayout locale={locale} page={page}>
   <main id="main">
-    <section class="hero page-width" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">
-          <span class="eyebrow-dot"></span>{page.hero.eyebrow}
-        </p>
-        <h1 id="hero-title">{page.hero.heading}</h1>
-        <p class="hero-intro">{page.hero.intro}</p>
-        <div class="hero-actions">
-          <a
-            class="button button-primary"
-            href="https://github.com/wrogistefan/enigma_m4"
-          >
-            {page.hero.primaryAction}<span aria-hidden="true"> ↗</span>
-          </a>
-          <a class="button button-secondary" href="#machine">
-            {page.hero.secondaryAction}<span aria-hidden="true"> ↓</span>
-          </a>
-        </div>
-        <p class="hero-note">{page.hero.note}</p>
-        <div class="hero-facts">
-          <span
-            ><strong>M3</strong>
-            <span>{page.hero.facts.movingRotors}</span></span
-          >
-          <span
-            ><strong>M4</strong>
-            <span>{page.hero.facts.navalMachine}</span></span
-          >
-          <span
-            ><strong>MIT</strong> <span>{page.hero.facts.license}</span></span
-          >
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="art-frame">
-          <img
-            src="/images/enigma-m4-stepping.svg"
-            alt=""
-            fetchpriority="high"
-          />
-        </div>
-        <span class="art-caption">{page.hero.artCaption}</span>
-      </div>
-    </section>
+    <LearningDiscovery locale={locale} />
 
     <section class="machine-section page-width" id="machine">
       <div class="section-heading">
@@ -94,29 +51,9 @@ const { locale, page } = Astro.props;
       <DesktopScreenshots locale={locale} />
     </section>
 
-    <section class="learn-section" id="learn">
-      <div class="page-width learn-inner">
-        <div class="learn-copy">
-          <p class="eyebrow">02 / {page.navigation.learn}</p>
-          <h2>{page.learn.heading}</h2>
-          <p>{page.learn.body}</p>
-          <p>
-            <a class="button button-secondary" href={lessonHref(locale)}
-              >{enigmaLessons[locale].entry} →</a
-            >
-          </p>
-        </div>
-        <ol class="learn-list">
-          <li><span>01</span>{page.learn.first}</li>
-          <li><span>02</span>{page.learn.second}</li>
-          <li><span>03</span>{page.learn.third}</li>
-        </ol>
-      </div>
-    </section>
-
     <section class="start-section page-width" id="get-started">
       <div class="section-heading">
-        <p class="eyebrow">03 / {page.navigation.getStarted}</p>
+        <p class="eyebrow">02 / {page.navigation.getStarted}</p>
         <h2>{page.getStarted.heading}</h2>
       </div>
       <div class="start-grid">

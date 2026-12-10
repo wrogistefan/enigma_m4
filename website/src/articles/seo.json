@@ -1,0 +1,227 @@
+{
+  "en": {
+    "seoTitle": "Was Enigma Really Broken? | Enigma.edu.pl",
+    "metaDescription": "Discover how Polish cryptologists, French intelligence and Bletchley Park tackled Enigma—and why reading its messages required continuing work.",
+    "slug": "was-enigma-really-broken",
+    "keywords": [
+      "Enigma cryptanalysis",
+      "Polish cryptologists",
+      "Marian Rejewski",
+      "French intelligence",
+      "Bletchley Park",
+      "Enigma M4"
+    ],
+    "ogTitle": "Was Enigma Really Broken?",
+    "ogDescription": "A shared achievement and a continuing challenge: follow the work from Polish cryptologists and French intelligence to Bletchley Park.",
+    "internalLinksTitle": "Explore the mechanism",
+    "internalLinks": [
+      {
+        "label": "Follow a signal through Enigma",
+        "href": "/learn/enigma/#signal"
+      },
+      {
+        "label": "Understand rotor stepping",
+        "href": "/learn/enigma/#stepping"
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "Was Enigma broken once and for all?",
+        "answer": "No. Reconstructing the machine and recovering usable keys were different tasks. Access depended on the network, period and procedures, so new obstacles required further work."
+      },
+      {
+        "question": "Who contributed to success against Enigma?",
+        "answer": "Polish cryptologists, including Marian Rejewski, Jerzy Różycki and Henryk Zygalski, French intelligence and later British teams at Bletchley Park made connected contributions. Their achievements addressed different parts of a changing problem."
+      },
+      {
+        "question": "Why did the naval M4 create a new challenge?",
+        "answer": "The four-rotor system introduced on the Shark network in February 1942 disrupted routine access to that traffic. Knowing the machine's construction did not automatically reveal its keys; other naval traffic was not all lost at the same time."
+      },
+      {
+        "question": "Did a British bombe simply print decoded messages?",
+        "answer": "No. A bombe helped test possible settings using assumptions about message content. Candidate settings still needed checking before messages could be read."
+      }
+    ]
+  },
+  "pl": {
+    "seoTitle": "Czy Enigma naprawdę została złamana? | Enigma.edu.pl",
+    "metaDescription": "Poznaj wkład polskich kryptologów, francuskiego wywiadu i Bletchley Park. Dowiedz się, dlaczego odczytywanie Enigmy wymagało ciągłej pracy.",
+    "slug": "was-enigma-really-broken",
+    "keywords": [
+      "złamanie Enigmy",
+      "polscy kryptolodzy",
+      "Marian Rejewski",
+      "francuski wywiad",
+      "Bletchley Park",
+      "Enigma M4"
+    ],
+    "ogTitle": "Czy Enigma naprawdę została złamana?",
+    "ogDescription": "Wspólne osiągnięcie i ciągłe wyzwanie: od polskich kryptologów i francuskiego wywiadu po zespoły w Bletchley Park.",
+    "internalLinksTitle": "Poznaj mechanizm",
+    "internalLinks": [
+      {
+        "label": "Prześledź drogę sygnału przez Enigmę",
+        "href": "/pl/learn/enigma/#signal"
+      },
+      {
+        "label": "Poznaj mechanizm przesuwu wirników",
+        "href": "/pl/learn/enigma/#stepping"
+      }
+    ],
+    "faqTitle": "Najczęstsze pytania",
+    "faq": [
+      {
+        "question": "Czy Enigmę złamano raz na zawsze?",
+        "answer": "Nie. Odtworzenie maszyny i ustalanie użytecznych kluczy były różnymi zadaniami. Dostęp zależał od sieci, okresu i procedur, dlatego kolejne przeszkody wymagały dalszej pracy."
+      },
+      {
+        "question": "Kto przyczynił się do sukcesu przeciwko Enigmie?",
+        "answer": "Do sukcesu przyczynili się polscy kryptolodzy, w tym Marian Rejewski, Jerzy Różycki i Henryk Zygalski, francuski wywiad oraz późniejsze brytyjskie zespoły w Bletchley Park. Ich prace dotyczyły różnych części zmieniającego się problemu i wzajemnie się uzupełniały."
+      },
+      {
+        "question": "Dlaczego morska M4 była nowym wyzwaniem?",
+        "answer": "System czterowirnikowy wprowadzony w sieci Shark w lutym 1942 roku przerwał rutynowy dostęp do tej korespondencji. Znajomość budowy maszyny nie ujawniała automatycznie kluczy; nie utracono jednocześnie dostępu do całej pozostałej korespondencji morskiej."
+      },
+      {
+        "question": "Czy brytyjska bomba po prostu drukowała odszyfrowane wiadomości?",
+        "answer": "Nie. Bomba pomagała sprawdzać możliwe ustawienia na podstawie przypuszczeń dotyczących treści depesz. Wytypowane ustawienia trzeba było jeszcze zweryfikować, zanim można było odczytać wiadomości."
+      }
+    ]
+  },
+  "de": {
+    "seoTitle": "Wurde Enigma wirklich gebrochen? | Enigma.edu.pl",
+    "metaDescription": "Polnische Kryptologen, französischer Nachrichtendienst und Bletchley Park: Warum der Zugang zu Enigma-Nachrichten fortlaufende Arbeit erforderte.",
+    "slug": "was-enigma-really-broken",
+    "keywords": [
+      "Enigma-Kryptoanalyse",
+      "polnische Kryptologen",
+      "Marian Rejewski",
+      "französischer Nachrichtendienst",
+      "Bletchley Park",
+      "Enigma M4"
+    ],
+    "ogTitle": "Wurde Enigma wirklich gebrochen?",
+    "ogDescription": "Eine gemeinsame Leistung und eine fortlaufende Herausforderung: von polnischen Kryptologen und französischer Aufklärung bis Bletchley Park.",
+    "internalLinksTitle": "Den Mechanismus verstehen",
+    "internalLinks": [
+      {
+        "label": "Den Signalweg durch Enigma verfolgen",
+        "href": "/de/learn/enigma/#signal"
+      },
+      {
+        "label": "Die Walzenfortschaltung verstehen",
+        "href": "/de/learn/enigma/#stepping"
+      }
+    ],
+    "faqTitle": "Häufig gestellte Fragen",
+    "faq": [
+      {
+        "question": "Wurde Enigma ein für alle Mal gebrochen?",
+        "answer": "Nein. Die Rekonstruktion der Maschine und die Ermittlung nutzbarer Schlüssel waren verschiedene Aufgaben. Der Zugang hing von Netz, Zeitraum und Verfahren ab; neue Hindernisse erforderten weitere Arbeit."
+      },
+      {
+        "question": "Wer trug zum Erfolg gegen Enigma bei?",
+        "answer": "Polnische Kryptologen, darunter Marian Rejewski, Jerzy Różycki und Henryk Zygalski, der französische Nachrichtendienst und später britische Teams in Bletchley Park leisteten zusammenhängende Beiträge. Ihre Erfolge betrafen verschiedene Teile eines sich wandelnden Problems."
+      },
+      {
+        "question": "Warum stellte die Marine-M4 eine neue Herausforderung dar?",
+        "answer": "Das im Februar 1942 im Shark-Netz eingeführte Vierwalzensystem unterbrach den routinemäßigen Zugang zu diesem Funkverkehr. Die Kenntnis der Maschine verriet nicht automatisch ihre Schlüssel; nicht der gesamte übrige Marinefunkverkehr wurde gleichzeitig unlesbar."
+      },
+      {
+        "question": "Druckte eine britische Bombe einfach entschlüsselte Nachrichten aus?",
+        "answer": "Nein. Eine Bombe half, mögliche Einstellungen anhand von Annahmen über Nachrichteninhalte zu prüfen. Gefundene Kandidaten mussten noch überprüft werden, bevor Nachrichten gelesen werden konnten."
+      }
+    ]
+  },
+  "it": {
+    "seoTitle": "Enigma fu davvero violata? | Enigma.edu.pl",
+    "metaDescription": "Crittologi polacchi, intelligence francese e Bletchley Park: scopri perché leggere i messaggi di Enigma richiedeva un lavoro continuo.",
+    "slug": "was-enigma-really-broken",
+    "keywords": [
+      "crittoanalisi di Enigma",
+      "crittologi polacchi",
+      "Marian Rejewski",
+      "intelligence francese",
+      "Bletchley Park",
+      "Enigma M4"
+    ],
+    "ogTitle": "Enigma fu davvero violata?",
+    "ogDescription": "Un risultato condiviso e una sfida continua: dai crittologi polacchi e dall'intelligence francese ai gruppi di Bletchley Park.",
+    "internalLinksTitle": "Esplora il meccanismo",
+    "internalLinks": [
+      {
+        "label": "Segui il segnale attraverso Enigma",
+        "href": "/it/learn/enigma/#signal"
+      },
+      {
+        "label": "Comprendi l'avanzamento dei rotori",
+        "href": "/it/learn/enigma/#stepping"
+      }
+    ],
+    "faqTitle": "Domande frequenti",
+    "faq": [
+      {
+        "question": "Enigma fu violata una volta per tutte?",
+        "answer": "No. Ricostruire la macchina e recuperare chiavi utilizzabili erano compiti diversi. L'accesso dipendeva dalla rete, dal periodo e dalle procedure: nuovi ostacoli richiedevano altro lavoro."
+      },
+      {
+        "question": "Chi contribuì al successo contro Enigma?",
+        "answer": "I crittologi polacchi, tra cui Marian Rejewski, Jerzy Różycki e Henryk Zygalski, l'intelligence francese e in seguito i gruppi britannici di Bletchley Park diedero contributi collegati. I loro risultati affrontavano parti diverse di un problema in evoluzione."
+      },
+      {
+        "question": "Perché la M4 navale rappresentò una nuova sfida?",
+        "answer": "Il sistema a quattro rotori introdotto nella rete Shark nel febbraio 1942 interruppe l'accesso regolare a quel traffico. Conoscere la macchina non ne rivelava automaticamente le chiavi; non tutto il restante traffico navale divenne illeggibile nello stesso momento."
+      },
+      {
+        "question": "Una bombe britannica stampava semplicemente i messaggi decifrati?",
+        "answer": "No. Una bombe aiutava a verificare possibili impostazioni usando ipotesi sul contenuto dei messaggi. Le impostazioni candidate dovevano ancora essere controllate prima di poter leggere i messaggi."
+      }
+    ]
+  },
+  "ja": {
+    "seoTitle": "Enigmaは本当に解読されたのか？ | Enigma.edu.pl",
+    "metaDescription": "ポーランドの暗号研究者、フランスの情報機関、ブレッチリー・パークの貢献をたどり、Enigmaの通信を読み続けるために継続的な作業が必要だった理由を解説します。",
+    "slug": "was-enigma-really-broken",
+    "keywords": [
+      "Enigmaの暗号解読",
+      "ポーランドの暗号研究者",
+      "マリアン・レイェフスキ",
+      "フランスの情報機関",
+      "ブレッチリー・パーク",
+      "Enigma M4"
+    ],
+    "ogTitle": "Enigmaは本当に解読されたのか？",
+    "ogDescription": "共同の成果と続く挑戦。ポーランドの暗号研究者、フランスの情報機関からブレッチリー・パークまでの歩みをたどります。",
+    "internalLinksTitle": "仕組みを学ぶ",
+    "internalLinks": [
+      {
+        "label": "Enigmaを通る信号をたどる",
+        "href": "/ja/learn/enigma/#signal"
+      },
+      {
+        "label": "ローターのステッピングを理解する",
+        "href": "/ja/learn/enigma/#stepping"
+      }
+    ],
+    "faqTitle": "よくある質問",
+    "faq": [
+      {
+        "question": "Enigmaは一度の成功で完全に解読できるようになったのですか？",
+        "answer": "いいえ。機械の構造を復元することと、利用可能な鍵を求めることは別の課題でした。アクセスは通信網、時期、手順によって異なり、新しい障害にはさらなる作業が必要でした。"
+      },
+      {
+        "question": "Enigmaに対する成功には誰が貢献したのですか？",
+        "answer": "マリアン・レイェフスキ、イェジ・ルジツキ、ヘンリク・ジガルスキらポーランドの暗号研究者、フランスの情報機関、そして後のブレッチリー・パークの英国チームが、互いにつながる貢献をしました。それぞれ、変化する課題の異なる部分に取り組みました。"
+      },
+      {
+        "question": "海軍用M4はなぜ新たな難題になったのですか？",
+        "answer": "1942年2月にShark通信網で導入された4ローター方式は、その通信への日常的なアクセスを途絶えさせました。機械の構造を知っていても鍵が自動的に分かるわけではなく、他の海軍通信すべてへのアクセスが同時に失われたわけでもありません。"
+      },
+      {
+        "question": "英国のボンベは復号したメッセージをそのまま印刷したのですか？",
+        "answer": "いいえ。ボンベはメッセージの内容についての仮定を使い、可能な設定を調べる作業を助けました。メッセージを読むには、候補の設定をさらに確かめる必要がありました。"
+      }
+    ]
+  }
+}

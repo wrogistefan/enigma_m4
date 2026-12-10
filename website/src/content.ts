@@ -81,9 +81,9 @@ export interface PageContent {
 export const content: Record<Locale, PageContent> = {
   en: {
     languageName: "English",
-    title: "Enigma M3 / M4 — a historical cipher, made tangible",
+    title: "Enigma — history, cryptography and learning",
     description:
-      "Explore historically grounded Enigma M3 and M4 machines with a tested Python simulator, terminal app, and desktop interface.",
+      "Learn how Enigma works through illustrated lessons, historical articles and practical exercises. Explore the M3/M4 simulator when you are ready to experiment.",
     skipToContent: "Skip to content",
     navigation: {
       label: "Main navigation",
@@ -156,9 +156,9 @@ export const content: Record<Locale, PageContent> = {
   },
   pl: {
     languageName: "Polski",
-    title: "Enigma M3 / M4 — historyczna maszyna szyfrująca",
+    title: "Enigma — historia, kryptografia i nauka",
     description:
-      "Poznaj historyczne maszyny Enigma M3 i M4 dzięki testowanemu symulatorowi w Pythonie, interfejsowi terminalowemu i aplikacji desktopowej.",
+      "Poznaj działanie Enigmy dzięki ilustrowanym lekcjom, artykułom historycznym i ćwiczeniom. Wypróbuj symulator M3/M4, gdy zechcesz eksperymentować.",
     skipToContent: "Przejdź do treści",
     navigation: {
       label: "Nawigacja główna",
@@ -231,9 +231,9 @@ export const content: Record<Locale, PageContent> = {
   },
   it: {
     languageName: "Italiano",
-    title: "Enigma M3 / M4 — una macchina cifrante storica",
+    title: "Enigma — storia, crittografia e apprendimento",
     description:
-      "Esplora le macchine Enigma M3 e M4 con un simulatore Python verificato, un'interfaccia terminale e un'app desktop.",
+      "Scopri come funziona Enigma con lezioni illustrate, articoli storici ed esercizi pratici. Esplora il simulatore M3/M4 quando vuoi sperimentare.",
     skipToContent: "Vai al contenuto",
     navigation: {
       label: "Navigazione principale",
@@ -307,9 +307,9 @@ export const content: Record<Locale, PageContent> = {
   },
   de: {
     languageName: "Deutsch",
-    title: "Enigma M3 / M4 — eine historische Chiffriermaschine",
+    title: "Enigma — Geschichte, Kryptografie und Lernen",
     description:
-      "Entdecken Sie die historischen Enigma-Maschinen M3 und M4 mit einem geprüften Python-Simulator, einer Terminaloberfläche und einer Desktop-App.",
+      "Lernen Sie Enigma mit illustrierten Lektionen, historischen Artikeln und praktischen Übungen kennen. Experimentieren Sie anschließend mit dem M3/M4-Simulator.",
     skipToContent: "Zum Inhalt springen",
     navigation: {
       label: "Hauptnavigation",
@@ -383,9 +383,9 @@ export const content: Record<Locale, PageContent> = {
   },
   ja: {
     languageName: "日本語",
-    title: "エニグマ M3 / M4 — 歴史的暗号機を体験",
+    title: "Enigma — 歴史と暗号を学ぶ",
     description:
-      "検証済みのPythonシミュレーター、ターミナルUI、デスクトップアプリで、歴史的なエニグマM3とM4を学べます。",
+      "図解付きレッスン、歴史記事、練習問題でEnigmaの仕組みを学べます。実験したくなったら、M3/M4シミュレーターを試してみましょう。",
     skipToContent: "本文へ移動",
     navigation: {
       label: "メインナビゲーション",
