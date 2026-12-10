@@ -19,6 +19,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const { article, appendix, copy, seo } = getArticle(locale);
+const editorialPreview = import.meta.env.PUBLIC_EDITORIAL_PREVIEW === "true";
 // Render only trusted repository Markdown; markers place shared localized media.
 const parts = (await article.compiledContent()).split(
   /<div data-article-illustration="([a-z-]+)"><\/div>/,
@@ -28,7 +29,9 @@ const headings = [
   ...article.getHeadings().filter((heading) => heading.depth === 2),
   { slug: "faq", text: seo.faqTitle },
   { slug: "bibliography", text: copy.bibliography },
-  ...appendix.getHeadings().filter((heading) => heading.depth === 2),
+  ...(editorialPreview
+    ? appendix.getHeadings().filter((heading) => heading.depth === 2)
+    : []),
 ];
 ---
 
@@ -42,7 +45,7 @@ const headings = [
   ogType="article"
   languageLinks={articleLanguages}
   defaultHref={articleHref("en")}
-  noindex={!articlePublished}
+  noindex={!articlePublished || editorialPreview}
 >
   <main id="main" class="historical-article page-width">
     <a class="back-link" href={`${homeHref(locale)}#reading`}
@@ -84,7 +87,13 @@ const headings = [
         }
         <ArticleFAQ locale={locale} />
         <ArticleBibliography locale={locale} title={copy.bibliography} />
-        <Appendix />
+        {
+          editorialPreview && (
+            <section data-editorial-only>
+              <Appendix />
+            </section>
+          )
+        }
       </article>
     </div>
     <RelatedReading locale={locale} current="article" />

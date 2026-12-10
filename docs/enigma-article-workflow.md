@@ -35,6 +35,9 @@ do not claim guaranteed rankings or FAQ rich results.
 
 ## Publication Checklist
 
+- [ ] Public HTML and table of contents exclude all internal editorial appendices,
+      illustration proposals, workflow instructions and approval checklists.
+
 - [ ] Every language has the complete SEO and FAQ package, compliant lengths,
       matching rendered metadata and valid internal links.
 
@@ -92,6 +95,12 @@ status, stable slug and truthful dates. Published articles are included in norma
 builds, navigation and sitemap; indexing follows the deployment setting. Future
 review candidates must remain noindexed, outside the sitemap and available only
 in an explicit local editorial preview until approved individually.
+
+The article's editorial appendix is always preview-only, even for an already
+published article. Use `PUBLIC_EDITORIAL_PREVIEW=true` locally to inspect it;
+that article view is forced to noindex. Ordinary production builds exclude both
+the appendix HTML and its table-of-contents entries. Publication approval never
+turns internal workflow or media-selection notes into reader-facing content.
 
 From `website/`, use PowerShell:
 

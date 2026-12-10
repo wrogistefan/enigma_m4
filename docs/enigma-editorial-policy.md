@@ -13,6 +13,12 @@ Historical accuracy takes precedence over readability or marketing. Apply the
 same standards to all published language versions (EN/PL/DE/IT/JA); translations
 must preserve qualifications, citations, and attribution.
 
+Public articles must exclude internal illustration proposals, review commentary,
+editorial workflows, SEO preparation instructions and publication checklists.
+Keep these in repository records or an explicit noindexed editorial preview.
+Actual illustrations, reader-facing captions, required credits, bibliography,
+FAQ and learning links belong in the published article.
+
 ## Historical Accuracy Requirements
 
 - Never invent facts, quotations, dates, events, or references.
