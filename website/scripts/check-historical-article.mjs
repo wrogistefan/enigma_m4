@@ -44,7 +44,8 @@ const seo = JSON.parse(
   await readFile(new URL("../src/articles/seo.json", import.meta.url), "utf8"),
 );
 const published = publication.status === "published";
-const preview = published || process.env.PUBLIC_EDITORIAL_PREVIEW === "true";
+const editorialPreview = process.env.PUBLIC_EDITORIAL_PREVIEW === "true";
+const preview = published || editorialPreview;
 const origin = new URL(
   process.env.PUBLIC_SITE_URL ??
     "https://enigma-m4-landing.lukasz-perek.workers.dev",
@@ -93,7 +94,7 @@ for (const locale of locales) {
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${locale}: single h1`);
   assert.ok(
     html.includes(
-      `name="robots" content="${published && process.env.PUBLIC_SITE_INDEXING === "true" ? "index, follow" : "noindex, nofollow"}"`,
+      `name="robots" content="${published && !editorialPreview && process.env.PUBLIC_SITE_INDEXING === "true" ? "index, follow" : "noindex, nofollow"}"`,
     ),
     `${locale}: publication indexing`,
   );
@@ -197,8 +198,34 @@ for (const locale of locales) {
   }
   assert.equal(
     (html.match(/type="checkbox"/g) ?? []).length,
-    10,
-    `${locale}: publication checklist`,
+    editorialPreview ? 10 : 0,
+    `${locale}: editorial checklists are preview-only`,
+  );
+  assert.equal(
+    html.includes("data-editorial-only"),
+    editorialPreview,
+    `${locale}: editorial appendix is preview-only`,
+  );
+  const appendix = await readFile(
+    new URL(`../src/articles/appendix-${locale}.md`, import.meta.url),
+    "utf8",
+  );
+  for (const [, heading] of appendix.matchAll(/^## (.+)$/gm)) {
+    assert.equal(
+      html.includes(heading.trim()),
+      editorialPreview,
+      `${locale}: editorial heading and TOC entry excluded from production`,
+    );
+  }
+  const firstEditorialParagraph = appendix
+    .split(/\r?\n/)
+    .find((line) => line && !line.startsWith("#"));
+  assert.equal(
+    html
+      .replace(/['’]/g, "")
+      .includes(firstEditorialParagraph.replace(/['’]/g, "")),
+    editorialPreview,
+    `${locale}: review instructions are not hidden in public HTML`,
   );
   const articleHtml = html.match(/<article\b[\s\S]*?<\/article>/)?.[0];
   assert.ok(articleHtml, `${locale}: article exists`);
@@ -270,6 +297,6 @@ for (const locale of locales) {
 }
 console.log(
   preview
-    ? "Verified historical article: five complete routes, sourced FAQ, SEO metadata, internal links, media, checklist and publication indexing."
+    ? "Verified historical article: five complete routes, sourced FAQ, SEO metadata, media, publication indexing and preview-only editorial materials."
     : "Verified publication gate: unapproved article routes and navigation are absent from ordinary builds.",
 );
