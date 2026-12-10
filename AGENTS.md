@@ -14,6 +14,13 @@
 - Prefer small changes. Preserve unrelated work and do not edit generated
   website output as the source of a fix.
 
+## Enigma.edu.pl
+
+Historical and educational content for Enigma.edu.pl must comply with
+[the editorial policy](docs/enigma-editorial-policy.md).
+Contributors and agents generating historical content, educational materials,
+timelines, biographies, or article drafts must follow that document.
+
 ## Compatibility and security
 
 - Keep the simulator core independent of optional UI dependencies. UI adapters
