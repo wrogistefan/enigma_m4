@@ -37,9 +37,9 @@ replace Enigma's Nuitka compiler with PyInstaller.
   verify its pinned checksum. No machine-wide SDK install is needed for packing.
 - Follow the d2fa split between a synthetic test identity and real Store
   identity, separate unsigned candidates and a Python-free acceptance ZIP.
-  The candidate builder supports both identity modes. Enigma's installed test
-  helper and Python-free handoff builder remain to be adapted. The staging-only
-  prototype defaults to the real identity and is not an acceptance package.
+  The candidate builder supports both identity modes. A focused follow-up
+  branch adds the installed test helper and Python-free handoff from d2fa.
+  The staging-only prototype is not an acceptance package.
 - Deliver the final unsigned Store MSIX, SHA-256, source/tool provenance,
   listing material, screenshots and reviewer notes to the owner. The acceptance
   bundle and synthetic package are test artifacts, not Store uploads.
@@ -59,8 +59,8 @@ required to build the package. No account credentials belong in the repository.
 | --- | --- | --- |
 | S1: baseline | Inspect Enigma and desktop-2fa release pipelines; record identity and owner direction | Inspected; identity transcribed, portal comparison pending |
 | S2: prototype | Five-language full-trust x64 manifest, approved-artwork icons, legal resources, safe staging | Staging tests and MakeAppx schema/assets check passed with a non-runnable synthetic payload |
-| S3: candidate build | Refactor standalone build reuse without changing EXE behavior; reuse d2fa SDK bootstrap; MakeAppx validation; clean-source and payload inventory checks; source/tool provenance and SHA-256 | SDK prepared; payload-only build, inventory, two-identity candidate builder and CI implemented; real compilation/CI execution pending |
-| S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | Planned |
+| S3: candidate build | Refactor standalone build reuse without changing EXE behavior; reuse d2fa SDK bootstrap; MakeAppx validation; clean-source and payload inventory checks; source/tool provenance and SHA-256 | Foundation CI, real compilation and synthetic MSIX passed; see the linked evidence record; final 1.2.0 version remains pending |
+| S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | d2fa-derived helpers and Python-free handoff implemented on acceptance branch; installed/owner results pending |
 | S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Planned |
 | S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Planned; local artwork exists but is unreviewed |
 | S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Planned |
@@ -117,7 +117,34 @@ The dedicated `Store MSIX candidate` workflow runs synthetic mode on relevant
 PRs and offers manual synthetic/real-identity candidate builds. It never submits
 to Store or publishes a release. Its standalone smoke uses the bundled runtime
 without Python on PATH; installed-package acceptance is still a separate gate.
-The workflow has not yet been executed remotely.
+The foundation workflow passed remotely; see the
+[foundation evidence](review/MSIX_FOUNDATION.md). The acceptance follow-up moves
+candidate CI to Windows Server 2025 to meet the package minimum and adds
+synthetic signed installation/smoke/removal plus WACK parser regression tests.
+Those additional installed checks require their own successful CI result.
+
+## Python-free owner acceptance
+
+`python -m scripts.msix_handoff --store <candidate-directory> --synthetic
+<candidate-directory>` verifies two candidates from the same current clean
+source/build, checks their internal manifest identities and recorded hashes,
+and produces an immutable ZIP plus outer SHA-256 under `dist/msix-handoff`.
+Only explicitly selected files are included; unrelated files and private keys
+in candidate directories are excluded.
+
+The ZIP includes the verified SDK archive, both unsigned identities, PowerShell
+helpers, a launcher pinning the synthetic package hash and the
+[acceptance checklist](../../packaging/msix/ACCEPTANCE.md). No Python is needed
+on the receiving test machine. Real-identity manual workflow mode builds both
+identities and assembles this handoff. It still never uploads to Partner Center.
+Installed tests and certificate trust changes run only on a disposable account/
+VM, never automatically on the owner's working system. WACK XML regression tests
+do not establish a WACK result for the package.
+
+Acceptance-branch local verification: **401 tests passed**, Ruff lint/format
+passed, PowerShell syntax parsing passed for all four acceptance/report/cleanup
+scripts, and synthetic WACK XML regressions passed. Installed helper execution
+is reserved for the disposable CI runner or the owner's designated test VM.
 
 ## Prototype commands
 
