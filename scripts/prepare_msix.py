@@ -15,6 +15,21 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def validate_publisher(value: object) -> str:
+    """Apply the same publisher DN boundary to staging and candidate builds."""
+    if (
+        not isinstance(value, str)
+        or not value.startswith("CN=")
+        or not 3 < len(value) <= 8192
+        or value != value.strip()
+        or any(ord(char) < 32 for char in value)
+    ):
+        raise ValueError(
+            "Publisher must be the exact Partner Center distinguished name"
+        )
+    return value
+
+
 def render_manifest(template: str, identity: dict[str, str], version: str) -> str:
     """Reject malformed identities and generate escaped XML for a stable version."""
     if not re.fullmatch(r"[1-9][0-9]*\.[0-9]+\.[0-9]+\.0", version):
@@ -23,8 +38,7 @@ def render_manifest(template: str, identity: dict[str, str], version: str) -> st
         raise ValueError("MSIX version components must not exceed 65535")
     if not re.fullmatch(r"[A-Za-z0-9.-]{3,50}", identity.get("name", "")):
         raise ValueError("Invalid package identity name")
-    if not re.fullmatch(r"CN=[A-Za-z0-9-]+", identity.get("publisher", "")):
-        raise ValueError("Expected the Partner Center CN publisher identity")
+    validate_publisher(identity.get("publisher"))
     values = {**identity, "version": version}
     for key in (
         "name",

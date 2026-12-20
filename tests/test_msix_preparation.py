@@ -30,6 +30,17 @@ def test_manifest_preserves_identity_and_escapes_xml():
     assert [item.attrib["Name"] for item in capabilities] == ["runFullTrust"]
 
 
+def test_publisher_dn_with_spaces_and_additional_rdns_is_preserved():
+    publisher = "CN=Example Publisher, O=Example Organization, C=PL"
+    document = ET.fromstring(
+        render_manifest(TEMPLATE, {**IDENTITY, "publisher": publisher}, "1.2.0.0")
+    )
+    identity = document.find(
+        "{http://schemas.microsoft.com/appx/manifest/foundation/windows10}Identity"
+    )
+    assert identity.attrib["Publisher"] == publisher
+
+
 @pytest.mark.parametrize("version", ["1.2", "0.2.0.0", "1.2.0.1", "65536.0.0.0"])
 def test_reject_invalid_store_version(version):
     with pytest.raises(ValueError):
