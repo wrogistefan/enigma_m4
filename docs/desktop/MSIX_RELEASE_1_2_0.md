@@ -60,7 +60,7 @@ required to build the package. No account credentials belong in the repository.
 | S1: baseline | Inspect Enigma and desktop-2fa release pipelines; record identity and owner direction | Inspected; identity transcribed, portal comparison pending |
 | S2: prototype | Five-language full-trust x64 manifest, approved-artwork icons, legal resources, safe staging | Staging tests and MakeAppx schema/assets check passed with a non-runnable synthetic payload |
 | S3: candidate build | Refactor standalone build reuse without changing EXE behavior; reuse d2fa SDK bootstrap; MakeAppx validation; clean-source and payload inventory checks; source/tool provenance and SHA-256 | Foundation CI, real compilation and synthetic MSIX passed; see the linked evidence record; final 1.2.0 version remains pending |
-| S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | d2fa-derived helpers and Python-free handoff implemented on acceptance branch; installed/owner results pending |
+| S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | Synthetic installed CI passed (inventory, bundled smoke, uninstall and certificate cleanup); native owner/update/WACK results pending |
 | S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Planned |
 | S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Planned; local artwork exists but is unreviewed |
 | S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Planned |
@@ -123,6 +123,9 @@ installed acceptance to a dependent Windows Server 2025 job to meet the package
 minimum, retains compilation on Windows Server 2022/MSVC 2022, and adds
 synthetic signed installation/smoke/removal plus WACK parser regression tests.
 Those additional installed checks require their own successful CI result.
+They subsequently passed in run 50650029863; the
+[installed evidence record](review/MSIX_INSTALLED_ACCEPTANCE.md) identifies exact
+unsigned/signed test bytes and the report, including unperformed GUI/WACK checks.
 The first acceptance CI attempt (50649599358) failed before compilation because
 MSVC 2022 was absent from Server 2025. The split build/install jobs address that
 host mismatch without changing or installing a new compiler.
