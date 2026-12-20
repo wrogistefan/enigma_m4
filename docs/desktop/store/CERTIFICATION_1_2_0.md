@@ -1,0 +1,75 @@
+# Enigma M4 1.2.0: certification and privacy preparation
+
+Status: draft, not submitted. Fill candidate identifiers only after the final
+1.2.0 build. Do not copy hashes from the 1.1.2 pipeline rehearsal.
+
+## Candidate record
+
+| Field | Final value |
+| --- | --- |
+| Identity Name | `ukaszPerek.EnigmaM4` |
+| Publisher | `CN=46A76D20-AF16-4283-924D-62068ED183AF` |
+| Target package version | `1.2.0.0` |
+| Architecture / minimum | x64 / Windows 11 build 22000 |
+| Source commit/tag | Pending |
+| Unsigned Store MSIX SHA-256 | Pending |
+| Installed synthetic acceptance | Pending |
+| WACK result and dispositions | Pending |
+
+## Reviewer notes draft
+
+Enigma M4 is an offline educational Windows desktop simulator of the historical
+Enigma M3 and M4 machines. No login, subscription or external test credentials
+are needed. Launch Enigma M4 from Start, choose M3 or M4, retain the default
+settings and enter synthetic sample text such as AAAAA. Select Process and
+inspect the result and final rotor positions. Each independent operation starts
+from the selected initial settings. Copy, clear, reset, grouping and the optional
+stepping trace can be checked in the same window. Five interface languages and
+light/dark appearances are available.
+
+The runFullTrust capability is required by the existing Python/Qt Win32 desktop
+runtime. The application runs as the normal user without administrator elevation.
+It is not an AppContainer sandbox. No service, startup task, camera or network
+capability is declared in the package manifest. Simulator processing is local.
+This historical simulator is not intended for modern data protection.
+
+Replace this draft with actual final-candidate identity and test results before
+submission. Do not attach an earlier candidate's WACK XML as evidence for a new
+package. Store-delivered installation needs its own acceptance result.
+
+## Technical facts for the privacy page
+
+Source inspected: `src/enigma/desktop/app.py`, `launcher.py`, `resources.py` and
+the MSIX manifest. These notes are technical input for a public policy, not a
+published privacy policy or a claim that Microsoft has accepted the submission.
+
+- Simulator text is processed locally. The inspected desktop code does not
+  automatically save input, output or stepping trace to disk or send it to a
+  server. Do not introduce analytics or message persistence during packaging.
+- The saved application preference currently observed in source is the selected
+  language (`preferences/language`, QSettings). Appearance selection is not
+  persisted by this implementation; do not promise theme retention.
+- Copy places output on the Windows clipboard when the user selects that
+  action. Clipboard history, synchronization and access by other programs are
+  governed by Windows and user settings; the app does not control them.
+- The inspected desktop code has no account registration, advertising or
+  telemetry endpoint. Avoid extending this statement to Windows, Microsoft
+  Store, external support websites or future versions.
+- MSIX reset/uninstall may remove package-private preferences. Confirm actual
+  installed behavior; do not make a blanket retention promise.
+- If a user voluntarily files a public GitHub issue, the issue is handled by
+  that external service. Ask for synthetic reproductions rather than real
+  message content or personal information.
+
+Before submission, publish a discoverable privacy page in EN/PL/DE/IT/JA and
+verify its exact public URLs. This branch does not add or deploy those pages.
+No support email address or unpublished URL is invented here.
+
+## Existing local artwork inventory
+
+The ignored `local-store-assets` directory contains four 1600×1000 screenshot
+files for each of EN/PL/DE/IT/JA, plus logo/poster assets. Dimensions were checked
+locally on 2026-12-20. The files have not been copied to GitHub by this work.
+Their existence and dimensions do not establish final-version provenance,
+translation quality, current Store acceptance or visual review. Inspect them
+and compare with the exact installed 1.2.0 candidate before selecting uploads.
