@@ -4,6 +4,11 @@ Date: 2026-12-20. Status: active preparation, not submitted or published.
 The owner requested MSIX and full Store publication, superseding the earlier
 Store deferral. Target product version: **1.2.0**, MSIX version **1.2.0.0**.
 Current source version remains 1.1.2 until the release candidate is prepared.
+Real-identity candidate builds are now blocked unless source metadata is exactly
+1.2.0; only synthetic rehearsals may use 1.1.2. See the
+[review dispositions](review/MSIX_REVIEW_DISPOSITIONS.md) for the shared gate,
+publisher validation and checksum verification contract. Artifact names include
+product version, identity mode, source SHA and attempt.
 
 ## Delivery approach
 

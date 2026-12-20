@@ -16,11 +16,14 @@ from pathlib import Path
 
 import tomllib
 
-from scripts.prepare_msix import ROOT, stage
+from scripts.prepare_msix import ROOT, stage, validate_publisher
 from scripts.windows_build_inventory import sha256, source_state, verify_payload
 
 SDK_VERSION = "10.0.26100.9457"
 SDK_HASH = "4c2e0d85f3490e7f7c065c35b4c47fe913b1bc9627e9711ae349b2cdc7edc791"
+STORE_RELEASE_VERSION = "1.2.0"
+# PACKAGE_ID uses native PROCESSOR_ARCHITECTURE_* constants (AMD64 = 9).
+PROCESSOR_ARCHITECTURE_AMD64 = 9
 TEST_IDENTITY = {
     "name": "EnigmaM4.Synthetic.MsixAcceptance",
     "publisher": "CN=EnigmaM4-Synthetic-MsixAcceptance",
@@ -78,10 +81,7 @@ def validate_identity(value: object, *, test_only: bool = False) -> dict[str, st
         raise ValueError(
             "Identity Name must contain 3-50 ASCII letters/digits/dots/hyphens"
         )
-    if not result["publisher"].startswith("CN=") or len(result["publisher"]) > 8192:
-        raise ValueError(
-            "Publisher must be the exact Partner Center distinguished name"
-        )
+    validate_publisher(result["publisher"])
     if len(result["publisher_display_name"]) > 256 or len(result["display_name"]) > 256:
         raise ValueError("Display name exceeds manifest limit")
     if result["store_id"] and not re.fullmatch(r"[A-Z0-9]{12}", result["store_id"]):
@@ -114,7 +114,15 @@ def family_name(identity: dict[str, str]) -> str:
         ]
 
     # Version and architecture are not part of PFN; zero version is intentional.
-    package = PackageID(0, 9, 0, identity["name"], identity["publisher"], "", None)
+    package = PackageID(
+        0,
+        PROCESSOR_ARCHITECTURE_AMD64,
+        0,
+        identity["name"],
+        identity["publisher"],
+        "",
+        None,
+    )
     query = ctypes.WinDLL("kernel32", use_last_error=True).PackageFamilyNameFromId
     query.argtypes = [
         ctypes.POINTER(PackageID),
@@ -137,6 +145,14 @@ def package_version(version: str) -> str:
     if any(int(part) > 65535 for part in version.split(".")):
         raise ValueError("MSIX version component exceeds 65535")
     return version + ".0"
+
+
+def require_store_version(version: str, *, test_only: bool = False) -> None:
+    package_version(version)
+    if not test_only and version != STORE_RELEASE_VERSION:
+        raise ValueError(
+            f"Real Store candidates require release version {STORE_RELEASE_VERSION}"
+        )
 
 
 def build(identity: dict[str, str], *, test_only: bool) -> Path:
@@ -162,6 +178,7 @@ def build(identity: dict[str, str], *, test_only: bool) -> Path:
     version = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"][
         "version"
     ]
+    require_store_version(version, test_only=test_only)
     if baseline["build"]["version"] != version:
         raise ValueError("Standalone build version differs from package metadata")
     if baseline["build"]["architecture"] != "x64":

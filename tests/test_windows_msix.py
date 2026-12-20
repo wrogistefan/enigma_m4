@@ -64,3 +64,30 @@ def test_reject_non_store_product_versions(version):
 
     with pytest.raises(ValueError):
         package_version(version)
+
+
+def test_real_store_candidates_require_planned_release_version():
+    pytest.importorskip("tomllib")
+    from scripts.windows_msix import require_store_version
+
+    with pytest.raises(ValueError, match="1.2.0"):
+        require_store_version("1.1.2")
+    require_store_version("1.1.2", test_only=True)
+    require_store_version("1.2.0")
+
+
+def test_candidate_and_staging_share_publisher_validation():
+    pytest.importorskip("tomllib")
+    from scripts.prepare_msix import validate_publisher
+    from scripts.windows_msix import TEST_IDENTITY, validate_identity
+
+    publisher = "CN=Acme Publisher, O=Acme Organization, C=PL"
+    identity = {
+        **TEST_IDENTITY,
+        "name": "Acme.Enigma",
+        "publisher": publisher,
+        "display_name": "Enigma",
+        "publisher_display_name": "Acme",
+        "package_family_name": "Acme.Enigma_0000000000000",
+    }
+    assert validate_identity(identity)["publisher"] == validate_publisher(publisher)
