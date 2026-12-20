@@ -47,6 +47,13 @@ SHA-256 sidecar, and `provenance.json` with the artifact size, source commit,
 tool versions, and signature status. The version comes from `pyproject.toml`.
 For a version tag, CI requires the tag to equal `v<project-version>`.
 
+For MSIX preparation, `python -m scripts.build_windows_installer --payload-only`
+uses the same Nuitka build and resource checks but stops before Inno Setup.
+It also records `build/windows/payload-manifest.json`, binding runtime file hashes
+to the source commit/input fingerprint and build-tool versions. The existing
+installer command continues through the EXE packaging path. See the
+[MSIX release roadmap](MSIX_RELEASE_1_2_0.md) for additional candidate gates.
+
 ## Automated validation
 
 The Windows installer workflow runs for pull requests, pushes to `main`, and
