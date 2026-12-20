@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   candidate:
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 60
     env:
       PYTHONUTF8: "1"
@@ -86,12 +86,6 @@ jobs:
       - name: Build real Store candidate for manual owner upload
         if: github.event_name == 'workflow_dispatch' && !inputs.test_identity
         run: ./packaging/msix/build.ps1 -IdentityFile packaging/msix/store-identity.json
-      - name: Install, smoke-test and remove synthetic package on disposable runner
-        run: |
-          $packages = @(Get-ChildItem -LiteralPath dist/msix -Recurse -Filter 'Enigma-M4-TEST-ONLY-*.msix' -File)
-          if ($packages.Count -ne 1) { throw 'Expected one synthetic MSIX candidate.' }
-          $digest = (Get-FileHash -LiteralPath $packages[0].FullName -Algorithm SHA256).Hash
-          ./scripts/test_msix_installed.ps1 -Package $packages[0].FullName -PackageSha256 $digest -DisposableHost -SkipGui
       - name: Prepare Python-free owner handoff
         if: github.event_name == 'workflow_dispatch' && !inputs.test_identity
         run: |
@@ -101,12 +95,43 @@ jobs:
           python -m scripts.msix_handoff --store $store[0].Directory.FullName --synthetic $synthetic[0].Directory.FullName
           if ($LASTEXITCODE -ne 0) { throw 'Handoff assembly failed.' }
       - uses: actions/upload-artifact@v4
-        if: ${{ always() }}
         with:
           name: enigma-msix-${{ (github.event_name == 'pull_request' || inputs.test_identity) && 'TEST-ONLY' || 'STORE' }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             dist/msix/candidate-*/**
-            build/msix-installed/**
             dist/msix-handoff/handoff-*/**
           if-no-files-found: error
+          retention-days: 90
+
+  installed-acceptance:
+    needs: candidate
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: enigma-msix-${{ (github.event_name == 'pull_request' || inputs.test_identity) && 'TEST-ONLY' || 'STORE' }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/downloaded-msix
+      - uses: actions/cache@v4
+        with:
+          path: build/tooling/msix-download/sdk.nupkg
+          key: windows-msix-sdk-4c2e0d85f3490e7f7c065c35b4c47fe913b1bc9627e9711ae349b2cdc7edc791
+      - name: Prepare the same verified SDK as desktop-2fa
+        run: ./scripts/bootstrap_msix_tools.ps1
+      - name: Install, smoke-test and remove synthetic package on disposable runner
+        run: |
+          $packages = @(Get-ChildItem -LiteralPath build/downloaded-msix -Recurse -Filter 'Enigma-M4-TEST-ONLY-*.msix' -File)
+          if ($packages.Count -ne 1) { throw 'Expected one synthetic MSIX candidate.' }
+          $digest = (Get-FileHash -LiteralPath $packages[0].FullName -Algorithm SHA256).Hash
+          ./scripts/test_msix_installed.ps1 -Package $packages[0].FullName -PackageSha256 $digest -DisposableHost -SkipGui
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: enigma-msix-installed-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/msix-installed/**
+          if-no-files-found: warn
           retention-days: 90

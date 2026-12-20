@@ -27,6 +27,9 @@ review after these results; no merge is implied by that state.
 
 The focused follow-up branch `release/1.2.0-msix-acceptance` adds d2fa-derived
 installed synthetic acceptance, WACK report interpretation and a Python-free
-owner handoff. Its CI uses Windows Server 2025 because the MSIX minimum build
-22000 cannot be installed on the foundation's Server 2022 runner (20348).
-This CI host remains distinct from a clean owner Windows 11 machine.
+owner handoff. Compilation retains the verified Windows Server 2022/MSVC 2022
+host. A dependent Windows Server 2025 job downloads the exact candidate and
+performs installed acceptance, because minimum build 22000 cannot be installed
+on Server 2022 (20348). The initial combined Server 2025 attempt failed because
+the required MSVC 2022 was absent; no installed result is inferred from that run.
+The installed CI host remains distinct from a clean owner Windows 11 machine.

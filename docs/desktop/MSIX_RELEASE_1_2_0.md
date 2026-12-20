@@ -119,9 +119,13 @@ to Store or publishes a release. Its standalone smoke uses the bundled runtime
 without Python on PATH; installed-package acceptance is still a separate gate.
 The foundation workflow passed remotely; see the
 [foundation evidence](review/MSIX_FOUNDATION.md). The acceptance follow-up moves
-candidate CI to Windows Server 2025 to meet the package minimum and adds
+installed acceptance to a dependent Windows Server 2025 job to meet the package
+minimum, retains compilation on Windows Server 2022/MSVC 2022, and adds
 synthetic signed installation/smoke/removal plus WACK parser regression tests.
 Those additional installed checks require their own successful CI result.
+The first acceptance CI attempt (50649599358) failed before compilation because
+MSVC 2022 was absent from Server 2025. The split build/install jobs address that
+host mismatch without changing or installing a new compiler.
 
 ## Python-free owner acceptance
 
