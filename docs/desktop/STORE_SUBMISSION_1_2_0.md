@@ -1,0 +1,66 @@
+# Enigma M4 1.2.0: manual Store submission handoff
+
+Status: preparation checklist. No final package is attached or certified yet.
+The owner performs every Partner Center action manually, following the same
+handoff model used for desktop-2fa. No Store API integration is planned.
+
+## Files to deliver to the owner
+
+- [ ] Final unsigned `Enigma-M4-1.2.0.0-x64.msix`, using the actual Store identity.
+- [ ] SHA-256 and source/tool provenance identifying those exact bytes.
+- [ ] Separate Python-free synthetic acceptance ZIP and its checksum, adapted
+  from d2fa; it is not uploaded to Partner Center.
+- [ ] Recorded native Windows acceptance and WACK results for the candidate,
+  with warnings/failures explained. A successful process exit is not proof
+  that WACK's XML report passes.
+- [ ] EN/PL/DE/IT/JA listing descriptions, features and release notes matching
+  implemented functionality.
+- [ ] Reviewed screenshots for each corresponding listing language, using
+  synthetic input. Identify whether they came from the installed candidate.
+- [ ] Verified public support/privacy URLs and accurate data-handling text.
+- [ ] Reviewer notes explaining launch, offline educational use, lack of
+  required credentials and the Python/Qt `runFullTrust` requirement.
+- [ ] Dependency redistribution/license review and included notices.
+
+The unsigned MSIX is the Store submission package. Microsoft signs the delivered
+Store package. The synthetic package, SDK/test ZIP and EXE installer have separate
+roles; do not upload them as this product's Store MSIX.
+
+## Owner actions in Partner Center
+
+1. Open the existing **Enigma M4** product and compare package identity Name,
+   Publisher and PublisherDisplayName with `packaging/msix/store-identity.json`.
+2. Start the submission and upload the hash-verified final Store MSIX.
+   Confirm that Partner Center recognizes version **1.2.0.0**, x64 and the
+   intended product. Stop and retain the actual error if validation fails.
+3. Complete the listing using the matching reviewed EN/PL/DE/IT/JA materials;
+   select category, availability, markets, pricing and publication options.
+   These commercial choices belong to the owner; do not infer them from d2fa.
+4. Complete age ratings and policy declarations from Enigma's actual behavior.
+   Add reviewer instructions and the restricted-capability explanation.
+5. Review the submission summary, submit for certification and retain the
+   submission identifier and result. Address Microsoft's actual findings.
+6. Publish using the selected manual release setting after certification.
+   Confirm Store installation on the test host, including normal Start launch,
+   version, languages, M3/M4 operation and uninstall behavior.
+7. Supply the public listing URL and outcome so release records and all five
+   website translations can be updated and checked after deployment.
+
+Partner Center presentation may change; follow the current portal labels rather
+than assuming this checklist names every screen. No API credentials, tenant
+configuration or automated Store publishing workflow are needed.
+
+## Result record
+
+| Evidence | Actual value |
+| --- | --- |
+| Source commit/tag | Pending |
+| Store MSIX filename/SHA-256 | Pending |
+| Synthetic acceptance/report | Pending |
+| WACK result and dispositions | Pending |
+| Owner acceptance | Pending |
+| Submission identifier/result | Pending |
+| Public listing URL | Pending |
+| Store-delivered version and installation result | Pending |
+
+See the [release roadmap](MSIX_RELEASE_1_2_0.md) for build and compatibility gates.

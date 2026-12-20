@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- Start the owner-requested 1.2.0 Microsoft Store roadmap with a five-language
+  MSIX manifest and non-destructive prototype staging from the Windows payload.
+  This does not constitute a built, certified or published Store release.
+- Reuse desktop-2fa's pinned Microsoft SDK bootstrap and document the owner's
+  manual Partner Center submission handoff without Store API automation.
+- Add standalone Windows payload inventories, separate synthetic/Store MSIX
+  candidates and a candidate-only CI workflow, preserving the Inno EXE channel.
+
 ### Changed
 
 - Add the owner-approved Enigma foundations article in all five website languages,

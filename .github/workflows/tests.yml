@@ -95,6 +95,9 @@ jobs:
             QT_SCALE_FACTOR=$scale python -m pytest -q tests/test_desktop_app.py tests/test_desktop_i18n.py tests/test_desktop_package.py
           done
 
+      - name: Validate MSIX prototype staging with synthetic payload
+        run: python -m pytest -q tests/test_msix_preparation.py
+
   quality:
     name: Lint, types, and package build
     runs-on: ubuntu-latest
