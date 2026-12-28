@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("PySide6")
+
 from scripts.build_windows_installer import _prepare_deployment_config
 
 
