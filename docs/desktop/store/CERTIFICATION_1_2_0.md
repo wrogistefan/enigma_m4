@@ -97,15 +97,15 @@ Support uses the existing public
 ## Runtime-license acceptance before submission
 
 The runtime work is reviewed separately in
-[PR #77](https://github.com/wrogistefan/enigma_m4/pull/77). Before replacing the
-pending candidate values above:
+[PR #77](https://github.com/wrogistefan/enigma_m4/pull/77). For the candidate:
 
 - Confirm the exact installed candidate exposes the translated **Licenses and
   sources** action in every supported language and both appearances, including
   narrow windows and keyboard use.
-- Confirm the action opens the included local legal directory. Read the notices,
-  corresponding Qt/PySide/QtSvg source archives and `BUILD-INFO.json` without
-  requiring an Internet connection or a developer signing key.
+- Confirm the action displays original notices inside the app. About shows
+  author and application/runtime versions. The corresponding Qt/PySide/QtSvg
+  source archives and `BUILD-INFO.json` remain included locally; reading the
+  distributed materials requires no Internet connection or developer signing key.
 - Compare the installed file inventory and source archive hashes with the
   candidate provenance. Record the runtime version and actual retained Qt
   modules; the planned module exclusions are not evidence of binary contents.
@@ -124,3 +124,13 @@ locally on 2026-12-20. The files have not been copied to GitHub by this work.
 Their existence and dimensions do not establish final-version provenance,
 translation quality, current Store acceptance or visual review. Inspect them
 and compare with the exact installed 1.2.0 candidate before selecting uploads.
+
+The current local handoff under `dist/store-release-1.2.0-b333f49/listing/assets`
+contains a selected 1.2.0 set: one visually inspected 1600x1000 screenshot for
+each of EN/PL/DE/IT/JA and localized existing-brand box/poster art. These UI
+captures use the matching candidate source with Windows Qt/PySide6 6.12.1,
+isolated settings and synthetic text; they are not installed-MSIX captures.
+The asset manifest records per-file dimensions, sizes and hashes. No old
+Advanced-settings screen is selected. Owner comparison with the accepted
+installed UI and final portal review remain pending. Assets remain local and
+are not added to GitHub by this documentation change.

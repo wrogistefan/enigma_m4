@@ -12,19 +12,19 @@ This does not establish Microsoft certification or publication.
 
 ## Files to deliver to the owner
 
-- [ ] Final unsigned `Enigma-M4-1.2.0.0-x64.msix`, using the actual Store identity.
-- [ ] SHA-256 and source/tool provenance identifying those exact bytes.
-- [ ] Separate Python-free synthetic acceptance ZIP and its checksum, adapted
+- [x] Final unsigned `Enigma-M4-1.2.0.0-x64.msix`, using the actual Store identity.
+- [x] SHA-256 and source/tool provenance identifying those exact bytes.
+- [x] Separate Python-free synthetic acceptance ZIP and its checksum, adapted
   from d2fa; it is not uploaded to Partner Center.
-- [ ] Recorded native Windows acceptance and WACK results for the candidate,
+- [x] Recorded native Windows acceptance and WACK results for the candidate,
   with warnings/failures explained. A successful process exit is not proof
   that WACK's XML report passes.
-- [ ] EN/PL/DE/IT/JA listing descriptions, features and release notes matching
+- [x] EN/PL/DE/IT/JA listing descriptions, features and release notes matching
   implemented functionality.
 - [ ] Reviewed screenshots for each corresponding listing language, using
   synthetic input. Identify whether they came from the installed candidate.
-- [ ] Verified public support/privacy URLs and accurate data-handling text.
-- [ ] Reviewer notes explaining launch, offline educational use, lack of
+- [x] Verified public support/privacy URLs and accurate data-handling text.
+- [x] Reviewer notes explaining launch, offline educational use, lack of
   required credentials and the Python/Qt `runFullTrust` requirement.
 - [ ] Dependency redistribution/license review and included notices.
 
@@ -90,11 +90,11 @@ configuration or automated Store publishing workflow are needed.
 
 | Evidence | Actual value |
 | --- | --- |
-| Source commit/tag | Pending |
-| Store MSIX filename/SHA-256 | Pending |
-| Synthetic acceptance/report | Pending |
-| WACK result and dispositions | Pending |
-| Owner acceptance | Pending |
+| Source commit/tag | `b333f497846e5439dfccbee48ecd105d5b91e6af`; no release tag |
+| Store MSIX filename/SHA-256 | `Enigma-M4-1.2.0.0-x64.msix` / `ada14adfc746f687458939e111dda3140230bb01cc5a625450e33322ac254d84` |
+| Synthetic acceptance/report | Native manual acceptance confirmed; report hash in the linked candidate evidence |
+| WACK result and dispositions | WARNING; zero required failures; DPI warning accepted by owner; optional static finding disclosed |
+| Owner acceptance | Confirmed for synthetic 1.2.0.0 on Windows 11 26H2 build 26300.10253 per owner |
 | Submission identifier/result | Pending |
 | Public listing URL | Pending |
 | Store-delivered version and installation result | Pending |
