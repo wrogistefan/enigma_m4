@@ -65,11 +65,25 @@ Before submission, publish a discoverable privacy page in EN/PL/DE/IT/JA and
 verify its exact public URLs. This branch does not add or deploy those pages.
 No support email address or unpublished URL is invented here.
 
-Privacy pages are prepared separately in [PR #78](https://github.com/wrogistefan/enigma_m4/pull/78).
-The intended production paths are `/privacy/`, `/pl/privacy/`, `/de/privacy/`,
-`/it/privacy/` and `/ja/privacy/` on `https://enigma.edu.pl`. These are planned
-submission values until deployed and checked live; successful local/CI builds
-do not establish public availability. Support uses the existing public
+Privacy pages were merged in [PR #78](https://github.com/wrogistefan/enigma_m4/pull/78)
+and published by the existing
+[Website workflow](https://github.com/wrogistefan/enigma_m4/actions/runs/52309819903)
+from commit `655bfcc3dff68c23a60db7ad4c22dcfe1361fc88` on 2026-12-28.
+Live HTTP checks confirmed all five pages, locale/canonical metadata, reciprocal
+language alternates, sitemap entries and the production robots sitemap URL.
+
+| Listing language | Verified privacy URL |
+| --- | --- |
+| English | https://enigma.edu.pl/privacy/ |
+| Polish | https://enigma.edu.pl/pl/privacy/ |
+| German | https://enigma.edu.pl/de/privacy/ |
+| Italian | https://enigma.edu.pl/it/privacy/ |
+| Japanese | https://enigma.edu.pl/ja/privacy/ |
+
+Local Edge review checked all five at a 390px viewport without horizontal
+overflow, with Polish/Japanese text and footer screenshots visually inspected.
+This verifies the policy website, not final installed-app accessibility.
+Support uses the existing public
 `https://github.com/wrogistefan/enigma_m4/issues` tracker with synthetic examples.
 
 ## Runtime-license acceptance before submission
