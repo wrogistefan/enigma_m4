@@ -95,10 +95,19 @@ jobs:
           $previousPath = $env:PATH
           try {
             $env:PATH = "$env:SystemRoot/System32;$env:SystemRoot"
-            $process = Start-Process -FilePath $app -ArgumentList '--package-smoke-test' -WindowStyle Hidden -Wait -PassThru
+            $env:ENIGMA_PACKAGE_SMOKE_REPORT = Join-Path $env:RUNNER_TEMP 'enigma-package-smoke.txt'
+            $process = Start-Process -FilePath $app -ArgumentList '--package-smoke-test' -WindowStyle Hidden -PassThru
+            if (-not $process.WaitForExit(120000)) {
+              $process.Kill($true)
+              throw 'Standalone smoke test exceeded 120 seconds.'
+            }
+            if (Test-Path -LiteralPath $env:ENIGMA_PACKAGE_SMOKE_REPORT) {
+              Get-Content -LiteralPath $env:ENIGMA_PACKAGE_SMOKE_REPORT
+            }
             if ($process.ExitCode -ne 0) { throw 'Standalone smoke test failed.' }
           } finally {
             $env:PATH = $previousPath
+            Remove-Item Env:ENIGMA_PACKAGE_SMOKE_REPORT -ErrorAction SilentlyContinue
           }
       - name: Build synthetic candidate
         run: ./packaging/msix/build.ps1 -TestIdentity
@@ -113,6 +122,14 @@ jobs:
           if ($store.Count -ne 1 -or $synthetic.Count -ne 1) { throw 'Expected one candidate per identity.' }
           python -m scripts.msix_handoff --store $store[0].Directory.FullName --synthetic $synthetic[0].Directory.FullName
           if ($LASTEXITCODE -ne 0) { throw 'Handoff assembly failed.' }
+      - name: Preserve synthetic startup diagnostics on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: enigma-msix-smoke-diagnostic-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/enigma-package-smoke.txt
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: enigma-msix-${{ steps.version.outputs.version }}-${{ (github.event_name == 'pull_request' || inputs.test_identity) && 'TEST-ONLY' || 'STORE' }}-${{ github.sha }}-${{ github.run_attempt }}
