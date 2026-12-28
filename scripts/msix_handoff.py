@@ -74,6 +74,7 @@ def bundle(root: Path, store: Path, synthetic: Path) -> Path:
                 )
             )
         )
+        expected = validate_identity(expected, test_only=test_identity)
         if (
             validate_identity(provenance["identity"], test_only=test_identity)
             != expected

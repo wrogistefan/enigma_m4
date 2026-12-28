@@ -67,6 +67,12 @@ Review applicable distribution terms; these files alone do not prove compliance.
 
 ## Verification and release limits
 
+- The updated compiler passed
+  [MSIX candidate and installed acceptance run 52310688964](https://github.com/wrogistefan/enigma_m4/actions/runs/52310688964)
+  and [EXE install/smoke/uninstall run 52310689021](https://github.com/wrogistefan/enigma_m4/actions/runs/52310689021).
+  All PR #77 checks passed before merge. These runs used source version 1.1.2
+  with the new runtime; final 1.2.0 packages still need their own results.
+
 - Runs 52307217867 and 52308546206 compiled successfully but failed the bounded
   standalone smoke check. The latter preserves a hash-inventoried diagnostic
   payload: local reproduction showed Qt's platform-plugin initialization error.

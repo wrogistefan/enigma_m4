@@ -37,6 +37,11 @@ It never installs or removes the real Store/EXE product.
 - [ ] Select EN/PL/DE/IT/JA and verify labels, selected values and actions fit.
 - [ ] Check light/dark themes, narrow/wide windows and 100/125/150/200% scaling.
 - [ ] Check keyboard navigation, focus and screen-reader control names.
+- [ ] In each interface language, open **Licenses and sources** using the
+  keyboard and verify the included local notices, source archives and
+  `BUILD-INFO.json` are readable offline. Confirm the recorded build versions
+  and archive hashes match the supplied provenance. This technical check does
+  not replace redistribution review.
 - [ ] Use only synthetic text such as `AAAAA`. Verify M3 and M4 processing;
   restart from the same settings before recovering the original text.
 - [ ] Check copy, clear, reset, trace visibility and validation messages.
