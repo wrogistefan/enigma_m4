@@ -8,7 +8,7 @@ icon = build/windows/enigma-m4.ico
 
 [python]
 python_path =
-packages = Nuitka==2.7.11
+packages = Nuitka==4.4.4
 android_packages =
 
 [qt]

@@ -14,7 +14,8 @@ its spec list alone does not remove those defaults. The inspected upstream
 supports excluding those families explicitly.
 
 The Windows build now pins PySide6/Qt 6.12.1, matching desktop-2fa, while retaining
-Python 3.13.11 x64, MSVC 2022 and Nuitka 2.7.11. The source/API optional dependency
+Python 3.13.11 x64 and MSVC 2022. Nuitka is updated to the pinned stable 4.4.4
+release after the 2.7.11 build failed Qt 6.12 initialization. The source/API optional dependency
 range remains compatible. No API, cipher behavior, stored settings key or message
 format migration is introduced. Existing settings remain managed by QSettings.
 
@@ -47,7 +48,9 @@ modified or undeclared reviewed legal materials fail the build.
 
 The bundle includes LGPL/GPL texts, Qt third-party attributions, Python's combined
 license/notices (including libffi and Microsoft Distributable Code notices), the
-OpenSSL 3.0.18 license and the Nuitka 2.7.11 license. Other components retain their
+OpenSSL 3.0.18 license and the Nuitka 4.4.4 license plus its runtime exception.
+The earlier Apache license text is retained as a reference, not a compiler pin.
+Other components retain their
 own terms; Microsoft DLLs are not relabeled as LGPL components. The final payload
 manifest remains the exact shipped-file record.
 
@@ -63,6 +66,20 @@ This follows the same technical approach as d2fa and the Qt guidance on
 Review applicable distribution terms; these files alone do not prove compliance.
 
 ## Verification and release limits
+
+- Runs 52307217867 and 52308546206 compiled successfully but failed the bounded
+  standalone smoke check. The latter preserves a hash-inventoried diagnostic
+  payload: local reproduction showed Qt's platform-plugin initialization error.
+  Qt debug output identified an ignored `PySide6.QtCore-postLoad` import failure
+  for `QCoreApplication`. Nuitka's upstream
+  [multi-phase module initialization issue](https://github.com/Nuitka/Nuitka/issues/3798)
+  describes the same failure. The 4.4.4 compiler rebuild must pass before this
+  release gate closes; changing the pin alone is not evidence of a fix.
+- Nuitka 4.4.4's compiler uses AGPLv3 with an explicit
+  [runtime library exception](https://github.com/Nuitka/Nuitka/blob/4.4.4/LICENSE-RUNTIME.txt)
+  for compiled output. Both upstream texts are included unchanged and hashed.
+  The compiler is used unmodified during building and is not shipped as an
+  application service. This does not replace the final redistribution review.
 
 - The first runtime CI builds stopped at PySide 6.12's deployment-directory
   safety check before compilation. The generated configuration now uses absolute

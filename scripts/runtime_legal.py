@@ -54,6 +54,7 @@ def materials(root: Path) -> dict[str, str]:
         record.get("schema") != 1
         or record.get("pyside6") != "6.12.1"
         or record.get("python") != "3.13.11"
+        or record.get("nuitka") != "4.4.4"
     ):
         raise ValueError("Unsupported runtime legal manifest")
     expected = record.get("files_sha256")
@@ -66,6 +67,8 @@ def materials(root: Path) -> dict[str, str]:
         "upstream/qtsvg/LICENSES/LGPL-3.0-only.txt",
         "other/Python-3.13.11-LICENSE.txt",
         "other/OpenSSL-3.0.18-LICENSE.txt",
+        "other/Nuitka-4.4.4-LICENSE.txt",
+        "other/Nuitka-4.4.4-LICENSE-RUNTIME.txt",
     }
     if not isinstance(expected, dict) or not required <= expected.keys():
         raise ValueError("Missing required runtime legal materials")

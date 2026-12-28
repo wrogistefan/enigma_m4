@@ -25,7 +25,7 @@ a future Microsoft Store route.
 
 Build on Windows with Python 3.13.11, PySide6 6.12.1, Visual Studio 2022
 Build Tools (MSVC), and Inno Setup 6.7.3. The deployment spec pins Nuitka
-2.7.11, selects MSVC explicitly, and allows Nuitka to download its required
+4.4.4 for Qt 6.12 compatibility, selects MSVC explicitly, and allows Nuitka to download its required
 dependency-analysis tool non-interactively during the build. Install the
 project and pinned desktop runtime:
 

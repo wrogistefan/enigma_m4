@@ -207,6 +207,8 @@ def main() -> None:
             "enigma/desktop/translations/enigma_pl.qm",
         ),
     )
+    if importlib.metadata.version("Nuitka") != "4.4.4":
+        raise RuntimeError("The Qt 6.12 Windows payload requires Nuitka 4.4.4.")
     for library in ("Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "Qt6Svg.dll"):
         if not any(deployment_directory.rglob(library)):
             raise RuntimeError(f"The Windows deployment is missing {library}.")

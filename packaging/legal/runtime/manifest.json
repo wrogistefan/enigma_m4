@@ -6,7 +6,7 @@
     "other/Nuitka-2.7.11-LICENSE.txt": "656abbe26f13de955b4458c206eef8abfe06c96d75ac2aad601ff5bd9e2b43cf",
     "other/OpenSSL-3.0.18-LICENSE.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
     "other/Python-3.13.11-LICENSE.txt": "62bec384df47b0328307db41455ff6ea2559e5546b394ac69148561b21703120",
-    "other/SOURCE-INDEX.json": "e32437383714ffa35520e6cecc5d3119f889d16f0b83e7e78339c4f418e72be2",
+    "other/SOURCE-INDEX.json": "6e18cb4fa05bd6c14a7dacde7cd2ce4ec4900e9bbba4044ced697fcff55b8b1b",
     "README.txt": "5e64ba6d31f14269d60536f93987a8ac045cb864c291ada38d19aabaaa16456f",
     "upstream/pyside/examples/demos/colorpaletteclient/icons/qt_attribution.json": "0fc8a47af683b437b267e999508080e8cb1ed6fe0ae82c450bc702387694079e",
     "upstream/pyside/examples/webenginewidgets/markdowneditor/resources/3rdparty/MARKDOWN-LICENSE.txt": "a9a3a17d44f18663160f9ae9ccb630ebdf5c3995db59327601c44a09f48a6ffb",
@@ -201,6 +201,9 @@
     "upstream/qtsvg/LICENSES/HPND-sell-variant.txt": "3a946598a9f674d44df764279ca0b85b5d6faba08f3bc75d8e0fcf6cd729a9bd",
     "upstream/qtsvg/LICENSES/LGPL-3.0-only.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
     "upstream/qtsvg/LICENSES/LicenseRef-Qt-Commercial.txt": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
-    "upstream/SOURCE-INDEX.json": "920f2e581a5883eee6e360feb73b617ea93a5378e79cb7f964345eb8db430fb3"
-  }
+    "upstream/SOURCE-INDEX.json": "920f2e581a5883eee6e360feb73b617ea93a5378e79cb7f964345eb8db430fb3",
+    "other/Nuitka-4.4.4-LICENSE.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "other/Nuitka-4.4.4-LICENSE-RUNTIME.txt": "20ff0ae581adf436a7b06e50e67a6c8913aec1ea4e60dba138d0a0bee7ee520c"
+  },
+  "nuitka": "4.4.4"
 }
