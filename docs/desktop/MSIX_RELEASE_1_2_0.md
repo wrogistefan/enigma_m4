@@ -5,11 +5,14 @@ The owner requested MSIX and full Store publication, superseding the earlier
 Store deferral. Target product version: **1.2.0**, MSIX version **1.2.0.0**.
 Source metadata is now 1.2.0 for the final candidate build. Earlier 1.1.2
 rehearsals remain separate evidence and are not final-version acceptance.
-Foundation #74, installed acceptance #75 and runtime/legal #77 are merged.
-The Qt 6.12.1/Nuitka 4.4.4 runtime passed compiled and installed synthetic CI;
-its final 1.2.0 artifacts require renewed acceptance. See
-[runtime redistribution](RUNTIME_REDISTRIBUTION.md). Five-language listing drafts
-are reviewed in PR #76; privacy pages from #78 are published and checked.
+Foundation #74, installed acceptance #75, runtime/legal #77, candidate #79,
+About/license viewer #80 and DPI manifest #81 are merged. Candidate `b333f49`
+passed compiled/installed CI and native owner acceptance. WACK remains WARNING:
+zero required failures; the owner accepts the DPI warning as non-blocking after
+real-device testing. The optional static blocked-executable finding remains
+disclosed. See [the exact candidate evidence](review/OWNER_ACCEPTANCE_B333F49.md)
+and [runtime redistribution](RUNTIME_REDISTRIBUTION.md). Five-language listing
+drafts from #76 are merged; privacy pages from #78 are published and checked.
 Real-identity candidate builds are now blocked unless source metadata is exactly
 1.2.0; only synthetic rehearsals may use 1.1.2. See the
 [review dispositions](review/MSIX_REVIEW_DISPOSITIONS.md) for the shared gate,
@@ -70,12 +73,12 @@ required to build the package. No account credentials belong in the repository.
 | --- | --- | --- |
 | S1: baseline | Inspect Enigma and desktop-2fa release pipelines; record identity and owner direction | Inspected; identity transcribed, portal comparison pending |
 | S2: prototype | Five-language full-trust x64 manifest, approved-artwork icons, legal resources, safe staging | Staging tests and MakeAppx schema/assets check passed with a non-runnable synthetic payload |
-| S3: candidate build | Refactor standalone build reuse without changing EXE behavior; reuse d2fa SDK bootstrap; MakeAppx validation; clean-source and payload inventory checks; source/tool provenance and SHA-256 | Foundation CI, real compilation and synthetic MSIX passed; see the linked evidence record; final 1.2.0 version remains pending |
-| S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | Synthetic installed CI passed (inventory, bundled smoke, uninstall and certificate cleanup); native owner/update/WACK results pending |
-| S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Runtime CI and installed synthetic lifecycle passed; final 1.2.0, native owner and WACK evidence pending |
+| S3: candidate build | Refactor standalone build reuse without changing EXE behavior; reuse d2fa SDK bootstrap; MakeAppx validation; clean-source and payload inventory checks; source/tool provenance and SHA-256 | Final 1.2.0 candidate b333f49 built; both identities, full payload hashes, provenance and acceptance ZIP verified |
+| S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | Synthetic CI and native manual acceptance passed; installed inventory, normal-user process identity and uninstall confirmed; update/coexistence not established by these reports |
+| S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Candidate CI and native owner acceptance passed; WACK WARNING with owner-accepted DPI disposition; optional static finding disclosed; no independent accessibility certification claimed |
 | S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Five-language listing draft prepared; five privacy pages published and checked; final candidate screenshots and owner portal choices pending |
-| S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Source version/changelog prepared for 1.2.0; exact final artifacts, tag and separate publication gates pending |
-| S8: certification | Owner manually uploads exact candidate in Partner Center, completes submission and publishes after certification; record actual results | Owner-operated; pending package handoff and Microsoft review |
+| S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Source version/changelog and tested MSIX prepared; no new DPI rebuild; tag and separate EXE/GitHub/PyPI publication remain gated |
+| S8: certification | Owner manually uploads exact candidate in Partner Center, completes submission and publishes after certification; record actual results | Owner-operated; candidate handoff assembled, final listing/screenshot review and Microsoft review pending |
 | S9: public verification | Verify public listing and Store install/update; update all five website locales through existing Website workflow and check live result | Planned; requires Store availability |
 
 Work can begin today; Microsoft controls certification timing. A local package,
@@ -92,7 +95,7 @@ validation enabled. The fixture contains a deliberately non-runnable executable;
 this validates schema/assets, not Enigma execution, installation or certification.
 At that prototype stage, executable build, installed lifecycle and WACK were
 not established. Later compiled/installed results supersede that limitation;
-WACK remains pending.
+The candidate evidence linked above supersedes this historical WACK-pending state.
 The full local regression suite subsequently passed: **388 tests**, using
 `python -m pytest -q -p no:cacheprovider`. This is a local source-test result;
 remote CI, real compiled payload and installed acceptance remain pending.

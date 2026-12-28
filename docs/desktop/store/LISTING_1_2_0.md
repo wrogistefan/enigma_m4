@@ -36,6 +36,7 @@ Features:
 - Copy, clear and reset actions.
 - Five interface languages and light/dark appearances.
 - Local processing without a required online account.
+- Author/version information and an in-app license viewer.
 
 Release notes draft:
 
@@ -74,6 +75,7 @@ Features:
 - Kopiowanie, czyszczenie i przywracanie ustawień.
 - Pięć języków interfejsu oraz jasna i ciemna kolorystyka.
 - Lokalne przetwarzanie bez wymaganego konta internetowego.
+- Informacje o autorze i wersji oraz przeglądarka licencji w aplikacji.
 
 Release notes draft:
 
@@ -113,6 +115,7 @@ Features:
 - Ergebnisse kopieren, Felder leeren und Einstellungen zurücksetzen.
 - Fünf Oberflächensprachen sowie helle und dunkle Darstellung.
 - Lokale Verarbeitung ohne erforderliches Online-Konto.
+- Angaben zu Autor und Version sowie Lizenztexte direkt in der Anwendung.
 
 Release notes draft:
 
@@ -151,6 +154,7 @@ Features:
 - Comandi per copiare, cancellare e ripristinare le impostazioni.
 - Cinque lingue dell'interfaccia e aspetto chiaro o scuro.
 - Elaborazione locale senza un account online obbligatorio.
+- Informazioni su autore e versione e visualizzazione delle licenze nell'app.
 
 Release notes draft:
 
@@ -187,6 +191,7 @@ Features:
 - コピー、クリア、設定のリセットに対応。
 - 5言語のインターフェースとライト・ダーク表示。
 - オンラインアカウント不要のローカル処理。
+- 作者・バージョン情報とアプリ内でのライセンス表示。
 
 Release notes draft:
 
