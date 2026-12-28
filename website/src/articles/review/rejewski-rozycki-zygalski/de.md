@@ -19,6 +19,8 @@ Auf Gedenktafeln stehen ihre Namen häufig nebeneinander. Marian Rejewski, Jerzy
 
 Der [vorige historische Artikel](/de/learn/was-enigma-really-broken/) fragte, was „Enigma brechen“ bedeutete. Hier geht es um Menschen, Zusammenarbeit und die sorgfältige Zuordnung von Leistungen. Technische Arbeiten werden als Teil der Biografien genannt, nicht als Anleitung zu den jeweiligen Verfahren.
 
+<div data-review-media="cryptologists"></div>
+
 ## Poznań: gemeinsames Umfeld, verschiedene Anfänge
 
 Rejewski wurde 1905 in Bydgoszcz geboren, Zygalski 1908 in Poznań und Różycki 1909 in Olszany. Alle drei studierten Mathematik an der Universität Poznań und nahmen an einer kryptologischen Ausbildung für ausgewählte Studierende im Auftrag des polnischen Nachrichtendienstes teil. Ihr Zusammentreffen verband Hochschule, mathematische Ausbildung und eine staatliche Institution. Es war keine zufällige Begegnung von Enthusiasten an einer gefundenen Maschine. [S1](#s1)

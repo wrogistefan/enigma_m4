@@ -1,0 +1,242 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "../content";
+import { photos } from "../articles/media";
+import licenses from "../articles/review/media-licenses.json";
+import rotor from "../assets/articles/rotors/rotor-vi.jpg";
+import { reviewMediaCopy, type ReviewMediaId } from "../articles/review/media";
+interface Props {
+  locale: Locale;
+  id: ReviewMediaId;
+}
+const { locale, id } = Astro.props;
+const copy = reviewMediaCopy(locale);
+const diagram = id === "rotation" || id === "ring";
+const photo = id === "cryptologists" ? photos.cryptologists : rotor;
+const license = licenses.find((item) => item.id === id);
+if (!license) throw new Error(`Missing review media rights record: ${id}`);
+const caption =
+  id === "cryptologists"
+    ? copy.captions.cryptologists
+    : id === "rotor-photo"
+      ? copy.rotorCaption
+      : id === "rotation"
+        ? copy.rotationCaption
+        : copy.ringCaption;
+const alt =
+  id === "cryptologists"
+    ? copy.alt.cryptologists
+    : id === "rotor-photo"
+      ? copy.rotorAlt
+      : id === "rotation"
+        ? copy.rotationAlt
+        : copy.ringAlt;
+const labels =
+  id === "rotation"
+    ? [copy.before, copy.after]
+    : [copy.ringBefore, copy.ringAfter];
+const point = (index: number, radius: number) => {
+  const angle = (index * Math.PI * 2) / 26 - Math.PI / 2;
+  return {
+    x: 180 + radius * Math.cos(angle),
+    y: 180 + radius * Math.sin(angle),
+  };
+};
+// Three invented connections illustrate rigid rotation, never historical wiring.
+const paths = [
+  [0, 9],
+  [5, 17],
+  [13, 22],
+].map(([start, end]) => {
+  const a = point(start, 94),
+    b = point(end, 94);
+  return `M ${a.x} ${a.y} Q 180 180 ${b.x} ${b.y}`;
+});
+---
+
+<figure class="review-media" id={`media-${id}`} data-review-media={id}>
+  {
+    diagram ? (
+      <div role="img" aria-label={alt} class="diagram-panels">
+        {labels.map((label, index) => (
+          <div class="diagram-panel" aria-hidden="true">
+            <p class="panel-label">{label}</p>
+            <svg viewBox="0 0 360 360" focusable="false">
+              <path
+                d="M 180 3 L 180 20 M 174 14 L 180 20 L 186 14"
+                fill="none"
+                stroke="#174e48"
+                stroke-width="3"
+              />
+              <g
+                transform={`rotate(${id === "rotation" ? (-index * 360) / 26 : 0} 180 180)`}
+              >
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="145"
+                  fill="#f2eadc"
+                  stroke="#6e6253"
+                  stroke-width="2"
+                />
+                {Array.from({ length: 26 }, (_, letter) => {
+                  const p = point(letter, 129);
+                  return (
+                    <text
+                      x={p.x}
+                      y={p.y}
+                      text-anchor="middle"
+                      dominant-baseline="central"
+                      transform={`rotate(${(letter * 360) / 26} ${p.x} ${p.y})`}
+                      fill="#263c38"
+                      font-size="17"
+                      font-family="sans-serif"
+                    >
+                      {String.fromCharCode(65 + letter)}
+                    </text>
+                  );
+                })}
+              </g>
+              <g
+                transform={`rotate(${(-index * (id === "ring" ? 5 : 1) * 360) / 26} 180 180)`}
+              >
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="107"
+                  fill="#e3eeeb"
+                  stroke="#174e48"
+                  stroke-width="2"
+                />
+                {paths.map((path, pathIndex) => (
+                  <path
+                    d={path}
+                    fill="none"
+                    stroke={["#17685e", "#9b5b13", "#65468c"][pathIndex]}
+                    stroke-width="4"
+                  />
+                ))}
+                {Array.from({ length: 26 }, (_, contact) => {
+                  const p = point(contact, 94);
+                  return <circle cx={p.x} cy={p.y} r="4" fill="#174e48" />;
+                })}
+                <path d="M 174 109 L 180 99 L 186 109 Z" fill="#174e48" />
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="13"
+                  fill="#faf8f2"
+                  stroke="#174e48"
+                  stroke-width="2"
+                />
+              </g>
+            </svg>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <>
+        <a href={photo.src}>
+          <Image
+            src={photo}
+            alt={alt}
+            width={Math.min(photo.width, 1200)}
+            widths={[390, Math.min(photo.width, 1200)]}
+            sizes="(max-width: 850px) 90vw, 760px"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="image-credit">
+          <cite>{license.title}</cite> · {license.creator} ·{" "}
+          <a href={license.source}>{copy.source}</a> ·{" "}
+          <a href={license.licenseUrl} rel="license">
+            {license.license}
+          </a>
+          . <span>{copy.changes}</span>
+        </p>
+      </>
+    )
+  }
+  <figcaption>
+    {caption}{" "}
+    <a href={id === "cryptologists" ? "#s1" : "#s2"}
+      >[{id === "cryptologists" ? "S1" : "S2"}]</a
+    >
+    {
+      diagram && (
+        <span class="image-credit">
+          {copy.diagramCredit}{" "}
+          <a
+            href="https://github.com/wrogistefan/enigma_m4/blob/main/LICENSE"
+            rel="license"
+          >
+            MIT
+          </a>
+        </span>
+      )
+    }
+  </figcaption>
+</figure>
+<style>
+  .review-media {
+    margin: 36px 0;
+    padding: clamp(12px, 3vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .image-credit {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--teal);
+    text-underline-offset: 0.15em;
+  }
+  .diagram-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .diagram-panel {
+    background: #faf8f2;
+    color: #263c38;
+    border-radius: 6px;
+    padding: 8px;
+  }
+  .panel-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 8px;
+    min-height: 3em;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 580px) {
+    .diagram-panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .panel-label {
+      min-height: 0;
+    }
+  }
+</style>

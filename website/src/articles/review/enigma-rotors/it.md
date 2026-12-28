@@ -21,6 +21,8 @@ Il cablaggio è una **permutazione**: ciascuno dei 26 punti di uscita compare es
 
 La normale rotazione non ricollega i fili. Ruota il componente intero, portando contatti diversi davanti a determinate posizioni dei vicini. La rete fissa cambia orientamento nella macchina, non le proprie connessioni interne. [S1, pp. 3–5](#s1)
 
+<div data-review-media="rotor-photo"></div>
+
 ## Tipo, ordine e lettera
 
 **I, II e III** identificano tipi di rotore con cablaggi differenti. **A** nella finestrella indica una posizione, non un tipo: il rotore III può essere impostato su A o collocato in un altro punto del gruppo. Sono scelte separate. [S2, “The Rotors”, “Rotor Wiring Tables”](#s2)
@@ -37,6 +39,8 @@ Contano entrambi gli estremi: il contatto d'ingresso nel nucleo e la posizione d
 
 Una tabella di cablaggio non fornisce quindi il risultato completo di un tasto per ogni stato possibile della macchina. Descrive un componente in un orientamento di riferimento. Posizione, anello, componenti circostanti e ritorno del segnale fanno parte della descrizione completa. [S2, “Rotor Wiring Tables”](#s2)
 
+<div data-review-media="rotation"></div>
+
 ## Finestrella e Ringstellung
 
 La **posizione della finestrella** è la marcatura visibile. La **Ringstellung** è il rapporto tra anello marcato e nucleo cablato. Regolando l'anello e poi ruotando l'intero rotore fino a mostrare di nuovo la stessa lettera, l'orientamento del nucleo può risultare diverso. [S1, pp. 3–5](#s1)
@@ -44,6 +48,8 @@ La **posizione della finestrella** è la marcatura visibile. La **Ringstellung**
 Ruotare durante l'uso cambia la posizione corrente del rotore. Regolare l'anello è un'operazione distinta di configurazione. Nessuna delle due cambia i fili. Interpretare la regolazione dell'anello come un nuovo cablaggio è fuorviante. [S1, pp. 3–5](#s1); [S2, “The Rotors”](#s2)
 
 Le marcature storiche potevano essere lettere o numeri. Questo progetto conta gli anelli da zero: **0 corrisponde ad A**, 1 a B. È una convenzione dell'interfaccia, non di ogni modulo militare. Prima di confrontare fonti, verificare se la prima posizione è indicata come A, 01 o 0. [S2, “The Rotors”](#s2)
+
+<div data-review-media="ring"></div>
 
 ## La tacca e il rotore vicino
 

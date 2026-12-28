@@ -20,6 +20,8 @@ Die Verdrahtung ist eine **Permutation**: Jede der 26 Ausgangspositionen kommt g
 
 Beim normalen Drehen werden keine Drähte umgesteckt. Der ganze Walzenkörper dreht sich; dadurch liegen andere Kontakte gegenüber bestimmten Positionen der Nachbarteile. Das feste Netz verändert seine Orientierung in der Maschine, nicht seine inneren Verbindungen. [S1, S. 3–5](#s1)
 
+<div data-review-media="rotor-photo"></div>
+
 ## Typ, Reihenfolge und Buchstabe
 
 **I, II und III** bezeichnen unterschiedliche Walzentypen. **A** im Fenster bezeichnet eine Stellung, keinen Typ. Walze III kann auf A stehen und an verschiedenen Stellen des Satzes eingesetzt werden. Das sind getrennte Entscheidungen. [S2, „The Rotors“, „Rotor Wiring Tables“](#s2)
@@ -36,6 +38,8 @@ Bei einer realen Walze sind beide Enden des Weges wichtig: der Eintritt in den K
 
 Eine Verdrahtungstabelle liefert deshalb nicht unmittelbar das Ergebnis einer Tastatureingabe für jeden Maschinenzustand. Sie beschreibt ein Bauteil in einer Bezugsstellung. Stellung, Ring, Nachbarteile und Rückweg gehören zur vollständigen Beschreibung. [S2, „Rotor Wiring Tables“](#s2)
 
+<div data-review-media="rotation"></div>
+
 ## Fensterstellung und Ringstellung
 
 Die **Fensterstellung** ist die sichtbare Markierung. Die **Ringstellung** beschreibt den beschrifteten Ring relativ zum verdrahteten Körper. Wird der Ring verstellt und die ganze Walze anschließend wieder auf denselben Fensterbuchstaben gedreht, kann die Orientierung des Körpers trotzdem eine andere sein. [S1, S. 3–5](#s1)
@@ -43,6 +47,8 @@ Die **Fensterstellung** ist die sichtbare Markierung. Die **Ringstellung** besch
 Das Drehen während des Betriebs verändert die aktuelle Walzenposition. Das Verstellen des Rings ist eine andere Konfigurationshandlung. Keine der beiden verändert die Drähte. Eine Ringverstellung als Neuverdrahtung zu verstehen wäre falsch. [S1, S. 3–5](#s1); [S2, „The Rotors“](#s2)
 
 Historische Beschriftungen verwendeten Buchstaben oder Zahlen. Dieser Simulator zählt Ringe ab null: **0 entspricht A**, 1 entspricht B. Das ist eine Projektkonvention, kein allgemeines historisches Formular. Beim Quellenvergleich ist zu prüfen, ob die erste Position A, 01 oder 0 heißt. [S2, „The Rotors“](#s2)
+
+<div data-review-media="ring"></div>
 
 ## Kerbe und Fortschaltung
 

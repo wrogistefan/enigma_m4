@@ -19,6 +19,8 @@ I loro nomi compaiono spesso insieme sulle targhe commemorative. Marian Rejewski
 
 Il [precedente articolo storico](/it/learn/was-enigma-really-broken/) esaminava il significato di «violare Enigma». Qui incontriamo le persone, il loro lavoro comune e i percorsi successivi. Le tecniche sono ricordate come parte delle biografie, senza trasformare il racconto in un manuale dei metodi.
 
+<div data-review-media="cryptologists"></div>
+
 ## Poznań: un ambiente comune, origini diverse
 
 Rejewski nacque a Bydgoszcz nel 1905, Zygalski a Poznań nel 1908 e Różycki a Olszany nel 1909. Tutti e tre studiarono matematica all'Università di Poznań e parteciparono alla formazione crittologica organizzata per studenti selezionati su iniziativa dell'intelligence polacca. Il loro incontro collegava università, preparazione matematica e un'istituzione pubblica; non fu una riunione casuale intorno a una macchina trovata. [S1](#s1)

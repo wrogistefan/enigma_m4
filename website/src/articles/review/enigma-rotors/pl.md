@@ -21,6 +21,8 @@ Okablowanie można opisać jako **permutację**: uporządkowanie, w którym każ
 
 Ważna jest trwałość wewnętrznego połączenia. Normalne przesunięcie wirnika nie przekłada kabli między jego stykami. Obraca cały element, przez co inne styki rdzenia spotykają się z określonymi kontaktami sąsiadów. Zmienia się położenie istniejącej sieci połączeń w maszynie, a nie fizyczny porządek przewodów w rdzeniu. [S1, s. 3–5](#s1)
 
+<div data-review-media="rotor-photo"></div>
+
 ## Numer wirnika, kolejność i litera to różne informacje
 
 Oznaczenia **I, II, III** identyfikują typy wirników o różnych połączeniach. Litera **A** w okienku oznacza pozycję, a nie typ. Można więc wybrać wirnik III i ustawić na nim A. Można też umieścić ten sam typ w innym miejscu zestawu. Każda z tych czynności odpowiada na inne pytanie. [S2, „The Rotors”, „Rotor Wiring Tables”](#s2)
@@ -37,6 +39,8 @@ W rzeczywistym wirniku zmieniają się oba końce rozpatrywanej drogi: miejsce w
 
 Z tego powodu tabela okablowania nie jest gotowym wynikiem dla litery naciskanej na klawiaturze w dowolnym stanie maszyny. Trzeba wiedzieć, jak ustawiono wirnik i jego pierścień oraz jakie elementy otaczają go w obwodzie. Tabela opisuje komponent w określonym odniesieniu. Cała maszyna wykonuje złożenie przejść przez wiele komponentów. [S2, „Rotor Wiring Tables”, „Rotor Encryption Process”](#s2)
 
+<div data-review-media="rotation"></div>
+
 ## Okienko i Ringstellung
 
 **Pozycja okienka** to widoczne oznaczenie ustawionego wirnika. **Ringstellung**, czyli ustawienie pierścienia, opisuje relację oznaczonego pierścienia do wewnętrznego rdzenia. Można ustawić pierścień względem rdzenia, a następnie obrócić cały wirnik tak, by w okienku znów pojawiła się wybrana litera. Widok tej samej litery nie gwarantuje wtedy tego samego ustawienia rdzenia. [S1, s. 3–5](#s1)
@@ -44,6 +48,8 @@ Z tego powodu tabela okablowania nie jest gotowym wynikiem dla litery naciskanej
 Pomocne jest oddzielenie dwóch czynności. Obrót podczas użytkowania zmienia bieżącą pozycję wirnika w maszynie. Ustawienie pierścienia jest inną regulacją, wykonywaną jako część konfiguracji. Żadna z tych czynności nie zmienia samych przewodów wewnątrz rdzenia. Mylenie regulacji pierścienia z przerabianiem okablowania prowadzi do błędnego obrazu urządzenia. [S1, s. 3–5](#s1); [S2, „The Rotors”](#s2)
 
 Historyczne oznaczenia mogły używać liter lub liczb. W naszym symulatorze ustawienia pierścieni są zerowane: **0 odpowiada A**, 1 odpowiada B i tak dalej. To konwencja interfejsu tego projektu, nie twierdzenie, że każdy wojskowy formularz wyglądał tak samo. Przy porównywaniu materiałów należy sprawdzić, czy pierwszą pozycję zapisano jako A, 01 czy 0. [S2, „The Rotors”](#s2)
+
+<div data-review-media="ring"></div>
 
 ## Wycięcie steruje ruchem sąsiada
 

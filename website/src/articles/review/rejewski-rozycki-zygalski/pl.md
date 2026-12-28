@@ -19,6 +19,8 @@ Na pomnikach i tablicach pamiątkowych ich nazwiska często występują razem. M
 
 W [poprzednim artykule historycznym](/pl/learn/was-enigma-really-broken/) przyglądaliśmy się temu, co znaczyło „złamanie Enigmy”. Teraz pytamy o ludzi: skąd przyszli, jak pracowali i co stało się z nimi później. Nazwy metod pojawią się jako część ich dorobku. Opowieść skupia się jednak na biografiach, współpracy i odpowiedzialnym przypisywaniu osiągnięć.
 
+<div data-review-media="cryptologists"></div>
+
 ## Poznań: wspólne środowisko, różne początki
 
 Rejewski urodził się w 1905 roku w Bydgoszczy, Zygalski w 1908 roku w Poznaniu, a Różycki w 1909 roku w Olszanach. Wszyscy związali się ze studiami matematycznymi na Uniwersytecie Poznańskim i szkoleniem kryptologicznym organizowanym dla wybranych studentów na potrzeby polskiego wywiadu. Ich spotkanie nie było przypadkowym zebraniem trzech pasjonatów przy znalezionej maszynie. Łączyło uczelnię, przygotowanie matematyczne i instytucję prowadzącą pracę wywiadowczą. [S1](#s1)

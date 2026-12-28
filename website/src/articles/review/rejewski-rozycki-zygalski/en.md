@@ -19,6 +19,8 @@ Their names often appear together on memorials. Marian Rejewski, Jerzy Różycki
 
 Our [previous historical article](/learn/was-enigma-really-broken/) considered what “breaking Enigma” meant. Here we ask who these people were, how their careers met, and where their lives led. Technical achievements appear as biographical context; the focus is people, cooperation and careful attribution.
 
+<div data-review-media="cryptologists"></div>
+
 ## Poznań: a shared setting, different beginnings
 
 Rejewski was born in Bydgoszcz in 1905, Zygalski in Poznań in 1908 and Różycki in Olszany in 1909. All three studied mathematics at the University of Poznań and participated in cryptological training organized for selected students for Polish intelligence. Their meeting connected a university, mathematical education and an intelligence institution. It was not a chance gathering around a captured machine. [S1](#s1)

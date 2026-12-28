@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cryptologists",
+    "file": "website/src/assets/articles/enigma-broken/cryptologists.jpg",
+    "title": "Fotografie von Henryk Zygalski, Jerzy Różycki und Marian Rejewski, Mathematiker der Universität Posen",
+    "creator": "Museumsstiftung Post und Telekommunikation / Foto: unbekannt",
+    "source": "https://onlinesammlung.museumsstiftung.de/detail/collection/b95587bd-7986-4489-af48-05fca18b0c82",
+    "identifier": "4.2017.226",
+    "download": "https://onlinesammlung.museumsstiftung.de/iiif/iiif/2/d486dd5e-21f4-49c5-8f0c-99c0aabb22f3/full/max/0/default.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "checked": "2026-12-28",
+    "sha256": "9c3be463c4afdca4da383449e40418361b11135be876cfea055f5b71821d56d7",
+    "sourceChanges": "Source download retained byte-for-byte; no crop or retouching.",
+    "deliveryChanges": "Astro generates resized WebP delivery copies under the same license.",
+    "notes": "Official item-level CC license, not a Public Domain assumption. Photographer unknown. Caption identifies people but assigns no date or location: the museum record gives 1932, while IPN identifies this group scene as PC Bruno, France, 1940."
+  },
+  {
+    "id": "rotor-photo",
+    "file": "website/src/assets/articles/rotors/rotor-vi.jpg",
+    "title": "Enigma-rotor-BP.jpg",
+    "creator": "Matt Crypto",
+    "source": "https://commons.wikimedia.org/wiki/File:Enigma-rotor-BP.jpg",
+    "identifier": "Commons File:Enigma-rotor-BP.jpg; revision 1230429211",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Enigma-rotor-BP.jpg",
+    "license": "Public domain (PD-user)",
+    "licenseUrl": "https://commons.wikimedia.org/w/index.php?title=File:Enigma-rotor-BP.jpg&oldid=1230429211#Licensing",
+    "checked": "2026-12-28",
+    "sha256": "e835417a6e45e0e79f9f6c8885147ee28ad000bdf94a657e6b360ab77b62b1bf",
+    "sha1": "f676e88159964181e4e2a529fae5759d6aa0d892",
+    "sourceChanges": "Source download retained byte-for-byte; no crop or retouching.",
+    "deliveryChanges": "Astro generates resized WebP delivery copies; author public-domain dedication/permission retained.",
+    "notes": "Original upload 2005-01-01 is not asserted as the photograph date. Visually inspected contact face and VI mark. Commons used for item provenance/rights, not as sole historical evidence. Caption technical distinction supported by article S2, The Rotors and The Stepping Mechanism.",
+    "rightsStatement": "Public domain dedication by author (PD-user), worldwide; unconditional permission fallback where dedication is not possible"
+  },
+  {
+    "id": "rotation",
+    "file": "website/src/components/ReviewArticleMedia.astro",
+    "title": "Fixed wiring and rotor rotation",
+    "creator": "Enigma.edu.pl; AI-assisted Codex SVG implementation",
+    "source": "Repository original; website/src/components/ReviewArticleMedia.astro and website/src/articles/review/media.ts",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/wrogistefan/enigma_m4/blob/main/LICENSE",
+    "checked": "2026-12-28",
+    "notes": "26 schematic contact positions; three invented connections only. One step rotates ring and core together by 360/26 degrees. No historical wiring, cross-section, circuit simulation or attack method. Based on article S1 pp. 3-5 and S2 Rotor Encryption Process."
+  },
+  {
+    "id": "ring",
+    "file": "website/src/components/ReviewArticleMedia.astro",
+    "title": "Same window letter, different core orientation",
+    "creator": "Enigma.edu.pl; AI-assisted Codex SVG implementation",
+    "source": "Repository original; website/src/components/ReviewArticleMedia.astro and website/src/articles/review/media.ts",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/wrogistefan/enigma_m4/blob/main/LICENSE",
+    "checked": "2026-12-28",
+    "notes": "Ring stays at A in both configuration views; core differs by five contact intervals. Shows relative orientation, not successive keypresses or a mechanical adjustment sequence. No historical wiring. Based on article S1 pp. 3-5 and S2 The Rotors."
+  }
+]

@@ -20,6 +20,8 @@ The wiring can be described as a **permutation**: an arrangement using each of t
 
 Normal rotation does not reconnect the internal wires. It turns the component so that different core contacts meet particular positions on its neighbours. The existing network changes orientation inside the machine; the network within the core remains fixed. [S1, pp. 3–5](#s1)
 
+<div data-review-media="rotor-photo"></div>
+
 ## Rotor type, order and window letter
 
 **I, II and III** identify rotor types with different connections. A window letter such as **A** indicates position, not type: rotor III can be set to A or placed elsewhere in the stack. These are separate configuration choices. [S2, “The Rotors”, “Rotor Wiring Tables”](#s2)
@@ -36,6 +38,8 @@ Both ends of the path matter: the contact where current enters the core and the 
 
 A wiring table therefore does not directly give the complete machine's result for a keyboard letter in every state. It describes one component in a reference orientation. Position, ring setting, surrounding components and the return journey all matter. [S2, “Rotor Wiring Tables”](#s2)
 
+<div data-review-media="rotation"></div>
+
 ## Window position and Ringstellung
 
 The **window position** is the visible marking. **Ringstellung**, the ring setting, describes the marked ring's relationship to the wired core. Adjust the ring relative to the core, then turn the whole rotor until the same letter reappears in the window: the visible letter can match while the core orientation differs. [S1, pp. 3–5](#s1)
@@ -43,6 +47,8 @@ The **window position** is the visible marking. **Ringstellung**, the ring setti
 Turning a rotor during use changes its current position. Adjusting its ring is a separate configuration operation. Neither operation changes the wires themselves. Treating a ring adjustment as rewiring creates a false picture of the mechanism. [S1, pp. 3–5](#s1); [S2, “The Rotors”](#s2)
 
 Historical markings could use letters or numbers. This project's simulator uses zero-based rings: **0 corresponds to A**, 1 to B, and so on. That is our interface convention, not a universal historical form. Check whether a source writes its first setting as A, 01 or 0. [S2, “The Rotors”](#s2)
+
+<div data-review-media="ring"></div>
 
 ## The notch and the neighbouring rotor
 

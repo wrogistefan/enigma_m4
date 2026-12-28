@@ -10,13 +10,18 @@ import {
 import { discovery } from "../learning/discovery";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import RelatedReading from "./RelatedReading.astro";
+import ReviewArticleMedia from "./ReviewArticleMedia.astro";
+import { isReviewMediaId } from "../articles/review/media";
 interface Props {
   locale: Locale;
   slug: string;
 }
 const { locale, slug } = Astro.props;
 const { article, copy } = getReviewArticle(slug, locale);
-const Content = article.Content;
+// Render only trusted repository Markdown; markers place localized media.
+const parts = (await article.compiledContent()).split(
+  /<div data-review-media="([a-z-]+)"><\/div>/,
+);
 const headings = article.getHeadings().filter((heading) => heading.depth === 2);
 ---
 
@@ -56,7 +61,14 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
         </ol>
       </nav>
       <article class="article-prose" aria-label={copy.title}>
-        <Content />
+        {
+          parts.map((part, index) => {
+            if (index % 2 === 0) return <Fragment set:html={part} />;
+            if (!isReviewMediaId(part))
+              throw new Error(`Unknown review media: ${part}`);
+            return <ReviewArticleMedia locale={locale} id={part} />;
+          })
+        }
       </article>
     </div>
     <RelatedReading locale={locale} current="article" />
