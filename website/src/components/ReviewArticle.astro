@@ -7,6 +7,7 @@ import {
   reviewLanguages,
   reviewNotice,
   isOwnerApproved,
+  reviewPublished,
 } from "../articles/review";
 import { discovery } from "../learning/discovery";
 import SiteLayout from "../layouts/SiteLayout.astro";
@@ -36,7 +37,7 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
   ogType="article"
   languageLinks={reviewLanguages(slug)}
   defaultHref={reviewHref(slug, "en")}
-  noindex={true}
+  noindex={!reviewPublished || import.meta.env.PUBLIC_READER_PREVIEW === "true"}
 >
   <main id="main" class="historical-article page-width">
     <a class="back-link" href={`${homeHref(locale)}#reading`}
@@ -78,7 +79,7 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
         }
       </article>
     </div>
-    <RelatedReading locale={locale} current="article" />
+    <RelatedReading locale={locale} current="article" currentSlug={slug} />
   </main>
 </SiteLayout>
 

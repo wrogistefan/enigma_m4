@@ -4,11 +4,18 @@ import { homeHref } from "../navigation";
 import { articleHref, articleAvailable, getArticle } from "../articles";
 import { discovery } from "../learning/discovery";
 import { lessonHref, enigmaLessons } from "../learning/enigma";
+import {
+  getReviewArticle,
+  reviewHref,
+  reviewPublished,
+  reviewSlugs,
+} from "../articles/review";
 interface Props {
   locale: Locale;
   current: "lesson" | "article";
+  currentSlug?: string;
 }
-const { locale, current } = Astro.props;
+const { locale, current, currentSlug } = Astro.props;
 const copy = discovery[locale];
 const showOther = current === "article" || articleAvailable;
 const href = current === "article" ? lessonHref(locale) : articleHref(locale);
@@ -21,6 +28,22 @@ const title =
 <nav class="related-reading" aria-label={copy.continueReading}>
   <h2>{copy.continueReading}</h2>
   <div class="related-grid">
+    {
+      reviewPublished &&
+        reviewSlugs
+          .filter((slug) => slug !== currentSlug)
+          .map((slug) => (
+            <a href={reviewHref(slug, locale)}>
+              <>
+                <strong>
+                  {getReviewArticle(slug, locale).copy.title}{" "}
+                  <span aria-hidden="true">→</span>
+                </strong>
+                <span>{getReviewArticle(slug, locale).copy.subtitle}</span>
+              </>
+            </a>
+          ))
+    }
     {
       showOther && (
         <a href={href}>

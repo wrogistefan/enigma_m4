@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import workedPublication from "../src/articles/how-enigma-worked/publication.json" with { type: "json" };
+import reviewPublication from "../src/articles/review/publication.json" with { type: "json" };
+import reviewStatus from "../src/articles/review/status.json" with { type: "json" };
 import { readFile } from "node:fs/promises";
 const publication = JSON.parse(
   await readFile(
@@ -54,6 +56,24 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
     `${locale} route language`,
   );
   assert.ok(html.includes(labels.skip), `${locale} translated skip link`);
+  assert.ok(
+    html.includes('id="support"'),
+    `${locale}: project support section`,
+  );
+  for (const href of [
+    "https://github.com/sponsors/wrogistefan",
+    "https://ko-fi.com/lukaszperek",
+    "https://buymeacoffee.com/lukaszperek",
+  ]) {
+    assert.ok(
+      html.includes(`href="${href}"`),
+      `${locale}: support destination ${href}`,
+    );
+    assert.ok(
+      !html.includes(`src="${href}`),
+      `${locale}: no third-party funding widget`,
+    );
+  }
   const home = locale === "en" ? "/" : `/${locale}/`;
   assert.ok(html.includes('id="reading"'), `${locale}: reading selection`);
   assert.ok(
@@ -223,7 +243,10 @@ assert.equal(
   Object.keys(expectedLocales).length *
     (6 +
       Number(publication.status === "published") +
-      Number(workedPublication.status === "published")),
+      Number(workedPublication.status === "published") +
+      (reviewPublication.status === "published"
+        ? Object.keys(reviewStatus).length
+        : 0)),
 );
 const sitemapUrls = sitemapEntries.map((entry) => {
   const match = entry.match(/<loc>([^<]+)<\/loc>/);

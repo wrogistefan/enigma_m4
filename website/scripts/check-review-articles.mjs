@@ -3,6 +3,25 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const preview = process.argv.includes("--preview");
+const publication = JSON.parse(
+  readFileSync(
+    new URL("../src/articles/review/publication.json", import.meta.url),
+    "utf8",
+  ),
+);
+const published = publication.status === "published";
+const available = published || preview;
+const approval = JSON.parse(
+  readFileSync(
+    new URL("../src/articles/review/status.json", import.meta.url),
+    "utf8",
+  ),
+);
+if (published)
+  assert.ok(
+    Object.values(approval).every((item) => item.ownerApproved),
+    "Published articles require owner acceptance",
+  );
 const locales = ["en", "pl", "de", "it", "ja"];
 const slugs = [
   "rejewski-rozycki-zygalski",
@@ -61,16 +80,25 @@ for (const slug of slugs) {
     assert.equal(metadata.faq.length, slug === "why-i-built-enigma" ? 0 : 4);
     assert.ok(metadata.faq.every((item) => item.source_ids.length > 0));
     const file = new URL(`../dist/${route}index.html`, import.meta.url);
-    assert.equal(existsSync(file), preview, `${route}: preview isolation`);
-    assert.ok(
-      !sitemap.includes(`/learn/${slug}/`),
-      `${route}: sitemap isolation`,
+    assert.equal(existsSync(file), available, `${route}: publication gate`);
+    assert.equal(
+      sitemap.includes(`/${route}`),
+      published,
+      `${route}: sitemap publication`,
     );
-    if (!preview) continue;
+    if (!available) continue;
     const html = readFileSync(file, "utf8");
+    const indexed =
+      published && !preview && process.env.PUBLIC_SITE_INDEXING === "true";
+    assert.ok(
+      html.includes(
+        `name="robots" content="${indexed ? "index, follow" : "noindex, nofollow"}"`,
+      ),
+      `${route}: indexing`,
+    );
     assert.equal(
       /<p role="note" class="source-note"/.test(html),
-      slug === "why-i-built-enigma",
+      false,
       `${route}: owner approval notice`,
     );
     if (slug === "why-i-built-enigma") {
@@ -82,12 +110,32 @@ for (const slug of slugs) {
         `${route}: natural collection name`,
       );
     }
-    assert.match(html, /name="robots" content="[^"]*noindex/);
     assert.match(html, /<html[^>]+lang="/);
     assert.match(html, /class="article-toc"/);
     assert.match(html, /id="s1"/);
     assert.match(html, /id="s2"/);
     assert.ok(!html.includes("<iframe"), "No unreviewed video embeds");
+    const home = readFileSync(
+      new URL(`../dist/${prefix}index.html`, import.meta.url),
+      "utf8",
+    );
+    assert.equal(
+      home.includes(`data-published-article="${slug}"`),
+      published,
+      `${route}: homepage selection`,
+    );
+    if (published) {
+      assert.ok(home.includes(`href="/${route}"`), `${route}: homepage link`);
+      const related = html.match(
+        /<nav class="related-reading"[\s\S]*?<\/nav>/,
+      )?.[0];
+      for (const other of slugs.filter((value) => value !== slug)) {
+        assert.ok(
+          related?.includes(`href="/${prefix}learn/${other}/"`),
+          `${route}: onward reading ${other}`,
+        );
+      }
+    }
     const expectedMedia =
       slug === "enigma-rotors"
         ? ["rotor-photo", "rotation", "ring", "alphabet-rings", "m4-windows"]
@@ -178,5 +226,5 @@ for (const slug of slugs) {
   }
 }
 console.log(
-  `Review article ${preview ? "preview" : "production exclusion"} checks passed (${slugs.length * locales.length} routes).`,
+  `Article ${preview ? "preview" : published ? "publication" : "production exclusion"} checks passed (${slugs.length * locales.length} routes).`,
 );

@@ -34,7 +34,7 @@
       ],
       "faq": [],
       "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
-      "status": "draft; revised first-person narrative awaiting owner review; not published"
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
     },
     "en": {
       "title": "Why I wrote an Enigma simulator",
@@ -70,7 +70,7 @@
       ],
       "faq": [],
       "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
-      "status": "draft; revised first-person narrative awaiting owner review; not published"
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
     },
     "it": {
       "title": "Perché ho scritto un simulatore Enigma",
@@ -106,7 +106,7 @@
       ],
       "faq": [],
       "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
-      "status": "draft; revised first-person narrative awaiting owner review; not published"
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
     },
     "ja": {
       "title": "私がエニグマ・シミュレーターを書いた理由",
@@ -142,7 +142,7 @@
       ],
       "faq": [],
       "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
-      "status": "draft; revised first-person narrative awaiting owner review; not published"
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
     },
     "pl": {
       "title": "Dlaczego napisałem symulator Enigmy?",
@@ -178,7 +178,7 @@
       ],
       "faq": [],
       "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
-      "status": "draft; revised first-person narrative awaiting owner review; not published"
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
     }
   }
 }

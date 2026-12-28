@@ -57,7 +57,7 @@ jobs:
       - run: npm run check
       - run: npm run test:site
 
-      - name: Validate isolated article reader previews
+      - name: Validate article reader previews
         run: |
           npm run build
           node scripts/check-review-articles.mjs --preview

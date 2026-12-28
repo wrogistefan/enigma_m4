@@ -2,6 +2,7 @@ import type { MarkdownInstance } from "astro";
 import { getContent, locales, type Locale } from "../../content";
 import { homeHref } from "../../navigation";
 import status from "./status.json";
+import publication from "./publication.json";
 
 export const isOwnerApproved = (slug: string) =>
   Object.entries(status).some(
@@ -13,7 +14,9 @@ export const reviewSlugs = [
   "enigma-rotors",
   "why-i-built-enigma",
 ] as const;
-export const reviewAvailable = import.meta.env.PUBLIC_READER_PREVIEW === "true";
+export const reviewPublished = publication.status === "published";
+export const reviewAvailable =
+  reviewPublished || import.meta.env.PUBLIC_READER_PREVIEW === "true";
 interface ReviewMetadata {
   locale: Locale;
   title: string;

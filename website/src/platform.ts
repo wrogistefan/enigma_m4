@@ -1,6 +1,8 @@
 import polishPlatform from "./platform-pl";
 import publication from "./articles/publication.json";
 import workedPublication from "./articles/how-enigma-worked/publication.json";
+import reviewPublication from "./articles/review/publication.json";
+import { reviewSlugs } from "./articles/review";
 import { desktopRelease, getContent, locales, type Locale } from "./content";
 import {
   translations,
@@ -214,7 +216,7 @@ export const publishedPages = [
   ...locales.map((locale) => ({
     locale,
     href: homeHref(locale),
-    modified: "2026-12-10",
+    modified: "2026-12-28",
   })),
   ...platformLocales.flatMap((locale) =>
     sections.map((section) => ({
@@ -246,5 +248,14 @@ export const publishedPages = [
         href: `${homeHref(locale)}learn/${workedPublication.slug}/`,
         modified: workedPublication.modified,
       }))
+    : []),
+  ...(reviewPublication.status === "published"
+    ? locales.flatMap((locale) =>
+        reviewSlugs.map((slug) => ({
+          locale,
+          href: `${homeHref(locale)}learn/${slug}/`,
+          modified: reviewPublication.modified,
+        })),
+      )
     : []),
 ];

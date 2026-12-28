@@ -1,6 +1,8 @@
 # C01: why I wrote an Enigma simulator
 
-Status: first-person draft for owner review, not approved or published.
+Status: final revision approved by the owner for publication on 2026-12-28.
+The earlier hold is superseded. Deployment and live verification are tracked
+in [the publication record](003-005-publication.md).
 Branch: `content/simulator-origin-story`. Slug: `why-i-built-enigma`.
 Full EN/PL/DE/IT/JA drafts: `website/src/articles/review/why-i-built-enigma/`.
 
@@ -35,8 +37,9 @@ Owner: Łukasz Perek. First-person narration explicitly authorized 2026-12-28.
 Editorial drafting and translations: AI-assisted Codex work. The owner supplied
 the memories; the drafted prose, conclusions and translations are not approved
 quotations. A short reader-facing assistance/source note identifies this.
-Owner narrative approval: pending. Human factual and language review: pending
-for all five languages. No publication date or reviewer is invented.
+Owner narrative approval: explicit, 2026-12-28, after the requested revision.
+No separate specialist factual or language-review attestation is claimed.
+The intended publication date is configured separately from actual deployment.
 
 Target: approximately 700–1,000 Polish main-text words, a personal introduction
 rather than a full implementation tutorial. Actual measurements, localized SEO
@@ -77,9 +80,11 @@ C01 deliberately has no decorative stock photo or invented archival illustration
 Its source links carry the documentary role. The neighbouring biography/rotor
 photo revision is in PR #84; its rights record is separate.
 
-All five C01 routes use the existing reader-preview flag, localized notice,
-noindex and language picker. They are excluded from normal builds, sitemap and
-navigation. No deployment, merge or publication is authorized by this draft.
+The initial five C01 routes were isolated reader previews. Following the owner's
+final approval, the publication registry now enables them in normal builds,
+homepage selection and sitemap, with the localized language picker and site
+indexing policy. The review notice is removed. Actual deployment and verification
+are recorded separately in `003-005-publication.md`.
 
 ## Verification
 

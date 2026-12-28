@@ -2,16 +2,16 @@
   "rejewski-rozycki-zygalski": {
     "ownerApproved": true,
     "approvalDate": "2026-12-28",
-    "publication": "held by owner until the personal story is finished"
+    "publication": "authorized by owner for publication through the existing Website workflow"
   },
   "enigma-rotors": {
     "ownerApproved": true,
     "approvalDate": "2026-12-28",
-    "publication": "held by owner until the personal story is finished"
+    "publication": "authorized by owner for publication through the existing Website workflow"
   },
   "why-i-built-enigma": {
-    "ownerApproved": false,
-    "approvalDate": null,
-    "publication": "draft under owner revision"
+    "ownerApproved": true,
+    "approvalDate": "2026-12-28",
+    "publication": "authorized by owner for publication through the existing Website workflow"
   }
 }
