@@ -1,6 +1,6 @@
 # Articles 003–005 and project support: publication record
 
-Status: approved release candidate; deployment and live verification pending.
+Status: published and independently fetched from the live domain on 2026-12-28.
 Owner authorization: explicit approval to publish all three articles in all
 five supported languages on 2026-12-28. This supersedes the earlier hold while
 the personal essay was being revised. The owner also requested homepage entry
@@ -73,3 +73,47 @@ below only after they have actually completed.
 - Polish desktop homepage and Polish/Japanese narrow support panels visually
   inspected. Existing source/license notices remain with the photographs.
   This is layout verification, not a payment test or accessibility certification.
+
+## Completed publication
+
+- Consolidated [PR #86](https://github.com/wrogistefan/enigma_m4/pull/86)
+  merged as `30972aa30fc4924e4c49953edbff3787c3bbeef7`.
+- PR CI: **20 successful checks**, no failures or pending checks before merge.
+  The publication job was correctly skipped for the PR. Sourcery was skipped
+  because the combined article change exceeded its free review-size limit;
+  no paid service or replacement tool was introduced.
+- Existing [Website deployment 52394776529](https://github.com/wrogistefan/enigma_m4/actions/runs/52394776529)
+  completed successfully for that exact merge commit: both validation and
+  publication jobs passed. Inputs: `confirm_publication=true`,
+  `allow_search_indexing=true`, `site_url=https://enigma.edu.pl`.
+- Live evidence: [machine-readable checks](review-003-005-publication/live-checks.json).
+  All **55 public pages** returned HTTP 200 with correct locale, canonical,
+  five language alternates, indexing and localized footer support link.
+- All **15 new article routes** matched their localized SEO and OpenGraph
+  exports, retained source anchors and omitted review banners. The personal
+  essay has no FAQ headings or schema; the other two retain their sourced FAQ.
+- All five homepages contained the three new article entries and all three
+  financial-support destinations. No payment iframe was introduced.
+- Sitemap: HTTP 200, exactly 55 unique canonical URLs. Robots: HTTP 200,
+  crawling allowed and canonical sitemap advertised.
+- All **34 discovered local assets** returned HTTP 200, including styles,
+  scripts, fonts and images. Deployed original files for the Rejewski portrait,
+  rotor VI, alphabet rings and M4 windows matched their four registered SHA-256
+  hashes.
+
+The report verifies deployed availability and metadata, not search-engine
+inclusion, a payment transaction or exhaustive historical accuracy. Draft PRs
+#83–85 are superseded by the consolidated publication; source branches are
+preserved. The website change does not establish Microsoft Store certification
+or availability.
+
+## Public entry points
+
+- [Polish home and all articles](https://enigma.edu.pl/pl/#articles).
+- [Biographies](https://enigma.edu.pl/pl/learn/rejewski-rozycki-zygalski/).
+- [Rotors](https://enigma.edu.pl/pl/learn/enigma-rotors/).
+- [Why I wrote an Enigma simulator](https://enigma.edu.pl/pl/learn/why-i-built-enigma/).
+- [Project support](https://enigma.edu.pl/pl/#support).
+
+Equivalent home/article/support routes are live in EN/DE/IT/JA, with reciprocal
+language selectors preserving the article. English remains at `/`.
