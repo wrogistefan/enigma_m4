@@ -65,6 +65,35 @@ Before submission, publish a discoverable privacy page in EN/PL/DE/IT/JA and
 verify its exact public URLs. This branch does not add or deploy those pages.
 No support email address or unpublished URL is invented here.
 
+Privacy pages are prepared separately in [PR #78](https://github.com/wrogistefan/enigma_m4/pull/78).
+The intended production paths are `/privacy/`, `/pl/privacy/`, `/de/privacy/`,
+`/it/privacy/` and `/ja/privacy/` on `https://enigma.edu.pl`. These are planned
+submission values until deployed and checked live; successful local/CI builds
+do not establish public availability. Support uses the existing public
+`https://github.com/wrogistefan/enigma_m4/issues` tracker with synthetic examples.
+
+## Runtime-license acceptance before submission
+
+The runtime work is reviewed separately in
+[PR #77](https://github.com/wrogistefan/enigma_m4/pull/77). Before replacing the
+pending candidate values above:
+
+- Confirm the exact installed candidate exposes the translated **Licenses and
+  sources** action in every supported language and both appearances, including
+  narrow windows and keyboard use.
+- Confirm the action opens the included local legal directory. Read the notices,
+  corresponding Qt/PySide/QtSvg source archives and `BUILD-INFO.json` without
+  requiring an Internet connection or a developer signing key.
+- Compare the installed file inventory and source archive hashes with the
+  candidate provenance. Record the runtime version and actual retained Qt
+  modules; the planned module exclusions are not evidence of binary contents.
+- Retain the native acceptance and WACK reports for these exact package bytes.
+  Source screenshots and previous 1.1.2 rehearsals remain separate evidence.
+
+License notices, source delivery and technical replacement instructions are
+release inputs, not a legal opinion or a claim that Microsoft has certified the
+package. Preserve the final review findings and resolve them before upload.
+
 ## Existing local artwork inventory
 
 The ignored `local-store-assets` directory contains four 1600×1000 screenshot
