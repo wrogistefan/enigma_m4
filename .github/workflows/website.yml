@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "website/**"
+      - "docs/editorial/003-004-seo.json"
       - ".github/workflows/website.yml"
   push:
     branches: [main]
     paths:
       - "website/**"
+      - "docs/editorial/003-004-seo.json"
       - ".github/workflows/website.yml"
   workflow_dispatch:
     inputs:
@@ -52,6 +54,13 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm run test:site
+
+      - name: Validate isolated article reader previews
+        run: |
+          npm run build
+          node scripts/check-review-articles.mjs --preview
+        env:
+          PUBLIC_READER_PREVIEW: "true"
 
       - name: Validate custom-domain metadata without publishing
         run: |
