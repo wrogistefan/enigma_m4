@@ -23,14 +23,14 @@ a future Microsoft Store route.
 
 ## Build locally
 
-Build on Windows with Python 3.13.11, PySide6 6.10.1, Visual Studio 2022
+Build on Windows with Python 3.13.11, PySide6 6.12.1, Visual Studio 2022
 Build Tools (MSVC), and Inno Setup 6.7.3. The deployment spec pins Nuitka
 2.7.11, selects MSVC explicitly, and allows Nuitka to download its required
 dependency-analysis tool non-interactively during the build. Install the
 project and pinned desktop runtime:
 
 ```powershell
-python -m pip install ".[desktop]" "PySide6==6.10.1"
+python -m pip install ".[desktop]" "PySide6==6.12.1"
 ```
 
 Install the pinned Inno Setup release, then configure the compiler path and
@@ -46,6 +46,18 @@ The build produces `build\installer\Enigma-M4-Setup-<version>-x64.exe`, a
 SHA-256 sidecar, and `provenance.json` with the artifact size, source commit,
 tool versions, and signature status. The version comes from `pyproject.toml`.
 For a version tag, CI requires the tag to equal `v<project-version>`.
+
+Before compilation, prepare the same reviewed runtime notices and corresponding
+source cache used by the MSIX channel:
+
+```powershell
+python -m scripts.runtime_legal --fetch
+```
+
+The build requires the documented exact Python/PySide6 versions, includes the
+legal materials and Qt Base/SVG/PySide source archives, and rejects unintended
+Qt PDF/Network/WebEngine modules and image/TLS plugin families. See
+[runtime redistribution](RUNTIME_REDISTRIBUTION.md) for reproduction and limits.
 
 For MSIX preparation, `python -m scripts.build_windows_installer --payload-only`
 uses the same Nuitka build and resource checks but stops before Inno Setup.

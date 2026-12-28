@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("PySide6")
 
 from PySide6.QtCore import QSettings, Qt
-from PySide6.QtGui import QFont, QFontDatabase
+from PySide6.QtGui import QFont, QFontDatabase, QPalette
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QStyle, QStyleOptionComboBox
 
@@ -82,6 +82,69 @@ def window(qapp):
 def click(qapp, button):
     QTest.mouseClick(button, Qt.MouseButton.LeftButton)
     qapp.processEvents()
+
+
+def test_license_link_opens_only_the_local_packaged_directory(
+    window, tmp_path, monkeypatch
+):
+    from enigma.desktop import app as desktop_app
+
+    opened = []
+    monkeypatch.setattr(
+        desktop_app, "desktop_resource_directory", lambda name: tmp_path
+    )
+    monkeypatch.setattr(
+        desktop_app.QDesktopServices, "openUrl", lambda url: opened.append(url) or True
+    )
+    window._open_licenses("licenses")
+    assert len(opened) == 1 and opened[0].isLocalFile()
+    assert Path(opened[0].toLocalFile()) == tmp_path
+    assert "LGPLv3" in window.licenses_label.text()
+
+
+def test_missing_license_directory_reports_status_without_opening_a_url(
+    window, tmp_path, monkeypatch
+):
+    from enigma.desktop import app as desktop_app
+
+    monkeypatch.setattr(
+        desktop_app, "desktop_resource_directory", lambda name: tmp_path / "missing"
+    )
+    monkeypatch.setattr(
+        desktop_app.QDesktopServices,
+        "openUrl",
+        lambda url: pytest.fail("Missing files must not open a URL"),
+    )
+    window._open_licenses("licenses")
+    assert (
+        window.status_label.text()
+        == "License files are included in the Windows distribution."
+    )
+
+
+@pytest.mark.parametrize(
+    "theme,colors", [("light", _LIGHT_COLORS), ("dark", _DARK_COLORS)]
+)
+def test_license_link_is_keyboard_accessible_and_has_theme_contrast(
+    window, theme, colors
+):
+    window.appearance_combo.setCurrentIndex(window.appearance_combo.findData(theme))
+    foreground = window.licenses_label.palette().color(QPalette.ColorRole.Link).name()
+    assert _contrast_ratio(foreground, colors["background"]) >= 4.5
+    assert (
+        window.licenses_label.textInteractionFlags()
+        & Qt.TextInteractionFlag.LinksAccessibleByKeyboard
+    )
+
+
+@pytest.mark.parametrize("language", ["pl", "de", "it", "ja"])
+def test_license_notice_translation_has_no_encoding_replacement_characters(
+    window, language
+):
+    window.language_combo.setCurrentIndex(window.language_combo.findData(language))
+    notice = window.licenses_label.text()
+    assert "?" not in notice and "\ufffd" not in notice
+    assert 'href="licenses"' in notice
 
 
 def test_m3_round_trip_uses_the_same_process_button(window, qapp):

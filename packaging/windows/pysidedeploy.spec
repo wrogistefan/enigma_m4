@@ -15,7 +15,7 @@ android_packages =
 qml_files =
 excluded_qml_plugins =
 modules = Core,Gui,SvgWidgets,Widgets
-plugins = iconengines,imageformats,platforms,styles
+plugins = iconengines,platforms,styles
 
 [android]
 wheel_pyside =
@@ -25,7 +25,7 @@ plugins =
 [nuitka]
 macos.permissions =
 mode = standalone
-extra_args = --quiet --msvc=latest --assume-yes-for-downloads --noinclude-qt-translations --windows-console-mode=disable --output-filename=Enigma.exe --include-data-dir=src\\enigma\\desktop\\assets=enigma\\desktop\\assets --include-data-dir=src\\enigma\\desktop\\translations=enigma\\desktop\\translations --windows-file-version=@VERSION@.0 --windows-product-version=@VERSION@.0
+extra_args = --quiet --msvc=latest --assume-yes-for-downloads --noinclude-qt-translations --noinclude-qt-plugins=imageformats --noinclude-qt-plugins=tls --nofollow-import-to=PySide6.QtNetwork --nofollow-import-to=PySide6.QtPdf --nofollow-import-to=PySide6.QtWebEngineCore --nofollow-import-to=PySide6.QtWebEngineWidgets --windows-console-mode=disable --output-filename=Enigma.exe --include-data-dir=src\\enigma\\desktop\\assets=enigma\\desktop\\assets --include-data-dir=src\\enigma\\desktop\\translations=enigma\\desktop\\translations --windows-file-version=@VERSION@.0 --windows-product-version=@VERSION@.0
 
 [buildozer]
 mode = debug

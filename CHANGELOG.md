@@ -4,6 +4,10 @@
 
 ### Added
 
+- Include verified Qt/PySide corresponding sources and upstream runtime notices,
+  with a translated local license link and an explicit Qt dependency boundary.
+- Align Windows PySide6 with desktop-2fa at 6.12.1 while retaining Nuitka/MSVC.
+
 - Adapt desktop-2fa's synthetic installed acceptance, WACK XML checks and
   Python-free handoff bundle for Enigma, keeping real Store upload manual.
 

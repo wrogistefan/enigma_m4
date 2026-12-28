@@ -8,12 +8,17 @@ on:
       - "docs/desktop/WINDOWS_DOWNLOAD.md"
       - "docs/RELEASING.md"
       - "packaging/windows/**"
+      - "packaging/legal/**"
       - "pyproject.toml"
       - "scripts/build_windows_installer.py"
+      - "scripts/runtime_legal.py"
+      - "scripts/import_qt_legal.py"
+      - "scripts/windows_build_inventory.py"
       - "scripts/verify_windows_release.py"
       - "src/enigma/desktop/**"
       - "tests/test_desktop_package.py"
       - "tests/test_windows_release.py"
+      - "tests/test_runtime_legal.py"
   push:
     branches: [main]
     tags: ["v*"]
@@ -72,7 +77,15 @@ jobs:
       - name: Install the desktop build dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ".[desktop]" "PySide6==6.10.1"
+          python -m pip install ".[desktop]" "PySide6==6.12.1"
+
+      - uses: actions/cache@v4
+        with:
+          path: build/license-sources
+          key: enigma-runtime-sources-qt-6.12.1-svg-6a7157a9
+
+      - name: Verify runtime notices and corresponding source archives
+        run: python -m scripts.runtime_legal --fetch
 
       - name: Configure MSVC and build the Windows installer
         shell: pwsh

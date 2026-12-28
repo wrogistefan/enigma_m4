@@ -20,9 +20,25 @@ from PySide6.QtGui import QGuiApplication, QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 try:
-    from scripts.windows_build_inventory import inventory, sha256, source_state
+    from scripts.runtime_legal import install_materials
+    from scripts.runtime_legal import materials as runtime_materials
+    from scripts.runtime_legal import source_files as runtime_source_files
+    from scripts.windows_build_inventory import (
+        inventory,
+        sha256,
+        source_state,
+        validate_qt_runtime,
+    )
 except ModuleNotFoundError:
-    from windows_build_inventory import inventory, sha256, source_state
+    from runtime_legal import install_materials
+    from runtime_legal import materials as runtime_materials
+    from runtime_legal import source_files as runtime_source_files
+    from windows_build_inventory import (
+        inventory,
+        sha256,
+        source_state,
+        validate_qt_runtime,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_DIR = ROOT / "build" / "windows"
@@ -102,6 +118,12 @@ def main() -> None:
         raise SystemExit("The Windows installer must be built on Windows.")
     if struct.calcsize("P") != 8:
         raise SystemExit("The Windows x64 payload requires a 64-bit Python runtime.")
+    if PySide6.__version__ != "6.12.1" or sys.version_info[:3] != (3, 13, 11):
+        raise SystemExit(
+            "Reviewed Windows runtime requires Python 3.13.11 and PySide6 6.12.1."
+        )
+    runtime_materials(ROOT)
+    runtime_source_files(ROOT)
 
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     version = metadata["project"]["version"]
@@ -175,6 +197,7 @@ def main() -> None:
         raise RuntimeError(
             "The Windows deployment is missing the Qt Windows platform plugin."
         )
+    install_materials(ROOT, deployment_directory)
 
     license_directory = BUILD_DIR / "licenses"
     license_directory.mkdir(parents=True, exist_ok=True)
@@ -198,9 +221,14 @@ def main() -> None:
         "architecture": "x64",
         "python_license_sha256": sha256(license_directory / "Python-PSF-LICENSE.txt"),
     }
+    (deployment_directory / "enigma/desktop/legal/BUILD-INFO.json").write_text(
+        json.dumps(build_record, indent=2) + "\n", encoding="utf-8"
+    )
+    payload_inventory = inventory(deployment_directory)
+    validate_qt_runtime(payload_inventory)
     (BUILD_DIR / "payload-manifest.json").write_text(
         json.dumps(
-            {"build": build_record, "files_sha256": inventory(deployment_directory)},
+            {"build": build_record, "files_sha256": payload_inventory},
             indent=2,
         )
         + "\n",

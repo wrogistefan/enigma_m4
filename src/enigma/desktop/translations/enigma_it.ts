@@ -78,5 +78,7 @@
     <message><source>Cannot connect letter {letter} to itself.</source><translation>La lettera {letter} non può essere collegata a sé stessa.</translation></message>
     <message><source>Invalid plugboard character: {character}</source><translation>Carattere del pannello a spine non valido: {character}</translation></message>
     <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>Le coppie del pannello a spine devono usare il formato PO ML o A-B C-D.</translation></message>
+    <message><source>Uses Qt under LGPLv3. &lt;a href="licenses"&gt;Licenses and sources&lt;/a&gt;.</source><translation>Usa Qt con licenza LGPLv3. &lt;a href="licenses"&gt;Licenze e sorgenti&lt;/a&gt;.</translation></message>
+    <message><source>License files are included in the Windows distribution.</source><translation>I file delle licenze sono inclusi nella distribuzione per Windows.</translation></message>
   </context>
 </TS>

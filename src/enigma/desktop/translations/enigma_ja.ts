@@ -78,5 +78,7 @@
     <message><source>Cannot connect letter {letter} to itself.</source><translation>文字 {letter} を自分自身に接続することはできません。</translation></message>
     <message><source>Invalid plugboard character: {character}</source><translation>プラグボードの文字が無効です: {character}</translation></message>
     <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>プラグボードのペアは PO ML または A-B C-D 形式で入力してください。</translation></message>
+    <message><source>Uses Qt under LGPLv3. &lt;a href="licenses"&gt;Licenses and sources&lt;/a&gt;.</source><translation>QtをLGPLv3の条件で使用しています。&lt;a href="licenses"&gt;ライセンスとソース&lt;/a&gt;。</translation></message>
+    <message><source>License files are included in the Windows distribution.</source><translation>ライセンスファイルはWindows版に同梱されています。</translation></message>
   </context>
 </TS>

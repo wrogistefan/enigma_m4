@@ -63,3 +63,23 @@ def inventory(directory: Path) -> dict[str, str]:
 def verify_payload(directory: Path, expected: dict[str, str]) -> None:
     if inventory(directory) != expected:
         raise ValueError("Payload differs from successful build inventory")
+
+
+def validate_qt_runtime(files: dict[str, str]) -> None:
+    """Reject unused native Qt modules/plugins rather than silently bundling them."""
+    allowed_libraries = {
+        "qt6core.dll",
+        "qt6gui.dll",
+        "qt6widgets.dll",
+        "qt6svg.dll",
+        "qt6svgwidgets.dll",
+    }
+    for relative in files:
+        name = relative.rsplit("/", 1)[-1].casefold()
+        parts = relative.casefold().split("/")
+        if (
+            name.startswith("qt6")
+            and name.endswith(".dll")
+            and name not in allowed_libraries
+        ) or ("qt-plugins" in parts and ("imageformats" in parts or "tls" in parts)):
+            raise ValueError(f"Unexpected Qt runtime dependency: {relative}")
