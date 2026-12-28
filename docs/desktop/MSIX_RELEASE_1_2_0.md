@@ -3,11 +3,13 @@
 Updated: 2026-12-28. Status: active preparation, not submitted or published.
 The owner requested MSIX and full Store publication, superseding the earlier
 Store deferral. Target product version: **1.2.0**, MSIX version **1.2.0.0**.
-Current source version remains 1.1.2 until the release candidate is prepared.
-Foundation #74 and installed acceptance #75 are merged. Runtime/legal
-preparation proceeds on a separate branch, documented in
-[runtime redistribution](RUNTIME_REDISTRIBUTION.md); its new artifacts require
-renewed acceptance. Five-language listing drafts remain in PR #76.
+Source metadata is now 1.2.0 for the final candidate build. Earlier 1.1.2
+rehearsals remain separate evidence and are not final-version acceptance.
+Foundation #74, installed acceptance #75 and runtime/legal #77 are merged.
+The Qt 6.12.1/Nuitka 4.4.4 runtime passed compiled and installed synthetic CI;
+its final 1.2.0 artifacts require renewed acceptance. See
+[runtime redistribution](RUNTIME_REDISTRIBUTION.md). Five-language listing drafts
+are reviewed in PR #76; privacy pages from #78 are published and checked.
 Real-identity candidate builds are now blocked unless source metadata is exactly
 1.2.0; only synthetic rehearsals may use 1.1.2. See the
 [review dispositions](review/MSIX_REVIEW_DISPOSITIONS.md) for the shared gate,
@@ -70,16 +72,16 @@ required to build the package. No account credentials belong in the repository.
 | S2: prototype | Five-language full-trust x64 manifest, approved-artwork icons, legal resources, safe staging | Staging tests and MakeAppx schema/assets check passed with a non-runnable synthetic payload |
 | S3: candidate build | Refactor standalone build reuse without changing EXE behavior; reuse d2fa SDK bootstrap; MakeAppx validation; clean-source and payload inventory checks; source/tool provenance and SHA-256 | Foundation CI, real compilation and synthetic MSIX passed; see the linked evidence record; final 1.2.0 version remains pending |
 | S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | Synthetic installed CI passed (inventory, bundled smoke, uninstall and certificate cleanup); native owner/update/WACK results pending |
-| S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Planned |
-| S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Planned; local artwork exists but is unreviewed |
-| S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Planned |
+| S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Runtime CI and installed synthetic lifecycle passed; final 1.2.0, native owner and WACK evidence pending |
+| S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Five-language listing draft prepared; five privacy pages published and checked; final candidate screenshots and owner portal choices pending |
+| S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Source version/changelog prepared for 1.2.0; exact final artifacts, tag and separate publication gates pending |
 | S8: certification | Owner manually uploads exact candidate in Partner Center, completes submission and publishes after certification; record actual results | Owner-operated; pending package handoff and Microsoft review |
 | S9: public verification | Verify public listing and Store install/update; update all five website locales through existing Website workflow and check live result | Planned; requires Store availability |
 
 Work can begin today; Microsoft controls certification timing. A local package,
 green CI or a draft listing does not establish Store publication.
 
-Local verification: 27 tests passed across MSIX preparation, inventory/candidate
+Historical prototype verification: 27 tests passed across MSIX preparation, inventory/candidate
 boundaries and existing Windows release verification. Synthetic staging exercised
 XML generation, icon dimensions and license inclusion; invalid identities,
 versions, destructive destinations and modified/extra/missing payload files were
@@ -88,7 +90,9 @@ the expected package family from the configured Name/Publisher successfully.
 MakeAppx 10.0.26100.9457 packed the synthetic schema fixture successfully with
 validation enabled. The fixture contains a deliberately non-runnable executable;
 this validates schema/assets, not Enigma execution, installation or certification.
-No real executable build, installed lifecycle test or WACK run is recorded yet.
+At that prototype stage, executable build, installed lifecycle and WACK were
+not established. Later compiled/installed results supersede that limitation;
+WACK remains pending.
 The full local regression suite subsequently passed: **388 tests**, using
 `python -m pytest -q -p no:cacheprovider`. This is a local source-test result;
 remote CI, real compiled payload and installed acceptance remain pending.

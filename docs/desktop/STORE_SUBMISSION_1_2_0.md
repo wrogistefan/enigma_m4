@@ -31,9 +31,11 @@ roles; do not upload them as this product's Store MSIX.
 The website includes complete desktop privacy pages at `/privacy/`,
 `/pl/privacy/`, `/de/privacy/`, `/it/privacy/` and `/ja/privacy/`. The proposed
 production URL is `https://enigma.edu.pl/privacy/`, with corresponding localized
-paths. Source, metadata and local builds are prepared; do not enter these URLs
-as verified Store evidence until the existing Website workflow has deployed the
-change and each public page has been checked.
+paths. All five pages were published and checked on 2026-12-28 through
+[Website run 52309819903](https://github.com/wrogistefan/enigma_m4/actions/runs/52309819903),
+from merged commit `655bfcc3dff68c23a60db7ad4c22dcfe1361fc88`. HTTP 200,
+locale/canonical metadata, all five language alternates, sitemap entries and the
+production robots sitemap URL were verified live.
 
 Support uses the existing public project issue tracker:
 `https://github.com/wrogistefan/enigma_m4/issues`. No unverified support email
@@ -50,7 +52,9 @@ Validation on 2026-12-28: Astro checked 58 files with zero diagnostics; formatti
 the 40-page static build, site/content checks and both worker tests passed.
 The indexed `https://enigma.edu.pl` build also passed canonical, language,
 sitemap and privacy-disclosure checks. These are build checks, not evidence
-that the pages have been deployed or visually reviewed in a native browser.
+that the pages have been deployed. Subsequent publication was verified as
+recorded above. Local Edge review confirmed all five at 390px without horizontal
+overflow, with Polish/Japanese text and footer screenshots visually inspected.
 
 ## Owner actions in Partner Center
 

@@ -2,23 +2,6 @@
 
 ## [Unreleased]
 
-### Added
-
-- Include verified Qt/PySide corresponding sources and upstream runtime notices,
-  with a translated local license link and an explicit Qt dependency boundary.
-- Align Windows PySide6 with desktop-2fa at 6.12.1 while retaining Nuitka/MSVC.
-
-- Adapt desktop-2fa's synthetic installed acceptance, WACK XML checks and
-  Python-free handoff bundle for Enigma, keeping real Store upload manual.
-
-- Start the owner-requested 1.2.0 Microsoft Store roadmap with a five-language
-  MSIX manifest and non-destructive prototype staging from the Windows payload.
-  This does not constitute a built, certified or published Store release.
-- Reuse desktop-2fa's pinned Microsoft SDK bootstrap and document the owner's
-  manual Partner Center submission handoff without Store API automation.
-- Add standalone Windows payload inventories, separate synthetic/Store MSIX
-  candidates and a candidate-only CI workflow, preserving the Inno EXE channel.
-
 ### Changed
 
 - Add the owner-approved Enigma foundations article in all five website languages,
@@ -37,6 +20,38 @@
 - Link all website locales to the published Windows release and its matching
   verification guide; derive sitemap URLs from the configured site origin.
 - Check indexed enigma.edu.pl output in the existing website CI workflow.
+
+
+## [1.2.0] — release candidate, 2026-12-28
+
+Prepared for manual Microsoft Store submission as MSIX 1.2.0.0. This source
+version is not a claim of Store certification, publication or final clean-host
+acceptance. The existing EXE/PyPI channels retain their separate release gates.
+
+### Added
+
+- Include verified Qt/PySide corresponding sources and upstream runtime notices,
+  with a translated local license link and an explicit Qt dependency boundary.
+- Align Windows PySide6 with desktop-2fa at 6.12.1 while retaining Nuitka/MSVC.
+
+- Adapt desktop-2fa's synthetic installed acceptance, WACK XML checks and
+  Python-free handoff bundle for Enigma, keeping real Store upload manual.
+
+- Start the owner-requested 1.2.0 Microsoft Store roadmap with a five-language
+  MSIX manifest and non-destructive prototype staging from the Windows payload.
+  This does not constitute a built, certified or published Store release.
+- Reuse desktop-2fa's pinned Microsoft SDK bootstrap and document the owner's
+  manual Partner Center submission handoff without Store API automation.
+- Add standalone Windows payload inventories, separate synthetic/Store MSIX
+  candidates and a candidate-only CI workflow, preserving the Inno EXE channel.
+
+### Build and compatibility
+
+- Pin Windows Python 3.13.11 x64, PySide6/Qt 6.12.1 and Nuitka 4.4.4 with MSVC 2022.
+- Keep deployment staging and cleanup inside the build directory; bound synthetic
+  startup tests and preserve opt-in failure diagnostics.
+- Preserve simulator/API/CLI behavior, settings keys and local-only message
+  processing; no data-format migration is required.
 
 
 ## [1.1.2] — 2026-12-08
