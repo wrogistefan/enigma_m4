@@ -31,15 +31,15 @@ const copy = discovery[locale];
     >
     {
       articleAvailable && (
-        <a class="button button-secondary" href={articleHref(locale)}>
-          {copy.readArticle} <span aria-hidden="true">→</span>
+        <a class="button button-secondary" href="#reading">
+          {copy.browse} <span aria-hidden="true">→</span>
         </a>
       )
     }
   </div>
 </section>
 
-<div class="reading-shelf page-width" id="reading">
+<div class="reading-shelf page-width" id="reading" tabindex="-1">
   {
     articleAvailable && (
       <section
