@@ -1,8 +1,14 @@
 # Enigma M4 1.2.0: manual Store submission handoff
 
-Status: preparation checklist. No final package is attached or certified yet.
+Status: candidate b333f49 built and owner-tested; not submitted or certified.
 The owner performs every Partner Center action manually, following the same
 handoff model used for desktop-2fa. No Store API integration is planned.
+
+Candidate `b333f49` has completed native owner acceptance. See the
+[candidate evidence and DPI disposition](review/OWNER_ACCEPTANCE_B333F49.md).
+WACK remains WARNING with zero required failures; the owner accepts the DPI
+warning as non-blocking. The optional blocked-executable finding remains disclosed.
+This does not establish Microsoft certification or publication.
 
 ## Files to deliver to the owner
 

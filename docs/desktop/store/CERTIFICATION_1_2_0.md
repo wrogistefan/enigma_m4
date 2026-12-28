@@ -1,7 +1,7 @@
 # Enigma M4 1.2.0: certification and privacy preparation
 
-Status: draft, not submitted. Fill candidate identifiers only after the final
-1.2.0 build. Do not copy hashes from the 1.1.2 pipeline rehearsal.
+Status: candidate b333f49 built and owner-tested; not submitted. See the
+[owner acceptance and WACK disposition](../review/OWNER_ACCEPTANCE_B333F49.md).
 
 ## Candidate record
 
@@ -11,10 +11,10 @@ Status: draft, not submitted. Fill candidate identifiers only after the final
 | Publisher | `CN=46A76D20-AF16-4283-924D-62068ED183AF` |
 | Target package version | `1.2.0.0` |
 | Architecture / minimum | x64 / Windows 11 build 22000 |
-| Source commit/tag | Pending |
-| Unsigned Store MSIX SHA-256 | Pending |
-| Installed synthetic acceptance | Pending |
-| WACK result and dispositions | Pending |
+| Source commit/tag | `b333f497846e5439dfccbee48ecd105d5b91e6af`; no release tag |
+| Unsigned Store MSIX SHA-256 | `ada14adfc746f687458939e111dda3140230bb01cc5a625450e33322ac254d84` |
+| Installed synthetic acceptance | CI run 52331812698 and native manual acceptance confirmed |
+| WACK result and dispositions | WARNING; zero required failures; DPI warning accepted by owner; optional blocked-executable finding disclosed |
 
 ## Reviewer notes draft
 
@@ -33,9 +33,17 @@ It is not an AppContainer sandbox. No service, startup task, camera or network
 capability is declared in the package manifest. Simulator processing is local.
 This historical simulator is not intended for modern data protection.
 
-Replace this draft with actual final-candidate identity and test results before
-submission. Do not attach an earlier candidate's WACK XML as evidence for a new
-package. Store-delivered installation needs its own acceptance result.
+For candidate b333f49, WACK 10.0.26100.9457 reports an overall WARNING: zero
+required failures, one required DPI warning and one optional blocked-executable
+failure. The embedded executable declares PerMonitorV2; the owner accepts the DPI
+warning after real-device testing without observed DPI issues. Static process API
+and executable-name references occur in the bundled Python/Qt runtime and original
+corresponding-source archives. These findings remain disclosed for certification
+review; they do not establish simulator-triggered command execution. Original
+reports are retained for these exact bytes. This is not a clean WACK PASS.
+
+Do not attach an earlier candidate's WACK XML as evidence for a new package.
+Store-delivered installation needs its own acceptance result.
 
 ## Technical facts for the privacy page
 

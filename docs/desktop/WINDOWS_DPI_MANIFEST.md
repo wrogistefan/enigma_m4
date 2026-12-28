@@ -22,3 +22,8 @@ These checks do not replace fresh installed GUI checks at different scaling
 settings or WACK against the rebuilt candidate. The earlier acceptance and
 optional blocked-executable findings remain evidence for the earlier bytes;
 they do not certify a replacement package.
+
+The [rebuilt candidate acceptance](review/OWNER_ACCEPTANCE_B333F49.md) records
+the repeated WACK warning and the owner's explicit decision to accept DPI as
+non-blocking after real-device testing. Preserve the current payload; no further
+DPI rebuild is planned. The actual WACK result remains WARNING.
