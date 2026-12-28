@@ -1,0 +1,588 @@
+{
+  "rejewski-rozycki-zygalski": {
+    "de": {
+      "title": "Wer waren Rejewski, Różycki und Zygalski?",
+      "description": "Rejewski, Różycki und Zygalski: Studium in Poznań, Arbeit im Chiffrenbüro, Kriegswege und die spätere Erinnerung an ihre Leistungen.",
+      "slug": "rejewski-rozycki-zygalski",
+      "keywords": [
+        "Marian Rejewski",
+        "Jerzy Różycki",
+        "Henryk Zygalski",
+        "Chiffrenbüro",
+        "Enigma-Geschichte"
+      ],
+      "og_title": "Wer waren Rejewski, Różycki und Zygalski?",
+      "og_description": "Rejewski, Różycki und Zygalski: Studium in Poznań, Arbeit im Chiffrenbüro, Kriegswege und die spätere Erinnerung an ihre Leistungen.",
+      "title_characters": 41,
+      "description_characters": 132,
+      "main_text_space_delimited_words": 1021,
+      "complete_markdown_space_delimited_words": 1335,
+      "main_text_characters": 7926,
+      "internal_links": [
+        {
+          "label": "vorige historische Artikel",
+          "href": "/de/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "Die historische Entwicklung",
+          "href": "/de/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "die Maschine Schritt für Schritt",
+          "href": "/de/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "die Grundlagenlektion",
+          "href": "/de/learn/enigma/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Waren alle drei Mathematiker?",
+          "answer": "Ja. Ausbildung und kryptologische Arbeit waren mit Mathematik verbunden; Różycki schloss außerdem Geografie ab. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Arbeiteten sie gemeinsam in Bletchley Park?",
+          "answer": "So lässt sich ihre gemeinsame Laufbahn nicht korrekt beschreiben. Zu deren wesentlichen Orten gehörten Polen und Frankreich. Różycki starb 1942; der spätere Dienst seiner Kollegen in Großbritannien bedeutet keine gemeinsame Tätigkeit aller drei in der britischen Enigma-Sektion. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Endete der polnische Beitrag 1939?",
+          "answer": "Nein. Die Kryptologen arbeiteten in Frankreich weiter; die Übergabe an die Alliierten beendete ihre beruflichen Lebenswege nicht. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Lässt sich jede Leistung genau zuordnen?",
+          "answer": "Wichtige Arbeiten lassen sich zuordnen, doch die Dokumentation ist kein vollständiges Verzeichnis individueller Tätigkeiten. Różyckis Biografie nennt diese Grenze ausdrücklich. [S1](#s1)",
+          "source_ids": ["S1"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "en": {
+      "title": "Who were Rejewski, Różycki and Zygalski?",
+      "description": "Meet Rejewski, Różycki and Zygalski: their Poznań studies, Cipher Bureau work, wartime journeys and the later remembrance of their achievements.",
+      "slug": "rejewski-rozycki-zygalski",
+      "keywords": [
+        "Marian Rejewski",
+        "Jerzy Różycki",
+        "Henryk Zygalski",
+        "Polish Cipher Bureau",
+        "Enigma history"
+      ],
+      "og_title": "Who were Rejewski, Różycki and Zygalski?",
+      "og_description": "Meet Rejewski, Różycki and Zygalski: their Poznań studies, Cipher Bureau work, wartime journeys and the later remembrance of their achievements.",
+      "title_characters": 40,
+      "description_characters": 144,
+      "main_text_space_delimited_words": 1122,
+      "complete_markdown_space_delimited_words": 1461,
+      "main_text_characters": 7750,
+      "internal_links": [
+        {
+          "label": "previous historical article",
+          "href": "/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "Enigma's historical story",
+          "href": "/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "the machine step by step",
+          "href": "/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "the foundations lesson",
+          "href": "/learn/enigma/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Were all three mathematicians?",
+          "answer": "Yes. Their education and cryptological work involved mathematics; Różycki also graduated in geography. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Did the three work together at Bletchley Park?",
+          "answer": "That is not an accurate description of their shared career. Its principal settings included Poland and France. Różycki died in 1942; Rejewski and Zygalski's later service in Britain does not mean all three joined its British Enigma section. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Did Polish participation end in 1939?",
+          "answer": "No. They continued working in France; transferring knowledge to the Allies did not end their professional histories. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Can every achievement be assigned precisely?",
+          "answer": "Important works can be attributed, but the documentation is not a complete record of each person's activities. Różycki's biography expressly notes this limit. [S1](#s1)",
+          "source_ids": ["S1"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "it": {
+      "title": "Chi erano Rejewski, Różycki e Zygalski?",
+      "description": "Rejewski, Różycki e Zygalski: dagli studi a Poznań al Biuro Szyfrów, dai percorsi di guerra alla memoria del loro contributo.",
+      "slug": "rejewski-rozycki-zygalski",
+      "keywords": [
+        "Marian Rejewski",
+        "Jerzy Różycki",
+        "Henryk Zygalski",
+        "Biuro Szyfrów",
+        "storia di Enigma"
+      ],
+      "og_title": "Chi erano Rejewski, Różycki e Zygalski?",
+      "og_description": "Rejewski, Różycki e Zygalski: dagli studi a Poznań al Biuro Szyfrów, dai percorsi di guerra alla memoria del loro contributo.",
+      "title_characters": 39,
+      "description_characters": 125,
+      "main_text_space_delimited_words": 1089,
+      "complete_markdown_space_delimited_words": 1428,
+      "main_text_characters": 7678,
+      "internal_links": [
+        {
+          "label": "precedente articolo storico",
+          "href": "/it/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "La storia degli accessi alle comunicazioni Enigma",
+          "href": "/it/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "la macchina passo dopo passo",
+          "href": "/it/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "la lezione introduttiva",
+          "href": "/it/learn/enigma/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Erano tutti matematici?",
+          "answer": "Sì. Formazione e lavoro crittologico erano legati alla matematica; Różycki si laureò anche in geografia. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Lavorarono insieme a Bletchley Park?",
+          "answer": "Non è una descrizione corretta della loro carriera comune, le cui sedi principali comprendevano Polonia e Francia. Różycki morì nel 1942; il successivo servizio dei colleghi in Gran Bretagna non significa che tutti e tre entrarono nella sezione britannica di Enigma. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Il contributo polacco terminò nel 1939?",
+          "answer": "No. Continuarono a lavorare in Francia; la consegna agli alleati non concluse le loro storie professionali. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Ogni risultato può essere attribuito esattamente?",
+          "answer": "Conosciamo l'attribuzione di lavori importanti, ma la documentazione non elenca tutte le attività individuali. Il profilo di Różycki dichiara questo limite. [S1](#s1)",
+          "source_ids": ["S1"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "ja": {
+      "title": "レイェフスキ、ルジツキ、ジガルスキとは誰か",
+      "description": "ポズナンでの数学の学習から暗号局の仕事、戦時の移動と戦後まで。レイェフスキ、ルジツキ、ジガルスキの歩みをたどります。",
+      "slug": "rejewski-rozycki-zygalski",
+      "keywords": [
+        "Marian Rejewski",
+        "Jerzy Różycki",
+        "Henryk Zygalski",
+        "ポーランド暗号局",
+        "エニグマの歴史"
+      ],
+      "og_title": "レイェフスキ、ルジツキ、ジガルスキとは誰か",
+      "og_description": "ポズナンでの数学の学習から暗号局の仕事、戦時の移動と戦後まで。レイェフスキ、ルジツキ、ジガルスキの歩みをたどります。",
+      "title_characters": 21,
+      "description_characters": 58,
+      "main_text_space_delimited_words": null,
+      "complete_markdown_space_delimited_words": null,
+      "main_text_characters": 3093,
+      "internal_links": [
+        {
+          "label": "前の歴史記事",
+          "href": "/ja/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "エニグマ解読の歴史",
+          "href": "/ja/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "機械の動作を順に追う記事",
+          "href": "/ja/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "基礎レッスン",
+          "href": "/ja/learn/enigma/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "三人とも数学者でしたか？",
+          "answer": "はい。教育と暗号学の仕事は数学と結び付いていました。ルジツキは地理学も修了しています。[S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "三人でブレッチリー・パークに勤務しましたか？",
+          "answer": "共同の経歴をそう説明するのは不正確です。主な舞台にはポーランドとフランスがあり、ルジツキは1942年に死去しました。他の二人の後年の英国での勤務も、三人が英国のエニグマ部門に入ったことを意味しません。[S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "ポーランドの貢献は1939年に終わりましたか？",
+          "answer": "いいえ。フランスでも仕事を続けました。連合国への知識の移転は職業人生の終わりではありません。[S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "すべての仕事を個人に正確に割り振れますか？",
+          "answer": "主要な仕事の帰属は知られていますが、個人の活動すべてを示す記録ではありません。ルジツキの人物紹介はその限界を明記しています。[S1](#s1)",
+          "source_ids": ["S1"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "pl": {
+      "title": "Kim byli Rejewski, Różycki i Zygalski?",
+      "description": "Poznaj losy Rejewskiego, Różyckiego i Zygalskiego: od studiów w Poznaniu, przez Biuro Szyfrów, po wojenną emigrację i pamięć o ich pracy.",
+      "slug": "rejewski-rozycki-zygalski",
+      "keywords": [
+        "Marian Rejewski",
+        "Jerzy Różycki",
+        "Henryk Zygalski",
+        "Biuro Szyfrów",
+        "historia Enigmy"
+      ],
+      "og_title": "Kim byli Rejewski, Różycki i Zygalski?",
+      "og_description": "Poznaj losy Rejewskiego, Różyckiego i Zygalskiego: od studiów w Poznaniu, przez Biuro Szyfrów, po wojenną emigrację i pamięć o ich pracy.",
+      "title_characters": 38,
+      "description_characters": 137,
+      "main_text_space_delimited_words": 1204,
+      "complete_markdown_space_delimited_words": 1550,
+      "main_text_characters": 9210,
+      "internal_links": [
+        {
+          "label": "poprzednim artykule historycznym",
+          "href": "/pl/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "Historia odczytywania Enigmy",
+          "href": "/pl/learn/was-enigma-really-broken/"
+        },
+        {
+          "label": "działanie maszyny krok po kroku",
+          "href": "/pl/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "lekcja podstawowa",
+          "href": "/pl/learn/enigma/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Czy wszyscy trzej byli matematykami?",
+          "answer": "Tak. Ich wykształcenie i praca kryptologiczna wiązały się z matematyką; Różycki ukończył również geografię. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Czy pracowali razem w Bletchley Park?",
+          "answer": "Nie należy tak opisywać ich wspólnej pracy. Jej zasadnicze etapy obejmowały Polskę i Francję. Różycki zginął w 1942 roku, a późniejsza służba Rejewskiego i Zygalskiego w Wielkiej Brytanii nie oznaczała wspólnego zatrudnienia tej trójki w brytyjskiej sekcji Enigmy. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Czy po 1939 roku polski wkład się zakończył?",
+          "answer": "Nie. Kryptolodzy kontynuowali pracę we Francji; przekazanie wiedzy aliantom nie było końcem ich biografii zawodowych. [S1](#s1); [S3](#s3)",
+          "source_ids": ["S1", "S3"]
+        },
+        {
+          "question": "Czy znamy dokładny podział wszystkich osiągnięć?",
+          "answer": "Znamy przypisania istotnych prac i narzędzi, ale dokumentacja nie daje pełnego wykazu indywidualnych czynności. Szczególnie wyraźnie zaznacza to biogram Różyckiego. [S1](#s1)",
+          "source_ids": ["S1"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    }
+  },
+  "enigma-rotors": {
+    "de": {
+      "title": "Walzen: das Herz der Enigma",
+      "description": "Enigma-Walzen verstehen: Verdrahtung, Stellung, Ringstellung und Kerbe. Mit dem Unterschied zwischen beweglichen Walzen und der Zusatzwalze der M4.",
+      "slug": "enigma-rotors",
+      "keywords": [
+        "Enigma-Walzen",
+        "Ringstellung",
+        "Walzenstellung",
+        "Enigma M3",
+        "Enigma M4"
+      ],
+      "og_title": "Walzen: das Herz der Enigma",
+      "og_description": "Enigma-Walzen verstehen: Verdrahtung, Stellung, Ringstellung und Kerbe. Mit dem Unterschied zwischen beweglichen Walzen und der Zusatzwalze der M4.",
+      "title_characters": 27,
+      "description_characters": 147,
+      "main_text_space_delimited_words": 988,
+      "complete_markdown_space_delimited_words": 1272,
+      "main_text_characters": 7694,
+      "internal_links": [
+        {
+          "label": "vorige Artikel",
+          "href": "/de/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "Grundlagenlektion",
+          "href": "/de/learn/enigma/"
+        },
+        {
+          "label": "Die Geschichte der Enigma-Entzifferung",
+          "href": "/de/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Verändert Drehen die Verdrahtung?",
+          "answer": "Nein, nur deren Orientierung gegenüber den Nachbarkontakten. [S1, S. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Sind Fenster A und Ring A dasselbe?",
+          "answer": "Nein. Das eine beschreibt die sichtbare Stellung, das andere Ring und Körper zueinander. Beide Angaben werden gebraucht. [S1, S. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Schalten alle vier M4-Walzen beim Schreiben weiter?",
+          "answer": "Nein. Drei werden fortgeschaltet; die griechische Walze behält ihre manuelle Einstellung. [S2, „The Stepping Mechanism“](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Liefert eine Walzentabelle das Ergebnis der ganzen Maschine?",
+          "answer": "Nein. Sie beschreibt nur ein Bauteil in einer Bezugsstellung, nicht den gesamten Stromkreis samt Rückweg. [S1, S. 2–3](#s1); [S2, „Rotor Wiring Tables“](#s2)",
+          "source_ids": ["S1", "S2"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "en": {
+      "title": "Rotors: the heart of Enigma",
+      "description": "Understand Enigma's rotor wiring, position, ring setting and notch. Distinguish rotation, Ringstellung and the stationary Greek rotor in M4.",
+      "slug": "enigma-rotors",
+      "keywords": [
+        "Enigma rotors",
+        "Ringstellung",
+        "rotor position",
+        "Enigma M3",
+        "Enigma M4"
+      ],
+      "og_title": "Rotors: the heart of Enigma",
+      "og_description": "Understand Enigma's rotor wiring, position, ring setting and notch. Distinguish rotation, Ringstellung and the stationary Greek rotor in M4.",
+      "title_characters": 27,
+      "description_characters": 140,
+      "main_text_space_delimited_words": 1149,
+      "complete_markdown_space_delimited_words": 1465,
+      "main_text_characters": 7536,
+      "internal_links": [
+        {
+          "label": "step-by-step article",
+          "href": "/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "foundations lesson",
+          "href": "/learn/enigma/"
+        },
+        {
+          "label": "The history of reading Enigma traffic",
+          "href": "/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Does rotation rewire a rotor?",
+          "answer": "No. It changes fixed wiring's orientation relative to neighbouring contacts. [S1, pp. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Are window A and ring A the same setting?",
+          "answer": "No. One describes visible position; the other relates ring and core. Both are needed. [S1, pp. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Do all four M4 rotors step while typing?",
+          "answer": "No. Three step; the Greek rotor retains its manually selected position. [S2, “The Stepping Mechanism”](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Does a single rotor table give Enigma's output?",
+          "answer": "No. It describes one component in a reference orientation, not the complete circuit and return path. [S1, pp. 2–3](#s1); [S2, “Rotor Wiring Tables”](#s2)",
+          "source_ids": ["S1", "S2"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "it": {
+      "title": "Rotori: il cuore di Enigma",
+      "description": "Scopri cablaggio, posizione, anello e tacca dei rotori Enigma. Distingui la rotazione dalla Ringstellung e dal rotore greco fermo della M4.",
+      "slug": "enigma-rotors",
+      "keywords": [
+        "rotori Enigma",
+        "Ringstellung",
+        "posizione del rotore",
+        "Enigma M3",
+        "Enigma M4"
+      ],
+      "og_title": "Rotori: il cuore di Enigma",
+      "og_description": "Scopri cablaggio, posizione, anello e tacca dei rotori Enigma. Distingui la rotazione dalla Ringstellung e dal rotore greco fermo della M4.",
+      "title_characters": 26,
+      "description_characters": 139,
+      "main_text_space_delimited_words": 1101,
+      "complete_markdown_space_delimited_words": 1409,
+      "main_text_characters": 7610,
+      "internal_links": [
+        {
+          "label": "articolo precedente",
+          "href": "/it/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "lezione introduttiva",
+          "href": "/it/learn/enigma/"
+        },
+        {
+          "label": "La storia della lettura delle comunicazioni Enigma",
+          "href": "/it/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "La rotazione modifica il cablaggio?",
+          "answer": "No. Modifica l'orientamento del cablaggio fisso rispetto ai contatti vicini. [S1, pp. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Finestrella A e anello A sono la stessa impostazione?",
+          "answer": "No. Una descrive la posizione visibile, l'altra la relazione fra anello e nucleo. Servono entrambe. [S1, pp. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Avanzano tutti e quattro i rotori M4?",
+          "answer": "No. Ne avanzano tre; il greco conserva la posizione scelta manualmente. [S2, “The Stepping Mechanism”](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "La tabella di un rotore dà il risultato dell'intera macchina?",
+          "answer": "No. Descrive un solo componente in un riferimento, non l'intero circuito e il ritorno. [S1, pp. 2–3](#s1); [S2, “Rotor Wiring Tables”](#s2)",
+          "source_ids": ["S1", "S2"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "ja": {
+      "title": "ローター：エニグマの心臓部",
+      "description": "エニグマのローターの配線、位置、リング設定、切り欠きを解説。回転とRingstellung、M4の動かない追加ローターを区別します。",
+      "slug": "enigma-rotors",
+      "keywords": [
+        "エニグマのローター",
+        "Ringstellung",
+        "リング設定",
+        "ローター位置",
+        "Enigma M3",
+        "Enigma M4"
+      ],
+      "og_title": "ローター：エニグマの心臓部",
+      "og_description": "エニグマのローターの配線、位置、リング設定、切り欠きを解説。回転とRingstellung、M4の動かない追加ローターを区別します。",
+      "title_characters": 13,
+      "description_characters": 66,
+      "main_text_space_delimited_words": null,
+      "complete_markdown_space_delimited_words": null,
+      "main_text_characters": 3366,
+      "internal_links": [
+        {
+          "label": "前の記事",
+          "href": "/ja/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "基礎レッスン",
+          "href": "/ja/learn/enigma/"
+        },
+        {
+          "label": "エニグマの通信を読む取り組みの歴史",
+          "href": "/ja/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "回転すると配線が変わりますか？",
+          "answer": "いいえ。固定の配線の、隣接接点に対する向きが変わります。[S1, 原文3–5頁](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "窓のAとリングのAは同じ設定ですか？",
+          "answer": "いいえ。見える位置と、リング・芯の関係をそれぞれ示します。両方の指定が必要です。[S1, 原文3–5頁](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "M4は四つとも入力中に進みますか？",
+          "answer": "いいえ。三つが進み、ギリシャ文字ローターは手で決めた位置を保ちます。[S2, “The Stepping Mechanism”](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "一つのローターの表が機械全体の出力を示しますか？",
+          "answer": "いいえ。基準位置にある一部品の表であり、他の部品と帰路を含む回路全体の表ではありません。[S1, 原文2–3頁](#s1); [S2, “Rotor Wiring Tables”](#s2)",
+          "source_ids": ["S1", "S2"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "pl": {
+      "title": "Wirniki: serce Enigmy",
+      "description": "Poznaj wirnik Enigmy: okablowanie, pozycję, pierścień i wycięcie. Rozróżnij obrót, Ringstellung oraz nieruchomy wirnik grecki modelu M4.",
+      "slug": "enigma-rotors",
+      "keywords": [
+        "wirniki Enigmy",
+        "rotor",
+        "Ringstellung",
+        "pozycja wirnika",
+        "Enigma M3",
+        "Enigma M4"
+      ],
+      "og_title": "Wirniki: serce Enigmy",
+      "og_description": "Poznaj wirnik Enigmy: okablowanie, pozycję, pierścień i wycięcie. Rozróżnij obrót, Ringstellung oraz nieruchomy wirnik grecki modelu M4.",
+      "title_characters": 21,
+      "description_characters": 136,
+      "main_text_space_delimited_words": 1313,
+      "complete_markdown_space_delimited_words": 1635,
+      "main_text_characters": 9613,
+      "internal_links": [
+        {
+          "label": "poprzednim artykule",
+          "href": "/pl/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "lekcja podstawowa",
+          "href": "/pl/learn/enigma/"
+        },
+        {
+          "label": "Historia odczytywania Enigmy",
+          "href": "/pl/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Czy obrót wirnika zmienia jego okablowanie?",
+          "answer": "Nie. Zmienia orientację stałego okablowania względem sąsiednich kontaktów. [S1, s. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Czy litera A w okienku i pierścień A oznaczają to samo?",
+          "answer": "Nie. Pierwsza opisuje pozycję widoczną w obudowie, druga relację pierścienia i rdzenia. Do pełnego opisu potrzebne są oba ustawienia. [S1, s. 3–5](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Czy wszystkie cztery wirniki M4 obracają się przy pisaniu?",
+          "answer": "Nie. Mechanizm klawiszy przesuwa trzy wirniki ruchome; grecki wirnik pozostaje na ręcznie ustawionej pozycji. [S2, „The Stepping Mechanism”](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Czy tabela jednego wirnika podaje wynik całej Enigmy?",
+          "answer": "Nie. Opisuje połączenia jednego elementu w określonym odniesieniu; pełna droga obejmuje inne elementy i przejście powrotne. [S1, s. 2–3](#s1); [S2, „Rotor Wiring Tables”](#s2)",
+          "source_ids": ["S1", "S2"]
+        }
+      ],
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    }
+  }
+}

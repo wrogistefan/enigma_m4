@@ -5,6 +5,7 @@ import { isPlatformLocale, sectionHref } from "../platform";
 import { discovery } from "../learning/discovery";
 import { articleAvailable } from "../articles";
 import { privacy, privacyHref } from "../privacy";
+import { supportCopy } from "../support";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -42,6 +43,7 @@ const { locale, page } = Astro.props;
         >{page.footer.contribute}</a
       >
       <a href={privacyHref(locale)}>{privacy[locale].link}</a>
+      <a href={`${homeHref(locale)}#support`}>{supportCopy[locale].link}</a>
     </nav>
   </div>
 </footer>

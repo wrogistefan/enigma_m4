@@ -8,6 +8,12 @@ import {
 } from "../articles/how-enigma-worked";
 import { discovery } from "../learning/discovery";
 import { enigmaLessons, lessonHref } from "../learning/enigma";
+import {
+  getReviewArticle,
+  reviewHref,
+  reviewPublished,
+  reviewSlugs,
+} from "../articles/review";
 interface Props {
   locale: Locale;
 }
@@ -44,6 +50,22 @@ const copy = discovery[locale];
         <p class="eyebrow" id="articles-heading">
           {copy.latest}
         </p>
+        {reviewPublished &&
+          reviewSlugs.map((slug) => {
+            const article = getReviewArticle(slug, locale).copy;
+            return (
+              <div class="new-reading" data-published-article={slug}>
+                <p class="series-label">{article.series}</p>
+                <h2>
+                  <a href={reviewHref(slug, locale)}>{article.title}</a>
+                </h2>
+                <p class="reading-description">{article.subtitle}</p>
+                <a class="reading-action" href={reviewHref(slug, locale)}>
+                  {copy.readArticle} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            );
+          })}
         {workedAvailable && (
           <div class="new-reading">
             <p class="series-label">{getWorkedArticle(locale).copy.series}</p>
@@ -107,6 +129,7 @@ const copy = discovery[locale];
   }
   .reading-shelf {
     display: grid;
+    align-items: start;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     padding-block: 0 56px;

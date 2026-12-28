@@ -1,0 +1,184 @@
+{
+  "why-i-built-enigma": {
+    "de": {
+      "title": "Warum ich einen Enigma-Simulator schrieb",
+      "description": "Mein Enigma-Simulator begann als C++-Aufgabe. Nach zwanzig Jahren folgten Python, historische Beispiele und Tests, die ein genaueres Modell verlangten.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "Enigma-Simulator",
+        "Python lernen",
+        "C++",
+        "Kompatibilitätstests",
+        "Doppelschritt"
+      ],
+      "og_title": "Warum ich einen Enigma-Simulator schrieb",
+      "og_description": "Mein Enigma-Simulator begann als C++-Aufgabe. Nach zwanzig Jahren folgten Python, historische Beispiele und Tests, die ein genaueres Modell verlangten.",
+      "title_characters": 40,
+      "description_characters": 151,
+      "main_text_space_delimited_words": 686,
+      "complete_markdown_space_delimited_words": 858,
+      "main_text_characters": 5296,
+      "internal_links": [
+        {
+          "label": "Enigma-Grundlagen",
+          "href": "/de/learn/enigma/"
+        },
+        {
+          "label": "Signalweg Schritt für Schritt",
+          "href": "/de/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "Artikel über das Lesen von Enigma-Funkverkehr",
+          "href": "/de/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [],
+      "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "en": {
+      "title": "Why I wrote an Enigma simulator",
+      "description": "My Enigma simulator began as a C++ assignment. After twenty years I returned with Python, historical examples and tests that demanded a more accurate model.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "Enigma simulator",
+        "learning Python",
+        "C++",
+        "compatibility tests",
+        "double-stepping"
+      ],
+      "og_title": "Why I wrote an Enigma simulator",
+      "og_description": "My Enigma simulator began as a C++ assignment. After twenty years I returned with Python, historical examples and tests that demanded a more accurate model.",
+      "title_characters": 31,
+      "description_characters": 156,
+      "main_text_space_delimited_words": 736,
+      "complete_markdown_space_delimited_words": 937,
+      "main_text_characters": 4833,
+      "internal_links": [
+        {
+          "label": "Enigma foundations",
+          "href": "/learn/enigma/"
+        },
+        {
+          "label": "step-by-step signal journey",
+          "href": "/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "history of reading Enigma traffic",
+          "href": "/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [],
+      "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "it": {
+      "title": "Perché ho scritto un simulatore Enigma",
+      "description": "Il mio simulatore Enigma nacque come compito in C++. Vent'anni dopo sono tornato con Python, esempi storici e test che richiedevano un modello più preciso.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "simulatore Enigma",
+        "imparare Python",
+        "C++",
+        "test di compatibilità",
+        "doppio passo"
+      ],
+      "og_title": "Perché ho scritto un simulatore Enigma",
+      "og_description": "Il mio simulatore Enigma nacque come compito in C++. Vent'anni dopo sono tornato con Python, esempi storici e test che richiedevano un modello più preciso.",
+      "title_characters": 38,
+      "description_characters": 155,
+      "main_text_space_delimited_words": 721,
+      "complete_markdown_space_delimited_words": 919,
+      "main_text_characters": 5047,
+      "internal_links": [
+        {
+          "label": "fondamenti di Enigma",
+          "href": "/it/learn/enigma/"
+        },
+        {
+          "label": "percorso del segnale passo per passo",
+          "href": "/it/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "articolo sulla lettura del traffico Enigma",
+          "href": "/it/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [],
+      "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "ja": {
+      "title": "私がエニグマ・シミュレーターを書いた理由",
+      "description": "C++の授業課題から始まった私のエニグマ。約20年の中断、Pythonでの再出発、歴史的な例とテストが求めた正確さを振り返る。",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "エニグマ・シミュレーター",
+        "Python学習",
+        "C++",
+        "互換性テスト",
+        "ダブルステッピング"
+      ],
+      "og_title": "私がエニグマ・シミュレーターを書いた理由",
+      "og_description": "C++の授業課題から始まった私のエニグマ。約20年の中断、Pythonでの再出発、歴史的な例とテストが求めた正確さを振り返る。",
+      "title_characters": 20,
+      "description_characters": 63,
+      "main_text_space_delimited_words": null,
+      "complete_markdown_space_delimited_words": null,
+      "main_text_characters": 2201,
+      "internal_links": [
+        {
+          "label": "エニグマの基礎",
+          "href": "/ja/learn/enigma/"
+        },
+        {
+          "label": "信号経路を順に追う記事",
+          "href": "/ja/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "エニグマ通信の解読史の記事",
+          "href": "/ja/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [],
+      "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    },
+    "pl": {
+      "title": "Dlaczego napisałem symulator Enigmy?",
+      "description": "Historia mojego symulatora Enigmy: zadanie z C++, dwadzieścia lat przerwy, powrót z Pythonem i testy, które wymusiły dokładniejszy model.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "symulator Enigmy",
+        "nauka Pythona",
+        "C++",
+        "testy zgodności",
+        "double-stepping"
+      ],
+      "og_title": "Dlaczego napisałem symulator Enigmy?",
+      "og_description": "Historia mojego symulatora Enigmy: zadanie z C++, dwadzieścia lat przerwy, powrót z Pythonem i testy, które wymusiły dokładniejszy model.",
+      "title_characters": 36,
+      "description_characters": 137,
+      "main_text_space_delimited_words": 685,
+      "complete_markdown_space_delimited_words": 877,
+      "main_text_characters": 5277,
+      "internal_links": [
+        {
+          "label": "podstaw Enigmy",
+          "href": "/pl/learn/enigma/"
+        },
+        {
+          "label": "drogi sygnału krok po kroku",
+          "href": "/pl/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "artykule o odczytywaniu Enigmy",
+          "href": "/pl/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [],
+      "faq_policy": "Omitted at explicit owner request on 2026-12-28: personal essay, not a lesson. No hidden FAQ or FAQ schema.",
+      "status": "owner-approved for publication 2026-12-28; deployment verification tracked in 003-005-publication.md"
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { desktopRelease, type Locale, type PageContent } from "../content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import DesktopScreenshots from "./DesktopScreenshots.astro";
 import LearningDiscovery from "./LearningDiscovery.astro";
+import SupportProject from "./SupportProject.astro";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -95,5 +96,6 @@ const { locale, page } = Astro.props;
         </article>
       </div>
     </section>
+    <SupportProject locale={locale} />
   </main>
 </SiteLayout>

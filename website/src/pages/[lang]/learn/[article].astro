@@ -7,6 +7,8 @@ import {
   workedSlug,
 } from "../../../articles/how-enigma-worked";
 import { locales, type Locale } from "../../../content";
+import ReviewArticle from "../../../components/ReviewArticle.astro";
+import { reviewAvailable, reviewSlugs } from "../../../articles/review";
 export function getStaticPaths() {
   const historical = articleAvailable
     ? locales
@@ -24,7 +26,17 @@ export function getStaticPaths() {
           props: { locale },
         }))
     : [];
-  return [...historical, ...worked];
+  const review = reviewAvailable
+    ? reviewSlugs.flatMap((article) =>
+        locales
+          .filter((locale) => locale !== "en")
+          .map((locale) => ({
+            params: { lang: locale, article },
+            props: { locale },
+          })),
+      )
+    : [];
+  return [...historical, ...worked, ...review];
 }
 interface Props {
   locale: Locale;
@@ -33,7 +45,9 @@ const { locale } = Astro.props;
 ---
 
 {
-  Astro.params.article === workedSlug ? (
+  reviewSlugs.some((slug) => slug === Astro.params.article) ? (
+    <ReviewArticle locale={locale} slug={Astro.params.article!} />
+  ) : Astro.params.article === workedSlug ? (
     <WorkedArticle locale={locale} />
   ) : (
     <HistoricalArticle locale={locale} />
