@@ -4,6 +4,9 @@
 
 ### Added
 
+- Adapt desktop-2fa's synthetic installed acceptance, WACK XML checks and
+  Python-free handoff bundle for Enigma, keeping real Store upload manual.
+
 - Start the owner-requested 1.2.0 Microsoft Store roadmap with a five-language
   MSIX manifest and non-destructive prototype staging from the Windows payload.
   This does not constitute a built, certified or published Store release.
