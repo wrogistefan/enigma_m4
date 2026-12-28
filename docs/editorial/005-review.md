@@ -4,6 +4,27 @@ Status: first-person draft for owner review, not approved or published.
 Branch: `content/simulator-origin-story`. Slug: `why-i-built-enigma`.
 Full EN/PL/DE/IT/JA drafts: `website/src/articles/review/why-i-built-enigma/`.
 
+## Owner revision, 2026-12-28
+
+The owner requested first-person descriptions of all project work, removal of
+the FAQ because this is a personal essay, and a natural reader-facing collection
+name instead of the internal Series C label. All five versions now use the
+localized equivalent of **Building a simulator · My story**. Work is described
+as “I added”, “I corrected” and “I check”; the closing summary is personal too.
+Internal C01 identifiers remain only in repository planning records.
+
+The FAQ is removed from prose, table of contents and metadata. No hidden FAQ or
+FAQ schema is retained. This is an explicit article-specific owner override of
+the default FAQ requirement in the editorial policy/workflow, not an exemption
+for the historical or technical articles. The remaining SEO package, sources,
+qualifications, localized learning links and five-language parity are retained.
+
+The owner also accepted both biography and rotor articles, including media,
+as ready for publication, but explicitly instructed us **not to publish yet**:
+finish this personal essay first. `articles/review/status.json` records those
+separate decisions. Their reader-facing review notices are removed, while all
+15 review routes remain excluded from ordinary builds and the sitemap.
+
 ## Scope and authorship
 
 Audience: beginners interested in the simulator's development. Outcome:
@@ -19,8 +40,8 @@ for all five languages. No publication date or reviewer is invented.
 
 Target: approximately 700–1,000 Polish main-text words, a personal introduction
 rather than a full implementation tutorial. Actual measurements, localized SEO
-title/description/OG, keywords, internal links and four sourced FAQ answers per
-language are exported in `005-seo.json`. Japanese uses character measurements.
+title/description/OG, keywords, internal links and the explicit FAQ exemption
+are exported in `005-seo.json`. Japanese uses character measurements.
 
 ## Evidence register
 
@@ -66,16 +87,26 @@ navigation. No deployment, merge or publication is authorized by this draft.
 - Production site tests passed: 40 pages, all 15 review routes excluded, existing
   learning/metadata/media checks and both worker tests passed.
 - Reader preview: 55 pages; all 15 article routes passed metadata, FAQ source
-  export, anchor, language-alternate, media and noindex checks. C01 has four
-  sourced FAQ answers and three existing localized learning links per language.
+  export, anchor, language-alternate, media and noindex checks. The initial
+  iteration had four FAQ answers; the owner-requested revision removes them.
+  Three existing localized learning links remain in every language.
 - Existing Chrome via Node WebSocket/CDP: C01 in five locales at 390/1280px,
   ten combinations without horizontal overflow, localized notice and noindex
   present, no iframe. Screenshots/results: `review-005/`. Polish mobile and
   German desktop screenshots visually inspected.
 - Expanded biography/rotor photos were separately checked in 20 browser cases;
   results: `review-003-004-media-expanded/`. All selected images decoded.
-- Polish main text: 700 space-delimited words before takeaways and supplements;
+- Initial Polish main text: 700 space-delimited words before takeaways and supplements;
   English 719, German 667, Italian 722; Japanese has character measurements.
+
+Revision checks also passed: Astro (63 files, zero diagnostics), formatting,
+production site tests (40 pages, 15 review routes excluded, two worker tests),
+and the 55-page preview with all 15 route checks. C01 has no FAQ headings or
+FAQ schema; approved articles have no review notice. Chrome checked all three
+articles in five languages at 390/1280px: **30 combinations**, no horizontal
+overflow, noindex retained. Evidence: `review-005-revision/`; Polish mobile
+story/rotor screenshots visually inspected. Revised main-text measurements:
+PL 685 words, EN 736, DE 686, IT 721; Japanese character counts in the export.
 
 No human historical/translation review, native screen-reader audit or production
 deployment is claimed. These are local results; remote validation is tracked

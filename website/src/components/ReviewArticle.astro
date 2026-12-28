@@ -6,6 +6,7 @@ import {
   reviewHref,
   reviewLanguages,
   reviewNotice,
+  isOwnerApproved,
 } from "../articles/review";
 import { discovery } from "../learning/discovery";
 import SiteLayout from "../layouts/SiteLayout.astro";
@@ -41,7 +42,13 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
     <a class="back-link" href={`${homeHref(locale)}#reading`}
       >← {discovery[locale].browse}</a
     >
-    <p role="note" class="source-note">{reviewNotice[locale]}</p>
+    {
+      !isOwnerApproved(slug) && (
+        <p role="note" class="source-note">
+          {reviewNotice[locale]}
+        </p>
+      )
+    }
     <header class="article-header">
       <p class="eyebrow">{copy.series}</p>
       <h1>{copy.title}</h1>

@@ -3,7 +3,7 @@ locale: "en"
 title: "Why I wrote an Enigma simulator"
 subtitle: "From a C++ course assignment around 2004–2005 to returning with Python twenty years later."
 description: "My Enigma simulator began as a C++ assignment. After twenty years I returned with Python, historical examples and tests that demanded a more accurate model."
-series: "Series C · Building a simulator · C01"
+series: "Building a simulator · My story"
 contents: "In this article"
 keywords:
   [Enigma simulator, learning Python, C++, compatibility tests, double-stepping]
@@ -33,17 +33,17 @@ The project supplied a concrete learning subject: describe a component, represen
 
 Tests with historical message examples brought further failures. Along that path I learned about **double-stepping**, the middle rotor's double step. That is part of my recollection; I am not identifying one test found today as the exact moment of discovery. [S1](#s1)
 
-The repository does establish a specific point: on **21 December 2025**, stepping code and `test_forced_double_step` were added. The test checks behaviour with the middle rotor at its own notch. That conclusion comes from the actual change, not merely its commit title. [S3](#s3)
+I can identify a concrete record of that work: on **21 December 2025**, I added stepping code and `test_forced_double_step`. In it I check behaviour with the middle rotor at its own notch. [S3](#s3)
 
-Double-stepping does not mean moving the middle rotor twice during one keypress. It means that the middle rotor can advance on two successive keypresses. Today's `test_successive_keypress_double_step` checks the exact successive positions. Merely checking that a rotor moved would be weaker. [S4](#s4)
+Double-stepping does not mean moving the middle rotor twice during one keypress. It means that the middle rotor can advance on two successive keypresses. Today I check the exact successive positions in `test_successive_keypress_double_step`, rather than merely checking that a rotor moved. [S4](#s4)
 
 A full mechanical explanation belongs in a separate lesson. Here the lesson for implementation is that wiring tables alone do not describe the machine: the model also needs the correct stepping behaviour.
 
 ## Why I will not call it perfectly accurate
 
-The first double-stepping implementation did not end verification. In December 2026, more precise regressions accompanied corrections for simultaneous neighbouring notches and both turnover notches of naval rotors. This was a later stage than the 2025 implementation; they should not be collapsed into one event. [S4](#s4)
+I did not stop checking the project after the first double-stepping implementation. In December 2026 I added more precise regression tests. I also corrected behaviour at simultaneous neighbouring notches and handling of both turnover notches of naval rotors. I reached those corrections later than the 2025 implementation; I do not combine them into one event. [S4](#s4)
 
-The present version seems historically accurate to me. A project description should nevertheless say which behaviour has been checked and what the results cannot establish. Exact position tests and comparisons with an independent simulator provide stronger evidence than recovering text through the reverse operation alone. They do not prove equivalence to every surviving machine, variant or operating procedure. [S4](#s4)
+The present version seems historically accurate to me, but I prefer to say which behaviour I check and what I cannot infer from the results. I test exact positions and compare behaviour with an independent simulator instead of relying only on recovering text through the reverse operation. I do not treat that as proof of equivalence to every surviving machine, variant or operating procedure. [S4](#s4)
 
 Nor does building a simulator mean breaking historical ciphers. Reproducing a machine with known settings is a different task. The [history of reading Enigma traffic](/learn/was-enigma-really-broken/) provides the broader context.
 
@@ -51,34 +51,16 @@ Nor does building a simulator mean breaking historical ciphers. Reproducing a ma
 
 The story began with learning programming and returns to it. The language changed and years passed, but the question remains concrete: does my program's result correspond to what I am trying to reproduce?
 
-I am opening Series C with this journey before moving into code. Later articles can explain rotor modelling, stepping and compatibility tests. They concern an educational historical simulator, not protection for modern data.
+I am opening “Building a simulator” with this story. In later articles I can describe how I model a rotor, reproduce stepping and check compatibility. I am describing an educational historical simulator; I do not propose it for protecting modern data.
 
-## Takeaways
+## What I took from this journey
 
-- The first version was C++, around 2004–2005. [S1](#s1)
-- Passing an assignment and matching a device are different criteria.
-- The present repository's first recorded commit is 20 December 2025. [S2](#s2)
-- Stepping needs more than a wiring table.
-- Tests should check exact results and state, not just a change. [S4](#s4)
-- Tested compatibility has a defined scope.
-
-## Frequently asked questions
-
-### Was the first version written in Python?
-
-No. I wrote it in C++ around 2004–2005 and returned while learning Python. [S1](#s1)
-
-### When did the current repository begin?
-
-Its first recorded commit is dated 20 December 2025; this does not date earlier private experiments. [S2](#s2)
-
-### Does double-stepping mean two moves in one keypress?
-
-No. The middle rotor can move on successive keypresses. The repository checks literal successive positions. [S4](#s4)
-
-### Do passing tests establish perfect historical accuracy?
-
-No. They verify the tested cases and configurations, not every machine or procedure. [S4](#s4)
+- I wrote the first version in C++ around 2004–2005. [S1](#s1)
+- I learned to distinguish passing an assignment from matching a device.
+- I can trace the current repository back to 20 December 2025. [S2](#s2)
+- I had to reproduce stepping as well as wiring.
+- I check exact results and state, not just a change. [S4](#s4)
+- I keep the scope of my test evidence in mind.
 
 ## Sources
 

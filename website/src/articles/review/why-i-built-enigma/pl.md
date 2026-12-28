@@ -3,7 +3,7 @@ locale: "pl"
 title: "Dlaczego napisałem symulator Enigmy?"
 subtitle: "Od zadania z C++ około 2004–2005 roku do powrotu z Pythonem po dwudziestu latach."
 description: "Historia mojego symulatora Enigmy: zadanie z C++, dwadzieścia lat przerwy, powrót z Pythonem i testy, które wymusiły dokładniejszy model."
-series: "Seria C · Budowa symulatora · C01"
+series: "Tworzenie symulatora · Moja historia"
 contents: "W tym artykule"
 keywords:
   [symulator Enigmy, nauka Pythona, C++, testy zgodności, double-stepping]
@@ -27,23 +27,23 @@ Po około dwudziestu latach chciałem znów programować i nauczyć się Pythona
 
 Obecne repozytorium ma pierwszy zapis z **20 grudnia 2025 roku**. To data pierwszego zachowanego commita z początkową strukturą i README, a nie dowód, że dokładnie tego dnia napisałem pierwszą linijkę nowej wersji. Ta różnica między wspomnieniem a śladem w repozytorium pozwala uczciwie opowiedzieć początki. [S2](#s2)
 
-Projekt dał mi konkretny przedmiot nauki: można było opisać element maszyny, zapisać go w Pythonie, a potem porównać zachowanie z oczekiwanym wynikiem. Jeśli chcesz najpierw poznać samo urządzenie, zacznij od [podstaw Enigmy](/pl/learn/enigma/) i [drogi sygnału krok po kroku](/pl/learn/how-did-enigma-work-step-by-step/).
+Miałem konkretny przedmiot nauki: opisywałem element maszyny, zapisywałem go w Pythonie, a potem porównywałem zachowanie z oczekiwanym wynikiem. Jeśli chcesz najpierw poznać samo urządzenie, zacznij od [podstaw Enigmy](/pl/learn/enigma/) i [drogi sygnału krok po kroku](/pl/learn/how-did-enigma-work-step-by-step/).
 
 ## Historyczne przykłady i podwójny krok
 
-Kolejnym etapem były próby z historycznymi przykładami wiadomości i związane z nimi niepowodzenia. W tej drodze pojawiło się odkrycie **double-steppingu**, czyli podwójnego kroku środkowego wirnika. To element mojej relacji o pracy; nie przypisuję jednemu znalezionemu dziś testowi roli dokładnego momentu tego odkrycia. [S1](#s1)
+Potem zacząłem sprawdzać historyczne przykłady wiadomości i ponownie trafiałem na niezgodne wyniki. W ten sposób poznałem **double-stepping**, czyli podwójny krok środkowego wirnika. Nie potrafię dziś wskazać jednego testu jako dokładnego momentu tego odkrycia. [S1](#s1)
 
-Repozytorium pozwala natomiast wskazać konkretny punkt: **21 grudnia 2025 roku** dodano kod przesuwu i test `test_forced_double_step`. Sprawdza on między innymi zachowanie przy środkowym wirniku ustawionym na własnym wycięciu. To rzeczywista zawartość commita, nie tylko obietnica z jego tytułu. [S3](#s3)
+W repozytorium mogę wskazać konkretny ślad tej pracy: **21 grudnia 2025 roku** dodałem kod przesuwu i test `test_forced_double_step`. Sprawdzam w nim między innymi zachowanie przy środkowym wirniku ustawionym na własnym wycięciu. [S3](#s3)
 
-Podwójny krok nie oznacza dwóch przesunięć środkowego wirnika podczas jednego naciśnięcia. Chodzi o jego ruch przy dwóch kolejnych naciśnięciach. Dokładne kolejne pozycje są obecnie sprawdzane przez `test_successive_keypress_double_step`. Samo stwierdzenie „wirnik się poruszył” byłoby słabszym sprawdzeniem. [S4](#s4)
+Podwójny krok nie oznacza dwóch przesunięć środkowego wirnika podczas jednego naciśnięcia. Chodzi o jego ruch przy dwóch kolejnych naciśnięciach. Dziś sprawdzam dokładne kolejne pozycje w `test_successive_keypress_double_step`. Nie poprzestaję na stwierdzeniu „wirnik się poruszył”. [S4](#s4)
 
 Pełne wyjaśnienie mechaniki zostawiam osobnej lekcji. Tutaj ważny jest wpływ tego szczegółu na budowę programu: model wirników musi uwzględniać ich rzeczywisty sposób przesuwu. Sama tabela połączeń elektrycznych nie opisuje całej pracy maszyny.
 
 ## Dlaczego nie napiszę „idealnie zgodny”
 
-Pierwsza obsługa double-steppingu nie zakończyła sprawdzania projektu. W grudniu 2026 roku dodano dokładniejsze regresje i poprawiono także przypadek jednoczesnego ustawienia sąsiednich wirników na wycięciach oraz obsługę obu wycięć wirników marynarki. To późniejszy etap niż implementacja z 2025 roku. Nie należy łączyć ich w jedno wydarzenie. [S4](#s4)
+Na pierwszej obsłudze double-steppingu nie zakończyłem sprawdzania projektu. W grudniu 2026 roku dodałem dokładniejsze testy regresji. Poprawiłem wtedy również zachowanie przy jednoczesnym ustawieniu sąsiednich wirników na wycięciach i obsługę obu wycięć wirników marynarki. Do tych poprawek doszedłem później niż do implementacji z 2025 roku; nie łączę ich w jedno wydarzenie. [S4](#s4)
 
-Obecna wersja wydaje mi się historycznie dokładna, ale opis projektu powinien mówić konkretniej: jakie zachowania sprawdzamy i czego wyniki nie dowodzą. Testy dokładnych pozycji i porównania z niezależnym symulatorem dają mocniejsze podstawy niż samo odzyskanie tekstu po operacji odwrotnej. Nie dowodzą jednak zgodności ze wszystkimi egzemplarzami, odmianami i procedurami obsługi Enigmy. [S4](#s4)
+Obecna wersja wydaje mi się historycznie dokładna, ale wolę powiedzieć konkretnie, jakie zachowania sprawdzam i czego nie mogę wywnioskować z wyników. Dlatego sprawdzam dokładne pozycje i porównuję działanie z niezależnym symulatorem, zamiast polegać wyłącznie na odzyskaniu tekstu po operacji odwrotnej. Nie traktuję tego jako dowodu zgodności ze wszystkimi egzemplarzami, odmianami i procedurami obsługi Enigmy. [S4](#s4)
 
 Nie twierdzę też, że budowa symulatora oznacza złamanie historycznych szyfrów. Odtwarzanie działania maszyny przy znanych ustawieniach jest innym zadaniem. Szerszy kontekst znajdziesz w [artykule o odczytywaniu Enigmy](/pl/learn/was-enigma-really-broken/).
 
@@ -51,34 +51,16 @@ Nie twierdzę też, że budowa symulatora oznacza złamanie historycznych szyfr�
 
 Ta historia zaczęła się od nauki programowania i do niej wraca. Zmienił się język, minęły lata, a najważniejsze pytanie pozostało konkretne: czy wynik mojego programu odpowiada temu, co próbuję odtworzyć?
 
-Serię C otwieram od tej drogi, zanim przejdziemy do kodu. Kolejne teksty mogą pokazać model wirnika, mechanizm przesuwu i testy zgodności. Będą to opisy edukacyjnego symulatora historycznego, a nie sposób ochrony współczesnych danych.
+Cykl „Tworzenie symulatora” zaczynam od tej historii. W kolejnych tekstach mogę opowiedzieć, jak modeluję wirnik, odwzorowuję mechanizm przesuwu i sprawdzam zgodność. Opisuję edukacyjny symulator historyczny; nie proponuję go do ochrony współczesnych danych.
 
-## Co warto zapamiętać
+## Co wyniosłem z tej drogi
 
-- Pierwsza wersja powstała w C++ około 2004–2005 roku. [S1](#s1)
-- Zaliczone zadanie i zgodność z urządzeniem to różne kryteria.
-- Pierwszy zachowany commit obecnego projektu pochodzi z 20 grudnia 2025 roku. [S2](#s2)
-- Obsługa przesuwu wymaga więcej niż tabeli okablowania.
-- Testy powinny sprawdzać dokładny wynik i stan, nie tylko fakt zmiany. [S4](#s4)
-- Zgodność potwierdzona w testach ma określony zakres.
-
-## Często zadawane pytania
-
-### Czy pierwsza wersja była napisana w Pythonie?
-
-Nie. Pierwszą napisałem w C++ około 2004–2005 roku; do projektu wróciłem przy nauce Pythona. [S1](#s1)
-
-### Kiedy rozpoczęło się obecne repozytorium?
-
-Pierwszy zachowany commit pochodzi z 20 grudnia 2025 roku. Nie ustala to dnia wcześniejszych prywatnych prób. [S2](#s2)
-
-### Czy double-stepping to dwa kroki w jednym naciśnięciu?
-
-Nie. Środkowy wirnik może wykonać krok przy dwóch kolejnych naciśnięciach. W repozytorium są testy dokładnych kolejnych pozycji. [S4](#s4)
-
-### Czy przejście testów dowodzi doskonałej zgodności historycznej?
-
-Nie. Potwierdza sprawdzone przypadki i konfiguracje, a nie każdą maszynę i procedurę. [S4](#s4)
+- Pierwszą wersję napisałem w C++ około 2004–2005 roku. [S1](#s1)
+- Nauczyłem się oddzielać zaliczenie zadania od zgodności z urządzeniem.
+- Historię obecnego repozytorium mogę prześledzić od 20 grudnia 2025 roku. [S2](#s2)
+- Musiałem odwzorować przesuw wirników, a nie tylko ich okablowanie.
+- Sprawdzam dokładny wynik i stan, nie tylko fakt zmiany. [S4](#s4)
+- Pamiętam o zakresie tego, co potwierdzają moje testy.
 
 ## Źródła
 

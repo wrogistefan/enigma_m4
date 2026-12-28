@@ -58,7 +58,7 @@
           "source_ids": ["S1"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "en": {
       "title": "Who were Rejewski, Różycki and Zygalski?",
@@ -118,7 +118,7 @@
           "source_ids": ["S1"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "it": {
       "title": "Chi erano Rejewski, Różycki e Zygalski?",
@@ -178,7 +178,7 @@
           "source_ids": ["S1"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "ja": {
       "title": "レイェフスキ、ルジツキ、ジガルスキとは誰か",
@@ -238,7 +238,7 @@
           "source_ids": ["S1"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "pl": {
       "title": "Kim byli Rejewski, Różycki i Zygalski?",
@@ -298,7 +298,7 @@
           "source_ids": ["S1"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     }
   },
   "enigma-rotors": {
@@ -356,7 +356,7 @@
           "source_ids": ["S1", "S2"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "en": {
       "title": "Rotors: the heart of Enigma",
@@ -412,7 +412,7 @@
           "source_ids": ["S1", "S2"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "it": {
       "title": "Rotori: il cuore di Enigma",
@@ -468,7 +468,7 @@
           "source_ids": ["S1", "S2"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "ja": {
       "title": "ローター：エニグマの心臓部",
@@ -525,7 +525,7 @@
           "source_ids": ["S1", "S2"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     },
     "pl": {
       "title": "Wirniki: serce Enigmy",
@@ -582,7 +582,7 @@
           "source_ids": ["S1", "S2"]
         }
       ],
-      "status": "owner-approved text 2026-12-28; media preview and human historical/language verification pending"
+      "status": "owner-approved text and media 2026-12-28; publication explicitly held until personal story is finished"
     }
   }
 }

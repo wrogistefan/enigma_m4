@@ -1,6 +1,12 @@
 import type { MarkdownInstance } from "astro";
 import { getContent, locales, type Locale } from "../../content";
 import { homeHref } from "../../navigation";
+import status from "./status.json";
+
+export const isOwnerApproved = (slug: string) =>
+  Object.entries(status).some(
+    ([key, value]) => key === slug && value.ownerApproved,
+  );
 
 export const reviewSlugs = [
   "rejewski-rozycki-zygalski",

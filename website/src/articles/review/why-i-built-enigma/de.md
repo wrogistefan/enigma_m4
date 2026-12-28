@@ -3,7 +3,7 @@ locale: "de"
 title: "Warum ich einen Enigma-Simulator schrieb"
 subtitle: "Von einer C++-Studienaufgabe um 2004–2005 zur Rückkehr mit Python nach zwanzig Jahren."
 description: "Mein Enigma-Simulator begann als C++-Aufgabe. Nach zwanzig Jahren folgten Python, historische Beispiele und Tests, die ein genaueres Modell verlangten."
-series: "Serie C · Einen Simulator bauen · C01"
+series: "Einen Simulator bauen · Meine Geschichte"
 contents: "In diesem Artikel"
 keywords:
   [Enigma-Simulator, Python lernen, C++, Kompatibilitätstests, Doppelschritt]
@@ -33,17 +33,17 @@ Das Projekt gab dem Lernen einen konkreten Gegenstand: ein Bauteil beschreiben, 
 
 Tests mit historischen Nachrichtenbeispielen brachten weitere Fehlschläge. Auf diesem Weg lernte ich das **Double-Stepping**, den Doppelschritt der mittleren Walze, kennen. Das gehört zu meiner Erinnerung; einen heute gefundenen Test erkläre ich nicht nachträglich zum genauen Augenblick der Entdeckung. [S1](#s1)
 
-Das Repository belegt dagegen einen konkreten Punkt: Am **21. Dezember 2025** kamen Fortschaltungscode und `test_forced_double_step` hinzu. Dieser Test prüft unter anderem die mittlere Walze an ihrer eigenen Kerbe. Entscheidend ist der tatsächliche Commit-Inhalt, nicht allein sein Titel. [S3](#s3)
+Einen konkreten Beleg für diese Arbeit kann ich nennen: Am **21. Dezember 2025** ergänzte ich den Fortschaltungscode und `test_forced_double_step`. Darin prüfe ich unter anderem die mittlere Walze an ihrer eigenen Kerbe. [S3](#s3)
 
-Double-Stepping bedeutet nicht zwei Bewegungen der mittleren Walze während eines Tastendrucks. Sie kann bei zwei aufeinanderfolgenden Tastendrücken weiterschalten. Heute prüft `test_successive_keypress_double_step` die genauen aufeinanderfolgenden Positionen. Nur zu prüfen, ob sich eine Walze bewegt hat, wäre schwächer. [S4](#s4)
+Double-Stepping bedeutet nicht zwei Bewegungen der mittleren Walze während eines Tastendrucks. Sie kann bei zwei aufeinanderfolgenden Tastendrücken weiterschalten. Heute prüfe ich die genauen Positionsfolgen mit `test_successive_keypress_double_step`, statt nur festzustellen, ob sich eine Walze bewegt hat. [S4](#s4)
 
 Die vollständige Mechanik verdient eine eigene Lektion. Hier geht es um die Konsequenz für das Programm: Verdrahtungstabellen allein beschreiben nicht die ganze Maschine; das Fortschaltungsverhalten gehört zum Modell.
 
 ## Warum ich nicht „vollkommen originalgetreu“ schreibe
 
-Die erste Double-Stepping-Implementierung beendete die Überprüfung nicht. Im Dezember 2026 begleiteten genauere Regressionstests Korrekturen für gleichzeitige Kerbenstellungen benachbarter Walzen und beide Übertragskerben der Marinewalzen. Das war ein späterer Schritt als die Implementierung von 2025; beides darf nicht zu einem Ereignis verschmelzen. [S4](#s4)
+Nach der ersten Double-Stepping-Implementierung prüfte ich das Projekt weiter. Im Dezember 2026 ergänzte ich genauere Regressionstests. Dabei korrigierte ich auch das Verhalten bei gleichzeitigen Kerbenstellungen benachbarter Walzen und die Behandlung beider Übertragskerben der Marinewalzen. Zu diesen Korrekturen kam ich später als zur Implementierung von 2025; ich fasse beides nicht als ein Ereignis zusammen. [S4](#s4)
 
-Die heutige Version erscheint mir historisch genau. Eine Projektbeschreibung sollte dennoch sagen, welches Verhalten geprüft wurde und was die Ergebnisse nicht beweisen. Exakte Positionstests und Vergleiche mit einem unabhängigen Simulator liefern stärkere Belege als die bloße Wiederherstellung eines Textes durch die Gegenoperation. Sie beweisen keine Gleichheit mit allen erhaltenen Maschinen, Varianten und Bedienverfahren. [S4](#s4)
+Die heutige Version erscheint mir historisch genau. Dennoch möchte ich konkret sagen, welches Verhalten ich prüfe und was ich daraus nicht ableiten kann. Ich prüfe exakte Positionen und vergleiche das Verhalten mit einem unabhängigen Simulator, statt mich nur auf die Wiederherstellung eines Textes durch die Gegenoperation zu verlassen. Darin sehe ich keinen Beweis für Gleichheit mit allen erhaltenen Maschinen, Varianten und Bedienverfahren. [S4](#s4)
 
 Ein Simulator bedeutet auch nicht, historische Chiffren gebrochen zu haben. Eine Maschine bei bekannten Einstellungen nachzubilden ist eine andere Aufgabe. Der [Artikel über das Lesen von Enigma-Funkverkehr](/de/learn/was-enigma-really-broken/) liefert den historischen Rahmen.
 
@@ -51,34 +51,16 @@ Ein Simulator bedeutet auch nicht, historische Chiffren gebrochen zu haben. Eine
 
 Sie begann mit dem Programmierenlernen und führt dorthin zurück. Die Sprache änderte sich, Jahre vergingen, doch die Frage bleibt konkret: Entspricht das Ergebnis meines Programms dem, was ich nachbilden möchte?
 
-Mit diesem Weg eröffne ich Serie C, bevor es um Code geht. Weitere Texte können Walzenmodelle, Fortschaltung und Kompatibilitätstests behandeln. Es geht um einen historischen Lehrsimulator, nicht um den Schutz heutiger Daten.
+Mit dieser Geschichte beginne ich „Einen Simulator bauen“. In weiteren Texten kann ich beschreiben, wie ich Walzen modelliere, Fortschaltung nachbilde und Kompatibilität prüfe. Ich beschreibe einen historischen Lehrsimulator; zum Schutz heutiger Daten schlage ich ihn nicht vor.
 
-## Das Wichtigste
+## Was ich aus diesem Weg mitnehme
 
-- Die erste Version entstand um 2004–2005 in C++. [S1](#s1)
-- Eine Aufgabe zu bestehen und einem Gerät zu entsprechen sind verschiedene Kriterien.
-- Der erste erhaltene Commit des heutigen Projekts stammt vom 20. Dezember 2025. [S2](#s2)
-- Fortschaltung erfordert mehr als eine Verdrahtungstabelle.
-- Tests sollten genaue Ergebnisse und Zustände prüfen. [S4](#s4)
-- Geprüfte Kompatibilität hat einen begrenzten Geltungsbereich.
-
-## Häufige Fragen
-
-### War die erste Version in Python geschrieben?
-
-Nein. Ich schrieb sie um 2004–2005 in C++ und kehrte beim Lernen von Python zurück. [S1](#s1)
-
-### Wann begann das heutige Repository?
-
-Der erste erhaltene Commit stammt vom 20. Dezember 2025; frühere private Versuche werden damit nicht datiert. [S2](#s2)
-
-### Bedeutet Double-Stepping zwei Schritte bei einem Tastendruck?
-
-Nein. Die mittlere Walze kann bei aufeinanderfolgenden Tastendrücken fortschalten. Tests prüfen genaue Positionsfolgen. [S4](#s4)
-
-### Beweisen bestandene Tests vollständige historische Genauigkeit?
-
-Nein. Sie bestätigen die geprüften Fälle und Konfigurationen, nicht jede Maschine und jedes Verfahren. [S4](#s4)
+- Die erste Version schrieb ich um 2004–2005 in C++. [S1](#s1)
+- Ich lernte, eine bestandene Aufgabe von der Übereinstimmung mit einem Gerät zu unterscheiden.
+- Das heutige Repository kann ich bis zum 20. Dezember 2025 zurückverfolgen. [S2](#s2)
+- Ich musste Fortschaltung und Verdrahtung nachbilden.
+- Ich prüfe genaue Ergebnisse und Zustände. [S4](#s4)
+- Ich behalte die Grenzen meiner Testbelege im Blick.
 
 ## Quellen
 
