@@ -4,7 +4,11 @@ import { createHash } from "node:crypto";
 
 const preview = process.argv.includes("--preview");
 const locales = ["en", "pl", "de", "it", "ja"];
-const slugs = ["rejewski-rozycki-zygalski", "enigma-rotors"];
+const slugs = [
+  "rejewski-rozycki-zygalski",
+  "enigma-rotors",
+  "why-i-built-enigma",
+];
 const media = JSON.parse(
   readFileSync(
     new URL("../src/articles/review/media-licenses.json", import.meta.url),
@@ -25,12 +29,20 @@ for (const item of media) {
     );
   }
 }
-const seo = JSON.parse(
-  readFileSync(
-    new URL("../../docs/editorial/003-004-seo.json", import.meta.url),
-    "utf8",
+const seo = {
+  ...JSON.parse(
+    readFileSync(
+      new URL("../../docs/editorial/003-004-seo.json", import.meta.url),
+      "utf8",
+    ),
   ),
-);
+  ...JSON.parse(
+    readFileSync(
+      new URL("../../docs/editorial/005-seo.json", import.meta.url),
+      "utf8",
+    ),
+  ),
+};
 const decode = (value) =>
   value
     .replace(/&amp;/g, "&")
@@ -65,7 +77,9 @@ for (const slug of slugs) {
     const expectedMedia =
       slug === "enigma-rotors"
         ? ["rotor-photo", "rotation", "ring", "alphabet-rings", "m4-windows"]
-        : ["rejewski-portrait"];
+        : slug === "rejewski-rozycki-zygalski"
+          ? ["rejewski-portrait"]
+          : [];
     assert.equal(
       [...html.matchAll(/<figure\b/g)].length,
       expectedMedia.length,
@@ -90,7 +104,11 @@ for (const slug of slugs) {
     );
     assert.equal(
       photoTags.length,
-      slug === "enigma-rotors" ? 3 : 1,
+      slug === "enigma-rotors"
+        ? 3
+        : slug === "rejewski-rozycki-zygalski"
+          ? 1
+          : 0,
       `${route}: contextual photographs`,
     );
     for (const tag of photoTags) {
@@ -146,5 +164,5 @@ for (const slug of slugs) {
   }
 }
 console.log(
-  `Review article ${preview ? "preview" : "production exclusion"} checks passed (10 routes).`,
+  `Review article ${preview ? "preview" : "production exclusion"} checks passed (${slugs.length * locales.length} routes).`,
 );

@@ -6,12 +6,14 @@ on:
     paths:
       - "website/**"
       - "docs/editorial/003-004-seo.json"
+      - "docs/editorial/005-seo.json"
       - ".github/workflows/website.yml"
   push:
     branches: [main]
     paths:
       - "website/**"
       - "docs/editorial/003-004-seo.json"
+      - "docs/editorial/005-seo.json"
       - ".github/workflows/website.yml"
   workflow_dispatch:
     inputs:

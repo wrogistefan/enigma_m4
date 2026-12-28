@@ -8,6 +8,12 @@ Series C remains active in the proposed curriculum; no C article is currently
 published. It should connect the historical/technical articles to a reproducible
 software project without blocking those articles or the Store process.
 
+C01 now has full five-language first-person reader drafts at
+`/learn/why-i-built-enigma/` and equivalent language-prefixed routes, gated by
+`PUBLIC_READER_PREVIEW=true`. See [the C01 review record](005-review.md).
+The author supplied the missing personal account; owner text approval remains
+pending. This is a draft availability update, not publication.
+
 Proposed next sequence: A02 biographies, B rotor article, C01 motivation and scope,
 then C02 modelling a rotor. This is a proposal, not a fixed publication calendar.
 Later C articles can cover stepping, plugboard modelling, historical test

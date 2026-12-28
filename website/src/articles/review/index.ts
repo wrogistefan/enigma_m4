@@ -5,6 +5,7 @@ import { homeHref } from "../../navigation";
 export const reviewSlugs = [
   "rejewski-rozycki-zygalski",
   "enigma-rotors",
+  "why-i-built-enigma",
 ] as const;
 export const reviewAvailable = import.meta.env.PUBLIC_READER_PREVIEW === "true";
 interface ReviewMetadata {

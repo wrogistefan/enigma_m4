@@ -1,0 +1,284 @@
+{
+  "why-i-built-enigma": {
+    "de": {
+      "title": "Warum ich einen Enigma-Simulator schrieb",
+      "description": "Mein Enigma-Simulator begann als C++-Aufgabe. Nach zwanzig Jahren folgten Python, historische Beispiele und Tests, die ein genaueres Modell verlangten.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "Enigma-Simulator",
+        "Python lernen",
+        "C++",
+        "Kompatibilitätstests",
+        "Doppelschritt"
+      ],
+      "og_title": "Warum ich einen Enigma-Simulator schrieb",
+      "og_description": "Mein Enigma-Simulator begann als C++-Aufgabe. Nach zwanzig Jahren folgten Python, historische Beispiele und Tests, die ein genaueres Modell verlangten.",
+      "title_characters": 40,
+      "description_characters": 151,
+      "main_text_space_delimited_words": 667,
+      "complete_markdown_space_delimited_words": 927,
+      "main_text_characters": 5247,
+      "internal_links": [
+        {
+          "label": "Enigma-Grundlagen",
+          "href": "/de/learn/enigma/"
+        },
+        {
+          "label": "Signalweg Schritt für Schritt",
+          "href": "/de/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "Artikel über das Lesen von Enigma-Funkverkehr",
+          "href": "/de/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "War die erste Version in Python geschrieben?",
+          "answer": "Nein. Ich schrieb sie um 2004–2005 in C++ und kehrte beim Lernen von Python zurück. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Wann begann das heutige Repository?",
+          "answer": "Der erste erhaltene Commit stammt vom 20. Dezember 2025; frühere private Versuche werden damit nicht datiert. [S2](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Bedeutet Double-Stepping zwei Schritte bei einem Tastendruck?",
+          "answer": "Nein. Die mittlere Walze kann bei aufeinanderfolgenden Tastendrücken fortschalten. Tests prüfen genaue Positionsfolgen. [S4](#s4)",
+          "source_ids": ["S4"]
+        },
+        {
+          "question": "Beweisen bestandene Tests vollständige historische Genauigkeit?",
+          "answer": "Nein. Sie bestätigen die geprüften Fälle und Konfigurationen, nicht jede Maschine und jedes Verfahren. [S4](#s4)",
+          "source_ids": ["S4"]
+        }
+      ],
+      "status": "draft; owner first-person and human factual/language review pending"
+    },
+    "en": {
+      "title": "Why I wrote an Enigma simulator",
+      "description": "My Enigma simulator began as a C++ assignment. After twenty years I returned with Python, historical examples and tests that demanded a more accurate model.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "Enigma simulator",
+        "learning Python",
+        "C++",
+        "compatibility tests",
+        "double-stepping"
+      ],
+      "og_title": "Why I wrote an Enigma simulator",
+      "og_description": "My Enigma simulator began as a C++ assignment. After twenty years I returned with Python, historical examples and tests that demanded a more accurate model.",
+      "title_characters": 31,
+      "description_characters": 156,
+      "main_text_space_delimited_words": 719,
+      "complete_markdown_space_delimited_words": 1003,
+      "main_text_characters": 4861,
+      "internal_links": [
+        {
+          "label": "Enigma foundations",
+          "href": "/learn/enigma/"
+        },
+        {
+          "label": "step-by-step signal journey",
+          "href": "/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "history of reading Enigma traffic",
+          "href": "/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Was the first version written in Python?",
+          "answer": "No. I wrote it in C++ around 2004–2005 and returned while learning Python. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "When did the current repository begin?",
+          "answer": "Its first recorded commit is dated 20 December 2025; this does not date earlier private experiments. [S2](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Does double-stepping mean two moves in one keypress?",
+          "answer": "No. The middle rotor can move on successive keypresses. The repository checks literal successive positions. [S4](#s4)",
+          "source_ids": ["S4"]
+        },
+        {
+          "question": "Do passing tests establish perfect historical accuracy?",
+          "answer": "No. They verify the tested cases and configurations, not every machine or procedure. [S4](#s4)",
+          "source_ids": ["S4"]
+        }
+      ],
+      "status": "draft; owner first-person and human factual/language review pending"
+    },
+    "it": {
+      "title": "Perché ho scritto un simulatore Enigma",
+      "description": "Il mio simulatore Enigma nacque come compito in C++. Vent'anni dopo sono tornato con Python, esempi storici e test che richiedevano un modello più preciso.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "simulatore Enigma",
+        "imparare Python",
+        "C++",
+        "test di compatibilità",
+        "doppio passo"
+      ],
+      "og_title": "Perché ho scritto un simulatore Enigma",
+      "og_description": "Il mio simulatore Enigma nacque come compito in C++. Vent'anni dopo sono tornato con Python, esempi storici e test che richiedevano un modello più preciso.",
+      "title_characters": 38,
+      "description_characters": 155,
+      "main_text_space_delimited_words": 722,
+      "complete_markdown_space_delimited_words": 1008,
+      "main_text_characters": 5073,
+      "internal_links": [
+        {
+          "label": "fondamenti di Enigma",
+          "href": "/it/learn/enigma/"
+        },
+        {
+          "label": "percorso del segnale passo per passo",
+          "href": "/it/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "articolo sulla lettura del traffico Enigma",
+          "href": "/it/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "La prima versione era in Python?",
+          "answer": "No. La scrissi in C++ nel 2004–2005 circa; tornai al progetto imparando Python. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Quando iniziò il repository attuale?",
+          "answer": "Il primo commit conservato è del 20 dicembre 2025; non data eventuali prove private precedenti. [S2](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Il doppio passo sono due movimenti con una pressione?",
+          "answer": "No. Il rotore centrale può avanzare a pressioni consecutive. I test verificano le posizioni successive esatte. [S4](#s4)",
+          "source_ids": ["S4"]
+        },
+        {
+          "question": "Superare i test prova la perfetta fedeltà storica?",
+          "answer": "No. Conferma casi e configurazioni verificati, non ogni macchina e procedura. [S4](#s4)",
+          "source_ids": ["S4"]
+        }
+      ],
+      "status": "draft; owner first-person and human factual/language review pending"
+    },
+    "ja": {
+      "title": "私がエニグマ・シミュレーターを書いた理由",
+      "description": "C++の授業課題から始まった私のエニグマ。約20年の中断、Pythonでの再出発、歴史的な例とテストが求めた正確さを振り返る。",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "エニグマ・シミュレーター",
+        "Python学習",
+        "C++",
+        "互換性テスト",
+        "ダブルステッピング"
+      ],
+      "og_title": "私がエニグマ・シミュレーターを書いた理由",
+      "og_description": "C++の授業課題から始まった私のエニグマ。約20年の中断、Pythonでの再出発、歴史的な例とテストが求めた正確さを振り返る。",
+      "title_characters": 20,
+      "description_characters": 63,
+      "main_text_space_delimited_words": null,
+      "complete_markdown_space_delimited_words": null,
+      "main_text_characters": 2206,
+      "internal_links": [
+        {
+          "label": "エニグマの基礎",
+          "href": "/ja/learn/enigma/"
+        },
+        {
+          "label": "信号経路を順に追う記事",
+          "href": "/ja/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "エニグマ通信の解読史の記事",
+          "href": "/ja/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "最初の版もPythonだった？",
+          "answer": "いいえ。2004～2005年ごろにC++で書き、Pythonを学ぶ際に戻った。[S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "現在のリポジトリはいつ始まった？",
+          "answer": "最初に残るコミットは2025年12月20日である。それ以前の個人的な実験の日付を示すものではない。[S2](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "ダブルステッピングは1回の入力で2回進むこと？",
+          "answer": "いいえ。中間ローターが連続する入力でそれぞれ進む場合を指す。正確な位置の並びを確認するテストがある。[S4](#s4)",
+          "source_ids": ["S4"]
+        },
+        {
+          "question": "テスト合格は完全な歴史的正確さの証明？",
+          "answer": "いいえ。確認した事例と設定についての根拠であり、あらゆる機械や手順を証明するものではない。[S4](#s4)",
+          "source_ids": ["S4"]
+        }
+      ],
+      "status": "draft; owner first-person and human factual/language review pending"
+    },
+    "pl": {
+      "title": "Dlaczego napisałem symulator Enigmy?",
+      "description": "Historia mojego symulatora Enigmy: zadanie z C++, dwadzieścia lat przerwy, powrót z Pythonem i testy, które wymusiły dokładniejszy model.",
+      "slug": "why-i-built-enigma",
+      "keywords": [
+        "symulator Enigmy",
+        "nauka Pythona",
+        "C++",
+        "testy zgodności",
+        "double-stepping"
+      ],
+      "og_title": "Dlaczego napisałem symulator Enigmy?",
+      "og_description": "Historia mojego symulatora Enigmy: zadanie z C++, dwadzieścia lat przerwy, powrót z Pythonem i testy, które wymusiły dokładniejszy model.",
+      "title_characters": 36,
+      "description_characters": 137,
+      "main_text_space_delimited_words": 700,
+      "complete_markdown_space_delimited_words": 988,
+      "main_text_characters": 5354,
+      "internal_links": [
+        {
+          "label": "podstaw Enigmy",
+          "href": "/pl/learn/enigma/"
+        },
+        {
+          "label": "drogi sygnału krok po kroku",
+          "href": "/pl/learn/how-did-enigma-work-step-by-step/"
+        },
+        {
+          "label": "artykule o odczytywaniu Enigmy",
+          "href": "/pl/learn/was-enigma-really-broken/"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Czy pierwsza wersja była napisana w Pythonie?",
+          "answer": "Nie. Pierwszą napisałem w C++ około 2004–2005 roku; do projektu wróciłem przy nauce Pythona. [S1](#s1)",
+          "source_ids": ["S1"]
+        },
+        {
+          "question": "Kiedy rozpoczęło się obecne repozytorium?",
+          "answer": "Pierwszy zachowany commit pochodzi z 20 grudnia 2025 roku. Nie ustala to dnia wcześniejszych prywatnych prób. [S2](#s2)",
+          "source_ids": ["S2"]
+        },
+        {
+          "question": "Czy double-stepping to dwa kroki w jednym naciśnięciu?",
+          "answer": "Nie. Środkowy wirnik może wykonać krok przy dwóch kolejnych naciśnięciach. W repozytorium są testy dokładnych kolejnych pozycji. [S4](#s4)",
+          "source_ids": ["S4"]
+        },
+        {
+          "question": "Czy przejście testów dowodzi doskonałej zgodności historycznej?",
+          "answer": "Nie. Potwierdza sprawdzone przypadki i konfiguracje, a nie każdą maszynę i procedurę. [S4](#s4)",
+          "source_ids": ["S4"]
+        }
+      ],
+      "status": "draft; owner first-person and human factual/language review pending"
+    }
+  }
+}

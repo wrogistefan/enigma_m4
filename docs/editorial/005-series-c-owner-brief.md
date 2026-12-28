@@ -79,6 +79,7 @@ means breaking encrypted communications.
   are unspecified and should be omitted.
 
 Repo history may establish the current implementation and test coverage; it
-cannot verify the owner's earlier personal memories. Separate both evidence
-types in the eventual claim register. A complete article still needs the
-EN/PL/DE/IT/JA SEO, FAQ, source and human-review package required by policy.
+cannot verify the owner's earlier personal memories. Both evidence types are
+separated in [the C01 draft record](005-review.md). Complete EN/PL/DE/IT/JA
+reader drafts and the SEO/FAQ package now exist under `why-i-built-enigma`;
+owner narrative and human factual/language approval remain pending.
