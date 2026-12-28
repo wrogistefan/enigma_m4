@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.metadata
 import json
@@ -17,6 +18,11 @@ import tomllib
 from PySide6.QtCore import QBuffer, QIODevice, QRectF, Qt
 from PySide6.QtGui import QGuiApplication, QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
+
+try:
+    from scripts.windows_build_inventory import inventory, sha256, source_state
+except ModuleNotFoundError:
+    from windows_build_inventory import inventory, sha256, source_state
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_DIR = ROOT / "build" / "windows"
@@ -87,11 +93,19 @@ def _sha256(path: Path) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--payload-only", action="store_true", help="Build standalone files for MSIX"
+    )
+    args = parser.parse_args()
     if sys.platform != "win32":
         raise SystemExit("The Windows installer must be built on Windows.")
+    if struct.calcsize("P") != 8:
+        raise SystemExit("The Windows x64 payload requires a 64-bit Python runtime.")
 
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     version = metadata["project"]["version"]
+    initial_state = source_state(ROOT)
     commit = subprocess.run(
         ["git", "rev-parse", "HEAD"],
         cwd=ROOT,
@@ -171,6 +185,32 @@ def main() -> None:
         python_license,
         license_directory / "Python-PSF-LICENSE.txt",
     )
+
+    final_state = source_state(ROOT)
+    if final_state != initial_state:
+        raise RuntimeError("Sources changed during the Windows payload build")
+    build_record = {
+        "version": version,
+        **final_state,
+        "python": sys.version.split()[0],
+        "pyside6": importlib.metadata.version("PySide6"),
+        "nuitka": importlib.metadata.version("Nuitka"),
+        "architecture": "x64",
+        "python_license_sha256": sha256(license_directory / "Python-PSF-LICENSE.txt"),
+    }
+    (BUILD_DIR / "payload-manifest.json").write_text(
+        json.dumps(
+            {"build": build_record, "files_sha256": inventory(deployment_directory)},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if args.payload_only:
+        print(
+            "Standalone payload and build inventory prepared; no EXE installer built."
+        )
+        return
 
     inno_compiler = os.environ.get("ISCC_EXE") or shutil.which("ISCC.exe")
     if not inno_compiler:

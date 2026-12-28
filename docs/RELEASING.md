@@ -1,5 +1,14 @@
 # Release and Publishing Guide
 
+## Microsoft Store / MSIX 1.2.0 preparation
+
+Follow the [active Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md).
+MSIX is an additional channel; the EXE and PyPI publication gates below remain.
+The staging script is a prototype, not a release publisher. Follow the d2fa
+toolchain and [manual handoff](desktop/STORE_SUBMISSION_1_2_0.md); the owner
+uploads and publishes through Partner Center. No Store API automation is used.
+Certification and live availability require separately recorded evidence.
+
 ## One-time PyPI setup
 
 Configure a Trusted Publisher for the `enigma-m4` project on PyPI with:

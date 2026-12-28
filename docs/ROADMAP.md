@@ -1,7 +1,17 @@
 # Enigma development roadmap
 
-Updated: 2026-12-08. Owner-approved direction: **website first, a small Windows
-EXE usability update alongside it, Microsoft Store/MSIX deferred**.
+Updated: 2026-12-20. Owner-approved direction: continue the website roadmap and
+**prepare Enigma M4 1.2.0 for Microsoft Store as MSIX**, preserving EXE distribution.
+
+The owner reopened Store delivery after the desktop-2fa publication work and
+supplied a Partner Center product-identity screenshot. The active
+[1.2.0 Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md) supersedes earlier
+Store deferrals below. Preparation has started; no MSIX certification or Store
+publication is claimed. Website release links change only after publication
+has been verified, in all five locales together.
+The owner clarified that the tool set and handoff follow desktop-2fa, with
+manual Partner Center upload/publication by the owner and no Store API
+integration. See the [submission handoff](desktop/STORE_SUBMISSION_1_2_0.md).
 
 Enigma is becoming an educational platform for cryptography, cybersecurity,
 authentication, networks, Linux, operating systems, computer history, and open
@@ -92,7 +102,8 @@ click-test synchronization issue was corrected and Windows/Python 3.11 passed.
   planned in the current delivery scope. Store issues are being handled separately
   by the owner. This does not claim Store certification or distribution is complete.
 - Continue distributing desktop updates as Inno Setup EXE installers through the
-  existing build/release workflows. MSIX is outside the active backlog.
+  existing build/release workflows. As of 2026-12-20, MSIX is an additional active
+  delivery stream under the linked 1.2.0 release roadmap.
 - The owner confirms Cloudflare/domain automation is connected. Publish the site
   through the **existing Website workflow**; do not create a second deployment
   mechanism or make DNS migration a separate development milestone.
@@ -263,7 +274,8 @@ prerequisites for a strong educational website.
 ## Verification and release policy
 
 - Keep Astro and the existing Website workflow/Cloudflare automation.
-- Keep EXE packaging and existing desktop workflows; Store/MSIX stays deferred.
+- Keep EXE packaging and existing desktop workflows; follow the 1.2.0 release
+  roadmap for the additional Store/MSIX channel.
 - Preserve core/API/CLI contracts, right-to-left order, zero-based rings, and
   fresh initial state for independent message processing.
 - Use synthetic examples; never put messages, credentials, or answers in logs/URLs.

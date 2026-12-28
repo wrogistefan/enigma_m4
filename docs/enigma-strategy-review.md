@@ -2,6 +2,11 @@
 
 Date: 2026-12-08. Status: approved by the project owner. Implementation begins with desktop usability and an English project roadmap. Approval does not mean planned features are implemented or published.
 
+Owner priority update (2026-12-20): Store/MSIX preparation is active again for
+Enigma M4 1.2.0, using the desktop-2fa delivery experience. Follow the
+[Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md). This supersedes the earlier
+Store deferral below; it does not establish certification or publication.
+
 Owner priority update (2026-12-08): website development is the primary delivery
 stream; a small Windows GUI patch continues as an EXE release. Existing Website
 workflow and connected Cloudflare automation handle publication. The first
