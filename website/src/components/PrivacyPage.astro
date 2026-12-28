@@ -1,0 +1,75 @@
+---
+import { getContent, type Locale } from "../content";
+import { homeHref } from "../navigation";
+import {
+  privacy,
+  privacyHref,
+  privacyLanguages,
+  privacySectionIds,
+  privacyUpdated,
+  supportHref,
+} from "../privacy";
+import SiteLayout from "../layouts/SiteLayout.astro";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = privacy[locale];
+const date = new Intl.DateTimeFormat(locale, {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${privacyUpdated}T00:00:00Z`));
+---
+
+<SiteLayout
+  locale={locale}
+  page={getContent(locale)}
+  title={`${copy.title} — Enigma`}
+  description={copy.description}
+  languageLinks={privacyLanguages}
+  defaultHref={privacyHref("en")}
+>
+  <main id="main" class="platform-page page-width">
+    <article class="privacy-content">
+      <a class="back-link" href={homeHref(locale)}>&larr; {copy.home}</a>
+      <header class="platform-intro">
+        <h1>{copy.title}</h1>
+        <p>{copy.publisher}</p>
+        <p>{copy.updated}: <time datetime={privacyUpdated}>{date}</time></p>
+      </header>
+      {
+        privacySectionIds.map((id) => (
+          <section id={id}>
+            <h2>{copy.sections[id].title}</h2>
+            {copy.sections[id].paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+      <p><a href={supportHref}>{copy.supportLink}</a></p>
+    </article>
+  </main>
+</SiteLayout>
+<style>
+  .privacy-content {
+    max-width: 80ch;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+  .privacy-content section {
+    margin-block: 2rem;
+  }
+  .privacy-content h2 {
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.3;
+  }
+  .privacy-content p {
+    line-height: 1.75;
+  }
+  .privacy-content a {
+    color: var(--teal);
+  }
+</style>

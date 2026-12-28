@@ -4,6 +4,7 @@ import { homeHref } from "../navigation";
 import { isPlatformLocale, sectionHref } from "../platform";
 import { discovery } from "../learning/discovery";
 import { articleAvailable } from "../articles";
+import { privacy, privacyHref } from "../privacy";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -40,6 +41,7 @@ const { locale, page } = Astro.props;
       <a href="https://github.com/wrogistefan/enigma_m4/issues"
         >{page.footer.contribute}</a
       >
+      <a href={privacyHref(locale)}>{privacy[locale].link}</a>
     </nav>
   </div>
 </footer>

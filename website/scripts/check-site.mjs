@@ -221,7 +221,7 @@ const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
 assert.equal(
   sitemapEntries.length,
   Object.keys(expectedLocales).length *
-    (5 +
+    (6 +
       Number(publication.status === "published") +
       Number(workedPublication.status === "published")),
 );
@@ -317,4 +317,62 @@ for (const locale of Object.keys(expectedLocales)) {
 }
 console.log(
   "Verified platform pages: about, roadmap, projects (all five locales)",
+);
+
+for (const locale of Object.keys(expectedLocales)) {
+  const prefix = locale === "en" ? "/" : `/${locale}/`;
+  const path = `${prefix}privacy/`;
+  const html = await readFile(
+    new URL(`../dist${path}index.html`, import.meta.url),
+    "utf8",
+  );
+  assert.ok(html.includes(`<html lang="${locale}">`), `${path} language`);
+  assert.ok(
+    html.includes(`<link rel="canonical" href="${siteOrigin}${path}">`),
+    `${path} canonical`,
+  );
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${path} one heading`);
+  for (const id of [
+    "local-processing",
+    "preferences",
+    "clipboard",
+    "choices",
+    "external-services",
+    "support",
+  ]) {
+    assert.ok(html.includes(`id="${id}"`), `${path} ${id} disclosure`);
+  }
+  for (const alternate of Object.keys(expectedLocales)) {
+    const alternatePath = `${alternate === "en" ? "/" : `/${alternate}/`}privacy/`;
+    assert.ok(
+      html.includes(
+        `hreflang="${alternate}" href="${siteOrigin}${alternatePath}"`,
+      ),
+      `${path} privacy language counterpart`,
+    );
+  }
+  assert.ok(
+    html.includes('hreflang="x-default" href="' + siteOrigin + '/privacy/"'),
+    `${path} default counterpart`,
+  );
+  assert.ok(
+    html.includes('href="https://github.com/wrogistefan/enigma_m4/issues"'),
+    `${path} actual support destination`,
+  );
+  assert.match(html, /<time\b[^>]*datetime="\d{4}-\d{2}-\d{2}"[^>]*>/);
+  assert.ok(
+    sitemapUrls.includes(`${siteOrigin}${path}`),
+    `${path} indexed route registry`,
+  );
+  const home = await readFile(
+    new URL(`../dist${prefix}index.html`, import.meta.url),
+    "utf8",
+  );
+  assert.ok(
+    home.includes(`href="${path}"`),
+    `${locale} discoverable privacy link`,
+  );
+}
+console.log(
+  "Verified desktop privacy routes, disclosures and language counterparts (five locales)",
 );

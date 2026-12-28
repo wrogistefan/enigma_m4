@@ -7,6 +7,7 @@ import {
   type PlatformTranslation,
 } from "./platform-translations";
 import { homeHref, type LanguageLink } from "./navigation";
+import { privacyHref, privacyUpdated } from "./privacy";
 
 export const sections = ["about", "roadmap", "projects"] as const;
 export type Section = (typeof sections)[number];
@@ -226,6 +227,11 @@ export const publishedPages = [
     locale,
     href: `${homeHref(locale)}learn/enigma/`,
     modified: "2026-12-10",
+  })),
+  ...locales.map((locale) => ({
+    locale,
+    href: privacyHref(locale),
+    modified: privacyUpdated,
   })),
   ...(publication.status === "published"
     ? locales.map((locale) => ({
