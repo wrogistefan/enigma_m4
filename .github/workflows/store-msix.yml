@@ -8,6 +8,7 @@ on:
       - "packaging/**"
       - "scripts/*msix*"
       - "scripts/windows_build_inventory.py"
+      - "scripts/windows_dpi_manifest.py"
       - "scripts/build_windows_installer.py"
       - "scripts/runtime_legal.py"
       - "scripts/import_qt_legal.py"
@@ -16,6 +17,7 @@ on:
       - "tests/test_msix_preparation.py"
       - "tests/test_msix_handoff.py"
       - "tests/test_runtime_legal.py"
+      - "tests/test_windows_dpi_manifest.py"
       - "pyproject.toml"
   workflow_dispatch:
     inputs:
@@ -75,7 +77,7 @@ jobs:
         run: ./scripts/bootstrap_msix_tools.ps1
       - name: Validate packaging boundaries
         run: |
-          python -m pytest -q tests/test_msix_preparation.py tests/test_windows_msix.py tests/test_msix_handoff.py tests/test_runtime_legal.py
+          python -m pytest -q tests/test_msix_preparation.py tests/test_windows_msix.py tests/test_msix_handoff.py tests/test_runtime_legal.py tests/test_windows_dpi_manifest.py
           if ($LASTEXITCODE -ne 0) { throw 'Packaging tests failed.' }
       - name: Verify WACK XML interpretation with synthetic reports
         run: ./scripts/test_msix_wack_report.ps1
