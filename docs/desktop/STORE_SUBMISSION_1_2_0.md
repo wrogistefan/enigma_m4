@@ -26,6 +26,32 @@ The unsigned MSIX is the Store submission package. Microsoft signs the delivered
 Store package. The synthetic package, SDK/test ZIP and EXE installer have separate
 roles; do not upload them as this product's Store MSIX.
 
+## Privacy and support URL preparation
+
+The website includes complete desktop privacy pages at `/privacy/`,
+`/pl/privacy/`, `/de/privacy/`, `/it/privacy/` and `/ja/privacy/`. The proposed
+production URL is `https://enigma.edu.pl/privacy/`, with corresponding localized
+paths. Source, metadata and local builds are prepared; do not enter these URLs
+as verified Store evidence until the existing Website workflow has deployed the
+change and each public page has been checked.
+
+Support uses the existing public project issue tracker:
+`https://github.com/wrogistefan/enigma_m4/issues`. No unverified support email
+address is introduced. Users are told to provide synthetic reproductions only.
+
+The disclosures follow the current desktop implementation: message processing
+is local, only the explicit language preference is saved with `QSettings`, and
+clipboard writes require the Copy action. Clearing the display is not described
+as secure memory erasure. Windows/Store diagnostics, web hosting and voluntary
+GitHub support are identified separately. Recheck these facts against the final
+candidate if its data practices change.
+
+Validation on 2026-12-28: Astro checked 58 files with zero diagnostics; formatting,
+the 40-page static build, site/content checks and both worker tests passed.
+The indexed `https://enigma.edu.pl` build also passed canonical, language,
+sitemap and privacy-disclosure checks. These are build checks, not evidence
+that the pages have been deployed or visually reviewed in a native browser.
+
 ## Owner actions in Partner Center
 
 1. Open the existing **Enigma M4** product and compare package identity Name,
