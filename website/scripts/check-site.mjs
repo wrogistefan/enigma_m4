@@ -106,8 +106,8 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
   );
   if (editorialPreview) {
     assert.ok(
-      intro?.includes(`href="${home}learn/was-enigma-really-broken/"`),
-      `${locale}: latest article directly accessible`,
+      intro?.includes('href="#reading"'),
+      `${locale}: introduction opens the complete reading selection`,
     );
     assert.ok(
       mainNav.indexOf(`${home}#articles`) <
