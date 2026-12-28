@@ -1,9 +1,13 @@
 # Enigma M4 1.2.0: Microsoft Store release roadmap
 
-Date: 2026-12-20. Status: active preparation, not submitted or published.
+Updated: 2026-12-28. Status: active preparation, not submitted or published.
 The owner requested MSIX and full Store publication, superseding the earlier
 Store deferral. Target product version: **1.2.0**, MSIX version **1.2.0.0**.
 Current source version remains 1.1.2 until the release candidate is prepared.
+Foundation #74 and installed acceptance #75 are merged. Runtime/legal
+preparation proceeds on a separate branch, documented in
+[runtime redistribution](RUNTIME_REDISTRIBUTION.md); its new artifacts require
+renewed acceptance. Five-language listing drafts remain in PR #76.
 Real-identity candidate builds are now blocked unless source metadata is exactly
 1.2.0; only synthetic rehearsals may use 1.1.2. See the
 [review dispositions](review/MSIX_REVIEW_DISPOSITIONS.md) for the shared gate,

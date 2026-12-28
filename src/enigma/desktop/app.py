@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import QLocale, QSettings, Qt, QTranslator
+from PySide6.QtCore import QLocale, QSettings, Qt, QTranslator, QUrl
 from PySide6.QtGui import (
     QCloseEvent,
+    QColor,
+    QDesktopServices,
     QIcon,
     QKeySequence,
     QPalette,
@@ -223,6 +225,15 @@ class MainWindow(QMainWindow):
         )
         self.body_scroll_area.setWidget(self.body)
         root.addWidget(self.body_scroll_area, 1)
+        self.licenses_label = QLabel(central)
+        self.licenses_label.setObjectName("licensesLabel")
+        self.licenses_label.setWordWrap(True)
+        self.licenses_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.LinksAccessibleByMouse
+            | Qt.TextInteractionFlag.LinksAccessibleByKeyboard
+        )
+        self.licenses_label.linkActivated.connect(self._open_licenses)
+        root.addWidget(self.licenses_label)
         self.setCentralWidget(central)
 
         self.language_combo.currentIndexChanged.connect(self._on_language_changed)
@@ -393,6 +404,11 @@ class MainWindow(QMainWindow):
 
     def _retranslate_ui(self) -> None:
         self.setWindowTitle(self.tr("Enigma M3/M4"))
+        self.licenses_label.setText(
+            self.tr(
+                'Uses Qt under LGPLv3. <a href="licenses">Licenses and sources</a>.'
+            )
+        )
         self.language_combo.setAccessibleName(self.tr("Language"))
         self.appearance_combo.setAccessibleName(self.tr("Appearance"))
         self.help_label.setText(
@@ -460,6 +476,15 @@ class MainWindow(QMainWindow):
         self._populate_language_combo()
         self._populate_appearance_combo()
         self._update_model_controls()
+
+    def _open_licenses(self, _link: str) -> None:
+        directory = desktop_resource_directory("legal")
+        if not directory.is_dir() or not QDesktopServices.openUrl(
+            QUrl.fromLocalFile(str(directory))
+        ):
+            self._set_status(
+                self.tr("License files are included in the Windows distribution.")
+            )
 
     def _refresh_compact_option_text(self) -> None:
         full_label = self.tr("Group ciphertext in blocks of five")
@@ -883,6 +908,15 @@ class MainWindow(QMainWindow):
                 height: 18px;
             }}
             """
+        )
+        license_palette = self.licenses_label.palette()
+        license_palette.setColor(QPalette.ColorRole.Link, QColor(colors["teal"]))
+        self.licenses_label.setPalette(license_palette)
+        self.licenses_label.setText(
+            f"<style>a {{ color: {colors['teal']}; }}</style>"
+            + self.tr(
+                'Uses Qt under LGPLv3. <a href="licenses">Licenses and sources</a>.'
+            )
         )
         theme = "dark" if is_dark else "light"
         self.wordmark.load(str(_ASSET_DIRECTORY / f"enigma-wordmark-{theme}.svg"))

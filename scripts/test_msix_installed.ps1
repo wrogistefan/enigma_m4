@@ -124,13 +124,22 @@ try {
     }
     if ($SkipGui) {
         $oldPath = $env:PATH
+        $oldSmokeReport = $env:ENIGMA_PACKAGE_SMOKE_REPORT
         try {
             $env:PATH = "$env:SystemRoot/System32;$env:SystemRoot"
+            $env:ENIGMA_PACKAGE_SMOKE_REPORT = Join-Path $work 'package-smoke.txt'
             $smoke = Start-Process -FilePath (Join-Path $installed.InstallLocation 'Enigma.exe') `
-                -ArgumentList '--package-smoke-test' -WindowStyle Hidden -Wait -PassThru
+                -ArgumentList '--package-smoke-test' -WindowStyle Hidden -PassThru
+            if (-not $smoke.WaitForExit(120000)) {
+                $smoke.Kill()
+                throw 'Installed packaged smoke exceeded 120 seconds.'
+            }
             if ($smoke.ExitCode -ne 0) { throw 'Installed packaged smoke failed.' }
             $packagedSmoke = $true
-        } finally { $env:PATH = $oldPath }
+        } finally {
+            $env:PATH = $oldPath
+            $env:ENIGMA_PACKAGE_SMOKE_REPORT = $oldSmokeReport
+        }
     }
     if (-not $SkipGui) {
     Write-Output 'Launch Enigma M4 TEST ONLY normally from the Windows Start menu (not as administrator). Waiting up to 120 seconds.'

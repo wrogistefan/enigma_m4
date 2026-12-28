@@ -78,5 +78,7 @@
     <message><source>Cannot connect letter {letter} to itself.</source><translation>Nie można połączyć litery {letter} z samą sobą.</translation></message>
     <message><source>Invalid plugboard character: {character}</source><translation>Nieprawidłowy znak łącznicy: {character}</translation></message>
     <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>Pary łącznicy muszą mieć format PO ML lub A-B C-D.</translation></message>
+    <message><source>Uses Qt under LGPLv3. &lt;a href="licenses"&gt;Licenses and sources&lt;/a&gt;.</source><translation>Korzysta z Qt na licencji LGPLv3. &lt;a href="licenses"&gt;Licencje i źródła&lt;/a&gt;.</translation></message>
+    <message><source>License files are included in the Windows distribution.</source><translation>Pliki licencji są dołączone do wydania dla Windows.</translation></message>
   </context>
 </TS>

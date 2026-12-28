@@ -60,6 +60,15 @@ def run_package_smoke_test() -> None:
                     raise RuntimeError(f"Missing packaged artwork: {asset_path}")
             if window.windowIcon().isNull():
                 raise RuntimeError("The packaged application icon could not be loaded.")
+            if not (_ASSET_DIRECTORY.parent / "legal" / "README.txt").is_file():
+                # Source checkouts keep notices outside src; frozen builds must
+                # carry them next to the packaged desktop resources.
+                import sys
+
+                if getattr(sys, "frozen", False) or "__compiled__" in globals():
+                    raise RuntimeError(
+                        "The packaged runtime license materials are missing."
+                    )
 
             for language_code in SUPPORTED_LANGUAGES:
                 if (

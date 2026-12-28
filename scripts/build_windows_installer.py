@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import configparser
 import hashlib
 import importlib.metadata
 import json
@@ -20,9 +21,25 @@ from PySide6.QtGui import QGuiApplication, QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 try:
-    from scripts.windows_build_inventory import inventory, sha256, source_state
+    from scripts.runtime_legal import install_materials
+    from scripts.runtime_legal import materials as runtime_materials
+    from scripts.runtime_legal import source_files as runtime_source_files
+    from scripts.windows_build_inventory import (
+        inventory,
+        sha256,
+        source_state,
+        validate_qt_runtime,
+    )
 except ModuleNotFoundError:
-    from windows_build_inventory import inventory, sha256, source_state
+    from runtime_legal import install_materials
+    from runtime_legal import materials as runtime_materials
+    from runtime_legal import source_files as runtime_source_files
+    from windows_build_inventory import (
+        inventory,
+        sha256,
+        source_state,
+        validate_qt_runtime,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_DIR = ROOT / "build" / "windows"
@@ -92,6 +109,35 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _prepare_deployment_config(root: Path, build_dir: Path, version: str) -> Path:
+    """Keep PySide's entry point and cleanup directory inside the build tree."""
+    if build_dir.absolute() != build_dir.resolve():
+        raise ValueError("The Windows build directory must not traverse links")
+    build_dir.mkdir(parents=True, exist_ok=True)
+    entry = build_dir / "desktop_entry.py"
+    generated = build_dir / "pysidedeploy.spec"
+    for path in (entry, generated, build_dir / "deployment", build_dir / "Enigma.dist"):
+        if path.resolve() != path.absolute():
+            raise ValueError("Deployment paths must not traverse links")
+    template = (root / "packaging/windows/pysidedeploy.spec").read_text("utf-8")
+    if "@VERSION@" not in template:
+        raise RuntimeError(
+            "The PySide6 deployment template is missing its version token."
+        )
+    config = configparser.ConfigParser(interpolation=None)
+    config.read_string(template.replace("@VERSION@", version))
+    config["app"].update(
+        project_dir=build_dir.as_posix(),
+        input_file=entry.as_posix(),
+        exec_directory=build_dir.as_posix(),
+        icon=(build_dir / "enigma-m4.ico").as_posix(),
+    )
+    shutil.copyfile(root / "packaging/windows/desktop_entry.py", entry)
+    with generated.open("w", encoding="utf-8") as output:
+        config.write(output)
+    return generated
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -102,6 +148,12 @@ def main() -> None:
         raise SystemExit("The Windows installer must be built on Windows.")
     if struct.calcsize("P") != 8:
         raise SystemExit("The Windows x64 payload requires a 64-bit Python runtime.")
+    if PySide6.__version__ != "6.12.1" or sys.version_info[:3] != (3, 13, 11):
+        raise SystemExit(
+            "Reviewed Windows runtime requires Python 3.13.11 and PySide6 6.12.1."
+        )
+    runtime_materials(ROOT)
+    runtime_source_files(ROOT)
 
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     version = metadata["project"]["version"]
@@ -114,25 +166,12 @@ def main() -> None:
         text=True,
     ).stdout.strip()
 
-    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    generated_config = _prepare_deployment_config(ROOT, BUILD_DIR, version)
     _qt_application = QGuiApplication.instance() or QGuiApplication([])
     icon_path = BUILD_DIR / "enigma-m4.ico"
     _write_windows_icon(
         ROOT / "src" / "enigma" / "desktop" / "assets" / "enigma-app-icon-light.svg",
         icon_path,
-    )
-
-    deployment_config = (
-        ROOT / "packaging" / "windows" / "pysidedeploy.spec"
-    ).read_text(encoding="utf-8")
-    if "@VERSION@" not in deployment_config:
-        raise RuntimeError(
-            "The PySide6 deployment template is missing its version token."
-        )
-    generated_config = BUILD_DIR / "pysidedeploy.spec"
-    generated_config.write_text(
-        deployment_config.replace("@VERSION@", version),
-        encoding="utf-8",
     )
 
     deployment_directory = BUILD_DIR / f"{APP_NAME}.dist"
@@ -168,6 +207,8 @@ def main() -> None:
             "enigma/desktop/translations/enigma_pl.qm",
         ),
     )
+    if importlib.metadata.version("Nuitka") != "4.4.4":
+        raise RuntimeError("The Qt 6.12 Windows payload requires Nuitka 4.4.4.")
     for library in ("Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "Qt6Svg.dll"):
         if not any(deployment_directory.rglob(library)):
             raise RuntimeError(f"The Windows deployment is missing {library}.")
@@ -175,6 +216,7 @@ def main() -> None:
         raise RuntimeError(
             "The Windows deployment is missing the Qt Windows platform plugin."
         )
+    install_materials(ROOT, deployment_directory)
 
     license_directory = BUILD_DIR / "licenses"
     license_directory.mkdir(parents=True, exist_ok=True)
@@ -198,9 +240,14 @@ def main() -> None:
         "architecture": "x64",
         "python_license_sha256": sha256(license_directory / "Python-PSF-LICENSE.txt"),
     }
+    (deployment_directory / "enigma/desktop/legal/BUILD-INFO.json").write_text(
+        json.dumps(build_record, indent=2) + "\n", encoding="utf-8"
+    )
+    payload_inventory = inventory(deployment_directory)
+    validate_qt_runtime(payload_inventory)
     (BUILD_DIR / "payload-manifest.json").write_text(
         json.dumps(
-            {"build": build_record, "files_sha256": inventory(deployment_directory)},
+            {"build": build_record, "files_sha256": payload_inventory},
             indent=2,
         )
         + "\n",

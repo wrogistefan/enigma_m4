@@ -4,7 +4,11 @@ import json
 
 import pytest
 
-from scripts.windows_build_inventory import inventory, verify_payload
+from scripts.windows_build_inventory import (
+    inventory,
+    validate_qt_runtime,
+    verify_payload,
+)
 
 
 @pytest.mark.parametrize("mutation", ["change", "extra", "missing"])
@@ -26,6 +30,47 @@ def test_inventory_accepts_exact_payload(tmp_path):
     (tmp_path / "Enigma.exe").write_bytes(b"synthetic")
     baseline = inventory(tmp_path)
     verify_payload(tmp_path, baseline)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Qt6Pdf.dll",
+        "qt6network.dll",
+        "Qt6WebEngineCore.dll",
+        "PySide6/qt-plugins/imageformats/qpdf.dll",
+        "PySide6/qt-plugins/tls/qschannelbackend.dll",
+    ],
+)
+def test_reject_unneeded_qt_runtime_dependency(name):
+    with pytest.raises(ValueError, match="Unexpected Qt"):
+        validate_qt_runtime({name: "synthetic digest"})
+
+
+def test_qt_runtime_keeps_svg_and_windows_plugins():
+    validate_qt_runtime(
+        {
+            name: "synthetic digest"
+            for name in (
+                "Qt6Core.dll",
+                "qt6gui.dll",
+                "Qt6Widgets.dll",
+                "Qt6Svg.dll",
+                "Qt6SvgWidgets.dll",
+                "PySide6/qt-plugins/platforms/qwindows.dll",
+                "PySide6/qt-plugins/iconengines/qsvgicon.dll",
+            )
+        }
+    )
+
+
+def test_qt_runtime_scope_does_not_reject_upstream_notice_catalogs():
+    validate_qt_runtime(
+        {
+            "enigma/desktop/legal/upstream/qtbase/src/plugins/imageformats/jpeg/qt_attribution.json": "synthetic digest",
+            "enigma/desktop/legal/upstream/qtbase/src/plugins/tls/LICENSE.txt": "synthetic digest",
+        }
+    )
 
 
 def test_candidate_rejects_dirty_sources_before_packing(tmp_path, monkeypatch):

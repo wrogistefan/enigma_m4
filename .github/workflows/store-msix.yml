@@ -9,10 +9,13 @@ on:
       - "scripts/*msix*"
       - "scripts/windows_build_inventory.py"
       - "scripts/build_windows_installer.py"
+      - "scripts/runtime_legal.py"
+      - "scripts/import_qt_legal.py"
       - "src/enigma/**"
       - "tests/test_windows_msix.py"
       - "tests/test_msix_preparation.py"
       - "tests/test_msix_handoff.py"
+      - "tests/test_runtime_legal.py"
       - "pyproject.toml"
   workflow_dispatch:
     inputs:
@@ -56,8 +59,14 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
       - name: Install existing pinned desktop build inputs
         run: |
-          python -m pip install ".[desktop]" "PySide6==6.10.1" pytest
+          python -m pip install ".[desktop]" "PySide6==6.12.1" pytest
           if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
+      - uses: actions/cache@v4
+        with:
+          path: build/license-sources
+          key: enigma-runtime-sources-qt-6.12.1-svg-6a7157a9
+      - name: Verify runtime notices and corresponding source archives
+        run: python -m scripts.runtime_legal --fetch
       - uses: actions/cache@v4
         with:
           path: build/tooling/msix-download/sdk.nupkg
@@ -66,7 +75,7 @@ jobs:
         run: ./scripts/bootstrap_msix_tools.ps1
       - name: Validate packaging boundaries
         run: |
-          python -m pytest -q tests/test_msix_preparation.py tests/test_windows_msix.py tests/test_msix_handoff.py
+          python -m pytest -q tests/test_msix_preparation.py tests/test_windows_msix.py tests/test_msix_handoff.py tests/test_runtime_legal.py
           if ($LASTEXITCODE -ne 0) { throw 'Packaging tests failed.' }
       - name: Verify WACK XML interpretation with synthetic reports
         run: ./scripts/test_msix_wack_report.ps1
@@ -86,10 +95,19 @@ jobs:
           $previousPath = $env:PATH
           try {
             $env:PATH = "$env:SystemRoot/System32;$env:SystemRoot"
-            $process = Start-Process -FilePath $app -ArgumentList '--package-smoke-test' -WindowStyle Hidden -Wait -PassThru
+            $env:ENIGMA_PACKAGE_SMOKE_REPORT = Join-Path $env:RUNNER_TEMP 'enigma-package-smoke.txt'
+            $process = Start-Process -FilePath $app -ArgumentList '--package-smoke-test' -WindowStyle Hidden -PassThru
+            if (-not $process.WaitForExit(120000)) {
+              $process.Kill($true)
+              throw 'Standalone smoke test exceeded 120 seconds.'
+            }
+            if (Test-Path -LiteralPath $env:ENIGMA_PACKAGE_SMOKE_REPORT) {
+              Get-Content -LiteralPath $env:ENIGMA_PACKAGE_SMOKE_REPORT
+            }
             if ($process.ExitCode -ne 0) { throw 'Standalone smoke test failed.' }
           } finally {
             $env:PATH = $previousPath
+            Remove-Item Env:ENIGMA_PACKAGE_SMOKE_REPORT -ErrorAction SilentlyContinue
           }
       - name: Build synthetic candidate
         run: ./packaging/msix/build.ps1 -TestIdentity
@@ -104,6 +122,17 @@ jobs:
           if ($store.Count -ne 1 -or $synthetic.Count -ne 1) { throw 'Expected one candidate per identity.' }
           python -m scripts.msix_handoff --store $store[0].Directory.FullName --synthetic $synthetic[0].Directory.FullName
           if ($LASTEXITCODE -ne 0) { throw 'Handoff assembly failed.' }
+      - name: Preserve synthetic startup diagnostics on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: enigma-msix-smoke-diagnostic-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/enigma-package-smoke.txt
+            build/windows/Enigma.dist/**
+            build/windows/payload-manifest.json
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: enigma-msix-${{ steps.version.outputs.version }}-${{ (github.event_name == 'pull_request' || inputs.test_identity) && 'TEST-ONLY' || 'STORE' }}-${{ github.sha }}-${{ github.run_attempt }}

@@ -1,0 +1,2 @@
+# Preserve upstream notice/license bytes and their reviewed SHA-256 values.
+runtime/** -text -whitespace
