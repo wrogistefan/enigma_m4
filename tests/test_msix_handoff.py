@@ -101,6 +101,34 @@ def test_python_free_bundle_contains_exact_verified_files(candidates):
             assert hashlib.sha256(archive.read(name)).hexdigest() == digest
 
 
+@pytest.mark.parametrize("store_id", [None, "", "ACME12345678"])
+def test_handoff_normalizes_optional_store_id_like_candidate_builder(
+    candidates, store_id
+):
+    config = candidates / "packaging/msix/store-identity.json"
+    registered = json.loads(config.read_text())
+    if store_id is None:
+        registered.pop("store_id")
+    else:
+        registered["store_id"] = store_id
+    config.write_text(json.dumps(registered))
+    provenance_path = candidates / "store/provenance.json"
+    provenance = json.loads(provenance_path.read_text())
+    provenance["identity"] = handoff.validate_identity(registered)
+    provenance_path.write_text(json.dumps(provenance))
+    output = handoff.bundle(candidates, candidates / "store", candidates / "synthetic")
+    assert next(output.glob("*.zip")).is_file()
+
+
+def test_handoff_still_rejects_different_nonempty_store_id(candidates):
+    provenance_path = candidates / "store/provenance.json"
+    provenance = json.loads(provenance_path.read_text())
+    provenance["identity"]["store_id"] = "ACME12345678"
+    provenance_path.write_text(json.dumps(provenance))
+    with pytest.raises(ValueError, match="identity differs"):
+        handoff.bundle(candidates, candidates / "store", candidates / "synthetic")
+
+
 @pytest.mark.parametrize(
     "problem", ["identity-mode", "source", "payload", "extra-file", "actual-identity"]
 )
