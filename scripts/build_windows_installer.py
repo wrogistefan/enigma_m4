@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import configparser
 import hashlib
 import importlib.metadata
 import json
@@ -108,6 +109,35 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _prepare_deployment_config(root: Path, build_dir: Path, version: str) -> Path:
+    """Keep PySide's entry point and cleanup directory inside the build tree."""
+    if build_dir.absolute() != build_dir.resolve():
+        raise ValueError("The Windows build directory must not traverse links")
+    build_dir.mkdir(parents=True, exist_ok=True)
+    entry = build_dir / "desktop_entry.py"
+    generated = build_dir / "pysidedeploy.spec"
+    for path in (entry, generated, build_dir / "deployment", build_dir / "Enigma.dist"):
+        if path.resolve() != path.absolute():
+            raise ValueError("Deployment paths must not traverse links")
+    template = (root / "packaging/windows/pysidedeploy.spec").read_text("utf-8")
+    if "@VERSION@" not in template:
+        raise RuntimeError(
+            "The PySide6 deployment template is missing its version token."
+        )
+    config = configparser.ConfigParser(interpolation=None)
+    config.read_string(template.replace("@VERSION@", version))
+    config["app"].update(
+        project_dir=build_dir.as_posix(),
+        input_file=entry.as_posix(),
+        exec_directory=build_dir.as_posix(),
+        icon=(build_dir / "enigma-m4.ico").as_posix(),
+    )
+    shutil.copyfile(root / "packaging/windows/desktop_entry.py", entry)
+    with generated.open("w", encoding="utf-8") as output:
+        config.write(output)
+    return generated
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -136,25 +166,12 @@ def main() -> None:
         text=True,
     ).stdout.strip()
 
-    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    generated_config = _prepare_deployment_config(ROOT, BUILD_DIR, version)
     _qt_application = QGuiApplication.instance() or QGuiApplication([])
     icon_path = BUILD_DIR / "enigma-m4.ico"
     _write_windows_icon(
         ROOT / "src" / "enigma" / "desktop" / "assets" / "enigma-app-icon-light.svg",
         icon_path,
-    )
-
-    deployment_config = (
-        ROOT / "packaging" / "windows" / "pysidedeploy.spec"
-    ).read_text(encoding="utf-8")
-    if "@VERSION@" not in deployment_config:
-        raise RuntimeError(
-            "The PySide6 deployment template is missing its version token."
-        )
-    generated_config = BUILD_DIR / "pysidedeploy.spec"
-    generated_config.write_text(
-        deployment_config.replace("@VERSION@", version),
-        encoding="utf-8",
     )
 
     deployment_directory = BUILD_DIR / f"{APP_NAME}.dist"

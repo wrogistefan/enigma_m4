@@ -64,6 +64,12 @@ Review applicable distribution terms; these files alone do not prove compliance.
 
 ## Verification and release limits
 
+- The first runtime CI builds stopped at PySide 6.12's deployment-directory
+  safety check before compilation. The generated configuration now uses absolute
+  build-directory paths and a copied entry point, keeping PySide cleanup inside
+  `build/windows`. The safety check remains enabled; redirected output paths are
+  rejected. A native rebuild is required before claiming a compiled candidate.
+
 - Full local tests on Qt 6.12.1: 424 passed before the final runtime-scope
   regression addition; the changed legal/scope subset then passed 25 tests.
 - Translated desktop/package tests passed 102 cases at each of 125/150/200%
