@@ -2,7 +2,7 @@ name: Store MSIX candidate
 
 on:
   pull_request:
-    branches: [main, "release/1.2.0-msix-foundation"]
+    branches: [main]
     paths:
       - ".github/workflows/store-msix.yml"
       - "packaging/**"

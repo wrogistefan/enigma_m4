@@ -25,3 +25,12 @@ authenticity depends on the trusted CI artifact/source or the independently
 verified outer handoff ZIP, not on hashes alone. The Python-free handoff hashes
 both metadata files and includes an independently supplied outer ZIP checksum.
 No embedded list is described as covering its own contents.
+
+## Installed acceptance diagnostic warning (#75)
+
+The installation `try/catch` starts after manifest parsing and identity
+validation, so preflight failures cannot reach that catch with an uninitialized
+manifest. Nevertheless, the helper now snapshots and validates `packageVersion`
+before beginning installation and uses this scalar in both success/failure
+reports. Diagnostics no longer dereference the XML object during exception
+handling. This does not broaden certificate or package permissions.

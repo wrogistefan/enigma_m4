@@ -69,6 +69,10 @@ if ($manifest.Package.Identity.Name -ne $syntheticName -or
     $manifest.Package.Identity.Publisher -ne $syntheticPublisher) {
     throw 'Refusing to install or sign a non-synthetic package.'
 }
+$packageVersion = [string]$manifest.Package.Identity.Version
+if ($packageVersion -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+    throw 'Missing or malformed synthetic package version.'
+}
 $root = (Get-Location).Path
 $work = Join-Path $root ('build/msix-installed/' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work -Force | Out-Null
@@ -106,7 +110,7 @@ try {
     $packageInstalled = $true
     $installed = Get-AppxPackage -Name $syntheticName
     if ($null -eq $installed -or $installed.Publisher -ne $syntheticPublisher) { throw 'Installed identity mismatch.' }
-    if ([string]$installed.Version -ne $manifest.Package.Identity.Version) { throw 'Installed version mismatch.' }
+    if ([string]$installed.Version -ne $packageVersion) { throw 'Installed version mismatch.' }
     $inventory = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path (Split-Path $packagePath) 'payload-manifest.json') | ConvertFrom-Json
     if ($null -eq $inventory.staged_files_sha256 -or
         @($inventory.staged_files_sha256.PSObject.Properties).Count -eq 0 -or
@@ -205,7 +209,7 @@ try {
     @{
         synthetic_only = $true
         windows_version = [Environment]::OSVersion.Version.ToString()
-        version = $manifest.Package.Identity.Version
+        version = $packageVersion
         source_package_sha256 = (Get-FileHash -LiteralPath $packagePath -Algorithm SHA256).Hash
         signed_test_sha256 = (Get-FileHash -LiteralPath $signedPackage -Algorithm SHA256).Hash
         installed_inventory = $true
@@ -231,7 +235,7 @@ try {
             acceptance_failed = $true
             failure_stage = $failureStage
             failure_type = $_.Exception.GetType().Name
-            version = $manifest.Package.Identity.Version
+            version = $packageVersion
             gui_window = $guiVerified
             process_package_identity = $guiVerified
             wack_exit_code = $wackResult
