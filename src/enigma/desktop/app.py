@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import QLocale, QSettings, Qt, QTranslator, QUrl
+from PySide6.QtCore import QLocale, QSettings, Qt, QTranslator
 from PySide6.QtGui import (
     QCloseEvent,
     QColor,
-    QDesktopServices,
     QIcon,
     QKeySequence,
     QPalette,
@@ -36,6 +35,7 @@ from PySide6.QtWidgets import (
 )
 
 from enigma import MachineConfig, process_message
+from enigma.desktop.about import ApplicationInfoDialog
 from enigma.desktop.i18n import (
     LANGUAGE_NAMES,
     SUPPORTED_LANGUAGES,
@@ -404,11 +404,7 @@ class MainWindow(QMainWindow):
 
     def _retranslate_ui(self) -> None:
         self.setWindowTitle(self.tr("Enigma M3/M4"))
-        self.licenses_label.setText(
-            self.tr(
-                'Uses Qt under LGPLv3. <a href="licenses">Licenses and sources</a>.'
-            )
-        )
+        self.licenses_label.setText(self._license_notice())
         self.language_combo.setAccessibleName(self.tr("Language"))
         self.appearance_combo.setAccessibleName(self.tr("Appearance"))
         self.help_label.setText(
@@ -477,14 +473,18 @@ class MainWindow(QMainWindow):
         self._populate_appearance_combo()
         self._update_model_controls()
 
-    def _open_licenses(self, _link: str) -> None:
-        directory = desktop_resource_directory("legal")
-        if not directory.is_dir() or not QDesktopServices.openUrl(
-            QUrl.fromLocalFile(str(directory))
-        ):
-            self._set_status(
-                self.tr("License files are included in the Windows distribution.")
+    def _license_notice(self) -> str:
+        return (
+            self.tr(
+                'Uses Qt under LGPLv3. <a href="licenses">Licenses and sources</a>.'
             )
+            + ' · <a href="about">'
+            + self.tr("About")
+            + "</a>"
+        )
+
+    def _open_licenses(self, link: str) -> None:
+        ApplicationInfoDialog(self, licenses=link == "licenses").exec()
 
     def _refresh_compact_option_text(self) -> None:
         full_label = self.tr("Group ciphertext in blocks of five")
@@ -846,11 +846,11 @@ class MainWindow(QMainWindow):
         colors = _DARK_COLORS if is_dark else _LIGHT_COLORS
         self.setStyleSheet(
             f"""
-            QMainWindow, QWidget#centralWidget {{
+            QMainWindow, QWidget#centralWidget, QDialog#applicationInfoDialog {{
                 background: {colors["background"]};
                 color: {colors["text"]};
             }}
-            QWidget#centralWidget * {{
+            QWidget#centralWidget *, QDialog#applicationInfoDialog * {{
                 color: {colors["text"]};
             }}
             QScrollArea {{
@@ -903,6 +903,20 @@ class MainWindow(QMainWindow):
             QPushButton:disabled {{
                 color: {colors["muted"]};
             }}
+            QTabWidget::pane {{
+                border: 1px solid {colors["border"]};
+                background: {colors["background"]};
+            }}
+            QTabBar::tab {{
+                background: {colors["raised"]};
+                color: {colors["text"]};
+                padding: 8px;
+                border: 1px solid {colors["border"]};
+            }}
+            QTabBar::tab:selected {{
+                background: {colors["surface"]};
+                border-bottom: 2px solid {colors["teal"]};
+            }}
             QCheckBox::indicator {{
                 width: 18px;
                 height: 18px;
@@ -913,10 +927,7 @@ class MainWindow(QMainWindow):
         license_palette.setColor(QPalette.ColorRole.Link, QColor(colors["teal"]))
         self.licenses_label.setPalette(license_palette)
         self.licenses_label.setText(
-            f"<style>a {{ color: {colors['teal']}; }}</style>"
-            + self.tr(
-                'Uses Qt under LGPLv3. <a href="licenses">Licenses and sources</a>.'
-            )
+            f"<style>a {{ color: {colors['teal']}; }}</style>" + self._license_notice()
         )
         theme = "dark" if is_dark else "light"
         self.wordmark.load(str(_ASSET_DIRECTORY / f"enigma-wordmark-{theme}.svg"))

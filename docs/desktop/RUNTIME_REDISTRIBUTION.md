@@ -54,8 +54,11 @@ Other components retain their
 own terms; Microsoft DLLs are not relabeled as LGPL components. The final payload
 manifest remains the exact shipped-file record.
 
-The app shows a localized Qt/LGPLv3 notice and a keyboard-accessible link to its
-local license/source folder. That folder contains BUILD-INFO with the source
+The app shows a localized Qt/LGPLv3 notice and keyboard-accessible links to an
+in-app About/license viewer. About identifies the author and version from the
+bundled BUILD-INFO record; licenses are displayed as original plain text without
+opening Explorer or fetching web content. The local legal folder remains in the
+distribution and contains BUILD-INFO with the source
 commit and build versions plus instructions for using compatible modified
 libraries in an unpackaged build, without the developer's signing key. The
 Store-signed WindowsApps installation remains immutable. No library-modification

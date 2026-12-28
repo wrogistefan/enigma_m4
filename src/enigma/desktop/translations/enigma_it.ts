@@ -80,5 +80,17 @@
     <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>Le coppie del pannello a spine devono usare il formato PO ML o A-B C-D.</translation></message>
     <message><source>Uses Qt under LGPLv3. &lt;a href="licenses"&gt;Licenses and sources&lt;/a&gt;.</source><translation>Usa Qt con licenza LGPLv3. &lt;a href="licenses"&gt;Licenze e sorgenti&lt;/a&gt;.</translation></message>
     <message><source>License files are included in the Windows distribution.</source><translation>I file delle licenze sono inclusi nella distribuzione per Windows.</translation></message>
+    <message><source>About</source><translation>Informazioni</translation></message>
+    <message><source>About Enigma M4</source><translation>Informazioni su Enigma M4</translation></message>
+    <message><source>Version: {version}</source><translation>Versione: {version}</translation></message>
+    <message><source>Author: {author}</source><translation>Autore: {author}</translation></message>
+    <message><source>Application license: MIT</source><translation>Licenza dell’applicazione: MIT</translation></message>
+    <message><source>Development checkout</source><translation>Versione di sviluppo</translation></message>
+    <message><source>License document</source><translation>Documento di licenza</translation></message>
+    <message><source>License text</source><translation>Testo della licenza</translation></message>
+    <message><source>Corresponding source archives are included in the Windows distribution.</source><translation>Gli archivi del codice sorgente corrispondente sono inclusi nella distribuzione per Windows.</translation></message>
+    <message><source>Licenses and sources</source><translation>Licenze e sorgenti</translation></message>
+    <message><source>Close</source><translation>Chiudi</translation></message>
+    <message><source>License document is unavailable.</source><translation>Il documento di licenza non è disponibile.</translation></message>
   </context>
 </TS>

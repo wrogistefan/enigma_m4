@@ -84,42 +84,107 @@ def click(qapp, button):
     qapp.processEvents()
 
 
-def test_license_link_opens_only_the_local_packaged_directory(
-    window, tmp_path, monkeypatch
-):
+@pytest.mark.parametrize("link,licenses", [("licenses", True), ("about", False)])
+def test_footer_opens_the_requested_in_app_tab(window, monkeypatch, link, licenses):
     from enigma.desktop import app as desktop_app
 
     opened = []
-    monkeypatch.setattr(
-        desktop_app, "desktop_resource_directory", lambda name: tmp_path
-    )
-    monkeypatch.setattr(
-        desktop_app.QDesktopServices, "openUrl", lambda url: opened.append(url) or True
-    )
-    window._open_licenses("licenses")
-    assert len(opened) == 1 and opened[0].isLocalFile()
-    assert Path(opened[0].toLocalFile()) == tmp_path
-    assert "LGPLv3" in window.licenses_label.text()
+
+    class FakeDialog:
+        def __init__(self, parent, *, licenses):
+            assert parent is window
+            opened.append(licenses)
+
+        def exec(self):
+            return 0
+
+    monkeypatch.setattr(desktop_app, "ApplicationInfoDialog", FakeDialog)
+    window._open_licenses(link)
+    assert opened == [licenses]
+    assert 'href="about"' in window.licenses_label.text()
 
 
-def test_missing_license_directory_reports_status_without_opening_a_url(
-    window, tmp_path, monkeypatch
+@pytest.mark.parametrize("language", ["en", "pl", "de", "it", "ja"])
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_about_and_licenses_show_local_plain_text(
+    window, qapp, tmp_path, monkeypatch, language, theme
 ):
-    from enigma.desktop import app as desktop_app
+    from enigma.desktop import about
 
-    monkeypatch.setattr(
-        desktop_app, "desktop_resource_directory", lambda name: tmp_path / "missing"
-    )
-    monkeypatch.setattr(
-        desktop_app.QDesktopServices,
-        "openUrl",
-        lambda url: pytest.fail("Missing files must not open a URL"),
-    )
-    window._open_licenses("licenses")
-    assert (
-        window.status_label.text()
-        == "License files are included in the Windows distribution."
-    )
+    (tmp_path / "BUILD-INFO.json").write_text('{"version":"1.2.0"}')
+    license_text = "Synthetic license <script>never executed</script>\nOriginal text."
+    (tmp_path / "Enigma-M4-MIT-LICENSE.txt").write_text(license_text, encoding="utf-8")
+    (tmp_path / "LGPL.txt").write_text("Synthetic library notice", encoding="utf-8")
+    monkeypatch.setattr(about, "legal_directory", lambda: tmp_path)
+    window.language_combo.setCurrentIndex(window.language_combo.findData(language))
+    window.appearance_combo.setCurrentIndex(window.appearance_combo.findData(theme))
+    dialog = about.ApplicationInfoDialog(window, licenses=True)
+    try:
+        dialog.resize(360, 400)
+        dialog.show()
+        qapp.processEvents()
+        assert "1.2.0" in dialog.about_text.toPlainText()
+        assert about.AUTHOR in dialog.about_text.toPlainText()
+        assert dialog.license_text.toPlainText() == license_text
+        assert dialog.license_text.isReadOnly()
+        assert dialog.license_text.tabChangesFocus()
+        assert dialog.tabs.currentIndex() == 1
+        assert dialog.close_button.text() == about._tr("Close")
+        colors = _DARK_COLORS if theme == "dark" else _LIGHT_COLORS
+        assert (
+            dialog.palette().color(QPalette.ColorRole.Window).name()
+            == colors["background"].lower()
+        )
+        assert dialog.width() == 360
+        assert dialog.documents.geometry().right() <= dialog.width()
+        assert "?" not in dialog.windowTitle() and "\ufffd" not in dialog.windowTitle()
+        if language != "en":
+            assert dialog.windowTitle() != "About Enigma M4"
+        dialog.documents.setCurrentIndex(dialog.documents.findText("LGPL.txt"))
+        assert dialog.license_text.toPlainText() == "Synthetic library notice"
+        QTest.keyClick(dialog, Qt.Key.Key_Escape)
+        assert not dialog.isVisible()
+    finally:
+        dialog.close()
+
+
+def test_license_viewer_missing_materials_stays_in_app(window, tmp_path, monkeypatch):
+    from enigma.desktop import about
+
+    monkeypatch.setattr(about, "legal_directory", lambda: tmp_path / "missing")
+    monkeypatch.setattr(about, "license_documents", lambda directory: {})
+    dialog = about.ApplicationInfoDialog(window, licenses=True)
+    assert dialog.license_text.toPlainText() == "License document is unavailable."
+    dialog.close()
+
+
+def test_license_listing_excludes_binary_archives_and_outside_links(tmp_path):
+    from enigma.desktop.about import license_documents
+
+    (tmp_path / "README.txt").write_text("Synthetic notice")
+    (tmp_path / "COPYING").write_text("Synthetic extensionless license")
+    (tmp_path / "archive.tar.xz").write_bytes(b"not a text license")
+    sources = tmp_path / "sources"
+    sources.mkdir()
+    (sources / "unused.txt").write_text("not a notice")
+    docs = license_documents(tmp_path)
+    assert docs["README.txt"] == tmp_path / "README.txt"
+    assert docs["COPYING"] == tmp_path / "COPYING"
+    assert "archive.tar.xz" not in docs and "sources/unused.txt" not in docs
+
+
+@pytest.mark.parametrize(
+    "record", ['{"version":"1.2.0"}', '{"version":null}', "{", "[]"]
+)
+def test_about_version_prefers_valid_build_record_and_has_metadata_fallback(
+    tmp_path, monkeypatch, record
+):
+    from enigma.desktop import about
+
+    (tmp_path / "BUILD-INFO.json").write_text(record)
+    monkeypatch.setattr(about, "version", lambda name: "1.1.2")
+    expected = "1.2.0" if record == '{"version":"1.2.0"}' else "1.1.2"
+    assert about.application_version(tmp_path) == expected
 
 
 @pytest.mark.parametrize(

@@ -12,7 +12,10 @@ their origin and SHA-256. The upstream notice catalogs are reference supersets,
 including unused upstream build/test/example code, not an exact runtime SBOM.
 The candidate payload manifest records the exact shipped binary/resource set.
 
-The Windows app's Licenses and sources link opens this directory. BUILD-INFO.json
+The Windows app's Licenses and sources link displays these documents in the app.
+The About tab identifies the author, application version and runtime versions.
+The original documents and source archives remain included in this directory.
+BUILD-INFO.json
 identifies the application source commit and build versions. The application
 source is available at https://github.com/wrogistefan/enigma_m4 and at that exact
 Git commit. Preserve both the source commit and this candidate's hashes when
