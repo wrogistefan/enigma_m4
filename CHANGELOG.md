@@ -30,6 +30,9 @@ acceptance. The existing EXE/PyPI channels retain their separate release gates.
 
 ### Added
 
+- Add translated About information with author, application/runtime versions and
+  an in-app plain-text license viewer; preserve original notices and sources.
+
 - Include verified Qt/PySide corresponding sources and upstream runtime notices,
   with a translated local license link and an explicit Qt dependency boundary.
 - Align Windows PySide6 with desktop-2fa at 6.12.1 while retaining Nuitka/MSVC.

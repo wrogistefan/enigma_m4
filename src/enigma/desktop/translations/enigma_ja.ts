@@ -80,5 +80,17 @@
     <message><source>Plugboard pairs must use PO ML or A-B C-D format.</source><translation>プラグボードのペアは PO ML または A-B C-D 形式で入力してください。</translation></message>
     <message><source>Uses Qt under LGPLv3. &lt;a href="licenses"&gt;Licenses and sources&lt;/a&gt;.</source><translation>QtをLGPLv3の条件で使用しています。&lt;a href="licenses"&gt;ライセンスとソース&lt;/a&gt;。</translation></message>
     <message><source>License files are included in the Windows distribution.</source><translation>ライセンスファイルはWindows版に同梱されています。</translation></message>
+    <message><source>About</source><translation>このアプリについて</translation></message>
+    <message><source>About Enigma M4</source><translation>Enigma M4について</translation></message>
+    <message><source>Version: {version}</source><translation>バージョン: {version}</translation></message>
+    <message><source>Author: {author}</source><translation>作者: {author}</translation></message>
+    <message><source>Application license: MIT</source><translation>アプリのライセンス: MIT</translation></message>
+    <message><source>Development checkout</source><translation>開発版</translation></message>
+    <message><source>License document</source><translation>ライセンス文書</translation></message>
+    <message><source>License text</source><translation>ライセンス本文</translation></message>
+    <message><source>Corresponding source archives are included in the Windows distribution.</source><translation>対応するソースコードのアーカイブはWindows版に同梱されています。</translation></message>
+    <message><source>Licenses and sources</source><translation>ライセンスとソースコード</translation></message>
+    <message><source>Close</source><translation>閉じる</translation></message>
+    <message><source>License document is unavailable.</source><translation>ライセンス文書を利用できません。</translation></message>
   </context>
 </TS>

@@ -105,6 +105,7 @@ def install_materials(root: Path, payload: Path) -> None:
     archives = source_files(root)
     target = payload / "enigma/desktop/legal"
     shutil.copytree(root / "packaging/legal/runtime", target)
+    shutil.copyfile(root / "LICENSE", target / "Enigma-M4-MIT-LICENSE.txt")
     for name, digest in expected.items():
         if sha256(target / name) != digest:
             raise ValueError("Packaged runtime legal materials changed during copy")

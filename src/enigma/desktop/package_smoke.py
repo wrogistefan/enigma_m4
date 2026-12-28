@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from PySide6.QtCore import QSettings
 from PySide6.QtWidgets import QApplication
 
+from enigma.desktop.about import AUTHOR, ApplicationInfoDialog
 from enigma.desktop.app import _ASSET_DIRECTORY, MainWindow
 from enigma.desktop.i18n import SUPPORTED_LANGUAGES, translation_catalog_path
 
@@ -90,6 +91,21 @@ def run_package_smoke_test() -> None:
                     raise RuntimeError(
                         f"Language {language_code} did not load correctly."
                     )
+                dialog = ApplicationInfoDialog(window, licenses=True)
+                try:
+                    if AUTHOR not in dialog.about_text.toPlainText():
+                        raise RuntimeError(
+                            "The packaged author information is missing."
+                        )
+                    if (
+                        not dialog.documents.count()
+                        or not dialog.license_text.toPlainText()
+                    ):
+                        raise RuntimeError(
+                            "The in-app license viewer has no documents."
+                        )
+                finally:
+                    dialog.close()
 
             _process_round_trip(window, "M3", "AAAAA")
             _process_round_trip(window, "M4", "A")

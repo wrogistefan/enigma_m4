@@ -35,6 +35,7 @@ enigma = ["desktop/assets/*.svg", "desktop/translations/*.qm"]
 files = [
     "packaging/windows/desktop_entry.py",
     "src/enigma/desktop/app.py",
+    "src/enigma/desktop/about.py",
     "src/enigma/desktop/i18n.py",
     "src/enigma/desktop/launcher.py",
     "src/enigma/desktop/package_smoke.py",

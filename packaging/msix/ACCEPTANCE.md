@@ -38,7 +38,9 @@ It never installs or removes the real Store/EXE product.
 - [ ] Check light/dark themes, narrow/wide windows and 100/125/150/200% scaling.
 - [ ] Check keyboard navigation, focus and screen-reader control names.
 - [ ] In each interface language, open **Licenses and sources** using the
-  keyboard and verify the included local notices, source archives and
+  keyboard and read the application MIT license and Qt/third-party notices in
+  the app's license viewer. Open **About** and verify author/application/runtime
+  versions. Verify the included local source archives and
   `BUILD-INFO.json` are readable offline. Confirm the recorded build versions
   and archive hashes match the supplied provenance. This technical check does
   not replace redistribution review.
