@@ -30,6 +30,7 @@ try:
         source_state,
         validate_qt_runtime,
     )
+    from scripts.windows_dpi_manifest import apply_windows_dpi_manifest
 except ModuleNotFoundError:
     from runtime_legal import install_materials
     from runtime_legal import materials as runtime_materials
@@ -40,6 +41,7 @@ except ModuleNotFoundError:
         source_state,
         validate_qt_runtime,
     )
+    from windows_dpi_manifest import apply_windows_dpi_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_DIR = ROOT / "build" / "windows"
@@ -209,6 +211,7 @@ def main() -> None:
     )
     if importlib.metadata.version("Nuitka") != "4.4.4":
         raise RuntimeError("The Qt 6.12 Windows payload requires Nuitka 4.4.4.")
+    apply_windows_dpi_manifest(deployment_directory / "Enigma.exe")
     for library in ("Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "Qt6Svg.dll"):
         if not any(deployment_directory.rglob(library)):
             raise RuntimeError(f"The Windows deployment is missing {library}.")
@@ -238,6 +241,7 @@ def main() -> None:
         "pyside6": importlib.metadata.version("PySide6"),
         "nuitka": importlib.metadata.version("Nuitka"),
         "architecture": "x64",
+        "dpi_awareness": "PerMonitorV2",
         "python_license_sha256": sha256(license_directory / "Python-PSF-LICENSE.txt"),
     }
     (deployment_directory / "enigma/desktop/legal/BUILD-INFO.json").write_text(

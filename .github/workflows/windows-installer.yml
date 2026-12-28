@@ -14,11 +14,13 @@ on:
       - "scripts/runtime_legal.py"
       - "scripts/import_qt_legal.py"
       - "scripts/windows_build_inventory.py"
+      - "scripts/windows_dpi_manifest.py"
       - "scripts/verify_windows_release.py"
       - "src/enigma/desktop/**"
       - "tests/test_desktop_package.py"
       - "tests/test_windows_release.py"
       - "tests/test_runtime_legal.py"
+      - "tests/test_windows_dpi_manifest.py"
   push:
     branches: [main]
     tags: ["v*"]
