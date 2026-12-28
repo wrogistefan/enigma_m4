@@ -19,8 +19,6 @@ Their names often appear together on memorials. Marian Rejewski, Jerzy Różycki
 
 Our [previous historical article](/learn/was-enigma-really-broken/) considered what “breaking Enigma” meant. Here we ask who these people were, how their careers met, and where their lives led. Technical achievements appear as biographical context; the focus is people, cooperation and careful attribution.
 
-<div data-review-media="cryptologists"></div>
-
 ## Poznań: a shared setting, different beginnings
 
 Rejewski was born in Bydgoszcz in 1905, Zygalski in Poznań in 1908 and Różycki in Olszany in 1909. All three studied mathematics at the University of Poznań and participated in cryptological training organized for selected students for Polish intelligence. Their meeting connected a university, mathematical education and an intelligence institution. It was not a chance gathering around a captured machine. [S1](#s1)
@@ -36,6 +34,8 @@ His work also included the cyclometer and the Polish cryptological bomba. In a b
 Rejewski's wartime journey led from evacuation out of Poland to work in France. In 1943, after escape through Spain and detention there, he and Zygalski reached Britain. This does not place Rejewski in the British Enigma team at Bletchley Park: the Polish Foreign Intelligence Agency's biography distinguishes his later Polish military service from such employment. [S1](#s1)
 
 He returned to Poland in 1946, worked in Bydgoszcz factories and publicly disclosed his Enigma involvement in the 1960s. He died in 1980. These later decades matter as much to a biography as the celebrated breakthrough. Secret work and public recognition belonged to different periods; recognizing that distance does not require inventing his thoughts or emotions. [S1](#s1)
+
+<div data-review-media="rejewski-portrait"></div>
 
 ## Jerzy Różycki: a life cut short
 

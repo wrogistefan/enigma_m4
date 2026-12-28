@@ -19,8 +19,6 @@ Auf Gedenktafeln stehen ihre Namen häufig nebeneinander. Marian Rejewski, Jerzy
 
 Der [vorige historische Artikel](/de/learn/was-enigma-really-broken/) fragte, was „Enigma brechen“ bedeutete. Hier geht es um Menschen, Zusammenarbeit und die sorgfältige Zuordnung von Leistungen. Technische Arbeiten werden als Teil der Biografien genannt, nicht als Anleitung zu den jeweiligen Verfahren.
 
-<div data-review-media="cryptologists"></div>
-
 ## Poznań: gemeinsames Umfeld, verschiedene Anfänge
 
 Rejewski wurde 1905 in Bydgoszcz geboren, Zygalski 1908 in Poznań und Różycki 1909 in Olszany. Alle drei studierten Mathematik an der Universität Poznań und nahmen an einer kryptologischen Ausbildung für ausgewählte Studierende im Auftrag des polnischen Nachrichtendienstes teil. Ihr Zusammentreffen verband Hochschule, mathematische Ausbildung und eine staatliche Institution. Es war keine zufällige Begegnung von Enthusiasten an einer gefundenen Maschine. [S1](#s1)
@@ -36,6 +34,8 @@ Zu seiner Arbeit gehörten auch das Zyklometer und die polnische kryptologische 
 Nach der Evakuierung aus Polen arbeitete Rejewski in Frankreich. 1943 gelangten er und Zygalski nach der Flucht durch Spanien und dortiger Haft nach Großbritannien. Daraus folgt keine Beschäftigung in der britischen Enigma-Gruppe von Bletchley Park: Die Biografie der polnischen Agencja Wywiadu unterscheidet seinen späteren Dienst für die polnischen Militärbehörden davon. [S1](#s1)
 
 1946 kehrte Rejewski nach Polen zurück. Er arbeitete in Betrieben in Bydgoszcz und machte seine Beteiligung an der Enigma-Geschichte in den 1960er Jahren öffentlich. Er starb 1980. Zwischen geheimer Arbeit und öffentlicher Anerkennung lag eine lange Zeit. Diese Distanz ist biografisch wichtig, ohne dass wir ihm Gedanken oder Gefühle zuschreiben müssen. [S1](#s1)
+
+<div data-review-media="rejewski-portrait"></div>
 
 ## Jerzy Różycki: ein abgebrochenes Leben
 

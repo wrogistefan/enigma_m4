@@ -19,8 +19,6 @@ Na pomnikach i tablicach pamiątkowych ich nazwiska często występują razem. M
 
 W [poprzednim artykule historycznym](/pl/learn/was-enigma-really-broken/) przyglądaliśmy się temu, co znaczyło „złamanie Enigmy”. Teraz pytamy o ludzi: skąd przyszli, jak pracowali i co stało się z nimi później. Nazwy metod pojawią się jako część ich dorobku. Opowieść skupia się jednak na biografiach, współpracy i odpowiedzialnym przypisywaniu osiągnięć.
 
-<div data-review-media="cryptologists"></div>
-
 ## Poznań: wspólne środowisko, różne początki
 
 Rejewski urodził się w 1905 roku w Bydgoszczy, Zygalski w 1908 roku w Poznaniu, a Różycki w 1909 roku w Olszanach. Wszyscy związali się ze studiami matematycznymi na Uniwersytecie Poznańskim i szkoleniem kryptologicznym organizowanym dla wybranych studentów na potrzeby polskiego wywiadu. Ich spotkanie nie było przypadkowym zebraniem trzech pasjonatów przy znalezionej maszynie. Łączyło uczelnię, przygotowanie matematyczne i instytucję prowadzącą pracę wywiadowczą. [S1](#s1)
@@ -38,6 +36,8 @@ Jego dorobek obejmował również cyklometr i polską bombę kryptologiczną. W 
 Losy Rejewskiego prowadzą później przez ewakuację z Polski i pracę we Francji. W 1943 roku, po ucieczce przez Hiszpanię i zatrzymaniu przez tamtejsze władze, dotarł wraz z Zygalskim do Wielkiej Brytanii. Nie należy automatycznie umieszczać go wtedy w brytyjskim zespole Enigmy w Bletchley Park: biogram Agencji Wywiadu wyraźnie odróżnia jego późniejszą służbę dla polskich władz wojskowych od takiego zatrudnienia. [S1](#s1)
 
 W 1946 roku wrócił do Polski. Pracował w bydgoskich zakładach, a swój udział w historii Enigmy ujawnił publicznie w latach sześćdziesiątych. Zmarł w 1980 roku. Te powojenne lata są częścią jego życiorysu równie ważną dla biografa jak okres przedwojenny: między wykonaniem tajnej pracy a jej publicznym rozpoznaniem upłynęło wiele czasu. Nie musimy dopisywać mu myśli czy emocji, aby dostrzec tę różnicę. [S1](#s1)
+
+<div data-review-media="rejewski-portrait"></div>
 
 ## Jerzy Różycki: osoba, której historię przerwała wojna
 

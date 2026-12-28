@@ -4,7 +4,14 @@ import type { Locale } from "../content";
 import { photos } from "../articles/media";
 import licenses from "../articles/review/media-licenses.json";
 import rotor from "../assets/articles/rotors/rotor-vi.jpg";
-import { reviewMediaCopy, type ReviewMediaId } from "../articles/review/media";
+import portrait from "../assets/articles/cryptologists/rejewski-portrait.jpg";
+import rings from "../assets/articles/rotors/alphabet-rings.jpg";
+import windows from "../assets/articles/rotors/m4-windows.jpg";
+import {
+  extraPhotos,
+  reviewMediaCopy,
+  type ReviewMediaId,
+} from "../articles/review/media";
 interface Props {
   locale: Locale;
   id: ReviewMediaId;
@@ -12,19 +19,35 @@ interface Props {
 const { locale, id } = Astro.props;
 const copy = reviewMediaCopy(locale);
 const diagram = id === "rotation" || id === "ring";
-const photo = id === "cryptologists" ? photos.cryptologists : rotor;
+const extraId =
+  id === "rejewski-portrait" || id === "alphabet-rings" || id === "m4-windows"
+    ? id
+    : undefined;
+const extra = extraId ? extraPhotos[locale][extraId] : undefined;
+const photo =
+  id === "cryptologists"
+    ? photos.cryptologists
+    : id === "rejewski-portrait"
+      ? portrait
+      : id === "alphabet-rings"
+        ? rings
+        : id === "m4-windows"
+          ? windows
+          : rotor;
 const license = licenses.find((item) => item.id === id);
 if (!license) throw new Error(`Missing review media rights record: ${id}`);
-const caption =
-  id === "cryptologists"
+const caption = extra
+  ? extra.caption
+  : id === "cryptologists"
     ? copy.captions.cryptologists
     : id === "rotor-photo"
       ? copy.rotorCaption
       : id === "rotation"
         ? copy.rotationCaption
         : copy.ringCaption;
-const alt =
-  id === "cryptologists"
+const alt = extra
+  ? extra.alt
+  : id === "cryptologists"
     ? copy.alt.cryptologists
     : id === "rotor-photo"
       ? copy.rotorAlt
@@ -54,7 +77,11 @@ const paths = [
 });
 ---
 
-<figure class="review-media" id={`media-${id}`} data-review-media={id}>
+<figure
+  class:list={["review-media", { portrait: id === "rejewski-portrait" }]}
+  id={`media-${id}`}
+  data-review-media={id}
+>
   {
     diagram ? (
       <div role="img" aria-label={alt} class="diagram-panels">
@@ -141,7 +168,7 @@ const paths = [
             src={photo}
             alt={alt}
             width={Math.min(photo.width, 1200)}
-            widths={[390, Math.min(photo.width, 1200)]}
+            widths={[Math.min(390, photo.width), Math.min(photo.width, 1200)]}
             sizes="(max-width: 850px) 90vw, 760px"
             format="webp"
             loading="lazy"
@@ -161,8 +188,11 @@ const paths = [
   }
   <figcaption>
     {caption}{" "}
-    <a href={id === "cryptologists" ? "#s1" : "#s2"}
-      >[{id === "cryptologists" ? "S1" : "S2"}]</a
+    <a
+      href={id === "cryptologists" || id === "rejewski-portrait"
+        ? "#s1"
+        : "#s2"}
+      >[{id === "cryptologists" || id === "rejewski-portrait" ? "S1" : "S2"}]</a
     >
     {
       diagram && (
@@ -191,6 +221,10 @@ const paths = [
     display: block;
     width: 100%;
     height: auto;
+  }
+  .portrait img {
+    max-width: 200px;
+    margin-inline: auto;
   }
   figcaption {
     margin-top: 16px;

@@ -20,7 +20,7 @@ const { locale, slug } = Astro.props;
 const { article, copy } = getReviewArticle(slug, locale);
 // Render only trusted repository Markdown; markers place localized media.
 const parts = (await article.compiledContent()).split(
-  /<div data-review-media="([a-z-]+)"><\/div>/,
+  /<div data-review-media="([a-z0-9-]+)"><\/div>/,
 );
 const headings = article.getHeadings().filter((heading) => heading.depth === 2);
 ---

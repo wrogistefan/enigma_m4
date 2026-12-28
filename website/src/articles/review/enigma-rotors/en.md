@@ -30,6 +30,8 @@ Order must have a stated direction. We use **right, middle and left**, viewed fr
 
 The written order is also distinct from the signal's journey. Toward the reflector the signal crosses the rotors right to left, then returns left to right. One list of rotor names does not itself describe both passages. [S1, pp. 2–3](#s1); [S2, “Wiring Diagram”](#s2)
 
+<div data-review-media="alphabet-rings"></div>
+
 ## What rotation changes
 
 As a geometric analogy, imagine a marked reference circle beside a rotating core. Moving the core one step brings different points opposite the same reference positions. This is a teaching analogy, not an extra Enigma mechanism.
@@ -67,6 +69,8 @@ A rotor and a reflector are different. A rotor has one output for each input but
 M4 combines three stepping rotors with a thin **Beta** or **Gamma** Greek rotor beside a thin reflector. The Greek rotor is set manually and is not advanced by the key-operated mechanism during a message. “Four-rotor Enigma” does not mean four automatically stepping wheels. [S2, “The Rotors”, “The Stepping Mechanism”](#s2)
 
 Stationary does not mean electrically absent: the signal still passes through that component in both directions. “Rotor” names a component; “stepping while typing” describes its role in a particular model. A full M3/M4 comparison also needs the appropriate reflectors and procedures. [S2, “The Reflector”](#s2)
+
+<div data-review-media="m4-windows"></div>
 
 ## An observation exercise
 

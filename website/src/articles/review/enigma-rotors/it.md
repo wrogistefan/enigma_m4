@@ -31,6 +31,8 @@ L'ordine richiede una direzione dichiarata. Parliamo di **destra, centro e sinis
 
 La direzione scritta non coincide con l'intero viaggio elettrico. Verso il riflettore il segnale attraversa i rotori da destra a sinistra, poi ritorna da sinistra a destra. Un elenco di nomi non descrive da solo entrambi i passaggi. [S1, pp. 2–3](#s1); [S2, “Wiring Diagram”](#s2)
 
+<div data-review-media="alphabet-rings"></div>
+
 ## Che cosa cambia ruotando
 
 Come analogia geometrica, immaginiamo una scala fissa accanto a un nucleo rotante. Un passo porta punti differenti davanti alle stesse posizioni della scala. È un aiuto didattico, non un meccanismo aggiuntivo della macchina.
@@ -68,6 +70,8 @@ Rotore e riflettore sono diversi. Nel rotore ogni ingresso ha un'uscita, ma la t
 La M4 combina tre rotori mobili con un sottile rotore greco **Beta** o **Gamma** accanto a un riflettore sottile. Il rotore greco è impostato manualmente e non avanza tramite il meccanismo dei tasti durante il messaggio. Quattro rotori non significa quattro ruote che avanzano automaticamente. [S2, “The Rotors”, “The Stepping Mechanism”](#s2)
 
 Fermo non significa escluso elettricamente: il segnale attraversa ancora quel componente in entrambe le direzioni. «Rotore» nomina una parte; «mobile durante la scrittura» ne descrive il ruolo nel modello. Un confronto completo fra M3 e M4 richiede anche riflettori e procedure appropriati. [S2, “The Reflector”](#s2)
+
+<div data-review-media="m4-windows"></div>
 
 ## Un esercizio di osservazione
 

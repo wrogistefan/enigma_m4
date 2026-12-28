@@ -64,8 +64,8 @@ for (const slug of slugs) {
     assert.ok(!html.includes("<iframe"), "No unreviewed video embeds");
     const expectedMedia =
       slug === "enigma-rotors"
-        ? ["rotor-photo", "rotation", "ring"]
-        : ["cryptologists"];
+        ? ["rotor-photo", "rotation", "ring", "alphabet-rings", "m4-windows"]
+        : ["rejewski-portrait"];
     assert.equal(
       [...html.matchAll(/<figure\b/g)].length,
       expectedMedia.length,
@@ -88,7 +88,11 @@ for (const slug of slugs) {
     const photoTags = [...articleHtml.matchAll(/<img\b[^>]*>/g)].map(
       ([tag]) => tag,
     );
-    assert.equal(photoTags.length, 1, `${route}: one contextual photograph`);
+    assert.equal(
+      photoTags.length,
+      slug === "enigma-rotors" ? 3 : 1,
+      `${route}: contextual photographs`,
+    );
     for (const tag of photoTags) {
       assert.match(
         tag,

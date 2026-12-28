@@ -30,6 +30,8 @@ Eine Reihenfolge braucht eine angegebene Leserichtung. Wir sprechen von **rechts
 
 Die Listenrichtung ist vom Stromweg zu unterscheiden. Zum Reflektor geht das Signal rechts nach links durch die Walzen, zurück links nach rechts. Eine Namensliste beschreibt nicht bereits beide Durchgänge. [S1, S. 2–3](#s1); [S2, „Wiring Diagram“](#s2)
 
+<div data-review-media="alphabet-rings"></div>
+
 ## Was eine Drehung verändert
 
 Als geometrische Lernhilfe kann man sich eine feste Bezugsskala neben einem drehenden Körper vorstellen. Ein Schritt bringt andere Punkte vor dieselben Skalenpositionen. Das ist eine Analogie, kein zusätzliches Enigma-Bauteil.
@@ -67,6 +69,8 @@ Walze und Reflektor sind verschiedene Teile. Eine Walze hat genau einen Ausgang 
 M4 kombiniert drei fortgeschaltete Walzen mit einer dünnen griechischen Zusatzwalze **Beta** oder **Gamma** neben einem dünnen Reflektor. Die Zusatzwalze wird von Hand eingestellt und beim Schreiben nicht durch den Tastenmechanismus weitergedreht. Vier Walzen bedeuten hier nicht vier automatisch fortgeschaltete Räder. [S2, „The Rotors“, „The Stepping Mechanism“](#s2)
 
 Unbeweglich bedeutet nicht elektrisch ausgeschlossen: Das Signal durchläuft dieses Teil in beiden Richtungen. „Walze“ benennt ein Bauteil, „beim Schreiben fortgeschaltet“ dessen Rolle im konkreten Modell. Zum vollständigen Vergleich von M3 und M4 gehören auch Reflektoren und Verfahren. [S2, „The Reflector“](#s2)
+
+<div data-review-media="m4-windows"></div>
 
 ## Eine Beobachtungsübung
 

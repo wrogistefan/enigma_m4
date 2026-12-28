@@ -31,6 +31,8 @@ Przy opisywaniu zestawu zawsze trzeba podać kierunek zapisu. W tekście mówimy
 
 Nie należy utożsamiać kierunku zapisu ustawień z kierunkiem całej drogi elektrycznej. W stronę reflektora sygnał przechodzi przez wirniki od prawej do lewej, a wraca przez nie od lewej do prawej. Sama lista wirników nie pokazuje jeszcze obu przejść. Właśnie dlatego opis działania wymaga osobnego wskazania miejsca elementu i kierunku ruchu sygnału. [S1, s. 2–3](#s1); [S2, „Wiring Diagram”](#s2)
 
+<div data-review-media="alphabet-rings"></div>
+
 ## Dlaczego obrót zmienia połączenia widziane przez maszynę?
 
 Wyobraź sobie dwa koła z punktami na obwodzie. Jedno jest oznaczoną skalą odniesienia, drugie obracanym rdzeniem. Gdy przesuniesz rdzeń o jeden krok, jego kolejne punkty znajdą się naprzeciw tych samych miejsc skali. To uproszczona analogia geometryczna, nie dodatkowy mechanizm Enigmy. Pomaga oddzielić nieruchomy opis miejsca od obracającego się przedmiotu.
@@ -70,6 +72,8 @@ To dobry moment, by odróżnić wirnik od reflektora. W wirniku każde wejście 
 M4 ma trzy wirniki ruchome oraz dodatkowy cienki wirnik grecki, **Beta** lub **Gamma**, umieszczony przy cienkim reflektorze. Wirnik grecki ustawia się ręcznie i nie jest przesuwany przez mechanizm klawiszy w trakcie wpisywania wiadomości. Wyrażenie „czterowirnikowa Enigma” nie powinno zatem tworzyć obrazu czterech kół wykonujących automatyczne kroki. [S2, „The Rotors”, „The Stepping Mechanism”](#s2)
 
 Jego brak ruchu nie usuwa go z obwodu. Sygnał nadal przechodzi przez ten element w obu kierunkach. Jest to wygodny przykład pokazujący, że „wirnik” nazywa część konstrukcji, natomiast „ruchomy podczas pisania” opisuje jej rolę w konkretnym modelu. Pełne porównanie M3 i M4 wymaga również wskazania odpowiednich reflektorów i procedur. [S2, „The Rotors”, „The Reflector”](#s2)
+
+<div data-review-media="m4-windows"></div>
 
 ## Ćwiczenie obserwacyjne
 

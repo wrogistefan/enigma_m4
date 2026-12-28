@@ -6,6 +6,9 @@ export const reviewMediaIds = [
   "rotor-photo",
   "rotation",
   "ring",
+  "rejewski-portrait",
+  "alphabet-rings",
+  "m4-windows",
 ] as const;
 export type ReviewMediaId = (typeof reviewMediaIds)[number];
 export const isReviewMediaId = (id: string): id is ReviewMediaId =>
@@ -131,3 +134,97 @@ const localized: Record<Locale, Copy> = {
 export function reviewMediaCopy(locale: Locale) {
   return { ...mediaCopy[locale], ...localized[locale] };
 }
+
+export const extraPhotos: Record<
+  Locale,
+  Record<
+    "rejewski-portrait" | "alphabet-rings" | "m4-windows",
+    { alt: string; caption: string }
+  >
+> = {
+  en: {
+    "rejewski-portrait": {
+      alt: "Black-and-white portrait of a young Marian Rejewski in a suit and tie, looking slightly to the side.",
+      caption:
+        "Archival portrait of Marian Rejewski from his daughter's private collection, courtesy of Janina Sylwestrzak. Photographer unknown. The source describes the date as probably 1932; this remains approximate. The small original is shown without enlargement.",
+    },
+    "alphabet-rings": {
+      alt: "Close-up of three rotors mounted side by side, with lettered alphabet rings beside the metal finger wheels.",
+      caption:
+        "Modern photograph of installed rotors and their alphabet rings, by TedColes. The visible letters belong to the outer marked rings; this view does not reveal the internal wiring or determine the ring settings.",
+    },
+    "m4-windows": {
+      alt: "Four Enigma M4 rotor windows show R, D, K and P from left to right, with finger wheels protruding through the lid.",
+      caption:
+        "Modern photograph of M4's four rotor windows. From the operator's left to right they show RDKP. Four visible windows do not mean four automatically stepping rotors; the Greek rotor is set manually.",
+    },
+  },
+  pl: {
+    "rejewski-portrait": {
+      alt: "Czarno-biały portret młodego Mariana Rejewskiego w garniturze i krawacie, patrzącego lekko w bok.",
+      caption:
+        "Archiwalny portret Mariana Rejewskiego z prywatnego zbioru jego córki, udostępniony dzięki uprzejmości Janiny Sylwestrzak. Fotograf nieznany. Źródło datuje zdjęcie prawdopodobnie na 1932 rok; data pozostaje przybliżona. Mały oryginał pokazujemy bez powiększania.",
+    },
+    "alphabet-rings": {
+      alt: "Zbliżenie trzech zamontowanych obok siebie wirników z literami na pierścieniach obok metalowych kółek do obracania.",
+      caption:
+        "Współczesne zdjęcie zamontowanych wirników i pierścieni oznaczeń, autorstwa TedColes. Widoczne litery należą do zewnętrznych pierścieni; ten widok nie pokazuje wewnętrznego okablowania ani nie wyznacza ustawień pierścieni.",
+    },
+    "m4-windows": {
+      alt: "Cztery okienka wirników Enigmy M4 pokazują od lewej R, D, K i P; kółka do obracania wystają przez pokrywę.",
+      caption:
+        "Współczesne zdjęcie czterech okienek M4. Od lewej do prawej z perspektywy operatora widać RDKP. Cztery okienka nie oznaczają czterech wirników przesuwanych automatycznie; wirnik grecki ustawia się ręcznie.",
+    },
+  },
+  de: {
+    "rejewski-portrait": {
+      alt: "Schwarzweißporträt des jungen Marian Rejewski im Anzug mit Krawatte, leicht zur Seite blickend.",
+      caption:
+        "Archivporträt von Marian Rejewski aus der Privatsammlung seiner Tochter, mit freundlicher Genehmigung von Janina Sylwestrzak. Fotograf unbekannt. Die Quelle nennt vermutlich 1932; die Datierung bleibt ungefähr. Das kleine Original wird nicht vergrößert.",
+    },
+    "alphabet-rings": {
+      alt: "Nahaufnahme dreier nebeneinander eingesetzter Walzen mit Buchstabenringen neben den metallenen Griffscheiben.",
+      caption:
+        "Moderne Fotografie eingesetzter Walzen und ihrer Buchstabenringe von TedColes. Die sichtbaren Buchstaben gehören zu den äußeren Ringen; die interne Verdrahtung und die Ringstellungen lassen sich daraus nicht ablesen.",
+    },
+    "m4-windows": {
+      alt: "Vier Walzenfenster der Enigma M4 zeigen von links R, D, K und P; die Griffscheiben ragen durch den Deckel.",
+      caption:
+        "Moderne Fotografie der vier M4-Walzenfenster. Aus Bedienersicht ist von links nach rechts RDKP zu lesen. Vier Fenster bedeuten nicht vier automatisch fortgeschaltete Walzen; die griechische Walze wird von Hand eingestellt.",
+    },
+  },
+  it: {
+    "rejewski-portrait": {
+      alt: "Ritratto in bianco e nero del giovane Marian Rejewski in abito e cravatta, con lo sguardo leggermente di lato.",
+      caption:
+        "Ritratto d'archivio di Marian Rejewski dalla raccolta privata della figlia, per gentile concessione di Janina Sylwestrzak. Fotografo sconosciuto. La fonte indica probabilmente il 1932; la data resta approssimativa. Il piccolo originale è mostrato senza ingrandimento.",
+    },
+    "alphabet-rings": {
+      alt: "Primo piano di tre rotori montati affiancati, con gli anelli alfabetici accanto alle ruote metalliche per la regolazione manuale.",
+      caption:
+        "Fotografia moderna dei rotori montati e degli anelli alfabetici, di TedColes. Le lettere visibili appartengono agli anelli esterni; questa vista non mostra il cablaggio interno e non determina le regolazioni degli anelli.",
+    },
+    "m4-windows": {
+      alt: "Quattro finestrelle dei rotori dell'Enigma M4 mostrano da sinistra R, D, K e P; le ruote manuali sporgono dal coperchio.",
+      caption:
+        "Fotografia moderna delle quattro finestrelle della M4. Da sinistra a destra, dal punto di vista dell'operatore, si legge RDKP. Quattro finestrelle non significano quattro rotori ad avanzamento automatico: il rotore greco si regola a mano.",
+    },
+  },
+  ja: {
+    "rejewski-portrait": {
+      alt: "スーツとネクタイ姿で少し横を向く、若いマリアン・レイェフスキの白黒肖像写真。",
+      caption:
+        "娘の個人コレクションにあるマリアン・レイェフスキの資料写真。ヤニナ・シルヴェストシャクの厚意による。撮影者不明。出典はおそらく1932年としており、年代は概算である。小さな原画像を拡大せずに表示する。",
+    },
+    "alphabet-rings": {
+      alt: "並べて取り付けられた3個のローターの接写。金属の指掛け円盤の横に文字リングが見える。",
+      caption:
+        "TedColesによる、取り付けられたローターと文字リングの現代の写真。見える文字は外側のリングのものである。内部配線やリング設定は、この写真からは分からない。",
+    },
+    "m4-windows": {
+      alt: "エニグマM4の4つのローター窓に左からR、D、K、Pが見え、蓋から指掛けが突き出している。",
+      caption:
+        "M4の4つのローター窓の現代の写真。操作する人から見て左から右へRDKPと読める。4つの窓があっても、4個すべてが自動で進むわけではない。ギリシャ文字ローターは手で設定する。",
+    },
+  },
+};
