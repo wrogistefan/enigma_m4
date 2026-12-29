@@ -1,8 +1,8 @@
 # Enigma M4 1.2.0: manual Store submission handoff
 
-Updated: 2026-12-29. Status: candidate b333f49 built, owner-tested and submitted
-by the owner for Microsoft certification. Public Store availability and a
-Store-delivered installation are not yet confirmed.
+Updated: 2026-12-29. Status: Partner Center reports the product currently available
+in Microsoft Store (owner screenshot, 2026-12-29). Public listing URL and a
+Store-delivered installation remain unverified. Accepted candidate: b333f49.
 The owner performs every Partner Center action manually, following the same
 handoff model used for desktop-2fa. No Store API integration is planned.
 
@@ -99,7 +99,7 @@ configuration or automated Store publishing workflow are needed.
 | Synthetic acceptance/report | Native manual acceptance confirmed; report hash in the linked candidate evidence |
 | WACK result and dispositions | WARNING; zero required failures; DPI warning accepted by owner; optional static finding disclosed |
 | Owner acceptance | Confirmed for synthetic 1.2.0.0 on Windows 11 26H2 build 26300.10253 per owner |
-| Submission identifier/result | Owner supplied an in-certification portal screenshot; submission identifier and final Microsoft result not recorded |
+| Submission identifier/result | Owner's 2026-12-29 Partner Center screenshot reports current Microsoft Store availability; submission identifier and detailed certification report not supplied |
 | Public listing URL | Pending |
 | Store-delivered version and installation result | Pending |
 

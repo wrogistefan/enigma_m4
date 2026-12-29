@@ -8,11 +8,11 @@ The staging script is a prototype, not a release publisher. Follow the d2fa
 toolchain and [manual handoff](desktop/STORE_SUBMISSION_1_2_0.md); the owner
 uploads and publishes through Partner Center. No Store API automation is used.
 Certification and live availability require separately recorded evidence.
-The owner has submitted candidate `b333f49`; certification/public availability
-remain unconfirmed. The [1.2.0 release checklist](desktop/review/RELEASE_1_2_0.md)
-defines the documentation PR merge gate and separate EXE/PyPI publication gates.
+Partner Center reports Store availability for candidate `b333f49` in the owner's
+2026-12-29 screenshot. Public listing and Store installation checks remain pending. The [1.2.0 release checklist](desktop/review/RELEASE_1_2_0.md)
+records the owner's merge/publication authorization and separate EXE acceptance gate.
 The owner has included **PyPI 1.2.0** in the release plan. Follow the checklist's
-PyPI delivery steps after the Store merge gate; the existing manual `publish`
+PyPI delivery steps under that authorization; the existing manual `publish`
 workflow remains the publication mechanism.
 
 ## One-time PyPI setup

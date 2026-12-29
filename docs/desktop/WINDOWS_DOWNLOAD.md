@@ -1,8 +1,8 @@
 # Download Enigma M4 for Windows
 
 Distribution status (2026-12-29): the last verified published EXE is **1.1.2**.
-The **1.2.0 MSIX** has been submitted to Microsoft Store; certification and
-public availability are pending confirmation. These are separate channels.
+Partner Center reports **1.2.0 MSIX** availability (owner screenshot, 2026-12-29);
+public listing URL and Store-delivered installation checks remain pending. These are separate channels.
 See the [1.2.0 release checklist](review/RELEASE_1_2_0.md).
 
 ## Requirements

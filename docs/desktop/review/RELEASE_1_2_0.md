@@ -1,9 +1,11 @@
 # Release 1.2.0: documentation and publication gate
 
-Updated: 2026-12-29. Documentation prepared for owner review on a separate release
-branch. Do not merge this release PR until Store publication is confirmed.
-The owner also plans PyPI 1.2.0 publication as part of this release. This PR
-prepares that delivery; it does not create a tag or run publication now.
+Updated: 2026-12-29. The owner supplied a Partner Center screenshot reporting
+current Microsoft Store availability and explicitly authorized merging, GitHub
+and PyPI publication, and website promotion in EN/PL/DE/IT/JA. This supersedes
+the earlier hold on the documentation PR. Missing Store listing/installation
+evidence remains open below; it must not be reported as verified. Exact EXE
+acceptance remains a separate requirement before publishing that installer.
 
 ## Accepted Store candidate
 
@@ -14,7 +16,7 @@ prepares that delivery; it does not create a tag or run publication now.
 - Immutable local handoff: `dist/store-release-1.2.0-b333f49`.
 - [Native owner acceptance and WACK disposition](OWNER_ACCEPTANCE_B333F49.md).
 - Owner supplied an in-certification portal screenshot with automatic
-  publication selected after certification. Final Microsoft outcome is pending.
+  publication selected after certification. The latest screenshot reports current Store availability; a detailed certification report was not supplied.
 
 This documentation branch is later than the compiled candidate. Its commit must
 not be represented as the source of the already accepted MSIX. No package bytes,
@@ -22,7 +24,7 @@ identity, processing behavior, public APIs or preference formats change here;
 no data migration is needed. Source screenshots use a separate documentation
 runtime; [provenance](../../screenshots/README.md) records that limitation.
 
-## Merge gate after Microsoft completes publication
+## Store evidence and owner-authorized merge
 
 - [ ] Record the actual certification outcome and public Store listing URL in
   [the handoff result record](../STORE_SUBMISSION_1_2_0.md).
@@ -37,20 +39,19 @@ runtime; [provenance](../../screenshots/README.md) records that limitation.
 - [ ] Confirm required PR checks pass and owner approves the final release facts;
   merge this documentation PR. No pre-emptive release date or Store badge.
 
-The final facts cannot be filled honestly before Microsoft finishes publication.
-Keep this PR ready for that small factual update; no toolchain changes or rebuild
-are needed for the documentation merge. If certification rejects the package,
-keep the PR unmerged and handle the actual findings on a focused branch.
+The owner authorized merge based on the availability screenshot. Preserve the
+unverified items above as follow-up checks; do not infer a Store installation
+from portal availability. No toolchain change or MSIX rebuild is needed.
 
-## Separate later publication actions
+## Authorized publication actions
 
 ### Planned PyPI 1.2.0 delivery
 
-- [ ] Merge [Textual version/author information, PR #97](https://github.com/wrogistefan/enigma_m4/pull/97)
+- [x] Merge [Textual version/author information, PR #97](https://github.com/wrogistefan/enigma_m4/pull/97)
   after its checks pass, and include it in the final release source before
   tagging. It is developed on a separate task branch and does not change the
   accepted MSIX payload; retain that source-provenance distinction.
-- [ ] After the Store merge gate and successful required CI, merge the release
+- [ ] After owner authorization and successful required CI, merge the release
   branch and create the reviewed annotated `v1.2.0` tag on `main` using the
   existing release procedure. Record its source separately from the MSIX source.
 - [ ] Build and validate the 1.2.0 wheel and source distribution through the
@@ -73,12 +74,12 @@ The [existing release guide](../../RELEASING.md) remains authoritative. Creating
 `v1.2.0` triggers the Windows installer build and therefore is a separate action,
 not part of this documentation preparation. An EXE release needs clean-machine
 acceptance of the exact newly built installer and manual `desktop-release`
-confirmation. PyPI needs its own manual `publish` confirmation. Neither inherits
-approval from Store certification. Retain the accepted Store source/hash when
+confirmation. PyPI needs its own manual `publish` confirmation. The owner explicitly approved publication; the exact EXE clean-machine test
+is still required and has not been reported for a newly built installer. Retain the accepted Store source/hash when
 recording the later release tag's distinct source commit.
 
 Website Store links/release facts require equivalent updates in EN/PL/DE/IT/JA,
-the existing deployment checks and explicit owner approval of that candidate.
+the existing deployment checks. The owner explicitly authorized that publication.
 This branch does not deploy the website or change the current public EXE links.
 
 ## Documentation verification

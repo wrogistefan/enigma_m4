@@ -27,11 +27,11 @@
 - Check indexed enigma.edu.pl output in the existing website CI workflow.
 
 
-## [1.2.0] — Store submission candidate, 2026-12-28
+## [1.2.0] — 2026-12-29
 
 Submitted by the owner as MSIX 1.2.0.0 after native acceptance of candidate
-`b333f49`. Updated status on 2026-12-29: Microsoft certification and public
-Store availability remain unconfirmed. WACK has zero required failures with
+`b333f49`. Updated status on 2026-12-29: Partner Center reports Store availability in the owner's screenshot; public
+listing URL and Store-delivered installation verification remain pending. WACK has zero required failures with
 the owner's accepted DPI warning and a disclosed optional static finding.
 The existing EXE/PyPI channels retain their separate release gates.
 

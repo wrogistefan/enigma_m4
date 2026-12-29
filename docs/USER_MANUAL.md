@@ -1,7 +1,7 @@
 # Enigma Machine Simulator User Manual
 
-Source version: **1.2.0**. Microsoft Store submission is awaiting certification
-and public-availability confirmation; the last verified published EXE/PyPI
+Source version: **1.2.0**. Partner Center reports Microsoft Store availability
+(owner screenshot, 2026-12-29); public listing and Store-install checks remain pending; the last verified published EXE/PyPI
 version remains 1.1.2. See the [release checklist](desktop/review/RELEASE_1_2_0.md).
 
 ## What is the Enigma Machine?
