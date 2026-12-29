@@ -9,6 +9,8 @@ import {
   type Section,
 } from "../platform";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import ReleaseAnnouncement from "./ReleaseAnnouncement.astro";
+import { releaseCopy } from "../release";
 interface Props {
   locale: PlatformLocale;
   section: Section;
@@ -21,8 +23,10 @@ const content = copy.pages[section];
 <SiteLayout
   locale={locale}
   page={getContent(locale)}
-  title={`${copy.nav[section]} — Enigma`}
-  description={content.intro}
+  title={`${section === "projects" ? releaseCopy[locale].heading : copy.nav[section]} — Enigma`}
+  description={section === "projects"
+    ? releaseCopy[locale].description
+    : content.intro}
   languageLinks={sectionLanguages(section)}
   defaultHref={sectionHref("en", section)}
 >
@@ -33,6 +37,7 @@ const content = copy.pages[section];
       <h1>{content.title}</h1>
       <p class="hero-intro">{content.intro}</p>
     </header>
+    {section === "projects" && <ReleaseAnnouncement locale={locale} />}
     <div class="platform-grid">
       {
         content.blocks.map((block, index) => (

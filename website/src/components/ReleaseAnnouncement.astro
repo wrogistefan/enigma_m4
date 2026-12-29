@@ -1,0 +1,73 @@
+---
+import type { Locale } from "../content";
+import { release, releaseCopy } from "../release";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = releaseCopy[locale];
+const application = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Enigma M4",
+  softwareVersion: release.version,
+  operatingSystem: "Windows 11 x64",
+  applicationCategory: "EducationalApplication",
+  inLanguage: ["en", "pl", "de", "it", "ja"],
+  downloadUrl: release.storeUrl,
+  description: copy.body,
+};
+---
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(application).replace(/</g, "\\u003c")}
+/>
+<section class="release-announcement" aria-labelledby="release-heading">
+  <p class="eyebrow">
+    <time datetime={release.date}>{release.date}</time> / v{release.version}
+  </p>
+  <h2 id="release-heading">{copy.heading}</h2>
+  <p>{copy.body}</p>
+  <div class="release-actions">
+    <a class="button button-primary" href={release.storeUrl}
+      >{copy.store} <span aria-hidden="true">↗</span></a
+    >
+    <a href={release.pypiUrl}>{copy.python} <span aria-hidden="true">↗</span></a
+    >
+    <a href={release.githubUrl}
+      >{copy.notes} <span aria-hidden="true">↗</span></a
+    >
+  </div>
+  <p class="release-channels">{copy.channels}</p>
+</section>
+
+<style>
+  .release-announcement {
+    margin-block: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    margin-block: 0.5rem 1rem;
+  }
+  p {
+    max-width: 75ch;
+  }
+  .release-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-block: 1.5rem;
+  }
+  .release-actions a {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .release-channels {
+    font-size: 0.9rem;
+  }
+</style>

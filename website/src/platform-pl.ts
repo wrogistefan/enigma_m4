@@ -55,7 +55,7 @@ export default {
         },
         {
           title: "Równolegle / Wygodniejszy Windows",
-          body: "Dostarczone w 1.1.1: większe pola ustawień, czytelniejsze tłumaczenia i cała konfiguracja danego modelu bez rozwijania ustawień zaawansowanych. Wersja Windows pozostaje instalatorem EXE.",
+          body: "Dostarczone w 1.1.1: większe pola ustawień, czytelniejsze tłumaczenia i cała konfiguracja danego modelu bez rozwijania ustawień zaawansowanych. Microsoft Store oferuje już wersję 1.2.0 obok osobnego instalatora EXE.",
         },
         {
           title: "Dalej / Poza historyczną maszyną",
@@ -63,7 +63,7 @@ export default {
         },
         {
           title: "Śledź prace",
-          body: "Publiczny tracker opisuje zakres i zależności zadań. Enigma M4 1.2.0 MSIX została zgłoszona do certyfikacji Microsoft Store. Opublikowany instalator Windows EXE pozostaje w wersji 1.1.2.",
+          body: "Publiczny tracker opisuje zakres i zależności zadań. Enigma M4 1.2.0 jest dostępna w Microsoft Store i na PyPI. Osobno testowany instalator Windows EXE pozostaje w wersji 1.1.2.",
           href: "https://github.com/wrogistefan/enigma_m4/issues/43",
           action: "Otwórz plan prac na GitHubie",
         },

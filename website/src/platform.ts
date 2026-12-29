@@ -88,7 +88,7 @@ const basePlatform = {
           },
           {
             title: "Alongside / Windows usability",
-            body: "Delivered in 1.1.1: larger settings fields, clearer translated labels and all applicable machine settings available without opening Advanced settings. Windows distribution remains an EXE installer.",
+            body: "Delivered in 1.1.1: larger settings fields, clearer translated labels and all applicable machine settings available without opening Advanced settings. Microsoft Store now offers 1.2.0 alongside the separate EXE download.",
           },
           {
             title: "Later / Beyond the historical machine",
@@ -96,7 +96,7 @@ const basePlatform = {
           },
           {
             title: "Follow the work",
-            body: "The public tracker records scope and dependencies. Enigma M4 1.2.0 MSIX has been submitted for Microsoft Store certification. The published Windows EXE remains 1.1.2.",
+            body: "The public tracker records scope and dependencies. Enigma M4 1.2.0 is available in Microsoft Store and on PyPI. The separately tested Windows EXE remains 1.1.2.",
             href: "https://github.com/wrogistefan/enigma_m4/issues/43",
             action: "Open the development tracker",
           },
@@ -237,7 +237,7 @@ export const publishedPages = [
     sections.map((section) => ({
       locale,
       href: sectionHref(locale, section),
-      modified: section === "roadmap" ? "2026-12-29" : "2026-12-10",
+      modified: section === "about" ? "2026-12-10" : "2026-12-29",
     })),
   ),
   ...locales.map((locale) => ({
