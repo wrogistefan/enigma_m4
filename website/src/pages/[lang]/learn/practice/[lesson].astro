@@ -1,5 +1,7 @@
 ---
 import RepeatedLetterLesson from "../../../../components/RepeatedLetterLesson.astro";
+import InitialStateLesson from "../../../../components/InitialStateLesson.astro";
+import { initialStateLessonSlug } from "../../../../learning/initial-state";
 import { locales, type Locale } from "../../../../content";
 import {
   repeatedLessonPreview,
@@ -7,12 +9,14 @@ import {
 } from "../../../../learning/repeated-letters";
 export function getStaticPaths() {
   return repeatedLessonPreview
-    ? locales
-        .filter((locale) => locale !== "en")
-        .map((locale) => ({
-          params: { lang: locale, lesson: repeatedLessonSlug },
-          props: { locale },
-        }))
+    ? [repeatedLessonSlug, initialStateLessonSlug].flatMap((lesson) =>
+        locales
+          .filter((locale) => locale !== "en")
+          .map((locale) => ({
+            params: { lang: locale, lesson },
+            props: { locale },
+          })),
+      )
     : [];
 }
 interface Props {
@@ -21,4 +25,10 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<RepeatedLetterLesson locale={locale} />
+{
+  Astro.params.lesson === initialStateLessonSlug ? (
+    <InitialStateLesson locale={locale} />
+  ) : (
+    <RepeatedLetterLesson locale={locale} />
+  )
+}

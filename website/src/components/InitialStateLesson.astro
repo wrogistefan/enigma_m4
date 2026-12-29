@@ -1,0 +1,20 @@
+---
+import type { Locale } from "../content";
+import {
+  getInitialStateLesson,
+  initialStateLessonHref,
+  initialStateLessonLanguages,
+} from "../learning/initial-state";
+import PracticeLesson from "./PracticeLesson.astro";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<PracticeLesson
+  locale={locale}
+  lesson={getInitialStateLesson(locale)}
+  languageLinks={initialStateLessonLanguages}
+  defaultHref={initialStateLessonHref("en")}
+/>

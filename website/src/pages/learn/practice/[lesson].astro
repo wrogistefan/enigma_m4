@@ -1,14 +1,24 @@
 ---
 import RepeatedLetterLesson from "../../../components/RepeatedLetterLesson.astro";
+import InitialStateLesson from "../../../components/InitialStateLesson.astro";
+import { initialStateLessonSlug } from "../../../learning/initial-state";
 import {
   repeatedLessonPreview,
   repeatedLessonSlug,
 } from "../../../learning/repeated-letters";
 export function getStaticPaths() {
   return repeatedLessonPreview
-    ? [{ params: { lesson: repeatedLessonSlug } }]
+    ? [repeatedLessonSlug, initialStateLessonSlug].map((lesson) => ({
+        params: { lesson },
+      }))
     : [];
 }
 ---
 
-<RepeatedLetterLesson locale="en" />
+{
+  Astro.params.lesson === initialStateLessonSlug ? (
+    <InitialStateLesson locale="en" />
+  ) : (
+    <RepeatedLetterLesson locale="en" />
+  )
+}

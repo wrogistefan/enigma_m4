@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-29",
+  "source_commit": "f3a46941e0f3ac8ef285f98408b7fac778e29f30",
+  "settings": {
+    "model": "M3",
+    "rotors_right_to_left": [
+      "III",
+      "II",
+      "I"
+    ],
+    "reflector": "B",
+    "rings_right_to_left": [
+      0,
+      0,
+      0
+    ],
+    "plugs": []
+  },
+  "input": "HELLOWORLD",
+  "encoded": "ILBDAAMTAZ",
+  "final_windows_left_to_right": "AAK",
+  "recovery_trials_by_start_left_to_right": {
+    "AAA": "HELLOWORLD",
+    "AAK": "BRAFMCNIPN",
+    "AAB": "OBCIWCNHTY"
+  },
+  "matching_steps": [
+    {
+      "step": 1,
+      "windows_left_to_right": "AAB",
+      "forward": [
+        "H",
+        "I"
+      ],
+      "recovery": [
+        "I",
+        "H"
+      ]
+    },
+    {
+      "step": 2,
+      "windows_left_to_right": "AAC",
+      "forward": [
+        "E",
+        "L"
+      ],
+      "recovery": [
+        "L",
+        "E"
+      ]
+    },
+    {
+      "step": 3,
+      "windows_left_to_right": "AAD",
+      "forward": [
+        "L",
+        "B"
+      ],
+      "recovery": [
+        "B",
+        "L"
+      ]
+    },
+    {
+      "step": 4,
+      "windows_left_to_right": "AAE",
+      "forward": [
+        "L",
+        "D"
+      ],
+      "recovery": [
+        "D",
+        "L"
+      ]
+    },
+    {
+      "step": 5,
+      "windows_left_to_right": "AAF",
+      "forward": [
+        "O",
+        "A"
+      ],
+      "recovery": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "step": 6,
+      "windows_left_to_right": "AAG",
+      "forward": [
+        "W",
+        "A"
+      ],
+      "recovery": [
+        "A",
+        "W"
+      ]
+    },
+    {
+      "step": 7,
+      "windows_left_to_right": "AAH",
+      "forward": [
+        "O",
+        "M"
+      ],
+      "recovery": [
+        "M",
+        "O"
+      ]
+    },
+    {
+      "step": 8,
+      "windows_left_to_right": "AAI",
+      "forward": [
+        "R",
+        "T"
+      ],
+      "recovery": [
+        "T",
+        "R"
+      ]
+    },
+    {
+      "step": 9,
+      "windows_left_to_right": "AAJ",
+      "forward": [
+        "L",
+        "A"
+      ],
+      "recovery": [
+        "A",
+        "L"
+      ]
+    },
+    {
+      "step": 10,
+      "windows_left_to_right": "AAK",
+      "forward": [
+        "D",
+        "Z"
+      ],
+      "recovery": [
+        "Z",
+        "D"
+      ]
+    }
+  ],
+  "transfer": {
+    "start_left_to_right": "AAB",
+    "encoded": "PCDUKQQDPF",
+    "correct_recovery": "HELLOWORLD",
+    "wrong_aaa_recovery": "LRJRVFWUUQ"
+  }
+}

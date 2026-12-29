@@ -64,10 +64,11 @@ jobs:
         env:
           PUBLIC_READER_PREVIEW: "true"
 
-      - name: Validate repeated-letter lesson preview without publishing
+      - name: Validate practice lesson previews without publishing
         run: |
           npm run build
           node scripts/check-repeated-lesson.mjs --preview
+          node scripts/check-initial-state-lesson.mjs --preview
         env:
           PUBLIC_LESSON_PREVIEW: "true"
 
