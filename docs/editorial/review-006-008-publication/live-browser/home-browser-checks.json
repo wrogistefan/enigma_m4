@@ -1,0 +1,87 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "javascriptDisabled": true,
+    "href": "#reading",
+    "label": "All articles and lessons →",
+    "articles": 6,
+    "practice": 3,
+    "scrollWidth": 375,
+    "hash": "#reading",
+    "focused": "reading",
+    "top": 24.4375,
+    "learn": {
+      "hash": "#learn",
+      "focused": "learn"
+    }
+  },
+  {
+    "locale": "pl",
+    "width": 390,
+    "javascriptDisabled": true,
+    "href": "#reading",
+    "label": "Wszystkie artykuły i lekcje →",
+    "articles": 6,
+    "practice": 3,
+    "scrollWidth": 375,
+    "hash": "#reading",
+    "focused": "reading",
+    "top": 23.84375,
+    "learn": {
+      "hash": "#learn",
+      "focused": "learn"
+    }
+  },
+  {
+    "locale": "de",
+    "width": 390,
+    "javascriptDisabled": true,
+    "href": "#reading",
+    "label": "Alle Artikel und Lektionen →",
+    "articles": 6,
+    "practice": 3,
+    "scrollWidth": 375,
+    "hash": "#reading",
+    "focused": "reading",
+    "top": 23.78125,
+    "learn": {
+      "hash": "#learn",
+      "focused": "learn"
+    }
+  },
+  {
+    "locale": "it",
+    "width": 390,
+    "javascriptDisabled": true,
+    "href": "#reading",
+    "label": "Tutti gli articoli e le lezioni →",
+    "articles": 6,
+    "practice": 3,
+    "scrollWidth": 375,
+    "hash": "#reading",
+    "focused": "reading",
+    "top": 24.4375,
+    "learn": {
+      "hash": "#learn",
+      "focused": "learn"
+    }
+  },
+  {
+    "locale": "ja",
+    "width": 390,
+    "javascriptDisabled": true,
+    "href": "#reading",
+    "label": "記事とレッスンの一覧 →",
+    "articles": 6,
+    "practice": 3,
+    "scrollWidth": 375,
+    "hash": "#reading",
+    "focused": "reading",
+    "top": 23.96875,
+    "learn": {
+      "hash": "#learn",
+      "focused": "learn"
+    }
+  }
+]

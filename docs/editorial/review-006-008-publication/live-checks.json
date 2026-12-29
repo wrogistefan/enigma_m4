@@ -1,0 +1,988 @@
+{
+  "checkedAt": "2026-12-29T01:12:45.801Z",
+  "origin": "https://enigma.edu.pl",
+  "pages": [
+    {
+      "url": "https://enigma.edu.pl/",
+      "status": 200,
+      "locale": "en",
+      "title": "Enigma — history, cryptography and learning",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Enigma — historia, kryptografia i nauka",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/",
+      "status": 200,
+      "locale": "it",
+      "title": "Enigma — storia, crittografia e apprendimento",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/",
+      "status": 200,
+      "locale": "de",
+      "title": "Enigma — Geschichte, Kryptografie und Lernen",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/",
+      "status": 200,
+      "locale": "ja",
+      "title": "Enigma — 歴史と暗号を学ぶ",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/practice/repeated-letters/",
+      "status": 200,
+      "locale": "en",
+      "title": "Why does the same letter produce different results?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/practice/repeated-letters/",
+      "newArticle": null,
+      "practiceLesson": "repeated-letters"
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/practice/initial-state/",
+      "status": 200,
+      "locale": "en",
+      "title": "Why must you return to the initial settings?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/practice/initial-state/",
+      "newArticle": null,
+      "practiceLesson": "initial-state"
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/practice/double-stepping/",
+      "status": 200,
+      "locale": "en",
+      "title": "Why do Enigma rotors not behave like a counter?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/practice/double-stepping/",
+      "newArticle": null,
+      "practiceLesson": "double-stepping"
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/practice/repeated-letters/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Dlaczego ta sama litera daje różne wyniki?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/practice/repeated-letters/",
+      "newArticle": null,
+      "practiceLesson": "repeated-letters"
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/practice/initial-state/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Dlaczego trzeba wrócić do ustawień początkowych?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/practice/initial-state/",
+      "newArticle": null,
+      "practiceLesson": "initial-state"
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/practice/double-stepping/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Dlaczego wirniki nie działają jak licznik?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/practice/double-stepping/",
+      "newArticle": null,
+      "practiceLesson": "double-stepping"
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/practice/repeated-letters/",
+      "status": 200,
+      "locale": "it",
+      "title": "Perché la stessa lettera dà risultati diversi?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/practice/repeated-letters/",
+      "newArticle": null,
+      "practiceLesson": "repeated-letters"
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/practice/initial-state/",
+      "status": 200,
+      "locale": "it",
+      "title": "Perché tornare alle impostazioni iniziali?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/practice/initial-state/",
+      "newArticle": null,
+      "practiceLesson": "initial-state"
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/practice/double-stepping/",
+      "status": 200,
+      "locale": "it",
+      "title": "Perché i rotori di Enigma non sono un contatore?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/practice/double-stepping/",
+      "newArticle": null,
+      "practiceLesson": "double-stepping"
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/practice/repeated-letters/",
+      "status": 200,
+      "locale": "de",
+      "title": "Warum ergibt derselbe Buchstabe andere Ergebnisse?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/practice/repeated-letters/",
+      "newArticle": null,
+      "practiceLesson": "repeated-letters"
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/practice/initial-state/",
+      "status": 200,
+      "locale": "de",
+      "title": "Warum zu den Anfangseinstellungen zurückkehren?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/practice/initial-state/",
+      "newArticle": null,
+      "practiceLesson": "initial-state"
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/practice/double-stepping/",
+      "status": 200,
+      "locale": "de",
+      "title": "Warum verhalten sich Enigma-Rotoren nicht wie ein Zähler?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/practice/double-stepping/",
+      "newArticle": null,
+      "practiceLesson": "double-stepping"
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/practice/repeated-letters/",
+      "status": 200,
+      "locale": "ja",
+      "title": "同じ文字なのに、なぜ結果が変わるのか？",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/practice/repeated-letters/",
+      "newArticle": null,
+      "practiceLesson": "repeated-letters"
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/practice/initial-state/",
+      "status": 200,
+      "locale": "ja",
+      "title": "なぜ初期設定に戻す必要があるのか？",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/practice/initial-state/",
+      "newArticle": null,
+      "practiceLesson": "initial-state"
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/practice/double-stepping/",
+      "status": 200,
+      "locale": "ja",
+      "title": "Enigmaのローターは、なぜカウンターと違うのか？",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/practice/double-stepping/",
+      "newArticle": null,
+      "practiceLesson": "double-stepping"
+    },
+    {
+      "url": "https://enigma.edu.pl/about/",
+      "status": 200,
+      "locale": "en",
+      "title": "About — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/about/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/roadmap/",
+      "status": 200,
+      "locale": "en",
+      "title": "Roadmap — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/roadmap/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/projects/",
+      "status": 200,
+      "locale": "en",
+      "title": "Projects — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/projects/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/about/",
+      "status": 200,
+      "locale": "pl",
+      "title": "O projekcie — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/about/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/roadmap/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Plan rozwoju — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/roadmap/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/projects/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Projekty — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/projects/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/about/",
+      "status": 200,
+      "locale": "it",
+      "title": "Il progetto — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/about/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/roadmap/",
+      "status": 200,
+      "locale": "it",
+      "title": "Piano di sviluppo — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/roadmap/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/projects/",
+      "status": 200,
+      "locale": "it",
+      "title": "Progetti — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/projects/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/about/",
+      "status": 200,
+      "locale": "de",
+      "title": "Über das Projekt — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/about/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/roadmap/",
+      "status": 200,
+      "locale": "de",
+      "title": "Entwicklungsplan — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/roadmap/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/projects/",
+      "status": 200,
+      "locale": "de",
+      "title": "Projekte — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/projects/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/about/",
+      "status": 200,
+      "locale": "ja",
+      "title": "プロジェクトについて — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/about/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/roadmap/",
+      "status": 200,
+      "locale": "ja",
+      "title": "開発計画 — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/roadmap/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/projects/",
+      "status": 200,
+      "locale": "ja",
+      "title": "プロジェクト — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/projects/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/enigma/",
+      "status": 200,
+      "locale": "en",
+      "title": "Enigma: from a keypress to a cipher — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/enigma/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/enigma/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Enigma: od klawisza do szyfrogramu — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/enigma/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/enigma/",
+      "status": 200,
+      "locale": "it",
+      "title": "Enigma: dal tasto al testo cifrato — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/enigma/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/enigma/",
+      "status": 200,
+      "locale": "de",
+      "title": "Enigma: vom Tastendruck zum Geheimtext — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/enigma/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/enigma/",
+      "status": 200,
+      "locale": "ja",
+      "title": "Enigma：キー入力から暗号文まで — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/enigma/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/privacy/",
+      "status": 200,
+      "locale": "en",
+      "title": "Desktop app privacy — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/privacy/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/privacy/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Prywatność aplikacji desktopowej — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/privacy/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/privacy/",
+      "status": 200,
+      "locale": "it",
+      "title": "Privacy dell'app desktop — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/privacy/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/privacy/",
+      "status": 200,
+      "locale": "de",
+      "title": "Datenschutz der Desktop-App — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/privacy/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/privacy/",
+      "status": 200,
+      "locale": "ja",
+      "title": "デスクトップアプリのプライバシー — Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/privacy/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "en",
+      "title": "Was Enigma Really Broken? | Enigma.edu.pl",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/was-enigma-really-broken/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Czy Enigma naprawdę została złamana? | Enigma.edu.pl",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/was-enigma-really-broken/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "it",
+      "title": "Enigma fu davvero violata? | Enigma.edu.pl",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/was-enigma-really-broken/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "de",
+      "title": "Wurde Enigma wirklich gebrochen? | Enigma.edu.pl",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/was-enigma-really-broken/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/was-enigma-really-broken/",
+      "status": 200,
+      "locale": "ja",
+      "title": "Enigmaは本当に解読されたのか？ | Enigma.edu.pl",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/was-enigma-really-broken/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/how-did-enigma-work-step-by-step/",
+      "status": 200,
+      "locale": "en",
+      "title": "How Did Enigma Work Step by Step?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/how-did-enigma-work-step-by-step/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/how-did-enigma-work-step-by-step/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Jak działała Enigma krok po kroku?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/how-did-enigma-work-step-by-step/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/how-did-enigma-work-step-by-step/",
+      "status": 200,
+      "locale": "it",
+      "title": "Come funzionava Enigma passo dopo passo?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/how-did-enigma-work-step-by-step/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/how-did-enigma-work-step-by-step/",
+      "status": 200,
+      "locale": "de",
+      "title": "Wie funktionierte Enigma Schritt für Schritt?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/how-did-enigma-work-step-by-step/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/how-did-enigma-work-step-by-step/",
+      "status": 200,
+      "locale": "ja",
+      "title": "エニグマはどう動いたのか？ 一打鍵ずつ仕組みをたどる",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/how-did-enigma-work-step-by-step/",
+      "newArticle": null,
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/rejewski-rozycki-zygalski/",
+      "status": 200,
+      "locale": "en",
+      "title": "Who were Rejewski, Różycki and Zygalski?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/rejewski-rozycki-zygalski/",
+      "newArticle": "rejewski-rozycki-zygalski",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/enigma-rotors/",
+      "status": 200,
+      "locale": "en",
+      "title": "Rotors: the heart of Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/enigma-rotors/",
+      "newArticle": "enigma-rotors",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/learn/why-i-built-enigma/",
+      "status": 200,
+      "locale": "en",
+      "title": "Why I wrote an Enigma simulator",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/learn/why-i-built-enigma/",
+      "newArticle": "why-i-built-enigma",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/rejewski-rozycki-zygalski/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Kim byli Rejewski, Różycki i Zygalski?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/rejewski-rozycki-zygalski/",
+      "newArticle": "rejewski-rozycki-zygalski",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/enigma-rotors/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Wirniki: serce Enigmy",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/enigma-rotors/",
+      "newArticle": "enigma-rotors",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/pl/learn/why-i-built-enigma/",
+      "status": 200,
+      "locale": "pl",
+      "title": "Dlaczego napisałem symulator Enigmy?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/pl/learn/why-i-built-enigma/",
+      "newArticle": "why-i-built-enigma",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/rejewski-rozycki-zygalski/",
+      "status": 200,
+      "locale": "it",
+      "title": "Chi erano Rejewski, Różycki e Zygalski?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/rejewski-rozycki-zygalski/",
+      "newArticle": "rejewski-rozycki-zygalski",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/enigma-rotors/",
+      "status": 200,
+      "locale": "it",
+      "title": "Rotori: il cuore di Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/enigma-rotors/",
+      "newArticle": "enigma-rotors",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/it/learn/why-i-built-enigma/",
+      "status": 200,
+      "locale": "it",
+      "title": "Perché ho scritto un simulatore Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/it/learn/why-i-built-enigma/",
+      "newArticle": "why-i-built-enigma",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/rejewski-rozycki-zygalski/",
+      "status": 200,
+      "locale": "de",
+      "title": "Wer waren Rejewski, Różycki und Zygalski?",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/rejewski-rozycki-zygalski/",
+      "newArticle": "rejewski-rozycki-zygalski",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/enigma-rotors/",
+      "status": 200,
+      "locale": "de",
+      "title": "Walzen: das Herz der Enigma",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/enigma-rotors/",
+      "newArticle": "enigma-rotors",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/de/learn/why-i-built-enigma/",
+      "status": 200,
+      "locale": "de",
+      "title": "Warum ich einen Enigma-Simulator schrieb",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/de/learn/why-i-built-enigma/",
+      "newArticle": "why-i-built-enigma",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/rejewski-rozycki-zygalski/",
+      "status": 200,
+      "locale": "ja",
+      "title": "レイェフスキ、ルジツキ、ジガルスキとは誰か",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/rejewski-rozycki-zygalski/",
+      "newArticle": "rejewski-rozycki-zygalski",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/enigma-rotors/",
+      "status": 200,
+      "locale": "ja",
+      "title": "ローター：エニグマの心臓部",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/enigma-rotors/",
+      "newArticle": "enigma-rotors",
+      "practiceLesson": null
+    },
+    {
+      "url": "https://enigma.edu.pl/ja/learn/why-i-built-enigma/",
+      "status": 200,
+      "locale": "ja",
+      "title": "私がエニグマ・シミュレーターを書いた理由",
+      "robots": "index, follow",
+      "canonical": "https://enigma.edu.pl/ja/learn/why-i-built-enigma/",
+      "newArticle": "why-i-built-enigma",
+      "practiceLesson": null
+    }
+  ],
+  "sitemap": {
+    "status": 200,
+    "count": 70
+  },
+  "robots": {
+    "status": 200,
+    "allowsCrawling": true
+  },
+  "assets": [
+    {
+      "url": "https://enigma.edu.pl/favicon.svg",
+      "status": 200,
+      "bytes": 267,
+      "type": "image/svg+xml",
+      "sha256": "6ed1bcf61cfeec07e79392e909de4be2b13dee4a28d35a8e6bd35eef1914ddb5"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/LandingPage._aeDkPlJ.css",
+      "status": 200,
+      "bytes": 4149,
+      "type": "text/css",
+      "sha256": "363d602c637255c07a1494d4390ee24cab73de604fcb7fc3dfc2b739c154a712"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/SiteLayout._zvmdJgN.css",
+      "status": 200,
+      "bytes": 11401,
+      "type": "text/css",
+      "sha256": "6b81934d843da69888efe3dd2eb052e05a926b4cdfb2c5e0df7ebe8277e48f26"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-wordmark.svg",
+      "status": 200,
+      "bytes": 3834,
+      "type": "image/svg+xml",
+      "sha256": "45ba792968eaebdc6f70faf44272c8d59b68120b068cb46f9647b2f07f8fd1fd"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-m3-workflow.svg",
+      "status": 200,
+      "bytes": 100794,
+      "type": "image/svg+xml",
+      "sha256": "c6f087a4128bc43b5a807c9be2fe3c7a769caa9ccc80ec1c246e480435673a9d"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-pl-m3-light.png",
+      "status": 200,
+      "bytes": 61005,
+      "type": "image/png",
+      "sha256": "3acabcb3204d2c9af599557c81edf9ad46b607324aed7d19e1fdc2b9eec5edb0"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-pl-m4-dark.png",
+      "status": 200,
+      "bytes": 64365,
+      "type": "image/png",
+      "sha256": "152a25afaa180a464d06d7a07d208ac257de06a43aeb60de8496fc06e7d1ea53"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-en-m3-light.png",
+      "status": 200,
+      "bytes": 54708,
+      "type": "image/png",
+      "sha256": "8df3735dfd0b80e4a5e1511836aae89d659b8e5db7652ade681e04fa7d075aea"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-en-m4-dark.png",
+      "status": 200,
+      "bytes": 57292,
+      "type": "image/png",
+      "sha256": "88cf0c1150c957e43b521e09de602bc9fb358ae19a682dff2e5f1ba58478bb8e"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-it-m3-light.png",
+      "status": 200,
+      "bytes": 55514,
+      "type": "image/png",
+      "sha256": "d08e589385d960663e7514d612c8d59a95d00ce77e42f75d118d3d46a1413ac3"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-it-m4-dark.png",
+      "status": 200,
+      "bytes": 58448,
+      "type": "image/png",
+      "sha256": "baf63a282573a7c0faa0cd4fb35f661d7e2eef9e593bfb0a8510fd27bcde9c2a"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-de-m3-light.png",
+      "status": 200,
+      "bytes": 58724,
+      "type": "image/png",
+      "sha256": "2c7fb4ba57a0c3edecd91b9464e9f542964c810a29c24ff9f02b25ba18c500b2"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-de-m4-dark.png",
+      "status": 200,
+      "bytes": 62093,
+      "type": "image/png",
+      "sha256": "cfce72da2dbb3037945ee843c565201cbb4595795f95e6f1faa24a6e680546df"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-ja-m3-light.png",
+      "status": 200,
+      "bytes": 75371,
+      "type": "image/png",
+      "sha256": "26c29f66061a99521e22b42c179c27f3b0e3ea76ef1f5751e5ee19cb7808c3a0"
+    },
+    {
+      "url": "https://enigma.edu.pl/images/enigma-gui-ja-m4-dark.png",
+      "status": 200,
+      "bytes": 79244,
+      "type": "image/png",
+      "sha256": "577a3db9523760290c515d6773666da66ff3ed423575b8905f11149518ffdbdb"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/EnigmaLesson.BCNeji2t.css",
+      "status": 200,
+      "bytes": 8018,
+      "type": "text/css",
+      "sha256": "8ff7f973ac2946f0ad9f65e354634e3b61bb89e1660aa645aab4ec9fe4a3faa0"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/ReviewArticle.Cw0Iozbh.css",
+      "status": 200,
+      "bytes": 10409,
+      "type": "text/css",
+      "sha256": "4e4dc8f571205530badd40ad375e80d46a81a666cd50c286f7f4c96bf63b5e78"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/cryptologists.PaCccjJa.jpg",
+      "status": 200,
+      "bytes": 719458,
+      "type": "image/jpeg",
+      "sha256": "9c3be463c4afdca4da383449e40418361b11135be876cfea055f5b71821d56d7"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/cryptologists.PaCccjJa_s5b11.webp",
+      "status": 200,
+      "bytes": 160154,
+      "type": "image/webp",
+      "sha256": "a606a714d74a837b8c3f43935e4ba2e644d160d2c67fe87de6f9fbde9a3f865a"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/sheets.zcVmGwGq.jpg",
+      "status": 200,
+      "bytes": 93767,
+      "type": "image/jpeg",
+      "sha256": "624d998de5aab9a15406d4f3a3666681d5e70eef57873a7ae9a3c03d336ce448"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/sheets.zcVmGwGq_1Lsej4.webp",
+      "status": 200,
+      "bytes": 52694,
+      "type": "image/webp",
+      "sha256": "fa7c8f4f677c2468ec1cc01c121cdd988d63a2767a2c8643deb48d3c300f75c3"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/bombe.BY9-DIvx.jpg",
+      "status": 200,
+      "bytes": 379985,
+      "type": "image/jpeg",
+      "sha256": "338bc8775e9d8df1a30c886155ddd971a3964af4b8eb121965e5f554b44bbb54"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/bombe.BY9-DIvx_1YX5F0.webp",
+      "status": 200,
+      "bytes": 237766,
+      "type": "image/webp",
+      "sha256": "a06eea6cfeb2f3ed19eab37366b671b600cefd1e47059bd46644cf48347341a2"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/m3.OwWRyt3i.png",
+      "status": 200,
+      "bytes": 1051703,
+      "type": "image/png",
+      "sha256": "6870444e6326c4b794606ce8fc662f1c2d8805d565d03a325a91ac6e3b2762dd"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/m3.OwWRyt3i_h1Gml.webp",
+      "status": 200,
+      "bytes": 48230,
+      "type": "image/webp",
+      "sha256": "219fff1606322a7d6e55a3e0f4a2d86daab6ff62e5015dc52424d6edf141551c"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/m4.tEz99BX1.jpg",
+      "status": 200,
+      "bytes": 246292,
+      "type": "image/jpeg",
+      "sha256": "1e33cd6d60e01563c2367bd989e7141421f70f778898f52eae034576fae2944b"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/m4.tEz99BX1_ir1vz.webp",
+      "status": 200,
+      "bytes": 127820,
+      "type": "image/webp",
+      "sha256": "8e8830188bab94ac1c870f3182add4379280d95611fab1571ead5ff70f0b88c1"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/rejewski-portrait.CFSSENGA.jpg",
+      "status": 200,
+      "bytes": 51812,
+      "type": "image/jpeg",
+      "sha256": "b043b5957eb3357d9d425c8552399781d6fbf11af88960a82176e399cb8e52e1"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/rejewski-portrait.CFSSENGA_Z2awEed.webp",
+      "status": 200,
+      "bytes": 5614,
+      "type": "image/webp",
+      "sha256": "4be54ba44441a17bdd6b78aa43cdfeb0108cee85278a89d5e704421d18577e53"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/rotor-vi.CM_W5hFe.jpg",
+      "status": 200,
+      "bytes": 555312,
+      "type": "image/jpeg",
+      "sha256": "e835417a6e45e0e79f9f6c8885147ee28ad000bdf94a657e6b360ab77b62b1bf"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/rotor-vi.CM_W5hFe_Zqcn4z.webp",
+      "status": 200,
+      "bytes": 216896,
+      "type": "image/webp",
+      "sha256": "d1f9e8758e66d5904dae465cc9b3fa201644bfe6cf33bef9a029bd94cdc0d022"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/alphabet-rings.P3K26KAi.jpg",
+      "status": 200,
+      "bytes": 2542126,
+      "type": "image/jpeg",
+      "sha256": "c33176ff61ecde2f551d7d53372277e8e14825c788ce29ce1103e3d87e62da73"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/alphabet-rings.P3K26KAi_ZNefhh.webp",
+      "status": 200,
+      "bytes": 106726,
+      "type": "image/webp",
+      "sha256": "8aa8ea3f18451dc2dfbf58af6a83086dffe741acb4da0d64c723af85e78833ef"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/m4-windows.CZYbUAiP.jpg",
+      "status": 200,
+      "bytes": 692156,
+      "type": "image/jpeg",
+      "sha256": "afc8adf5849bc14c23ba3d11478809e021e271156643fea71438785d75e3b0ac"
+    },
+    {
+      "url": "https://enigma.edu.pl/_astro/m4-windows.CZYbUAiP_1p6zlb.webp",
+      "status": 200,
+      "bytes": 230600,
+      "type": "image/webp",
+      "sha256": "d6d82b0689b878747fc1221193f6cb7e84d7993a490b59a757463b45197a59b3"
+    }
+  ],
+  "photoIntegrity": [
+    {
+      "id": "rotor-photo",
+      "url": "https://enigma.edu.pl/_astro/rotor-vi.CM_W5hFe.jpg",
+      "sha256": "e835417a6e45e0e79f9f6c8885147ee28ad000bdf94a657e6b360ab77b62b1bf",
+      "matched": true
+    },
+    {
+      "id": "rejewski-portrait",
+      "url": "https://enigma.edu.pl/_astro/rejewski-portrait.CFSSENGA.jpg",
+      "sha256": "b043b5957eb3357d9d425c8552399781d6fbf11af88960a82176e399cb8e52e1",
+      "matched": true
+    },
+    {
+      "id": "alphabet-rings",
+      "url": "https://enigma.edu.pl/_astro/alphabet-rings.P3K26KAi.jpg",
+      "sha256": "c33176ff61ecde2f551d7d53372277e8e14825c788ce29ce1103e3d87e62da73",
+      "matched": true
+    },
+    {
+      "id": "m4-windows",
+      "url": "https://enigma.edu.pl/_astro/m4-windows.CZYbUAiP.jpg",
+      "sha256": "afc8adf5849bc14c23ba3d11478809e021e271156643fea71438785d75e3b0ac",
+      "matched": true
+    }
+  ],
+  "externalFundingPaymentsTested": false
+}
