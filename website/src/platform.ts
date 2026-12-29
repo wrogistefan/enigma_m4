@@ -74,7 +74,7 @@ const basePlatform = {
         blocks: [
           {
             title: "Available now / Enigma M3 & M4",
-            body: "Use the Python library, terminal interface or offline Windows app. Windows release 1.1.2 includes the improved settings layout and shows the Greek rotor only for M4. Version 1.1.2 corrects simultaneous-notch stepping and restores both M and Z turnover windows for rotors VI–VIII. Ciphertext produced with earlier erroneous stepping may require the original version for recovery.",
+            body: "Use the Python library, terminal interface or offline Windows app. Windows release 1.2.0 includes the improved settings layout and shows the Greek rotor only for M4. Version 1.1.2 corrects simultaneous-notch stepping and restores both M and Z turnover windows for rotors VI–VIII. Ciphertext produced with earlier erroneous stepping may require the original version for recovery.",
             href: "/projects/",
             action: "Use the available tools",
           },
@@ -96,7 +96,7 @@ const basePlatform = {
           },
           {
             title: "Follow the work",
-            body: "The public tracker records scope and dependencies. Enigma M4 1.2.0 is available in Microsoft Store and on PyPI. The separately tested Windows EXE remains 1.1.2.",
+            body: "The public tracker records scope and dependencies. Enigma M4 1.2.0 is available in Microsoft Store and as an accepted Windows EXE. Python package 1.2.1 corrects the PyPI description and Textual screenshots.",
             href: "https://github.com/wrogistefan/enigma_m4/issues/43",
             action: "Open the development tracker",
           },
@@ -109,9 +109,9 @@ const basePlatform = {
         blocks: [
           {
             title: "Windows / Enigma M3 & M4",
-            body: "Version 1.1.2 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
+            body: "Version 1.2.0 runs offline on Windows 11 x64 and includes five interface languages. The installer is unsigned. Read the verification guide and check SHA-256 before running it.",
             href: desktopRelease.url,
-            action: "Download Windows release 1.1.2",
+            action: "Download Windows release 1.2.0",
           },
           {
             title: "Before installing",
@@ -222,7 +222,7 @@ export const publishedPages = [
   ...locales.map((locale) => ({
     locale,
     href: homeHref(locale),
-    modified: "2026-12-29",
+    modified: "2026-12-30",
   })),
   ...(practicePublished
     ? locales.flatMap((locale) =>
@@ -237,7 +237,7 @@ export const publishedPages = [
     sections.map((section) => ({
       locale,
       href: sectionHref(locale, section),
-      modified: section === "about" ? "2026-12-10" : "2026-12-29",
+      modified: section === "about" ? "2026-12-10" : "2026-12-30",
     })),
   ),
   ...locales.map((locale) => ({
