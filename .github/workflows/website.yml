@@ -64,6 +64,13 @@ jobs:
         env:
           PUBLIC_READER_PREVIEW: "true"
 
+      - name: Validate repeated-letter lesson preview without publishing
+        run: |
+          npm run build
+          node scripts/check-repeated-lesson.mjs --preview
+        env:
+          PUBLIC_LESSON_PREVIEW: "true"
+
       - name: Validate custom-domain metadata without publishing
         run: |
           node scripts/check-public-url.mjs

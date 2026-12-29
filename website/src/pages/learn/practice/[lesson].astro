@@ -1,0 +1,14 @@
+---
+import RepeatedLetterLesson from "../../../components/RepeatedLetterLesson.astro";
+import {
+  repeatedLessonPreview,
+  repeatedLessonSlug,
+} from "../../../learning/repeated-letters";
+export function getStaticPaths() {
+  return repeatedLessonPreview
+    ? [{ params: { lesson: repeatedLessonSlug } }]
+    : [];
+}
+---
+
+<RepeatedLetterLesson locale="en" />

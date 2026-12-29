@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-29",
+  "source_commit": "f3a46941e0f3ac8ef285f98408b7fac778e29f30",
+  "settings": {
+    "model": "M3",
+    "rotors_right_to_left": [
+      "III",
+      "II",
+      "I"
+    ],
+    "reflector": "B",
+    "rings_right_to_left": [
+      0,
+      0,
+      0
+    ],
+    "positions_right_to_left": [
+      "A",
+      "A",
+      "A"
+    ],
+    "plugs": []
+  },
+  "input": "AAAAA",
+  "output": "BDZGO",
+  "trace_left_to_right": [
+    {
+      "step": 1,
+      "before": "AAA",
+      "after": "AAB",
+      "input": "A",
+      "output": "B"
+    },
+    {
+      "step": 2,
+      "before": "AAB",
+      "after": "AAC",
+      "input": "A",
+      "output": "D"
+    },
+    {
+      "step": 3,
+      "before": "AAC",
+      "after": "AAD",
+      "input": "A",
+      "output": "Z"
+    },
+    {
+      "step": 4,
+      "before": "AAD",
+      "after": "AAE",
+      "input": "A",
+      "output": "G"
+    },
+    {
+      "step": 5,
+      "before": "AAE",
+      "after": "AAF",
+      "input": "A",
+      "output": "O"
+    }
+  ],
+  "independent_outputs": [
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+  ],
+  "shifted_start_right_to_left": [
+    "B",
+    "A",
+    "A"
+  ],
+  "shifted_output": "DZGOW",
+  "long_input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "long_output": "BDZGOWCXLTKSBTMCDLPBMUQOFXYHCX"
+}

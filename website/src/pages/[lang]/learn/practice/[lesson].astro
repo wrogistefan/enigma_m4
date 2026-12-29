@@ -1,0 +1,24 @@
+---
+import RepeatedLetterLesson from "../../../../components/RepeatedLetterLesson.astro";
+import { locales, type Locale } from "../../../../content";
+import {
+  repeatedLessonPreview,
+  repeatedLessonSlug,
+} from "../../../../learning/repeated-letters";
+export function getStaticPaths() {
+  return repeatedLessonPreview
+    ? locales
+        .filter((locale) => locale !== "en")
+        .map((locale) => ({
+          params: { lang: locale, lesson: repeatedLessonSlug },
+          props: { locale },
+        }))
+    : [];
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<RepeatedLetterLesson locale={locale} />
