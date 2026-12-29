@@ -63,6 +63,10 @@ also require reviewer approval.
    test and publication. The workflow checks that the run was successful for
    that exact tag, verifies the installer checksum and provenance, and
    publishes only those tested files to GitHub Releases.
+   If a source/Python release already exists for the tag, it adds the installer,
+   checksum and provenance without overwriting existing assets. Update the
+   release notes to reflect the newly available desktop download after verifying
+   its public files. Existing Python assets and their checksums remain unchanged.
 4. To offer the Python package for the same version, run the separately gated
    `publish` workflow. Both workflows require the tag to match
    `pyproject.toml` and to point to a commit on `main`.

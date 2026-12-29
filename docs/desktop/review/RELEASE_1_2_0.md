@@ -76,12 +76,22 @@ Public PyPI files, independently downloaded and checked against PyPI metadata:
   sitemap and robots passed. Chrome checked the same 30 production views with
   release links, localized SEO, structured data and no horizontal overflow.
 
-## Remaining acceptance boundary
+## Exact EXE acceptance and publication follow-up
 
-The annotated tag also starts the existing Windows installer workflow
-[run 52630439436](https://github.com/wrogistefan/enigma_m4/actions/runs/52630439436).
-The tagged build/install/smoke/uninstall CI passed. It does not substitute for the release guide's exact
-installer clean-Windows-11 acceptance. No such manual result has been supplied
-for this new artifact, so it is not attached to the GitHub release or advertised
-as the accepted EXE. Store installation/update also remains a separate check.
-These limitations do not change the verified public source/PyPI release.
+The tagged [Windows installer run 52630439436](https://github.com/wrogistefan/enigma_m4/actions/runs/52630439436)
+passed build/install/smoke/uninstall CI. The owner downloaded its exact artifact
+`18191467770` and reports that the requested clean-Windows-11-x64 acceptance
+checks all passed (checksum, installation, M3/M4 launch/processing and uninstall).
+This is the owner's manual result, not an independently observed native review.
+
+- Installer: `Enigma-M4-Setup-1.2.0-x64.exe`.
+- SHA-256: `26a9759b316e4d4fc4e7dd0c8794dcb026ce4063133cdd9e74d65644f2f94cd5`.
+- Source: `4ba8b6f42965a14846f5d8b0975aac5f12d71fad`, annotated tag `v1.2.0`.
+- The downloaded artifact's checksum and provenance were independently checked.
+- The owner authorized release publication. The existing gated desktop workflow
+  will add these exact files to the existing GitHub 1.2.0 release, preserving
+  the independently published Python assets and refusing asset replacement.
+
+Store-delivered installation/update remains a separate unverified channel check.
+Python patch 1.2.1 corrects the PyPI description and images only; the accepted
+EXE and Store candidates remain 1.2.0 and are not rebuilt or relabeled.

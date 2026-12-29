@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/wrogistefan/enigma_m4/actions/workflows/tests.yml/badge.svg)](https://github.com/wrogistefan/enigma_m4/actions/workflows/tests.yml)
 [![Python 3.10–3.14](https://img.shields.io/badge/Python-3.10%E2%80%933.14-blue)](pyproject.toml)
-[![Source version 1.2.0](https://img.shields.io/badge/source-1.2.0-teal)](CHANGELOG.md)
+[![Python source version 1.2.1](https://img.shields.io/badge/Python_source-1.2.1-teal)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Explore the Enigma M3 and naval M4 with an offline desktop application, an
@@ -45,15 +45,15 @@ Store-delivered installation. See [capture details](docs/screenshots/README.md).
 | Windows EXE | [GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2), Windows 11 x64; Python is bundled. The last verified published EXE is **1.1.2**. Check the asset version and [verify its checksum](docs/desktop/WINDOWS_DOWNLOAD.md). |
 | Microsoft Store MSIX | **[1.2.0 available in Microsoft Store](https://apps.microsoft.com/detail/9MVBNPBJD0LR).** Public listing verified on 2026-12-29; Store-delivered installation verification remains pending. The accepted package is separate from the EXE. [Release status and acceptance evidence](docs/desktop/STORE_SUBMISSION_1_2_0.md). |
 | Python package | [PyPI](https://pypi.org/project/enigma-m4/), Python 3.10+. **1.2.0 published and verified**, including a clean wheel installation. |
-| Source checkout | Use this checkout to run the 1.2.0 source and optional interfaces. Instructions below. |
+| Source checkout | Use this checkout to run the 1.2.1 Python source and optional interfaces. Instructions below. |
 
 The direct-download EXE is unsigned and can trigger Windows security warnings.
 Read the download guide before installation. Windows distributions work offline
 after installation; no account or external processing service is required.
 Store publication does not automatically publish an EXE or a Python package.
 PyPI **1.2.0** and the [GitHub source release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0)
-are published. The direct-download EXE remains 1.1.2 pending acceptance of the
-exact new installer. See the [publication evidence](docs/desktop/review/RELEASE_1_2_0.md).
+are published. The direct-download EXE remains 1.1.2 pending publication of the
+owner-accepted 1.2.0 installer. See the [publication evidence](docs/desktop/review/RELEASE_1_2_0.md).
 
 ### Run from source
 
