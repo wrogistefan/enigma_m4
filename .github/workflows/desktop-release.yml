@@ -115,10 +115,6 @@ jobs:
           SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
         run: |
           set -euo pipefail
-          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "A release already exists for $RELEASE_TAG." >&2
-            exit 1
-          fi
           cat > "$RUNNER_TEMP/release-notes.md" <<EOF
           ## Windows desktop app
 
@@ -130,11 +126,21 @@ jobs:
 
           Validated source commit: \`${SOURCE_COMMIT}\`
           EOF
-          gh release create "$RELEASE_TAG" \
-            "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe" \
-            "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe.sha256" \
-            "release-assets/provenance.json" \
-            --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
-            --title "Enigma M3/M4 ${RELEASE_VERSION}" \
-            --notes-file "$RUNNER_TEMP/release-notes.md"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Add the accepted installer to a source/Python release without
+            # replacing existing assets or their independently published notes.
+            gh release upload "$RELEASE_TAG" \
+              "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe" \
+              "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe.sha256" \
+              "release-assets/provenance.json" \
+              --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$RELEASE_TAG" \
+              "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe" \
+              "release-assets/Enigma-M4-Setup-${RELEASE_VERSION}-x64.exe.sha256" \
+              "release-assets/provenance.json" \
+              --repo "$GITHUB_REPOSITORY" \
+              --verify-tag \
+              --title "Enigma M3/M4 ${RELEASE_VERSION}" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi

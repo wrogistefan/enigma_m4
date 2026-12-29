@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.2.1] — Python package presentation patch
+
+- Use a separate PyPI description focused on the Python API and Textual UI,
+  with actual M3/M4 screenshots at release-tag-pinned absolute HTTPS PNG URLs.
+- Preserve simulator behavior, APIs, dependencies and preference formats.
+  The accepted Store and EXE distributions remain 1.2.0.
+- Allow the gated desktop publisher to add an accepted installer to an existing
+  source release without replacing its Python assets.
+
+## Website and documentation updates
+
 ### Changed
 
 - Refresh the 1.2.0 README, source UI screenshots and release documentation;
