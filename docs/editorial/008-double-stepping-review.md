@@ -107,6 +107,13 @@ requires owner approval, coordinated navigation/sitemap updates and live checks.
   screenshots were inspected. Evidence: `review-008-double-stepping/`.
 - These are functional/layout checks, not a screen-reader audit, independent
   language endorsement or learner pilot. No production publication performed.
+- Existing Website validation [run 52419343643](https://github.com/wrogistefan/enigma_m4/actions/runs/52419343643)
+  succeeded for source commit `0e20341055d0cb398c7319b04f94d2e4749bde7a`.
+  Dispatched on this branch with `confirm_publication=false`: validation passed
+  and production publication was skipped. This subsequent evidence commit only
+  changes documentation. Review candidate: draft PR #93, based on #92.
+- Roadmap issue #43 now distinguishes the owner-accepted first two previews
+  from this pending third preview and retains the unchanged published baseline.
 
 ## Remaining work
 
