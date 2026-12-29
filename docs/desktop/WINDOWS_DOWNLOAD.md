@@ -1,5 +1,10 @@
 # Download Enigma M4 for Windows
 
+Distribution status (2026-12-29): the last verified published EXE is **1.1.2**.
+The **1.2.0 MSIX** has been submitted to Microsoft Store; certification and
+public availability are pending confirmation. These are separate channels.
+See the [1.2.0 release checklist](review/RELEASE_1_2_0.md).
+
 ## Requirements
 
 - Windows 11, 64-bit. The installer will not run on the Windows 10 desktop
@@ -50,7 +55,9 @@ choose another language, or select **System default** to follow Windows again.
 Only the language preference is saved; the app does not save message text.
 
 The app supports Enigma M3 and M4. See the [user manual](../USER_MANUAL.md) for
-machine settings and processing messages. Screenshots:
+machine settings and processing messages. The following source screenshots
+illustrate the 1.2.0 interface, including its About/license links; the 1.1.2
+download does not contain those additions. [Screenshot provenance](../screenshots/README.md).
 
 ![Enigma desktop application showing an M3 message processed in the light theme](../screenshots/enigma-desktop-m3-light.png)
 

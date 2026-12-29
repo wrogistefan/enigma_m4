@@ -1,5 +1,9 @@
 # Enigma Machine Simulator API Reference
 
+Applies to source version **1.2.0**. The public configuration and processing
+contracts are unchanged from 1.1.2; this documentation does not imply a new
+PyPI publication. See the [changelog](../CHANGELOG.md).
+
 This document provides a complete reference for the public API of the Enigma machine simulator.
 
 ## Machine Configuration

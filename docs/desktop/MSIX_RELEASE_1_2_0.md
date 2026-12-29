@@ -1,6 +1,8 @@
 # Enigma M4 1.2.0: Microsoft Store release roadmap
 
-Updated: 2026-12-28. Status: active preparation, not submitted or published.
+Updated: 2026-12-29. Status: owner-submitted; awaiting Microsoft certification
+and confirmation of public Store availability. See the
+[1.2.0 merge and publication checklist](review/RELEASE_1_2_0.md).
 The owner requested MSIX and full Store publication, superseding the earlier
 Store deferral. Target product version: **1.2.0**, MSIX version **1.2.0.0**.
 Source metadata is now 1.2.0 for the final candidate build. Earlier 1.1.2
@@ -61,7 +63,8 @@ replace Enigma's Nuitka compiler with PyInstaller.
   submission and publication manually. Record their actual outcome and verify
   the public listing afterwards. There is no Store API access prerequisite.
 
-The supplied Partner Center screenshot shows a draft Enigma M4 product.
+The initial Partner Center screenshot showed a draft Enigma M4 product; the
+owner's later screenshot shows the submission in certification/pre-processing.
 `packaging/msix/store-identity.json` records its visible package name, publisher
 and display name. Compare these values with Partner Center before upload.
 The Store ID and package SID are not manifest identity fields and are not
@@ -78,7 +81,7 @@ required to build the package. No account credentials belong in the repository.
 | S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Candidate CI and native owner acceptance passed; WACK WARNING with owner-accepted DPI disposition; optional static finding disclosed; no independent accessibility certification claimed |
 | S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Five-language listing draft prepared; five privacy pages published and checked; final candidate screenshots and owner portal choices pending |
 | S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Source version/changelog and tested MSIX prepared; no new DPI rebuild; tag and separate EXE/GitHub/PyPI publication remain gated |
-| S8: certification | Owner manually uploads exact candidate in Partner Center, completes submission and publishes after certification; record actual results | Owner-operated; candidate handoff assembled, final listing/screenshot review and Microsoft review pending |
+| S8: certification | Owner manually uploads exact candidate in Partner Center, completes submission and publishes after certification; record actual results | Owner reports submission; latest portal screenshot shows in-certification/pre-processing with automatic publication selected after approval; Microsoft result pending |
 | S9: public verification | Verify public listing and Store install/update; update all five website locales through existing Website workflow and check live result | Planned; requires Store availability |
 
 Work can begin today; Microsoft controls certification timing. A local package,

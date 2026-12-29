@@ -1,5 +1,9 @@
 # Enigma Machine Simulator User Manual
 
+Source version: **1.2.0**. Microsoft Store submission is awaiting certification
+and public-availability confirmation; the last verified published EXE/PyPI
+version remains 1.1.2. See the [release checklist](desktop/review/RELEASE_1_2_0.md).
+
 ## What is the Enigma Machine?
 
 The Enigma machine was a cipher device used by Nazi Germany during World War II for secure communication. It implemented a polyalphabetic substitution cipher with rotor-based encryption, making it extremely difficult to break without the correct settings.
@@ -9,6 +13,9 @@ This simulator models the Enigma M3 (Heer/Luftwaffe) and M4 (Kriegsmarine) machi
 ## Installation
 
 ### Windows desktop app
+
+The Store MSIX and the direct-download EXE are separate distribution channels.
+Until Store availability is confirmed, use the verified GitHub release below.
 
 Download the Windows 11 x64 installer from
 [GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest).
