@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from importlib.metadata import PackageNotFoundError, version
 from typing import ClassVar
 
 from textual.app import App, ComposeResult
@@ -40,6 +41,12 @@ class EnigmaApp(App[None]):
 
     TITLE = "Enigma M3/M4"
     CSS = """
+    #application-info {
+        height: auto;
+        padding: 0 1;
+        color: $text-muted;
+    }
+
     VerticalScroll {
         height: 1fr;
         padding: 0 1;
@@ -104,6 +111,15 @@ class EnigmaApp(App[None]):
 
     def compose(self) -> ComposeResult:
         yield Header()
+        try:
+            application_version = version("enigma-m4")
+        except PackageNotFoundError:
+            application_version = "Development checkout"
+        yield Static(
+            f"Version: {application_version} · Author: Łukasz Perek",
+            id="application-info",
+            markup=False,
+        )
         with VerticalScroll():
             yield Static(
                 "Enigma uses the same operation for encryption and decryption. "

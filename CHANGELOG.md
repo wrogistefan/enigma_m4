@@ -30,6 +30,9 @@ acceptance. The existing EXE/PyPI channels retain their separate release gates.
 
 ### Added
 
+- Show the installed package version and author in the Textual terminal UI,
+  with a development-checkout fallback when package metadata is unavailable.
+
 - Add translated About information with author, application/runtime versions and
   an in-app plain-text license viewer; preserve original notices and sources.
 
