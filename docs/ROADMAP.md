@@ -6,9 +6,9 @@ Updated: 2026-12-29. Owner-approved direction: continue the website roadmap and
 The owner reopened Store delivery after the desktop-2fa publication work and
 supplied a Partner Center product-identity screenshot. The active
 [1.2.0 Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md) supersedes earlier
-Store deferrals below. Preparation has started; no MSIX certification or Store
-publication is claimed. Website release links change only after publication
-has been verified, in all five locales together.
+Store deferrals below. The owner submitted the accepted candidate; no MSIX
+certification pass or Store publication is claimed. Website release links change
+only after publication has been verified, in all five locales together.
 The owner clarified that the tool set and handoff follow desktop-2fa, with
 manual Partner Center upload/publication by the owner and no Store API
 integration. See the [submission handoff](desktop/STORE_SUBMISSION_1_2_0.md).
@@ -32,20 +32,20 @@ published on PyPI and as a Windows EXE after full CI and owner-reported testing
 of the exact tagged installer. The website update covers all five languages;
 its deployment result is recorded in the release tracker.
 
-## Current delivery snapshot (2026-12-28)
+## Current delivery snapshot (2026-12-29)
 
 This snapshot supersedes the older implementation notes and indicative dates
 below; those notes remain as delivery history, not the current queue.
 
 | Stream | Actual state | Evidence / next action |
 | --- | --- | --- |
-| Website | Published: 55 pages in EN/PL/DE/IT/JA, foundations, five articles, localized platform pages and support links | [Publication record](editorial/003-005-publication.md); PRs #86/#87; deployment 52394776529 |
+| Website | Published: 70 pages in EN/PL/DE/IT/JA, foundations, five articles, three practice lessons, platform pages and support links | [Latest publication](editorial/006-008-publication.md); PR #94; deployment 52422887817 |
 | Windows EXE / PyPI | Published 1.1.2 | Completed release #64; retain current public download facts |
 | Store / MSIX 1.2.0 | Owner reports submitted and awaiting certification | Accepted kit `dist/store-release-1.2.0-b333f49`; manual Partner Center operation; no verified certification or Store availability |
-| Content model (#45) | Partial: typed lesson text and published-route registry exist; shared learning metadata/relationship validation remains | Next focused task: versioned learning catalog contract and negative validation cases |
-| Platform pages (#46) | About, Roadmap and Projects published in all five languages | Public roadmap copy still describes Store as deferred; prepare a separate localized correction for owner review |
-| First journey (#49–#51) | Foundations and exercises published; bounded browser experiment, complete transfer journey and learner pilot remain planned | Finish metadata contract, then scope one five-language journey; do not call the existing reading lesson a completed browser lab |
-| Homepage (#52) | Article-first entry points and financial support published | Broader learning-outcome redesign remains partial, dependent on a complete journey |
+| Content model (#45) | Partial: typed text and published-route registry exist; contract candidate #89 checked but not merged/integrated | Finish the catalog integration and remaining acceptance checks on its own branch |
+| Platform pages (#46) | About, Roadmap and Projects published in five languages; roadmap facts updated for current materials and submitted Store candidate | Remaining acceptance review stays separate; no Store availability claim |
+| First journey (#49–#51) | Foundations and three predict/observe/explain/transfer lessons published | Browser activity, progress integration and learner pilot remain outstanding; do not call reading lessons a delivered browser lab |
+| Homepage (#52) | Reading selection, ordered practice, clear actions, learning navigation and financial support published | Broader platform redesign remains partial, dependent on a complete journey |
 | Publication package (#53) | Foundation publication complete; first complete journey remains outstanding | Keep the combined issue open until its remaining acceptance criteria are met |
 | Broader curriculum (#54–#58) | Planned; accounts/remote labs conditional | No empty subjects, new backend or infrastructure |
 
@@ -55,18 +55,19 @@ candidate. Local work, commits, draft PRs and validation may proceed; do not
 dispatch production publication while waiting for that approval. Existing
 publication approvals cover their delivered candidates, not future changes.
 
-Next order: (1) #45 metadata and relationship validation; (2) a separate
-five-language public-roadmap factual correction; (3) #49 first journey proposal
-and reviewed content; (4) #50 bounded browser experiment; (5) #51 integration
-and learner pilot. Prepare each independently reviewable slice on its own branch.
+Next order: (1) finish #45 metadata integration; (2) #50 bounded browser
+experiment; (3) #51 journey integration and learner pilot, satisfying the
+remaining #49/#53 acceptance criteria. The initial three-lesson content and
+public-roadmap correction are published. Prepare each independently reviewable
+slice on its own branch.
 Store certification does not block this work. After owner-confirmed Store
 availability, verify the listing and prepare a separate five-language release
 update for approval; do not advertise a live Store release prematurely.
 
 Owner-approved website publication (2026-12-29): three practice lessons in five
-languages plus reading/navigation cleanup are ready for release. See the
-[publication record](editorial/006-008-publication.md) for the actual deployment
-state; approval is not a claim that live publication has already completed.
+languages plus reading/navigation cleanup are published. The
+[publication record](editorial/006-008-publication.md) records successful
+deployment and live checks of all 70 pages, 35 resources and lesson navigation.
 The browser experiment, progress integration and learner pilot remain planned.
 
 ## GitHub delivery tracker
@@ -319,11 +320,11 @@ prerequisites for a strong educational website.
 - Version future export/progress formats and plan migrations before changes.
 - Distinguish implemented locally, validated, merged, and published.
 
-Current website baseline: Astro and Prettier passed; default non-indexed output
-passed checks for five locales and two Worker tests; the indexed enigma.edu.pl
-build also passed. A custom-origin check was added to CI; its remote execution
-has not been observed. Domain wiring is owner-confirmed, not independently
-reverified here.
+Current website baseline: Astro and Prettier passed; default and indexed
+enigma.edu.pl builds passed the 70-page site/lesson/navigation checks and two
+Worker tests. Production workflow 52422887817 succeeded; all 70 live pages,
+sitemap/robots, 35 local resources and 20 live browser views were verified.
+Earlier W01 notes above describe historical baselines, not outstanding work.
 
 ## Success measures
 
