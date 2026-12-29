@@ -1,5 +1,25 @@
 # Source UI screenshots
 
+## Textual / PyPI 1.2.1
+
+`enigma-textual-m3-dark.png` and `enigma-textual-m4-light.png` show actual
+Textual widgets with synthetic HELLO WORLD input and checked ILBDA AMTAZ output.
+The M4 view includes the per-key trace; M3 shows the basic message workflow.
+Captured with Textual 8.2.8 and Python 3.13 on Windows. The source-version label
+is read from pyproject.toml and supplied to the metadata lookup in the capture
+process; no application behavior is changed. These are source/test-pilot views,
+not evidence of an installed desktop package or native terminal accessibility.
+
+Run `python -m scripts.capture_textual_screenshots` with the UI extra installed
+and Python 3.11+. It exports the accompanying SVGs at 110 columns and 54/73 rows.
+The PNGs were rendered by headless Chrome from those SVGs with a 1360px viewport,
+the SVG viewBox height rounded up to a pixel, and device scale factor 1.
+PyPI uses PNGs at release-tag-pinned HTTPS raw-file URLs; it does not serve relative
+repository image paths. The separate [PyPI README](../PYPI_README.md) keeps the
+Python/terminal introduction independent of GitHub's desktop presentation.
+
+## Desktop / 1.2.0
+
 Refreshed for the 1.2.0 documentation branch on 2026-12-29.
 
 | Image | Content |
