@@ -46,6 +46,10 @@ keep the PR unmerged and handle the actual findings on a focused branch.
 
 ### Planned PyPI 1.2.0 delivery
 
+- [ ] Merge [Textual version/author information, PR #97](https://github.com/wrogistefan/enigma_m4/pull/97)
+  after its checks pass, and include it in the final release source before
+  tagging. It is developed on a separate task branch and does not change the
+  accepted MSIX payload; retain that source-provenance distinction.
 - [ ] After the Store merge gate and successful required CI, merge the release
   branch and create the reviewed annotated `v1.2.0` tag on `main` using the
   existing release procedure. Record its source separately from the MSIX source.
