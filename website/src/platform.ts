@@ -10,6 +10,12 @@ import {
 } from "./platform-translations";
 import { homeHref, type LanguageLink } from "./navigation";
 import { privacyHref, privacyUpdated } from "./privacy";
+import {
+  practicePublished,
+  practiceSlugs,
+  practiceHref,
+} from "./learning/practice";
+import practicePublication from "./learning/practice-publication.json";
 
 export const sections = ["about", "roadmap", "projects"] as const;
 export type Section = (typeof sections)[number];
@@ -64,7 +70,7 @@ const basePlatform = {
       roadmap: {
         title: "A platform built one useful experience at a time.",
         intro:
-          "Our priority is the educational website, alongside a small Windows usability update. These are development plans, not a catalog of finished courses.",
+          "Our priorities are the educational website and maintaining the offline Windows app. Available materials are listed separately from planned browser activities.",
         blocks: [
           {
             title: "Available now / Enigma M3 & M4",
@@ -73,12 +79,12 @@ const basePlatform = {
             action: "Use the available tools",
           },
           {
-            title: "Now / A clearer home for learning",
-            body: "Improve navigation, project information and accessibility. Make it easy to understand what is available and choose a first step.",
+            title: "Available / Reading and practice",
+            body: "Foundations, five articles and three practice lessons are available in all five languages. Use the desktop simulator or follow the lesson tables without installation.",
           },
           {
-            title: "Next / The first learning journey",
-            body: "Explore repeated letters, initial state and rotor stepping through predictions, experiments and explanations. New learning materials should be available in all five supported languages.",
+            title: "Next / A browser experiment",
+            body: "Prepare a bounded, reference-tested browser activity, then connect the journey and test it with learners. The interactive browser activity is not available yet.",
           },
           {
             title: "Alongside / Windows usability",
@@ -90,7 +96,7 @@ const basePlatform = {
           },
           {
             title: "Follow the work",
-            body: "The public tracker records scope and dependencies. Microsoft Store and MSIX work is deferred; it does not block learning content or Windows EXE updates.",
+            body: "The public tracker records scope and dependencies. Enigma M4 1.2.0 MSIX has been submitted for Microsoft Store certification. The published Windows EXE remains 1.1.2.",
             href: "https://github.com/wrogistefan/enigma_m4/issues/43",
             action: "Open the development tracker",
           },
@@ -216,13 +222,22 @@ export const publishedPages = [
   ...locales.map((locale) => ({
     locale,
     href: homeHref(locale),
-    modified: "2026-12-28",
+    modified: "2026-12-29",
   })),
+  ...(practicePublished
+    ? locales.flatMap((locale) =>
+        practiceSlugs.map((slug) => ({
+          locale,
+          href: practiceHref(slug, locale),
+          modified: practicePublication.modified,
+        })),
+      )
+    : []),
   ...platformLocales.flatMap((locale) =>
     sections.map((section) => ({
       locale,
       href: sectionHref(locale, section),
-      modified: "2026-12-10",
+      modified: section === "roadmap" ? "2026-12-29" : "2026-12-10",
     })),
   ),
   ...locales.map((locale) => ({

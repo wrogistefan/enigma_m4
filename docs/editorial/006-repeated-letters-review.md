@@ -1,5 +1,9 @@
 # Lesson 006: repeated letters and machine state
 
+Current delivery: owner approved publication on 2026-12-29. Follow the
+[release record](006-008-publication.md); the candidate notes below are retained
+as review history and do not supersede that approval or deployment evidence.
+
 Branch: `content/repeated-letter-lesson`. Parent: #49, roadmap #43.
 Status: review candidate; no owner publication approval and no deployment.
 Date: 2026-12-29. Authoring/translation: AI-assisted project draft.

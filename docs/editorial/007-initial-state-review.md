@@ -1,5 +1,9 @@
 # Lesson 007: reproduce the initial state
 
+Current delivery: owner approved publication on 2026-12-29. Follow the
+[release record](006-008-publication.md); the candidate notes below are retained
+as review history and do not supersede that approval or deployment evidence.
+
 Branch: `content/initial-state-lesson`, based on `content/repeated-letter-lesson`
 (PR #91). Parent #49, roadmap #43. One task: the second practice lesson.
 Date: 2026-12-29. Status: review candidate; no deployment or owner approval of

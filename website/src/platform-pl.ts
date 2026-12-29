@@ -37,7 +37,7 @@ export default {
     roadmap: {
       title: "Platforma, która rośnie dzięki użytecznym doświadczeniom.",
       intro:
-        "Priorytetem jest strona edukacyjna, a obok niej mała aktualizacja wygody aplikacji Windows. To plan rozwoju, a nie katalog ukończonych kursów.",
+        "Priorytetami są strona edukacyjna i utrzymanie aplikacji Windows offline. Dostępne materiały pokazujemy osobno od planowanych doświadczeń przeglądarkowych.",
       blocks: [
         {
           title: "Dostępne / Enigma M3 i M4",
@@ -46,12 +46,12 @@ export default {
           action: "Poznaj dostępne narzędzia",
         },
         {
-          title: "Teraz / Czytelne miejsce do nauki",
-          body: "Poprawiamy nawigację, informacje o projektach i dostępność. Chcemy ułatwić wybór pierwszego kroku i pokazać, z czego można korzystać już dziś.",
+          title: "Dostępne / Czytanie i ćwiczenia",
+          body: "Podstawy, pięć artykułów i trzy lekcje z ćwiczeniami są dostępne we wszystkich pięciu językach. Użyj symulatora lub przejdź tabele lekcji bez instalacji.",
         },
         {
-          title: "Następnie / Pierwsza ścieżka edukacyjna",
-          body: "Powtarzane litery, stan początkowy i ruch wirników: przewidywanie, eksperyment i wyjaśnienie. Nowe materiały edukacyjne mają być dostępne we wszystkich pięciu obsługiwanych językach.",
+          title: "Następnie / Doświadczenie w przeglądarce",
+          body: "Przygotujemy ograniczone zakresem doświadczenie przeglądarkowe, sprawdzone z wynikami referencyjnymi, a potem połączymy ścieżkę i przetestujemy ją z uczącymi się. Interaktywne doświadczenie przeglądarkowe nie jest jeszcze dostępne.",
         },
         {
           title: "Równolegle / Wygodniejszy Windows",
@@ -63,7 +63,7 @@ export default {
         },
         {
           title: "Śledź prace",
-          body: "Publiczny tracker opisuje zakres i zależności zadań. Microsoft Store i MSIX są odłożone; nie blokują materiałów edukacyjnych ani aktualizacji Windows EXE.",
+          body: "Publiczny tracker opisuje zakres i zależności zadań. Enigma M4 1.2.0 MSIX została zgłoszona do certyfikacji Microsoft Store. Opublikowany instalator Windows EXE pozostaje w wersji 1.1.2.",
           href: "https://github.com/wrogistefan/enigma_m4/issues/43",
           action: "Otwórz plan prac na GitHubie",
         },

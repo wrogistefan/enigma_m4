@@ -1,5 +1,9 @@
 # Homepage reading-selection action
 
+Current delivery: included in the owner-approved 2026-12-29
+[lesson publication](../editorial/006-008-publication.md). Earlier candidate
+notes below are retained as history; consult that record for deployment status.
+
 Status: candidate for owner review, not published. Date: 2026-12-29.
 Branch: `website/home-reading-list-action`. Refs #43 and #52.
 

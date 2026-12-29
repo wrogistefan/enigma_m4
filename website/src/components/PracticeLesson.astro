@@ -5,12 +5,21 @@ import { homeHref } from "../navigation";
 import { discovery } from "../learning/discovery";
 import type { LanguageLink } from "../navigation";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import {
+  practicePublished,
+  practicePreview,
+  practiceSlugs,
+  practiceHref,
+  getPracticeCopy,
+  practiceNavigation,
+} from "../learning/practice";
 interface Props {
   locale: Locale;
   lesson: {
     article: MarkdownInstance<Record<string, unknown>>;
     copy: {
       title: string;
+      slug: string;
       description: string;
       ogTitle: string;
       ogDescription: string;
@@ -30,6 +39,11 @@ const { locale, lesson, languageLinks, defaultHref } = Astro.props;
 const { article, copy } = lesson;
 const { Content } = article;
 const headings = article.getHeadings().filter((heading) => heading.depth === 2);
+const index = practiceSlugs.findIndex((slug) => slug === copy.slug);
+if (index < 0) throw new Error(`Unknown practice lesson: ${copy.slug}`);
+const previous = practiceSlugs[index - 1];
+const next = practiceSlugs[index + 1];
+const navigation = practiceNavigation[locale];
 ---
 
 <SiteLayout
@@ -42,11 +56,17 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
   ogType="article"
   languageLinks={languageLinks}
   defaultHref={defaultHref}
-  noindex={true}
+  noindex={!practicePublished || practicePreview}
 >
   <main id="main" class="practice-lesson page-width">
     <a href={`${homeHref(locale)}#reading`}>← {discovery[locale].browse}</a>
-    <p role="note" class="preview-notice">{copy.notice}</p>
+    {
+      (!practicePublished || practicePreview) && (
+        <p role="note" class="preview-notice">
+          {practicePublished ? navigation.preview : copy.notice}
+        </p>
+      )
+    }
     <header>
       <p class="eyebrow">{copy.eyebrow}</p>
       <h1>{copy.title}</h1>
@@ -87,6 +107,29 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
         }
       </section>
     </article>
+    <nav class="lesson-navigation" aria-label={navigation.title}>
+      {
+        previous && (
+          <a href={practiceHref(previous, locale)}>
+            <>
+              <span>{navigation.previous}</span>
+              <strong>← {getPracticeCopy(previous, locale).title}</strong>
+            </>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a href={practiceHref(next, locale)}>
+            <>
+              <span>{navigation.next}</span>
+              <strong>{getPracticeCopy(next, locale).title} →</strong>
+            </>
+          </a>
+        )
+      }
+      <a href={`${homeHref(locale)}#learn`}>{navigation.all} →</a>
+    </nav>
   </main>
 </SiteLayout>
 
@@ -164,5 +207,14 @@ const headings = article.getHeadings().filter((heading) => heading.depth === 2);
   }
   a {
     color: var(--teal);
+  }
+  .lesson-navigation {
+    display: grid;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .lesson-navigation a {
+    display: grid;
+    gap: 6px;
   }
 </style>

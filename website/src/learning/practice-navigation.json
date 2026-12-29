@@ -1,0 +1,47 @@
+{
+  "en": {
+    "title": "Step-by-step practice",
+    "intro": "Three short lessons: predict, try or inspect the trace, then explain. Use the desktop simulator or follow the tables without installing anything.",
+    "foundations": "Start with the foundations",
+    "previous": "Previous lesson",
+    "next": "Next lesson",
+    "all": "All lessons",
+    "preview": "Editorial preview — approved for publication."
+  },
+  "pl": {
+    "title": "Ćwiczenia krok po kroku",
+    "intro": "Trzy krótkie lekcje: przewiduj, wykonaj próbę lub przeczytaj ślad, a potem wyjaśnij. Użyj symulatora albo przejdź tabele bez instalacji.",
+    "foundations": "Zacznij od podstaw",
+    "previous": "Poprzednia lekcja",
+    "next": "Następna lekcja",
+    "all": "Wszystkie lekcje",
+    "preview": "Podgląd redakcyjny — materiał zatwierdzony do publikacji."
+  },
+  "de": {
+    "title": "Übungen Schritt für Schritt",
+    "intro": "Drei kurze Lektionen: vorhersagen, ausprobieren oder das Protokoll lesen und dann erklären. Nutzen Sie den Simulator oder folgen Sie den Tabellen ohne Installation.",
+    "foundations": "Mit den Grundlagen beginnen",
+    "previous": "Vorherige Lektion",
+    "next": "Nächste Lektion",
+    "all": "Alle Lektionen",
+    "preview": "Redaktionelle Vorschau — zur Veröffentlichung freigegeben."
+  },
+  "it": {
+    "title": "Esercizi passo dopo passo",
+    "intro": "Tre brevi lezioni: prevedi, prova o leggi la traccia, poi spiega. Usa il simulatore oppure segui le tabelle senza installare nulla.",
+    "foundations": "Inizia dalle basi",
+    "previous": "Lezione precedente",
+    "next": "Lezione successiva",
+    "all": "Tutte le lezioni",
+    "preview": "Anteprima editoriale — approvata per la pubblicazione."
+  },
+  "ja": {
+    "title": "順に取り組む練習",
+    "intro": "3つの短いレッスンで、予想し、試すか動作記録を読み、説明します。シミュレーターを使うほか、インストールせずに表をたどることもできます。",
+    "foundations": "基礎から始める",
+    "previous": "前のレッスン",
+    "next": "次のレッスン",
+    "all": "すべてのレッスン",
+    "preview": "編集用プレビュー：公開が承認されています。"
+  }
+}

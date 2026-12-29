@@ -3,14 +3,12 @@ import RepeatedLetterLesson from "../../../../components/RepeatedLetterLesson.as
 import InitialStateLesson from "../../../../components/InitialStateLesson.astro";
 import DoubleSteppingLesson from "../../../../components/DoubleSteppingLesson.astro";
 import { doubleSteppingLessonSlug } from "../../../../learning/double-stepping";
+import { practiceAvailable } from "../../../../learning/practice";
 import { initialStateLessonSlug } from "../../../../learning/initial-state";
 import { locales, type Locale } from "../../../../content";
-import {
-  repeatedLessonPreview,
-  repeatedLessonSlug,
-} from "../../../../learning/repeated-letters";
+import { repeatedLessonSlug } from "../../../../learning/repeated-letters";
 export function getStaticPaths() {
-  return repeatedLessonPreview
+  return practiceAvailable
     ? [
         repeatedLessonSlug,
         initialStateLessonSlug,

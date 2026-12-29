@@ -4,8 +4,6 @@ import { homeHref } from "../../navigation";
 import metadata from "./metadata.json";
 
 export const repeatedLessonSlug = "repeated-letters";
-export const repeatedLessonPreview =
-  import.meta.env.PUBLIC_LESSON_PREVIEW === "true";
 export const repeatedLessonHref = (locale: Locale) =>
   `${homeHref(locale)}learn/practice/${repeatedLessonSlug}/`;
 export const repeatedLessonLanguages = locales.map((code) => ({

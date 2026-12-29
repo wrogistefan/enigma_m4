@@ -3,6 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import metadata from "../src/learning/repeated-letters/metadata.json" with { type: "json" };
 
+import publication from "../src/learning/practice-publication.json" with { type: "json" };
+import navigation from "../src/learning/practice-navigation.json" with { type: "json" };
+const published =
+  publication.status === "published" && publication.ownerApproved;
 const preview = process.argv.includes("--preview");
 assert.deepEqual(Object.keys(metadata).sort(), ["de", "en", "it", "ja", "pl"]);
 const output = resolve("dist");
@@ -23,13 +27,18 @@ for (const [locale, copy] of Object.entries(metadata)) {
   assert.ok([...copy.ogDescription].length <= 160);
   assert.ok(copy.keywords.length >= 3);
   assert.equal(copy.faq.length, 3);
-  assert.ok(!sitemap.includes(route), `${locale}: draft absent from sitemap`);
-  assert.ok(
-    !read(`${home.slice(1)}index.html`).includes(route),
-    `${locale}: draft absent from homepage`,
+  assert.equal(
+    sitemap.includes(route),
+    published,
+    `${locale}: sitemap follows publication`,
+  );
+  assert.equal(
+    read(`${home.slice(1)}index.html`).includes(route),
+    published,
+    `${locale}: home discovery follows publication`,
   );
   const file = `${route.slice(1)}index.html`;
-  if (!preview) {
+  if (!preview && !published) {
     assert.ok(
       !existsSync(resolve(output, file)),
       `${locale}: draft absent from production build`,
@@ -38,7 +47,13 @@ for (const [locale, copy] of Object.entries(metadata)) {
   }
   const html = read(file);
   assert.ok(html.includes(`<html lang="${locale}">`));
-  assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'));
+  const noindex =
+    preview || !published || process.env.PUBLIC_SITE_INDEXING !== "true";
+  assert.ok(
+    html.includes(
+      `<meta name="robots" content="${noindex ? "noindex, nofollow" : "index, follow"}">`,
+    ),
+  );
   assert.ok(html.includes(`<title>${escape(copy.title)}</title>`));
   for (const [field, value] of [
     ["description", copy.description],
@@ -49,7 +64,13 @@ for (const [locale, copy] of Object.entries(metadata)) {
       html.includes(`content="${escape(value)}"`),
       `${locale}: ${field}`,
     );
-  assert.ok(html.includes(escape(copy.notice)));
+  assert.equal(html.includes('role="note"'), preview || !published);
+  if (preview || !published)
+    assert.ok(
+      html.includes(
+        escape(published ? navigation[locale].preview : copy.notice),
+      ),
+    );
   const lesson = html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? "";
   assert.ok(
     !lesson.includes("**"),
@@ -98,5 +119,5 @@ for (const [locale, copy] of Object.entries(metadata)) {
   assert.ok(!/<iframe\b/.test(html));
 }
 console.log(
-  `Repeated-letter lesson: five-language metadata and ${preview ? "noindexed preview" : "production exclusion"} checks passed.`,
+  `Repeated-letter lesson: five-language metadata and ${preview ? "noindexed preview" : published ? "published" : "production exclusion"} checks passed.`,
 );

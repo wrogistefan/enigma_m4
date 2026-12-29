@@ -1,6 +1,6 @@
 # Enigma development roadmap
 
-Updated: 2026-12-28. Owner-approved direction: continue the website roadmap and
+Updated: 2026-12-29. Owner-approved direction: continue the website roadmap and
 **prepare Enigma M4 1.2.0 for Microsoft Store as MSIX**, preserving EXE distribution.
 
 The owner reopened Store delivery after the desktop-2fa publication work and
@@ -62,6 +62,12 @@ and learner pilot. Prepare each independently reviewable slice on its own branch
 Store certification does not block this work. After owner-confirmed Store
 availability, verify the listing and prepare a separate five-language release
 update for approval; do not advertise a live Store release prematurely.
+
+Owner-approved website publication (2026-12-29): three practice lessons in five
+languages plus reading/navigation cleanup are ready for release. See the
+[publication record](editorial/006-008-publication.md) for the actual deployment
+state; approval is not a claim that live publication has already completed.
+The browser experiment, progress integration and learner pilot remain planned.
 
 ## GitHub delivery tracker
 

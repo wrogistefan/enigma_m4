@@ -1,5 +1,9 @@
 # Lesson 008: why rotors are not a counter
 
+Current delivery: owner approved publication on 2026-12-29. Follow the
+[release record](006-008-publication.md); the candidate notes below are retained
+as review history and do not supersede that approval or deployment evidence.
+
 Branch: `content/double-stepping-lesson`, based on `content/initial-state-lesson`
 (PR #92). Parent #49, roadmap #43. One task: the third practice lesson.
 Date: 2026-12-29. Status: review candidate; no approval or publication of this
