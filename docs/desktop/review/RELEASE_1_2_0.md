@@ -2,7 +2,8 @@
 
 Updated: 2026-12-29. Documentation prepared for owner review on a separate release
 branch. Do not merge this release PR until Store publication is confirmed.
-No tag, GitHub Release, EXE rebuild or PyPI publication is authorized by this PR.
+The owner also plans PyPI 1.2.0 publication as part of this release. This PR
+prepares that delivery; it does not create a tag or run publication now.
 
 ## Accepted Store candidate
 
@@ -42,6 +43,27 @@ are needed for the documentation merge. If certification rejects the package,
 keep the PR unmerged and handle the actual findings on a focused branch.
 
 ## Separate later publication actions
+
+### Planned PyPI 1.2.0 delivery
+
+- [ ] After the Store merge gate and successful required CI, merge the release
+  branch and create the reviewed annotated `v1.2.0` tag on `main` using the
+  existing release procedure. Record its source separately from the MSIX source.
+- [ ] Build and validate the 1.2.0 wheel and source distribution through the
+  existing `publish` workflow's version/tag checks and Twine validation.
+- [ ] Confirm the manual `publish` run for `v1.2.0`; use the existing `pypi`
+  environment and Trusted Publishing. Store certification is not this trigger.
+- [ ] Verify public PyPI metadata and both downloadable artifacts, record their
+  hashes, and install the public wheel into a clean environment. Check the
+  installed version and the documented M3/M4 processing examples.
+- [ ] Record the publication run and verification outcome; update README,
+  changelog and installation documentation to published PyPI 1.2.0 only after
+  that verification. Update equivalent website facts together in all five
+  languages through the separately approved website publication procedure.
+
+PyPI 1.1.2 remains the last verified published package until these steps finish.
+
+### Windows EXE and other channels
 
 The [existing release guide](../../RELEASING.md) remains authoritative. Creating
 `v1.2.0` triggers the Windows installer build and therefore is a separate action,

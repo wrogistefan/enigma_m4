@@ -51,6 +51,8 @@ The direct-download EXE is unsigned and can trigger Windows security warnings.
 Read the download guide before installation. Windows distributions work offline
 after installation; no account or external processing service is required.
 Store publication does not automatically publish an EXE or a Python package.
+PyPI **1.2.0** is also planned for this release through the existing separately
+triggered publication workflow; it is not yet a verified public package.
 
 ### Run from source
 
