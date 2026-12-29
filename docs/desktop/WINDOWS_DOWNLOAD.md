@@ -2,7 +2,8 @@
 
 Distribution status (2026-12-29): the last verified published EXE is **1.1.2**.
 Partner Center reports **1.2.0 MSIX** availability (owner screenshot, 2026-12-29);
-public listing URL and Store-delivered installation checks remain pending. These are separate channels.
+[the public listing](https://apps.microsoft.com/detail/9MVBNPBJD0LR) was verified.
+Store-delivered installation checks remain pending. These are separate channels.
 See the [1.2.0 release checklist](review/RELEASE_1_2_0.md).
 
 ## Requirements
@@ -13,7 +14,7 @@ See the [1.2.0 release checklist](review/RELEASE_1_2_0.md).
 
 ## Download and verify
 
-1. Open the [latest Enigma M4 release](https://github.com/wrogistefan/enigma_m4/releases/latest). Download the installer from its release assets.
+1. Open the [verified EXE 1.1.2 release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2). Download the installer from its release assets.
 2. Download `Enigma-M4-Setup-<version>-x64.exe` and its matching `.sha256`
    file from that release.
 3. In PowerShell, calculate the installer hash:

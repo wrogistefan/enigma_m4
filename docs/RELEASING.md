@@ -9,11 +9,13 @@ toolchain and [manual handoff](desktop/STORE_SUBMISSION_1_2_0.md); the owner
 uploads and publishes through Partner Center. No Store API automation is used.
 Certification and live availability require separately recorded evidence.
 Partner Center reports Store availability for candidate `b333f49` in the owner's
-2026-12-29 screenshot. Public listing and Store installation checks remain pending. The [1.2.0 release checklist](desktop/review/RELEASE_1_2_0.md)
+2026-12-29 screenshot. The [public listing](https://apps.microsoft.com/detail/9MVBNPBJD0LR)
+was verified; Store installation checks remain pending. The [1.2.0 release checklist](desktop/review/RELEASE_1_2_0.md)
 records the owner's merge/publication authorization and separate EXE acceptance gate.
 The owner has included **PyPI 1.2.0** in the release plan. Follow the checklist's
 PyPI delivery steps under that authorization; the existing manual `publish`
-workflow remains the publication mechanism.
+workflow remains the publication mechanism. GitHub source and PyPI 1.2.0 are now
+published; the exact EXE 1.2.0 acceptance remains outstanding.
 
 ## One-time PyPI setup
 

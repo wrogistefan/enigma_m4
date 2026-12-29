@@ -29,11 +29,13 @@
 
 ## [1.2.0] — 2026-12-29
 
-Submitted by the owner as MSIX 1.2.0.0 after native acceptance of candidate
-`b333f49`. Updated status on 2026-12-29: Partner Center reports Store availability in the owner's screenshot; public
-listing URL and Store-delivered installation verification remain pending. WACK has zero required failures with
-the owner's accepted DPI warning and a disclosed optional static finding.
-The existing EXE/PyPI channels retain their separate release gates.
+Published on GitHub (source/wheel/sdist) and PyPI after owner authorization.
+The Microsoft Store listing is public and was verified on 2026-12-29. Its
+accepted MSIX source remains `b333f49`, separate from the later Python tag.
+Store-delivered installation remains unverified. WACK has zero required failures
+with the owner's accepted DPI warning and a disclosed optional static finding.
+The accepted direct-download EXE remains 1.1.2 pending exact 1.2.0 installer
+acceptance. See [publication evidence](docs/desktop/review/RELEASE_1_2_0.md).
 
 ### Added
 
