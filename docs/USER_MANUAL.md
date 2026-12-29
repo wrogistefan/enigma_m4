@@ -1,8 +1,8 @@
 # Enigma Machine Simulator User Manual
 
-Source/PyPI version: **1.2.0**. The [Microsoft Store listing](https://apps.microsoft.com/detail/9MVBNPBJD0LR)
+Python source/PyPI version: **1.2.1**; desktop Store/EXE: **1.2.0**. The [Microsoft Store listing](https://apps.microsoft.com/detail/9MVBNPBJD0LR)
 is public (verified 2026-12-29); Store-delivered installation remains unverified.
-The separately accepted direct-download EXE remains **1.1.2**. See the
+The owner-accepted direct-download EXE is **1.2.0**. See the
 [publication record](desktop/review/RELEASE_1_2_0.md).
 
 ## What is the Enigma Machine?
@@ -17,10 +17,10 @@ This simulator models the Enigma M3 (Heer/Luftwaffe) and M4 (Kriegsmarine) machi
 
 The Store MSIX and the direct-download EXE are separate distribution channels.
 Get version 1.2.0 from [Microsoft Store](https://apps.microsoft.com/detail/9MVBNPBJD0LR),
-or use the separately verified EXE 1.1.2 below.
+or use the separately verified EXE 1.2.0 below.
 
 Download the Windows 11 x64 installer from
-[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2).
+[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0).
 The installer includes the runtime and works offline; Python is not required.
 It is unsigned and may trigger a Windows security warning. Read the
 [Windows download and safety guide](desktop/WINDOWS_DOWNLOAD.md), including

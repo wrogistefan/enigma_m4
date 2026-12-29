@@ -41,7 +41,7 @@ export default {
       blocks: [
         {
           title: "Dostępne / Enigma M3 i M4",
-          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Wydanie Windows 1.1.2 zawiera czytelniejszy układ ustawień i pokazuje wirnik grecki tylko dla M4. Wersja 1.1.2 poprawia krok przy jednoczesnych wycięciach i przywraca oba punkty obrotu M i Z dla wirników VI–VIII. Odczyt szyfrogramów utworzonych przez wcześniejszy błędny mechanizm może wymagać pierwotnej wersji aplikacji.",
+          body: "Korzystaj z biblioteki Python, interfejsu terminalowego lub aplikacji Windows offline. Wydanie Windows 1.2.0 zawiera czytelniejszy układ ustawień i pokazuje wirnik grecki tylko dla M4. Wersja 1.1.2 poprawia krok przy jednoczesnych wycięciach i przywraca oba punkty obrotu M i Z dla wirników VI–VIII. Odczyt szyfrogramów utworzonych przez wcześniejszy błędny mechanizm może wymagać pierwotnej wersji aplikacji.",
           href: "/pl/projects/",
           action: "Poznaj dostępne narzędzia",
         },
@@ -63,7 +63,7 @@ export default {
         },
         {
           title: "Śledź prace",
-          body: "Publiczny tracker opisuje zakres i zależności zadań. Enigma M4 1.2.0 jest dostępna w Microsoft Store i na PyPI. Osobno testowany instalator Windows EXE pozostaje w wersji 1.1.2.",
+          body: "Publiczny tracker opisuje zakres i zależności zadań. Enigma M4 1.2.0 jest dostępna w Microsoft Store i jako zaakceptowany instalator Windows EXE. Pakiet Python 1.2.1 poprawia opis PyPI i zrzuty Textual.",
           href: "https://github.com/wrogistefan/enigma_m4/issues/43",
           action: "Otwórz plan prac na GitHubie",
         },
@@ -76,9 +76,9 @@ export default {
       blocks: [
         {
           title: "Windows / Enigma M3 i M4",
-          body: "Wersja 1.1.2 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
+          body: "Wersja 1.2.0 działa offline na Windows 11 x64 i zawiera pięć języków interfejsu. Instalator jest niepodpisany. Przed uruchomieniem przeczytaj instrukcję i sprawdź sumę SHA-256.",
           href: desktopRelease.url,
-          action: "Pobierz wydanie Windows 1.1.2",
+          action: "Pobierz wydanie Windows 1.2.0",
         },
         {
           title: "Przed instalacją",

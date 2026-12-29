@@ -49,7 +49,7 @@ export const translations = {
         blocks: [
           [
             "Jetzt verfügbar / Enigma M3 und M4",
-            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Windows-Version 1.1.2 enthält übersichtlichere Einstellungen und zeigt den griechischen Rotor nur für M4. Version 1.1.2 korrigiert die Rotorbewegung bei gleichzeitigen Kerben und berücksichtigt für VI–VIII beide Übertragungspositionen M und Z. Für mit dem früheren fehlerhaften Mechanismus erzeugte Geheimtexte kann die ursprüngliche Version erforderlich sein.",
+            "Nutze die Python-Bibliothek, die Terminaloberfläche oder die Windows-App offline. Windows-Version 1.2.0 enthält übersichtlichere Einstellungen und zeigt den griechischen Rotor nur für M4. Version 1.1.2 korrigiert die Rotorbewegung bei gleichzeitigen Kerben und berücksichtigt für VI–VIII beide Übertragungspositionen M und Z. Für mit dem früheren fehlerhaften Mechanismus erzeugte Geheimtexte kann die ursprüngliche Version erforderlich sein.",
             "Verfügbare Werkzeuge nutzen",
           ],
           [
@@ -70,7 +70,7 @@ export const translations = {
           ],
           [
             "Die Entwicklung verfolgen",
-            "Der öffentliche Tracker nennt Umfang und Abhängigkeiten. Enigma M4 1.2.0 ist im Microsoft Store und auf PyPI verfügbar. Die separat getestete Windows-EXE bleibt Version 1.1.2.",
+            "Der öffentliche Tracker nennt Umfang und Abhängigkeiten. Enigma M4 1.2.0 ist im Microsoft Store und als abgenommene Windows-EXE verfügbar. Python-Paket 1.2.1 korrigiert die PyPI-Beschreibung und Textual-Bilder.",
             "Entwicklung auf GitHub verfolgen",
           ],
         ],
@@ -82,8 +82,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3 und M4",
-            "Version 1.1.2 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
-            "Windows-Version 1.1.2 herunterladen",
+            "Version 1.2.0 läuft offline auf Windows 11 x64 und bietet fünf Oberflächensprachen. Das Installationsprogramm ist nicht signiert. Lies vor dem Start die Anleitung und prüfe SHA-256.",
+            "Windows-Version 1.2.0 herunterladen",
           ],
           [
             "Vor der Installation",
@@ -146,7 +146,7 @@ export const translations = {
         blocks: [
           [
             "Disponibile ora / Enigma M3 e M4",
-            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows 1.1.2 include impostazioni più chiare e mostra il rotore greco solo per M4. La versione 1.1.2 corregge l’avanzamento con tacche simultanee e ripristina entrambe le posizioni di scatto M e Z dei rotori VI–VIII. Per decifrare testi prodotti dal precedente meccanismo errato potrebbe essere necessaria la versione originale.",
+            "Usa la libreria Python, l'interfaccia da terminale o l'app Windows offline. La versione Windows 1.2.0 include impostazioni più chiare e mostra il rotore greco solo per M4. La versione 1.1.2 corregge l’avanzamento con tacche simultanee e ripristina entrambe le posizioni di scatto M e Z dei rotori VI–VIII. Per decifrare testi prodotti dal precedente meccanismo errato potrebbe essere necessaria la versione originale.",
             "Usa gli strumenti disponibili",
           ],
           [
@@ -167,7 +167,7 @@ export const translations = {
           ],
           [
             "Segui lo sviluppo",
-            "Il tracker pubblico descrive ambito e dipendenze. Enigma M4 1.2.0 è disponibile su Microsoft Store e PyPI. L’installer Windows EXE, verificato separatamente, resta alla versione 1.1.2.",
+            "Il tracker pubblico descrive ambito e dipendenze. Enigma M4 1.2.0 è disponibile su Microsoft Store e come installer Windows EXE approvato. Il pacchetto Python 1.2.1 corregge la descrizione PyPI e le schermate Textual.",
             "Apri il piano su GitHub",
           ],
         ],
@@ -179,8 +179,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3 e M4",
-            "La versione 1.1.2 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
-            "Scarica la versione Windows 1.1.2",
+            "La versione 1.2.0 funziona offline su Windows 11 x64 e include cinque lingue dell'interfaccia. L'installer non è firmato. Leggi la guida e verifica SHA-256 prima di eseguirlo.",
+            "Scarica la versione Windows 1.2.0",
           ],
           [
             "Prima dell'installazione",
@@ -264,7 +264,7 @@ export const translations = {
           ],
           [
             "開発状況を追う",
-            "公開トラッカーで作業範囲と依存関係を確認できます。Enigma M4 1.2.0はMicrosoft StoreとPyPIで公開しています。個別にテストするWindows EXEは引き続き1.1.2です。",
+            "公開トラッカーで作業範囲と依存関係を確認できます。Enigma M4 1.2.0はMicrosoft Storeと確認済みWindows EXEで公開しています。Python版1.2.1ではPyPIの説明とTextualの画像を修正しました。",
             "GitHubで開発計画を見る",
           ],
         ],
@@ -276,8 +276,8 @@ export const translations = {
         blocks: [
           [
             "Windows / Enigma M3・M4",
-            "バージョン1.1.2はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
-            "Windows版1.1.2をダウンロード",
+            "バージョン1.2.0はWindows 11 x64でオフライン動作し、五つの表示言語に対応しています。インストーラーは未署名です。実行前に手順を読み、SHA-256を確認してください。",
+            "Windows版1.2.0をダウンロード",
           ],
           [
             "インストールの前に",

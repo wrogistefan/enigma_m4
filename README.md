@@ -42,18 +42,17 @@ Store-delivered installation. See [capture details](docs/screenshots/README.md).
 
 | Channel | Availability and requirements |
 | --- | --- |
-| Windows EXE | [GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2), Windows 11 x64; Python is bundled. The last verified published EXE is **1.1.2**. Check the asset version and [verify its checksum](docs/desktop/WINDOWS_DOWNLOAD.md). |
+| Windows EXE | [GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0), Windows 11 x64; Python is bundled. The owner-accepted published EXE is **1.2.0**. Check the asset version and [verify its checksum](docs/desktop/WINDOWS_DOWNLOAD.md). |
 | Microsoft Store MSIX | **[1.2.0 available in Microsoft Store](https://apps.microsoft.com/detail/9MVBNPBJD0LR).** Public listing verified on 2026-12-29; Store-delivered installation verification remains pending. The accepted package is separate from the EXE. [Release status and acceptance evidence](docs/desktop/STORE_SUBMISSION_1_2_0.md). |
-| Python package | [PyPI](https://pypi.org/project/enigma-m4/), Python 3.10+. **1.2.0 published and verified**, including a clean wheel installation. |
+| Python package | [PyPI](https://pypi.org/project/enigma-m4/), Python 3.10+. **1.2.1**, with a Python/Textual-focused description and actual terminal screenshots. |
 | Source checkout | Use this checkout to run the 1.2.1 Python source and optional interfaces. Instructions below. |
 
 The direct-download EXE is unsigned and can trigger Windows security warnings.
 Read the download guide before installation. Windows distributions work offline
 after installation; no account or external processing service is required.
 Store publication does not automatically publish an EXE or a Python package.
-PyPI **1.2.0** and the [GitHub source release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0)
-are published. The direct-download EXE remains 1.1.2 pending publication of the
-owner-accepted 1.2.0 installer. See the [publication evidence](docs/desktop/review/RELEASE_1_2_0.md).
+PyPI **1.2.1** and the [GitHub desktop/source release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0)
+offer the Python presentation patch and the owner-accepted EXE 1.2.0, respectively. See the [publication evidence](docs/desktop/review/RELEASE_1_2_0.md).
 
 ### Run from source
 
