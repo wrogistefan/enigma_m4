@@ -1,98 +1,87 @@
-# Release 1.2.0: documentation and publication gate
+# Enigma M4 1.2.0: publication evidence
 
-Updated: 2026-12-29. The owner supplied a Partner Center screenshot reporting
-current Microsoft Store availability and explicitly authorized merging, GitHub
-and PyPI publication, and website promotion in EN/PL/DE/IT/JA. This supersedes
-the earlier hold on the documentation PR. Missing Store listing/installation
-evidence remains open below; it must not be reported as verified. Exact EXE
-acceptance remains a separate requirement before publishing that installer.
+Updated: 2026-12-29. The owner explicitly authorized merging, GitHub/PyPI
+publication and website promotion in EN/PL/DE/IT/JA after supplying a Partner
+Center screenshot reporting current Microsoft Store availability.
 
-## Accepted Store candidate
+## Published channels
 
-- Product version: **1.2.0**; MSIX version: **1.2.0.0**, x64.
-- Candidate source: `b333f497846e5439dfccbee48ecd105d5b91e6af`.
-- Upload: `Enigma-M4-1.2.0.0-x64.msix`.
+- Store: https://apps.microsoft.com/detail/9MVBNPBJD0LR
+  (owner deep link: `ms-windows-store://pdp/?productid=9MVBNPBJD0LR`).
+  HTTP 200, product name Enigma M4 and intended publisher verified.
+  The listing describes Windows 11 and all five interface languages.
+  Store-delivered installation/update/uninstall remain unverified here;
+  the detailed Microsoft certification report was not supplied.
+- GitHub: https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0
+  is public, with the exact PyPI wheel/sdist and SHA256SUMS attached.
+  Both public GitHub downloads were fetched and their hashes matched PyPI.
+- PyPI: https://pypi.org/project/enigma-m4/1.2.0/
+  published through [run 52630439643](https://github.com/wrogistefan/enigma_m4/actions/runs/52630439643).
+  Tag/version checks, build, Twine validation and Trusted Publishing succeeded.
+- Direct-download EXE: **1.1.2 remains the accepted published installer**.
+  [Its release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2)
+  is pinned in the documentation and website rather than `/releases/latest`,
+  because the newer source release does not provide an accepted EXE.
+
+## Immutable source and artifact identity
+
+The accepted Store candidate is unchanged:
+
+- Source: `b333f497846e5439dfccbee48ecd105d5b91e6af`.
+- MSIX: `Enigma-M4-1.2.0.0-x64.msix`.
 - SHA-256: `ada14adfc746f687458939e111dda3140230bb01cc5a625450e33322ac254d84`.
-- Immutable local handoff: `dist/store-release-1.2.0-b333f49`.
-- [Native owner acceptance and WACK disposition](OWNER_ACCEPTANCE_B333F49.md).
-- Owner supplied an in-certification portal screenshot with automatic
-  publication selected after certification. The latest screenshot reports current Store availability; a detailed certification report was not supplied.
+- Local immutable handoff: `dist/store-release-1.2.0-b333f49`.
+- [Native acceptance and WACK disposition](OWNER_ACCEPTANCE_B333F49.md):
+  zero required failures, owner-accepted DPI warning, optional static finding
+  disclosed. This is separate from Store-delivered installation evidence.
 
-This documentation branch is later than the compiled candidate. Its commit must
-not be represented as the source of the already accepted MSIX. No package bytes,
-identity, processing behavior, public APIs or preference formats change here;
-no data migration is needed. Source screenshots use a separate documentation
-runtime; [provenance](../../screenshots/README.md) records that limitation.
+The later annotated Python/source tag `v1.2.0` points to
+`4ba8b6f` (merged documentation PR #96, after Textual PR #97).
+Do not represent this later tag as the source of the accepted MSIX.
+No message/API/preferences format changes or migration were introduced.
 
-## Store evidence and owner-authorized merge
+Public PyPI files, independently downloaded and checked against PyPI metadata:
 
-- [ ] Record the actual certification outcome and public Store listing URL in
-  [the handoff result record](../STORE_SUBMISSION_1_2_0.md).
-- [ ] Verify the listing is public, names the intended product/publisher and
-  offers the submitted version to a supported Windows 11 x64 device.
-- [ ] Install the Store-delivered app and record actual version, launch,
-  offline M3/M4 processing, language selection and uninstall outcome. Synthetic
-  sideload acceptance does not substitute for this distribution-channel check.
-- [ ] Replace the pending Store status in README, changelog, manual, download
-  guide, release guide and MSIX roadmap with the observed outcome and date.
-  Preserve EXE/PyPI 1.1.2 availability unless independently published otherwise.
-- [ ] Confirm required PR checks pass and owner approves the final release facts;
-  merge this documentation PR. No pre-emptive release date or Store badge.
+| File | SHA-256 |
+| --- | --- |
+| enigma_m4-1.2.0-py3-none-any.whl | `265224e5960f3c7632a69d2e9f8f827d7735c98fadd6a1cbda1b6fde58f5fe5d` |
+| enigma_m4-1.2.0.tar.gz | `2295c35d2019ad3e4c76555a93127562c3af09b33d67ad43b5804e1d3cf068ec` |
 
-The owner authorized merge based on the availability screenshot. Preserve the
-unverified items above as follow-up checks; do not infer a Store installation
-from portal availability. No toolchain change or MSIX rebuild is needed.
+## Verification
 
-## Authorized publication actions
+- Required PR #96/#97 CI passed: Python/platform matrix, desktop tests,
+  lint/types/package build and relevant compiled/installed CI.
+- The public wheel installed with no dependencies into a new virtual environment.
+  Isolated Python confirmed package version 1.2.0 and imported from that environment.
+  Synthetic M3 and M4 examples produced the expected result; reciprocal
+  processing, a fresh initial state and ten trace entries passed.
+- Earlier documentation checks: 105 desktop tests, 50 local Markdown targets,
+  three inspected source screenshots and capture-script Ruff checks passed.
+  [Screenshot provenance](../../screenshots/README.md) records the source runtime;
+  these are not Store-delivered installation or accessibility evidence.
+- The website announcement in PR #98 covers all five home/project pages,
+  roadmap facts, localized descriptions/Open Graph, SoftwareApplication data,
+  equivalent-language links and sitemap dates. The accepted EXE links stay 1.1.2.
+- Local Astro: 81 files, zero diagnostics; formatting, 70-page content/navigation
+  checks and two Worker tests passed. Indexed enigma.edu.pl build checks passed.
+- Chrome checked 30 local views: home/projects in all five locales at
+  320/390/1280 px, no horizontal overflow; release links, localized SEO,
+  canonical/alternate links and structured data passed. Japanese mobile
+  announcement screenshot was visually inspected.
+- [Website run 52630795807](https://github.com/wrogistefan/enigma_m4/actions/runs/52630795807)
+  was started through the existing workflow with production origin
+  `https://enigma.edu.pl`, indexing enabled and explicit publication approval.
+  succeeded from commit `325e595` after merged PR #98. Live verification passed:
+  HTTP 200, canonical/alternate links and indexing on all 70 sitemap pages;
+  sitemap and robots passed. Chrome checked the same 30 production views with
+  release links, localized SEO, structured data and no horizontal overflow.
 
-### Planned PyPI 1.2.0 delivery
+## Remaining acceptance boundary
 
-- [x] Merge [Textual version/author information, PR #97](https://github.com/wrogistefan/enigma_m4/pull/97)
-  after its checks pass, and include it in the final release source before
-  tagging. It is developed on a separate task branch and does not change the
-  accepted MSIX payload; retain that source-provenance distinction.
-- [ ] After owner authorization and successful required CI, merge the release
-  branch and create the reviewed annotated `v1.2.0` tag on `main` using the
-  existing release procedure. Record its source separately from the MSIX source.
-- [ ] Build and validate the 1.2.0 wheel and source distribution through the
-  existing `publish` workflow's version/tag checks and Twine validation.
-- [ ] Confirm the manual `publish` run for `v1.2.0`; use the existing `pypi`
-  environment and Trusted Publishing. Store certification is not this trigger.
-- [ ] Verify public PyPI metadata and both downloadable artifacts, record their
-  hashes, and install the public wheel into a clean environment. Check the
-  installed version and the documented M3/M4 processing examples.
-- [ ] Record the publication run and verification outcome; update README,
-  changelog and installation documentation to published PyPI 1.2.0 only after
-  that verification. Update equivalent website facts together in all five
-  languages through the separately approved website publication procedure.
-
-PyPI 1.1.2 remains the last verified published package until these steps finish.
-
-### Windows EXE and other channels
-
-The [existing release guide](../../RELEASING.md) remains authoritative. Creating
-`v1.2.0` triggers the Windows installer build and therefore is a separate action,
-not part of this documentation preparation. An EXE release needs clean-machine
-acceptance of the exact newly built installer and manual `desktop-release`
-confirmation. PyPI needs its own manual `publish` confirmation. The owner explicitly approved publication; the exact EXE clean-machine test
-is still required and has not been reported for a newly built installer. Retain the accepted Store source/hash when
-recording the later release tag's distinct source commit.
-
-Website Store links/release facts require equivalent updates in EN/PL/DE/IT/JA,
-the existing deployment checks. The owner explicitly authorized that publication.
-This branch does not deploy the website or change the current public EXE links.
-
-## Documentation verification
-
-Local verification on Windows / Python 3.13.11 (2026-12-29):
-
-- 105 desktop application tests passed, including the About/license reader.
-- The README Python example produced `ILBDA` and recovered `HELLO` from a fresh
-  configured state.
-- All 50 local Markdown targets across the ten release documents exist.
-- The three new source captures were visually inspected; M3/M4 synthetic output
-  matched `ILBDA AMTAZ` and the MIT text was visible in the in-app reader.
-- Ruff lint/format checks for the capture script and `git diff --check` passed.
-
-Required remote CI results must also be checked in the PR before merge. GUI
-images do not establish native accessibility acceptance or Store delivery.
+The annotated tag also starts the existing Windows installer workflow
+[run 52630439436](https://github.com/wrogistefan/enigma_m4/actions/runs/52630439436).
+The tagged build/install/smoke/uninstall CI passed. It does not substitute for the release guide's exact
+installer clean-Windows-11 acceptance. No such manual result has been supplied
+for this new artifact, so it is not attached to the GitHub release or advertised
+as the accepted EXE. Store installation/update also remains a separate check.
+These limitations do not change the verified public source/PyPI release.

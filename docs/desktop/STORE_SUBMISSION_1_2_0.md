@@ -1,8 +1,9 @@
 # Enigma M4 1.2.0: manual Store submission handoff
 
 Updated: 2026-12-29. Status: Partner Center reports the product currently available
-in Microsoft Store (owner screenshot, 2026-12-29). Public listing URL and a
-Store-delivered installation remain unverified. Accepted candidate: b333f49.
+in Microsoft Store (owner screenshot, 2026-12-29). The public listing returned
+HTTP 200 and identifies Enigma M4 and the intended publisher; Store-delivered
+installation remains unverified. Accepted candidate: b333f49.
 The owner performs every Partner Center action manually, following the same
 handoff model used for desktop-2fa. No Store API integration is planned.
 
@@ -10,7 +11,8 @@ Candidate `b333f49` has completed native owner acceptance. See the
 [candidate evidence and DPI disposition](review/OWNER_ACCEPTANCE_B333F49.md).
 WACK remains WARNING with zero required failures; the owner accepts the DPI
 warning as non-blocking. The optional blocked-executable finding remains disclosed.
-This does not establish Microsoft certification or publication.
+These candidate tests alone do not establish publication; the public listing
+was verified separately on 2026-12-29 as recorded below.
 
 ## Files to deliver to the owner
 
@@ -94,13 +96,13 @@ configuration or automated Store publishing workflow are needed.
 
 | Evidence | Actual value |
 | --- | --- |
-| Source commit/tag | `b333f497846e5439dfccbee48ecd105d5b91e6af`; no release tag |
+| Source commit/tag | Store source `b333f497846e5439dfccbee48ecd105d5b91e6af`; later Python/source tag `v1.2.0` points to `4ba8b6f` |
 | Store MSIX filename/SHA-256 | `Enigma-M4-1.2.0.0-x64.msix` / `ada14adfc746f687458939e111dda3140230bb01cc5a625450e33322ac254d84` |
 | Synthetic acceptance/report | Native manual acceptance confirmed; report hash in the linked candidate evidence |
 | WACK result and dispositions | WARNING; zero required failures; DPI warning accepted by owner; optional static finding disclosed |
 | Owner acceptance | Confirmed for synthetic 1.2.0.0 on Windows 11 26H2 build 26300.10253 per owner |
 | Submission identifier/result | Owner's 2026-12-29 Partner Center screenshot reports current Microsoft Store availability; submission identifier and detailed certification report not supplied |
-| Public listing URL | Pending |
+| Public listing URL | https://apps.microsoft.com/detail/9MVBNPBJD0LR; HTTP 200, product and publisher verified 2026-12-29; owner also supplied ms-windows-store://pdp/?productid=9MVBNPBJD0LR |
 | Store-delivered version and installation result | Pending |
 
 See the [release roadmap](MSIX_RELEASE_1_2_0.md) for build and compatibility gates.

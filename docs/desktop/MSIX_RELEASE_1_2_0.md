@@ -1,7 +1,7 @@
 # Enigma M4 1.2.0: Microsoft Store release roadmap
 
 Updated: 2026-12-29. Status: Partner Center reports Store availability in the
-owner's screenshot; public listing and Store installation checks remain pending. See the
+owner's screenshot; public listing verified, Store installation checks pending. See the
 [1.2.0 merge and publication checklist](review/RELEASE_1_2_0.md).
 The owner requested MSIX and full Store publication, superseding the earlier
 Store deferral. Target product version: **1.2.0**, MSIX version **1.2.0.0**.
@@ -80,9 +80,9 @@ required to build the package. No account credentials belong in the repository.
 | S4: compatibility | Install, launch from Start, update, uninstall and coexistence with EXE on disposable Windows 11 x64; record actual preference behavior and exact artifact hash | Synthetic CI and native manual acceptance passed; installed inventory, normal-user process identity and uninstall confirmed; update/coexistence not established by these reports |
 | S5: quality | Full required CI, packaged smoke test, WACK report, translated native UI/accessibility review, resource and dependency review | Candidate CI and native owner acceptance passed; WACK WARNING with owner-accepted DPI disposition; optional static finding disclosed; no independent accessibility certification claimed |
 | S6: Store submission kit | EN/PL/DE/IT/JA descriptions, release notes, screenshots, support/privacy URLs, age ratings, availability and restricted-capability explanation | Five-language listing draft prepared; five privacy pages published and checked; final candidate screenshots and owner portal choices pending |
-| S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Source version/changelog and tested MSIX prepared; no new DPI rebuild; tag and separate EXE/GitHub/PyPI publication remain gated |
+| S7: release | Version/changelog synchronization, reviewed source/tag, immutable tested MSIX and EXE artifacts, gated existing GitHub/PyPI publication | Annotated v1.2.0 source tag, GitHub source release and PyPI published/verified; MSIX unchanged; exact EXE 1.2.0 acceptance still pending |
 | S8: certification | Owner manually uploads exact candidate in Partner Center, completes submission and publishes after certification; record actual results | Owner's 2026-12-29 Partner Center screenshot reports the product currently available in Microsoft Store; detailed certification report not supplied |
-| S9: public verification | Verify public listing and Store install/update; update all five website locales through existing Website workflow and check live result | Planned; requires Store availability |
+| S9: public verification | Verify public listing and Store install/update; update all five website locales through existing Website workflow and check live result | Public listing HTTP 200/product/publisher verified; five-language website announcement published in run 52630795807; all 70 live pages/SEO and 30 browser views verified; Store installation/update unverified |
 
 Work can begin today; Microsoft controls certification timing. A local package,
 green CI or a draft listing does not establish Store publication.

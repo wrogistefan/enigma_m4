@@ -1,14 +1,15 @@
 # Enigma development roadmap
 
 Updated: 2026-12-29. Owner-approved direction: continue the website roadmap and
-**prepare Enigma M4 1.2.0 for Microsoft Store as MSIX**, preserving EXE distribution.
+**publish Enigma M4 1.2.0 through Store, GitHub and PyPI**, preserving EXE distribution.
 
 The owner reopened Store delivery after the desktop-2fa publication work and
 supplied a Partner Center product-identity screenshot. The active
 [1.2.0 Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md) supersedes earlier
-Store deferrals below. The owner submitted the accepted candidate; no MSIX
-certification pass or Store publication is claimed. Website release links change
-only after publication has been verified, in all five locales together.
+Store deferrals below. The Store listing, GitHub source release and PyPI 1.2.0
+are now public and verified. Store-delivered installation and exact EXE 1.2.0
+acceptance remain unverified. The five-language website announcement is
+published and verified (70 live pages and 30 browser views); see the [publication evidence](desktop/review/RELEASE_1_2_0.md).
 The owner clarified that the tool set and handoff follow desktop-2fa, with
 manual Partner Center upload/publication by the owner and no Store API
 integration. See the [submission handoff](desktop/STORE_SUBMISSION_1_2_0.md).
@@ -127,7 +128,7 @@ blocked with 403; browser access and browser fetch checks succeeded.
 Windows GUI was approved on 2026-12-08. Screenshots and the candidate release
 checklist are in [the GUI review](desktop/review/GUI_UPDATE_1_1_1.md).
 Version 1.1.1 shipped the approved GUI; 1.1.2 adds historical stepping corrections
-and is now the current Windows/PyPI release. The earlier Textual
+and remains the accepted EXE release; Store/PyPI now offer 1.2.0. The earlier Textual
 click-test synchronization issue was corrected and Windows/Python 3.11 passed.
 
 ## Decisions and completed work
