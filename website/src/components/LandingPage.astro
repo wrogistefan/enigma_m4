@@ -4,6 +4,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import DesktopScreenshots from "./DesktopScreenshots.astro";
 import LearningDiscovery from "./LearningDiscovery.astro";
 import SupportProject from "./SupportProject.astro";
+import ReleaseAnnouncement from "./ReleaseAnnouncement.astro";
+import { releaseCopy } from "../release";
 interface Props {
   locale: Locale;
   page: PageContent;
@@ -11,9 +13,14 @@ interface Props {
 const { locale, page } = Astro.props;
 ---
 
-<SiteLayout locale={locale} page={page}>
+<SiteLayout
+  locale={locale}
+  page={page}
+  description={releaseCopy[locale].description}
+>
   <main id="main">
     <LearningDiscovery locale={locale} />
+    <div class="page-width"><ReleaseAnnouncement locale={locale} /></div>
 
     <section class="machine-section page-width" id="machine">
       <div class="section-heading">

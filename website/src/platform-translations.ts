@@ -62,7 +62,7 @@ export const translations = {
           ],
           [
             "Parallel / Windows-Bedienbarkeit",
-            "In 1.1.2 enthalten: größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle zum Modell passenden Einstellungen ohne erweiterte Ansicht. Windows wird weiterhin als EXE-Installationsprogramm bereitgestellt.",
+            "In 1.1.2 enthalten: größere Einstellungsfelder, verständlichere übersetzte Beschriftungen und alle zum Modell passenden Einstellungen ohne erweiterte Ansicht. Microsoft Store bietet jetzt 1.2.0 neben dem separaten EXE-Download an.",
           ],
           [
             "Später / Über die historische Maschine hinaus",
@@ -70,7 +70,7 @@ export const translations = {
           ],
           [
             "Die Entwicklung verfolgen",
-            "Der öffentliche Tracker nennt Umfang und Abhängigkeiten. Enigma M4 1.2.0 als MSIX wurde zur Microsoft-Store-Zertifizierung eingereicht. Die veröffentlichte Windows-EXE bleibt Version 1.1.2.",
+            "Der öffentliche Tracker nennt Umfang und Abhängigkeiten. Enigma M4 1.2.0 ist im Microsoft Store und auf PyPI verfügbar. Die separat getestete Windows-EXE bleibt Version 1.1.2.",
             "Entwicklung auf GitHub verfolgen",
           ],
         ],
@@ -159,7 +159,7 @@ export const translations = {
           ],
           [
             "In parallelo / Usabilità su Windows",
-            "Disponibile nella 1.1.1: campi più ampi, etichette tradotte più chiare e tutte le impostazioni del modello senza aprire opzioni avanzate. La versione Windows resta un installer EXE.",
+            "Disponibile nella 1.1.1: campi più ampi, etichette tradotte più chiare e tutte le impostazioni del modello senza aprire opzioni avanzate. Microsoft Store offre ora la 1.2.0 accanto al download EXE separato.",
           ],
           [
             "In futuro / Oltre la macchina storica",
@@ -167,7 +167,7 @@ export const translations = {
           ],
           [
             "Segui lo sviluppo",
-            "Il tracker pubblico descrive ambito e dipendenze. Enigma M4 1.2.0 MSIX è stata inviata per la certificazione Microsoft Store. L’installer Windows EXE pubblicato resta alla versione 1.1.2.",
+            "Il tracker pubblico descrive ambito e dipendenze. Enigma M4 1.2.0 è disponibile su Microsoft Store e PyPI. L’installer Windows EXE, verificato separatamente, resta alla versione 1.1.2.",
             "Apri il piano su GitHub",
           ],
         ],
@@ -256,7 +256,7 @@ export const translations = {
           ],
           [
             "並行して / Windowsの操作性",
-            "1.1.1で対応済み：設定欄を広げ、翻訳されたラベルを読みやすくし、詳細設定を開かずに各モデルの設定を使えるようにしました。Windows版は引き続きEXEインストーラーで提供します。",
+            "1.1.1で対応済み：設定欄を広げ、翻訳されたラベルを読みやすくし、詳細設定を開かずに各モデルの設定を使えるようにしました。個別のEXEダウンロードに加え、Microsoft Storeで1.2.0を公開しました。",
           ],
           [
             "将来 / 歴史的な機械の先へ",
@@ -264,7 +264,7 @@ export const translations = {
           ],
           [
             "開発状況を追う",
-            "公開トラッカーで作業範囲と依存関係を確認できます。Enigma M4 1.2.0 MSIXはMicrosoft Storeの認定に提出済みです。公開済みのWindows EXEは引き続き1.1.2です。",
+            "公開トラッカーで作業範囲と依存関係を確認できます。Enigma M4 1.2.0はMicrosoft StoreとPyPIで公開しています。個別にテストするWindows EXEは引き続き1.1.2です。",
             "GitHubで開発計画を見る",
           ],
         ],
