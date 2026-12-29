@@ -1,0 +1,20 @@
+---
+import type { Locale } from "../content";
+import {
+  getRepeatedLesson,
+  repeatedLessonHref,
+  repeatedLessonLanguages,
+} from "../learning/repeated-letters";
+import PracticeLesson from "./PracticeLesson.astro";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<PracticeLesson
+  locale={locale}
+  lesson={getRepeatedLesson(locale)}
+  languageLinks={repeatedLessonLanguages}
+  defaultHref={repeatedLessonHref("en")}
+/>

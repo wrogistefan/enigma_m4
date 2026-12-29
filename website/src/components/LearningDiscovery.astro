@@ -9,6 +9,13 @@ import {
 import { discovery } from "../learning/discovery";
 import { enigmaLessons, lessonHref } from "../learning/enigma";
 import {
+  practicePublished,
+  practiceSlugs,
+  practiceHref,
+  getPracticeCopy,
+  practiceNavigation,
+} from "../learning/practice";
+import {
   getReviewArticle,
   reviewHref,
   reviewPublished,
@@ -27,19 +34,20 @@ const copy = discovery[locale];
   <p class="hero-intro">{copy.intro}</p>
   <div class="hero-actions">
     <a class="button button-primary" href={lessonHref(locale)}
-      >{copy.openLesson} <span aria-hidden="true">→</span></a
+      >{practiceNavigation[locale].foundations}
+      <span aria-hidden="true">→</span></a
     >
     {
       articleAvailable && (
-        <a class="button button-secondary" href={articleHref(locale)}>
-          {copy.readArticle} <span aria-hidden="true">→</span>
+        <a class="button button-secondary" href="#reading">
+          {copy.browse} <span aria-hidden="true">→</span>
         </a>
       )
     }
   </div>
 </section>
 
-<div class="reading-shelf page-width" id="reading">
+<div class="reading-shelf page-width" id="reading" tabindex="-1">
   {
     articleAvailable && (
       <section
@@ -48,7 +56,7 @@ const copy = discovery[locale];
         aria-labelledby="articles-heading"
       >
         <p class="eyebrow" id="articles-heading">
-          {copy.latest}
+          {copy.articles}
         </p>
         {reviewPublished &&
           reviewSlugs.map((slug) => {
@@ -97,6 +105,7 @@ const copy = discovery[locale];
   <section
     class="reading-card foundation-reading"
     id="learn"
+    tabindex="-1"
     aria-labelledby="learn-heading"
   >
     <p class="eyebrow" id="learn-heading">{copy.foundations}</p>
@@ -108,6 +117,34 @@ const copy = discovery[locale];
     <a class="reading-action" href={lessonHref(locale)}
       >{copy.openLesson}<span aria-hidden="true"> →</span></a
     >
+    {
+      practicePublished && (
+        <section
+          id="practice"
+          class="practice-reading"
+          aria-labelledby="practice-heading"
+        >
+          <h2 id="practice-heading">{practiceNavigation[locale].title}</h2>
+          <p class="reading-description">{practiceNavigation[locale].intro}</p>
+          <ol class="practice-list">
+            {practiceSlugs.map((slug) => {
+              const lesson = getPracticeCopy(slug, locale);
+              return (
+                <li data-published-practice={slug}>
+                  <h3>
+                    <a href={practiceHref(slug, locale)}>
+                      {lesson.title} <span aria-hidden="true">→</span>
+                    </a>
+                  </h3>
+                  <p class="series-label">{lesson.duration}</p>
+                  <p class="reading-description">{lesson.subtitle}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )
+    }
   </section>
 </div>
 
@@ -155,6 +192,33 @@ const copy = discovery[locale];
   }
   .foundation-reading {
     border-top: 4px solid var(--brass);
+  }
+  .practice-reading {
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    scroll-margin-top: 24px;
+  }
+  .practice-list {
+    padding-inline-start: 24px;
+    margin-bottom: 0;
+  }
+  .practice-list li {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .practice-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .practice-list h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .practice-list h3 a {
+    color: var(--teal);
   }
   .reading-card:only-child {
     grid-column: 1 / -1;

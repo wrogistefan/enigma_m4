@@ -45,7 +45,7 @@ export const translations = {
       {
         title: "Eine Plattform wächst durch nützliche Lernerfahrungen.",
         intro:
-          "Die Lernwebsite hat Priorität, begleitet von einem kleinen Windows-Update zur Bedienbarkeit. Dies sind Entwicklungspläne, kein Katalog fertiger Kurse.",
+          "Unsere Prioritäten sind die Bildungswebsite und die Wartung der offline nutzbaren Windows-App. Verfügbare Materialien und geplante Browseraktivitäten werden getrennt dargestellt.",
         blocks: [
           [
             "Jetzt verfügbar / Enigma M3 und M4",
@@ -53,12 +53,12 @@ export const translations = {
             "Verfügbare Werkzeuge nutzen",
           ],
           [
-            "Jetzt / Ein übersichtlicher Lernort",
-            "Wir verbessern Navigation, Projektinformationen und Barrierefreiheit, damit du verfügbare Angebote erkennst und einen ersten Schritt wählen kannst.",
+            "Verfügbar / Lesen und Üben",
+            "Grundlagen, fünf Artikel und drei Übungslektionen sind in allen fünf Sprachen verfügbar. Nutzen Sie den Simulator oder folgen Sie den Tabellen ohne Installation.",
           ],
           [
-            "Als Nächstes / Der erste Lernpfad",
-            "Untersuche wiederholte Buchstaben, Anfangszustand und Rotorbewegung durch Vorhersagen, Experimente und Erklärungen. Neue Lernmaterialien sollen in allen fünf Sprachen verfügbar sein.",
+            "Als Nächstes / Ein Browserexperiment",
+            "Eine klar begrenzte, anhand von Referenzergebnissen geprüfte Browseraktivität vorbereiten, dann den Lernweg verbinden und mit Lernenden erproben. Die interaktive Browseraktivität ist noch nicht verfügbar.",
           ],
           [
             "Parallel / Windows-Bedienbarkeit",
@@ -70,7 +70,7 @@ export const translations = {
           ],
           [
             "Die Entwicklung verfolgen",
-            "Der öffentliche Tracker dokumentiert Umfang und Abhängigkeiten. Microsoft Store und MSIX sind zurückgestellt. Sie blockieren weder Lerninhalte noch Windows-EXE-Updates.",
+            "Der öffentliche Tracker nennt Umfang und Abhängigkeiten. Enigma M4 1.2.0 als MSIX wurde zur Microsoft-Store-Zertifizierung eingereicht. Die veröffentlichte Windows-EXE bleibt Version 1.1.2.",
             "Entwicklung auf GitHub verfolgen",
           ],
         ],
@@ -142,7 +142,7 @@ export const translations = {
       {
         title: "Una piattaforma che cresce con esperienze utili.",
         intro:
-          "La priorità è il sito educativo, insieme a un piccolo aggiornamento dell'usabilità su Windows. Questi sono piani di sviluppo, non un catalogo di corsi completati.",
+          "Le priorità sono il sito educativo e la manutenzione dell’app Windows offline. I materiali disponibili sono distinti dalle attività future nel browser.",
         blocks: [
           [
             "Disponibile ora / Enigma M3 e M4",
@@ -150,12 +150,12 @@ export const translations = {
             "Usa gli strumenti disponibili",
           ],
           [
-            "Ora / Uno spazio più chiaro per imparare",
-            "Miglioriamo navigazione, informazioni sui progetti e accessibilità per aiutarti a capire cosa è disponibile e scegliere il primo passo.",
+            "Disponibile / Letture ed esercizi",
+            "Fondamenti, cinque articoli e tre lezioni con esercizi sono disponibili in tutte e cinque le lingue. Usa il simulatore oppure segui le tabelle senza installazione.",
           ],
           [
-            "Poi / Il primo percorso didattico",
-            "Esplora lettere ripetute, stato iniziale e movimento dei rotori attraverso previsioni, esperimenti e spiegazioni. I nuovi materiali didattici dovranno essere disponibili in tutte e cinque le lingue.",
+            "Poi / Un esperimento nel browser",
+            "Preparare un’attività nel browser con ambito limitato, verificata con risultati di riferimento, poi collegare il percorso e provarlo con chi impara. L’attività interattiva nel browser non è ancora disponibile.",
           ],
           [
             "In parallelo / Usabilità su Windows",
@@ -167,7 +167,7 @@ export const translations = {
           ],
           [
             "Segui lo sviluppo",
-            "Il tracker pubblico descrive ambito e dipendenze. Microsoft Store e MSIX sono rimandati e non bloccano né i contenuti educativi né gli aggiornamenti Windows EXE.",
+            "Il tracker pubblico descrive ambito e dipendenze. Enigma M4 1.2.0 MSIX è stata inviata per la certificazione Microsoft Store. L’installer Windows EXE pubblicato resta alla versione 1.1.2.",
             "Apri il piano su GitHub",
           ],
         ],
@@ -239,7 +239,7 @@ export const translations = {
       {
         title: "役立つ学習体験を一つずつ積み重ねる。",
         intro:
-          "教育用ウェブサイトを優先し、並行してWindowsアプリの使いやすさを改善します。ここに示すのは開発計画であり、完成した講座の一覧ではありません。",
+          "教育サイトとオフラインのWindowsアプリの保守を優先します。利用できる教材と、計画中のブラウザー実験を区別して示します。",
         blocks: [
           [
             "現在利用可能 / Enigma M3・M4",
@@ -247,12 +247,12 @@ export const translations = {
             "利用できるツールを見る",
           ],
           [
-            "現在 / わかりやすい学習の入口",
-            "ナビゲーション、プロジェクト情報、アクセシビリティを改善します。利用できるものを把握し、最初の一歩を選びやすくします。",
+            "利用可能 / 読み物と練習",
+            "基礎、5本の記事、3つの練習レッスンを5言語すべてで利用できます。シミュレーターを使うほか、インストールせずに表をたどることもできます。",
           ],
           [
-            "次の段階 / 最初の学習コース",
-            "同じ文字の繰り返し、初期状態、ローターの動きを、予想・実験・説明を通じて学びます。新しい教材は、対応する五つの言語すべてで提供する方針です。",
+            "次の予定 / ブラウザー実験",
+            "参照結果で検証した範囲の限られたブラウザー実験を用意し、学習の流れをつないで学習者と試します。操作できるブラウザー実験はまだ利用できません。",
           ],
           [
             "並行して / Windowsの操作性",
@@ -264,7 +264,7 @@ export const translations = {
           ],
           [
             "開発状況を追う",
-            "公開トラッカーで作業範囲と依存関係を確認できます。Microsoft StoreとMSIXへの対応は延期していますが、教材やWindows EXEの更新は進めます。",
+            "公開トラッカーで作業範囲と依存関係を確認できます。Enigma M4 1.2.0 MSIXはMicrosoft Storeの認定に提出済みです。公開済みのWindows EXEは引き続き1.1.2です。",
             "GitHubで開発計画を見る",
           ],
         ],

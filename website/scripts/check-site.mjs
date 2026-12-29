@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import workedPublication from "../src/articles/how-enigma-worked/publication.json" with { type: "json" };
 import reviewPublication from "../src/articles/review/publication.json" with { type: "json" };
 import reviewStatus from "../src/articles/review/status.json" with { type: "json" };
+import practicePublication from "../src/learning/practice-publication.json" with { type: "json" };
 import { readFile } from "node:fs/promises";
 const publication = JSON.parse(
   await readFile(
@@ -89,8 +90,8 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
   );
   const mainNav = html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(
-    mainNav?.includes(`href="${home}learn/enigma/"`),
-    `${locale}: direct lesson in primary navigation`,
+    mainNav?.includes(`href="${home}#learn"`),
+    `${locale}: primary navigation opens the complete learning selection`,
   );
   assert.ok(
     mainNav?.includes('<details class="project-nav"'),
@@ -106,8 +107,8 @@ for (const [locale, labels] of Object.entries(expectedLocales)) {
   );
   if (editorialPreview) {
     assert.ok(
-      intro?.includes(`href="${home}learn/was-enigma-really-broken/"`),
-      `${locale}: latest article directly accessible`,
+      intro?.includes('href="#reading"'),
+      `${locale}: introduction opens the complete reading selection`,
     );
     assert.ok(
       mainNav.indexOf(`${home}#articles`) <
@@ -246,6 +247,10 @@ assert.equal(
       Number(workedPublication.status === "published") +
       (reviewPublication.status === "published"
         ? Object.keys(reviewStatus).length
+        : 0) +
+      (practicePublication.status === "published" &&
+      practicePublication.ownerApproved
+        ? 3
         : 0)),
 );
 const sitemapUrls = sitemapEntries.map((entry) => {

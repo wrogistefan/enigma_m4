@@ -1,0 +1,252 @@
+{
+  "en": {
+    "title": "Why does the same letter produce different results?",
+    "description": "Predict, compare and explain repeated letters in Enigma M3. A short lesson with a reproducible experiment, rotor trace and transfer task.",
+    "subtitle": "One input letter, a changing machine state. Predict the result before you look at the answer.",
+    "eyebrow": "Learning through experiments · 01",
+    "duration": "About 8 minutes · Beginner · No programming required",
+    "notice": "Lesson preview — awaiting owner, technical and language review. Not published.",
+    "contents": "In this lesson",
+    "faqTitle": "Questions after the experiment",
+    "keywords": [
+      "Enigma M3",
+      "repeated letters",
+      "initial state",
+      "rotor stepping"
+    ],
+    "links": [
+      {
+        "label": "Machine foundations",
+        "href": "/learn/enigma/"
+      },
+      {
+        "label": "Explore the rotors",
+        "href": "/learn/enigma-rotors/"
+      },
+      {
+        "label": "Available simulator",
+        "href": "/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Do repeated input letters always give different outputs?",
+        "answer": "No. The five outputs in this example differ, but that is not a general rule. With 30 input letters A and these settings, B appears at output positions 1 and 13, among others.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Why do five separate runs of A each give B?",
+        "answer": "The project starts each independent operation from the configured initial positions. Those five runs repeat the same first step; they are not one continuous five-letter operation.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Does the rotor move before the lamp lights?",
+        "answer": "Yes. The electrical result uses the rotor positions after the movement caused by that keypress.",
+        "source": "#source-1"
+      }
+    ],
+    "ogTitle": "Why does the same letter produce different results?",
+    "ogDescription": "Predict, compare and explain repeated letters in Enigma M3. A short lesson with a reproducible experiment, rotor trace and transfer task.",
+    "slug": "repeated-letters"
+  },
+  "pl": {
+    "title": "Dlaczego ta sama litera daje różne wyniki?",
+    "description": "Przewiduj, porównuj i wyjaśniaj wyniki Enigmy M3. Krótka lekcja z doświadczeniem, śladem ruchu wirników i zadaniem ze zmienionym warunkiem.",
+    "subtitle": "Ta sama litera wejściowa, zmieniający się stan maszyny. Zanim odsłonisz odpowiedź, spróbuj przewidzieć wynik.",
+    "eyebrow": "Nauka przez doświadczenia · 01",
+    "duration": "Około 8 minut · Poziom podstawowy · Bez programowania",
+    "notice": "Podgląd lekcji — oczekuje na akceptację właściciela oraz przegląd techniczny i językowy. Nieopublikowana.",
+    "contents": "W tej lekcji",
+    "faqTitle": "Pytania po doświadczeniu",
+    "keywords": [
+      "Enigma M3",
+      "powtarzające się litery",
+      "stan początkowy",
+      "ruch wirników"
+    ],
+    "links": [
+      {
+        "label": "Podstawy działania maszyny",
+        "href": "/pl/learn/enigma/"
+      },
+      {
+        "label": "Poznaj wirniki",
+        "href": "/pl/learn/enigma-rotors/"
+      },
+      {
+        "label": "Dostępny symulator",
+        "href": "/pl/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy powtarzające się litery zawsze dają różne wyniki?",
+        "answer": "Nie. Pięć wyników w tym przykładzie jest różnych, ale nie jest to reguła ogólna. Przy 30 literach A i tych ustawieniach litera B pojawia się na wyjściu m.in. na pozycjach 1 i 13.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Dlaczego pięć osobnych prób z A daje za każdym razem B?",
+        "answer": "W tym projekcie każda niezależna operacja zaczyna się od skonfigurowanych pozycji początkowych. Powtarzasz więc pierwszy krok, zamiast wykonać jedną ciągłą operację na pięciu literach.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Czy wirnik rusza się przed zapaleniem lampki?",
+        "answer": "Tak. Wynik elektryczny zależy od pozycji wirników już po ruchu wywołanym danym naciśnięciem klawisza.",
+        "source": "#source-1"
+      }
+    ],
+    "ogTitle": "Dlaczego ta sama litera daje różne wyniki?",
+    "ogDescription": "Przewiduj, porównuj i wyjaśniaj wyniki Enigmy M3. Krótka lekcja z doświadczeniem, śladem ruchu wirników i zadaniem ze zmienionym warunkiem.",
+    "slug": "repeated-letters"
+  },
+  "de": {
+    "title": "Warum ergibt derselbe Buchstabe andere Ergebnisse?",
+    "description": "Ergebnisse der Enigma M3 vorhersagen und erklären: eine kurze Lektion mit reproduzierbarem Versuch, Rotorprotokoll und einer Transferaufgabe.",
+    "subtitle": "Gleicher Eingabebuchstabe, veränderlicher Maschinenzustand. Sagen Sie das Ergebnis voraus, bevor Sie die Antwort öffnen.",
+    "eyebrow": "Lernen durch Experimente · 01",
+    "duration": "Etwa 8 Minuten · Grundlagen · Ohne Programmierkenntnisse",
+    "notice": "Lektionsvorschau — Freigabe durch den Projektinhaber sowie technische und sprachliche Prüfung stehen aus. Nicht veröffentlicht.",
+    "contents": "In dieser Lektion",
+    "faqTitle": "Fragen nach dem Versuch",
+    "keywords": [
+      "Enigma M3",
+      "wiederholte Buchstaben",
+      "Anfangszustand",
+      "Rotorbewegung"
+    ],
+    "links": [
+      {
+        "label": "Grundlagen der Maschine",
+        "href": "/de/learn/enigma/"
+      },
+      {
+        "label": "Die Rotoren kennenlernen",
+        "href": "/de/learn/enigma-rotors/"
+      },
+      {
+        "label": "Verfügbarer Simulator",
+        "href": "/de/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Ergeben wiederholte Eingabebuchstaben immer verschiedene Ausgaben?",
+        "answer": "Nein. Die fünf Ausgaben dieses Beispiels sind verschieden, aber das ist keine allgemeine Regel. Bei 30 Eingaben A und diesen Einstellungen erscheint B unter anderem an den Ausgabepositionen 1 und 13.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Warum ergeben fünf getrennte Durchläufe mit A jeweils B?",
+        "answer": "Das Projekt beginnt jede unabhängige Operation an den eingestellten Anfangspositionen. Diese Durchläufe wiederholen den ersten Schritt statt einer fortlaufenden Operation mit fünf Buchstaben.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Bewegt sich der Rotor, bevor die Lampe leuchtet?",
+        "answer": "Ja. Das elektrische Ergebnis verwendet die Rotorpositionen nach der durch diesen Tastendruck ausgelösten Bewegung.",
+        "source": "#source-1"
+      }
+    ],
+    "ogTitle": "Warum ergibt derselbe Buchstabe andere Ergebnisse?",
+    "ogDescription": "Ergebnisse der Enigma M3 vorhersagen und erklären: eine kurze Lektion mit reproduzierbarem Versuch, Rotorprotokoll und einer Transferaufgabe.",
+    "slug": "repeated-letters"
+  },
+  "it": {
+    "title": "Perché la stessa lettera dà risultati diversi?",
+    "description": "Prevedi e spiega i risultati di Enigma M3: una breve lezione con esperimento riproducibile, traccia dei rotori e prova con una condizione diversa.",
+    "subtitle": "Stessa lettera in ingresso, stato della macchina che cambia. Prova a prevedere il risultato prima di aprire la risposta.",
+    "eyebrow": "Imparare con gli esperimenti · 01",
+    "duration": "Circa 8 minuti · Livello base · Senza programmazione",
+    "notice": "Anteprima della lezione — in attesa dell’approvazione del proprietario e della revisione tecnica e linguistica. Non pubblicata.",
+    "contents": "In questa lezione",
+    "faqTitle": "Domande dopo l’esperimento",
+    "keywords": [
+      "Enigma M3",
+      "lettere ripetute",
+      "stato iniziale",
+      "avanzamento dei rotori"
+    ],
+    "links": [
+      {
+        "label": "Fondamenti della macchina",
+        "href": "/it/learn/enigma/"
+      },
+      {
+        "label": "Conoscere i rotori",
+        "href": "/it/learn/enigma-rotors/"
+      },
+      {
+        "label": "Simulatore disponibile",
+        "href": "/it/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Le lettere ripetute producono sempre risultati diversi?",
+        "answer": "No. Le cinque uscite di questo esempio sono diverse, ma non è una regola generale. Con 30 lettere A e queste impostazioni, B appare in uscita, fra l’altro, nelle posizioni 1 e 13.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Perché cinque operazioni separate con A danno sempre B?",
+        "answer": "Il progetto avvia ogni operazione indipendente dalle posizioni iniziali configurate. Queste prove ripetono il primo passo, invece di compiere un’unica operazione continua su cinque lettere.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Il rotore si muove prima che la lampadina si accenda?",
+        "answer": "Sì. Il risultato elettrico dipende dalle posizioni dei rotori dopo il movimento causato da quella pressione del tasto.",
+        "source": "#source-1"
+      }
+    ],
+    "ogTitle": "Perché la stessa lettera dà risultati diversi?",
+    "ogDescription": "Prevedi e spiega i risultati di Enigma M3: una breve lezione con esperimento riproducibile, traccia dei rotori e prova con una condizione diversa.",
+    "slug": "repeated-letters"
+  },
+  "ja": {
+    "title": "同じ文字なのに、なぜ結果が変わるのか？",
+    "description": "Enigma M3の結果を予想して説明する短いレッスン。再現できる実験、ローターの動作記録、条件を変える課題で状態の変化を学びます。",
+    "subtitle": "入力は同じ文字でも、機械の状態は変わります。答えを開く前に、結果を予想してみましょう。",
+    "eyebrow": "実験で学ぶ · 01",
+    "duration": "約8分 · 入門 · プログラミング不要",
+    "notice": "レッスンのプレビューです。所有者の承認、技術確認、翻訳確認を待っています。未公開です。",
+    "contents": "このレッスンの内容",
+    "faqTitle": "実験の後の疑問",
+    "keywords": [
+      "Enigma M3",
+      "同じ文字の繰り返し",
+      "初期状態",
+      "ローターの動作"
+    ],
+    "links": [
+      {
+        "label": "機械の基礎",
+        "href": "/ja/learn/enigma/"
+      },
+      {
+        "label": "ローターを知る",
+        "href": "/ja/learn/enigma-rotors/"
+      },
+      {
+        "label": "利用できるシミュレーター",
+        "href": "/ja/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "同じ入力文字なら、出力は毎回異なりますか？",
+        "answer": "いいえ。この例では5文字の出力が異なりますが、一般的な規則ではありません。同じ設定でAを30文字処理すると、出力の1文字目と13文字目などにBが現れます。",
+        "source": "#source-2"
+      },
+      {
+        "question": "Aを1文字ずつ別々に処理すると、なぜ毎回Bになりますか？",
+        "answer": "このプロジェクトでは、独立した処理ごとに設定済みの初期位置から始めます。そのため、5文字を連続して処理する場合とは違い、最初のステップを繰り返します。",
+        "source": "#source-2"
+      },
+      {
+        "question": "ランプが点灯する前にローターは動きますか？",
+        "answer": "はい。そのキー操作による動作の後のローター位置で、電気的な結果が決まります。",
+        "source": "#source-1"
+      }
+    ],
+    "ogTitle": "同じ文字なのに、なぜ結果が変わるのか？",
+    "ogDescription": "Enigma M3の結果を予想して説明する短いレッスン。再現できる実験、ローターの動作記録、条件を変える課題で状態の変化を学びます。",
+    "slug": "repeated-letters"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "pl": {
+    "title": "Dlaczego trzeba wrócić do ustawień początkowych?",
+    "description": "Odzyskaj wiadomość w Enigmie M3. Porównaj pozycję początkową z końcową i wyjaśnij, dlaczego te same ustawienia trzeba odtworzyć przed nową operacją.",
+    "subtitle": "Ten sam tekst wyjściowy, trzy różne początki. Sprawdź, który pozwala odzyskać wiadomość i dlaczego.",
+    "eyebrow": "Nauka przez doświadczenia · 02",
+    "duration": "Około 10 minut · Poziom podstawowy · Bez programowania",
+    "notice": "Podgląd lekcji — oczekuje na akceptację właściciela oraz przegląd techniczny i językowy. Nieopublikowana.",
+    "contents": "W tej lekcji",
+    "faqTitle": "Pytania po doświadczeniu",
+    "keywords": [
+      "Enigma M3",
+      "stan początkowy",
+      "odszyfrowanie",
+      "powtarzalność"
+    ],
+    "links": [
+      {
+        "label": "Poprzednia lekcja: powtarzające się litery",
+        "href": "/pl/learn/practice/repeated-letters/"
+      },
+      {
+        "label": "Podstawy maszyny",
+        "href": "/pl/learn/enigma/"
+      },
+      {
+        "label": "Dostępny symulator",
+        "href": "/pl/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy potrzebny jest osobny przycisk odszyfrowania?",
+        "answer": "W tej aplikacji używasz tej samej operacji przetwarzania. Wpisz wynik poprzedniej próby i odtwórz całą konfigurację początkową.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Czy mogę zacząć od pozycji końcowej?",
+        "answer": "W pokazanym doświadczeniu nie odzyskasz w ten sposób wiadomości. AAK jest końcem poprzedniej operacji, podczas gdy do jej odtworzenia potrzebujesz początku AAA.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Czy zgodne okienka wystarczą?",
+        "answer": "Nie. Sprawdź także model, typy i kolejność wirników, reflektor, pierścienie i tablicę wtyczkową. W tej lekcji zmieniamy tylko pozycje, pozostawiając resztę bez zmian.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Dlaczego trzeba wrócić do ustawień początkowych?",
+    "ogDescription": "Odzyskaj wiadomość w Enigmie M3. Porównaj pozycję początkową z końcową i wyjaśnij, dlaczego te same ustawienia trzeba odtworzyć przed nową operacją.",
+    "slug": "initial-state"
+  },
+  "en": {
+    "title": "Why must you return to the initial settings?",
+    "description": "Recover an Enigma M3 message. Compare initial and final positions, then explain why a new operation must reproduce the original starting settings.",
+    "subtitle": "The same output text, three different starts. Find which one recovers the message and explain why.",
+    "eyebrow": "Learning through experiments · 02",
+    "duration": "About 10 minutes · Beginner · No programming required",
+    "notice": "Lesson preview — awaiting owner, technical and language review. Not published.",
+    "contents": "In this lesson",
+    "faqTitle": "Questions after the experiment",
+    "keywords": ["Enigma M3", "initial state", "decryption", "reproducibility"],
+    "links": [
+      {
+        "label": "Previous lesson: repeated letters",
+        "href": "/learn/practice/repeated-letters/"
+      },
+      {
+        "label": "Machine foundations",
+        "href": "/learn/enigma/"
+      },
+      {
+        "label": "Available simulator",
+        "href": "/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Do I need a separate decryption button?",
+        "answer": "In this application you use the same processing operation. Enter the previous output and reproduce the complete initial configuration.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Can I start from the final position?",
+        "answer": "That does not recover the message in this experiment. AAK is the end of the earlier operation; reproducing it requires the start AAA.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Are matching windows enough?",
+        "answer": "No. Also check the model, rotor types and order, reflector, rings and plugboard. This lesson changes positions only, keeping everything else fixed.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Why must you return to the initial settings?",
+    "ogDescription": "Recover an Enigma M3 message. Compare initial and final positions, then explain why a new operation must reproduce the original starting settings.",
+    "slug": "initial-state"
+  },
+  "de": {
+    "title": "Warum zu den Anfangseinstellungen zurückkehren?",
+    "description": "Eine Enigma-M3-Nachricht wiederherstellen: Anfangs- und Endposition vergleichen und erklären, warum die ursprünglichen Einstellungen nötig sind.",
+    "subtitle": "Derselbe Ausgabetext, drei verschiedene Startpunkte. Finden und erklären Sie den passenden Anfang.",
+    "eyebrow": "Lernen durch Experimente · 02",
+    "duration": "Etwa 10 Minuten · Grundlagen · Ohne Programmierkenntnisse",
+    "notice": "Lektionsvorschau — Freigabe durch den Projektinhaber sowie technische und sprachliche Prüfung stehen aus. Nicht veröffentlicht.",
+    "contents": "In dieser Lektion",
+    "faqTitle": "Fragen nach dem Versuch",
+    "keywords": [
+      "Enigma M3",
+      "Anfangszustand",
+      "Entschlüsselung",
+      "Reproduzierbarkeit"
+    ],
+    "links": [
+      {
+        "label": "Vorherige Lektion: wiederholte Buchstaben",
+        "href": "/de/learn/practice/repeated-letters/"
+      },
+      {
+        "label": "Grundlagen der Maschine",
+        "href": "/de/learn/enigma/"
+      },
+      {
+        "label": "Verfügbarer Simulator",
+        "href": "/de/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Brauche ich eine eigene Schaltfläche zum Entschlüsseln?",
+        "answer": "In dieser Anwendung verwenden Sie dieselbe Verarbeitungsoperation. Geben Sie die vorherige Ausgabe ein und stellen Sie die vollständige Anfangskonfiguration wieder her.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Kann ich an der Endposition beginnen?",
+        "answer": "In diesem Versuch stellt das die Nachricht nicht wieder her. AAK ist das Ende der früheren Operation; zu ihrer Wiederholung brauchen Sie den Anfang AAA.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Reichen gleiche Fensterpositionen?",
+        "answer": "Nein. Prüfen Sie auch Modell, Rotortypen und Reihenfolge, Reflektor, Ringe und Steckerbrett. In dieser Lektion ändern wir nur die Positionen und lassen alles andere unverändert.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Warum zu den Anfangseinstellungen zurückkehren?",
+    "ogDescription": "Eine Enigma-M3-Nachricht wiederherstellen: Anfangs- und Endposition vergleichen und erklären, warum die ursprünglichen Einstellungen nötig sind.",
+    "slug": "initial-state"
+  },
+  "it": {
+    "title": "Perché tornare alle impostazioni iniziali?",
+    "description": "Recupera un messaggio con Enigma M3. Confronta posizioni iniziali e finali e spiega perché una nuova operazione deve ripartire dalle impostazioni originali.",
+    "subtitle": "Stesso testo in uscita, tre punti di partenza. Scopri quale permette di recuperare il messaggio e spiegane il motivo.",
+    "eyebrow": "Imparare con gli esperimenti · 02",
+    "duration": "Circa 10 minuti · Livello base · Senza programmazione",
+    "notice": "Anteprima della lezione — in attesa dell’approvazione del proprietario e della revisione tecnica e linguistica. Non pubblicata.",
+    "contents": "In questa lezione",
+    "faqTitle": "Domande dopo l’esperimento",
+    "keywords": [
+      "Enigma M3",
+      "stato iniziale",
+      "decifrazione",
+      "riproducibilità"
+    ],
+    "links": [
+      {
+        "label": "Lezione precedente: lettere ripetute",
+        "href": "/it/learn/practice/repeated-letters/"
+      },
+      {
+        "label": "Fondamenti della macchina",
+        "href": "/it/learn/enigma/"
+      },
+      {
+        "label": "Simulatore disponibile",
+        "href": "/it/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Serve un pulsante separato per decifrare?",
+        "answer": "In questa applicazione usi la stessa operazione di elaborazione. Inserisci il risultato precedente e ripristina la configurazione iniziale completa.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Posso partire dalla posizione finale?",
+        "answer": "In questo esperimento non recuperi così il messaggio. AAK è la fine dell’operazione precedente; per riprodurla serve il punto di partenza AAA.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Bastano finestre uguali?",
+        "answer": "No. Controlla anche modello, tipi e ordine dei rotori, riflettore, anelli e pannello a spine. Qui cambiamo solo le posizioni, lasciando invariato tutto il resto.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Perché tornare alle impostazioni iniziali?",
+    "ogDescription": "Recupera un messaggio con Enigma M3. Confronta posizioni iniziali e finali e spiega perché una nuova operazione deve ripartire dalle impostazioni originali.",
+    "slug": "initial-state"
+  },
+  "ja": {
+    "title": "なぜ初期設定に戻す必要があるのか？",
+    "description": "Enigma M3でメッセージを復元し、初期位置と終了位置を比較します。新しい処理で元の設定を再現する必要がある理由を説明するレッスンです。",
+    "subtitle": "同じ出力でも、開始位置は3通り。どこから始めれば元のメッセージに戻るのか、その理由を考えましょう。",
+    "eyebrow": "実験で学ぶ · 02",
+    "duration": "約10分 · 入門 · プログラミング不要",
+    "notice": "レッスンのプレビューです。所有者の承認、技術確認、翻訳確認を待っています。未公開です。",
+    "contents": "このレッスンの内容",
+    "faqTitle": "実験の後の疑問",
+    "keywords": ["Enigma M3", "初期状態", "復号", "再現性"],
+    "links": [
+      {
+        "label": "前のレッスン：同じ文字の繰り返し",
+        "href": "/ja/learn/practice/repeated-letters/"
+      },
+      {
+        "label": "機械の基礎",
+        "href": "/ja/learn/enigma/"
+      },
+      {
+        "label": "利用できるシミュレーター",
+        "href": "/ja/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "復号専用のボタンが必要ですか？",
+        "answer": "このアプリでは同じ処理操作を使います。前の出力を入力し、初期設定全体を再現してください。",
+        "source": "#source-2"
+      },
+      {
+        "question": "終了位置から始めてもよいですか？",
+        "answer": "この実験では、それでは元のメッセージを復元できません。AAKは前の処理の終了位置です。同じ処理の状態を再現するには、開始位置AAAが必要です。",
+        "source": "#source-2"
+      },
+      {
+        "question": "窓の位置が同じなら十分ですか？",
+        "answer": "いいえ。モデル、ローターの種類と順序、リフレクター、リング、プラグボードも確認します。このレッスンでは位置だけを変え、ほかの設定は固定しています。",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "なぜ初期設定に戻す必要があるのか？",
+    "ogDescription": "Enigma M3でメッセージを復元し、初期位置と終了位置を比較します。新しい処理で元の設定を再現する必要がある理由を説明するレッスンです。",
+    "slug": "initial-state"
+  }
+}

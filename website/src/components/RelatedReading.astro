@@ -4,6 +4,7 @@ import { homeHref } from "../navigation";
 import { articleHref, articleAvailable, getArticle } from "../articles";
 import { discovery } from "../learning/discovery";
 import { lessonHref, enigmaLessons } from "../learning/enigma";
+import { practicePublished, practiceNavigation } from "../learning/practice";
 import {
   getReviewArticle,
   reviewHref,
@@ -29,6 +30,16 @@ const title =
   <h2>{copy.continueReading}</h2>
   <div class="related-grid">
     {
+      practicePublished && (
+        <a href={`${homeHref(locale)}#practice`}>
+          <>
+            <strong>{practiceNavigation[locale].title} →</strong>
+            <span>{practiceNavigation[locale].intro}</span>
+          </>
+        </a>
+      )
+    }
+    {
       reviewPublished &&
         reviewSlugs
           .filter((slug) => slug !== currentSlug)
@@ -49,7 +60,7 @@ const title =
         <a href={href}>
           <>
             <span>
-              {current === "article" ? copy.foundations : copy.latest}
+              {current === "article" ? copy.foundations : copy.articles}
             </span>
             <strong>
               {title} <span aria-hidden="true">→</span>

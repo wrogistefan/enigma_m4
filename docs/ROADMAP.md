@@ -1,6 +1,6 @@
 # Enigma development roadmap
 
-Updated: 2026-12-20. Owner-approved direction: continue the website roadmap and
+Updated: 2026-12-29. Owner-approved direction: continue the website roadmap and
 **prepare Enigma M4 1.2.0 for Microsoft Store as MSIX**, preserving EXE distribution.
 
 The owner reopened Store delivery after the desktop-2fa publication work and
@@ -31,6 +31,43 @@ is tracked in [#64](https://github.com/wrogistefan/enigma_m4/issues/64) and is n
 published on PyPI and as a Windows EXE after full CI and owner-reported testing
 of the exact tagged installer. The website update covers all five languages;
 its deployment result is recorded in the release tracker.
+
+## Current delivery snapshot (2026-12-28)
+
+This snapshot supersedes the older implementation notes and indicative dates
+below; those notes remain as delivery history, not the current queue.
+
+| Stream | Actual state | Evidence / next action |
+| --- | --- | --- |
+| Website | Published: 55 pages in EN/PL/DE/IT/JA, foundations, five articles, localized platform pages and support links | [Publication record](editorial/003-005-publication.md); PRs #86/#87; deployment 52394776529 |
+| Windows EXE / PyPI | Published 1.1.2 | Completed release #64; retain current public download facts |
+| Store / MSIX 1.2.0 | Owner reports submitted and awaiting certification | Accepted kit `dist/store-release-1.2.0-b333f49`; manual Partner Center operation; no verified certification or Store availability |
+| Content model (#45) | Partial: typed lesson text and published-route registry exist; shared learning metadata/relationship validation remains | Next focused task: versioned learning catalog contract and negative validation cases |
+| Platform pages (#46) | About, Roadmap and Projects published in all five languages | Public roadmap copy still describes Store as deferred; prepare a separate localized correction for owner review |
+| First journey (#49–#51) | Foundations and exercises published; bounded browser experiment, complete transfer journey and learner pilot remain planned | Finish metadata contract, then scope one five-language journey; do not call the existing reading lesson a completed browser lab |
+| Homepage (#52) | Article-first entry points and financial support published | Broader learning-outcome redesign remains partial, dependent on a complete journey |
+| Publication package (#53) | Foundation publication complete; first complete journey remains outstanding | Keep the combined issue open until its remaining acceptance criteria are met |
+| Broader curriculum (#54–#58) | Planned; accounts/remote labs conditional | No empty subjects, new backend or infrastructure |
+
+Owner instruction (2026-12-28): **one task, one small branch**. Every website
+change intended for publication requires explicit owner approval of its concrete
+candidate. Local work, commits, draft PRs and validation may proceed; do not
+dispatch production publication while waiting for that approval. Existing
+publication approvals cover their delivered candidates, not future changes.
+
+Next order: (1) #45 metadata and relationship validation; (2) a separate
+five-language public-roadmap factual correction; (3) #49 first journey proposal
+and reviewed content; (4) #50 bounded browser experiment; (5) #51 integration
+and learner pilot. Prepare each independently reviewable slice on its own branch.
+Store certification does not block this work. After owner-confirmed Store
+availability, verify the listing and prepare a separate five-language release
+update for approval; do not advertise a live Store release prematurely.
+
+Owner-approved website publication (2026-12-29): three practice lessons in five
+languages plus reading/navigation cleanup are ready for release. See the
+[publication record](editorial/006-008-publication.md) for the actual deployment
+state; approval is not a claim that live publication has already completed.
+The browser experiment, progress integration and learner pilot remain planned.
 
 ## GitHub delivery tracker
 

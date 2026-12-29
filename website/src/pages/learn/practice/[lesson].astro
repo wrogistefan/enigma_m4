@@ -1,0 +1,30 @@
+---
+import RepeatedLetterLesson from "../../../components/RepeatedLetterLesson.astro";
+import InitialStateLesson from "../../../components/InitialStateLesson.astro";
+import DoubleSteppingLesson from "../../../components/DoubleSteppingLesson.astro";
+import { doubleSteppingLessonSlug } from "../../../learning/double-stepping";
+import { practiceAvailable } from "../../../learning/practice";
+import { initialStateLessonSlug } from "../../../learning/initial-state";
+import { repeatedLessonSlug } from "../../../learning/repeated-letters";
+export function getStaticPaths() {
+  return practiceAvailable
+    ? [
+        repeatedLessonSlug,
+        initialStateLessonSlug,
+        doubleSteppingLessonSlug,
+      ].map((lesson) => ({
+        params: { lesson },
+      }))
+    : [];
+}
+---
+
+{
+  Astro.params.lesson === doubleSteppingLessonSlug ? (
+    <DoubleSteppingLesson locale="en" />
+  ) : Astro.params.lesson === initialStateLessonSlug ? (
+    <InitialStateLesson locale="en" />
+  ) : (
+    <RepeatedLetterLesson locale="en" />
+  )
+}
