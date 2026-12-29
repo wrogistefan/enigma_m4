@@ -117,6 +117,11 @@ deployment controls are unchanged. No deployment dispatched.
   trace screenshots inspected. Evidence: `review-007-initial-state/`.
 - This does not constitute a native screen-reader audit, independent language
   endorsement or learner pilot. No production publication was performed.
+- Existing Website validation [run 52417245032](https://github.com/wrogistefan/enigma_m4/actions/runs/52417245032)
+  passed remotely for source commit `dc453372fdd18a7ffbce64b9c975e019cca5720c`.
+  It was dispatched from this branch with `confirm_publication=false`:
+  validation succeeded and the production job was skipped. This later evidence
+  update changes documentation only. Review candidate: draft PR #92, based on #91.
 
 ## Remaining work
 
