@@ -4,6 +4,11 @@
 
 ### Changed
 
+- Refresh the 1.2.0 README, source UI screenshots and release documentation;
+  record owner submission separately from certification and public availability.
+- Publish five localized articles and three practice lessons on Enigma.edu.pl,
+  organize the learning navigation and add optional project-support links.
+
 - Add the owner-approved Enigma foundations article in all five website languages,
   with original signal diagrams, settings, double-stepping examples and references.
 
@@ -22,11 +27,13 @@
 - Check indexed enigma.edu.pl output in the existing website CI workflow.
 
 
-## [1.2.0] — release candidate, 2026-12-28
+## [1.2.0] — 2026-12-29
 
-Prepared for manual Microsoft Store submission as MSIX 1.2.0.0. This source
-version is not a claim of Store certification, publication or final clean-host
-acceptance. The existing EXE/PyPI channels retain their separate release gates.
+Submitted by the owner as MSIX 1.2.0.0 after native acceptance of candidate
+`b333f49`. Updated status on 2026-12-29: Partner Center reports Store availability in the owner's screenshot; public
+listing URL and Store-delivered installation verification remain pending. WACK has zero required failures with
+the owner's accepted DPI warning and a disclosed optional static finding.
+The existing EXE/PyPI channels retain their separate release gates.
 
 ### Added
 

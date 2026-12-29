@@ -1,6 +1,8 @@
 # Enigma M4 1.2.0: manual Store submission handoff
 
-Status: candidate b333f49 built and owner-tested; not submitted or certified.
+Updated: 2026-12-29. Status: Partner Center reports the product currently available
+in Microsoft Store (owner screenshot, 2026-12-29). Public listing URL and a
+Store-delivered installation remain unverified. Accepted candidate: b333f49.
 The owner performs every Partner Center action manually, following the same
 handoff model used for desktop-2fa. No Store API integration is planned.
 
@@ -76,7 +78,9 @@ overflow, with Polish/Japanese text and footer screenshots visually inspected.
    Add reviewer instructions and the restricted-capability explanation.
 5. Review the submission summary, submit for certification and retain the
    submission identifier and result. Address Microsoft's actual findings.
-6. Publish using the selected manual release setting after certification.
+6. Confirm publication after certification. The owner's latest portal screenshot
+   selects automatic publication once certification passes; portal operations
+   remain manual and no Store API is used.
    Confirm Store installation on the test host, including normal Start launch,
    version, languages, M3/M4 operation and uninstall behavior.
 7. Supply the public listing URL and outcome so release records and all five
@@ -95,7 +99,7 @@ configuration or automated Store publishing workflow are needed.
 | Synthetic acceptance/report | Native manual acceptance confirmed; report hash in the linked candidate evidence |
 | WACK result and dispositions | WARNING; zero required failures; DPI warning accepted by owner; optional static finding disclosed |
 | Owner acceptance | Confirmed for synthetic 1.2.0.0 on Windows 11 26H2 build 26300.10253 per owner |
-| Submission identifier/result | Pending |
+| Submission identifier/result | Owner's 2026-12-29 Partner Center screenshot reports current Microsoft Store availability; submission identifier and detailed certification report not supplied |
 | Public listing URL | Pending |
 | Store-delivered version and installation result | Pending |
 

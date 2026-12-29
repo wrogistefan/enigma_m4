@@ -1,325 +1,175 @@
-![Python](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.14-blue)
-![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-[![codecov](https://codecov.io/gh/wrogistefan/enigma_m4/branch/main/graph/badge.svg)](https://codecov.io/gh/wrogistefan/enigma_m4)
-![Version](https://img.shields.io/badge/version-1.1.2-blue)
+# Enigma M4
 
-# 🔐 Enigma Machine Simulator (M3 → M4)
+[![Tests](https://github.com/wrogistefan/enigma_m4/actions/workflows/tests.yml/badge.svg)](https://github.com/wrogistefan/enigma_m4/actions/workflows/tests.yml)
+[![Python 3.10–3.14](https://img.shields.io/badge/Python-3.10%E2%80%933.14-blue)](pyproject.toml)
+[![Source version 1.2.0](https://img.shields.io/badge/source-1.2.0-teal)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Enigma is evolving into an open educational platform for cryptography,
-cybersecurity, networking, and computer systems. M3/M4 remains a supported
-module. See the [approved strategy](docs/enigma-strategy-review.md) and
-[delivery roadmap](docs/ROADMAP.md) for the phased plan and current status.
+Explore the Enigma M3 and naval M4 with an offline desktop application, an
+optional terminal interface and a reusable Python simulator. Follow the signal,
+change the machine settings and see how rotor movement changes each letter.
 
-A modular Python simulator for the German **Enigma M3** and **Kriegsmarine M4**. Its core mechanics are covered by unit tests and published reference vectors.
+**[Visit Enigma.edu.pl](https://enigma.edu.pl/) ·
+[Read the manual](docs/USER_MANUAL.md) ·
+[Download for Windows](docs/desktop/WINDOWS_DOWNLOAD.md) ·
+[Report an issue](https://github.com/wrogistefan/enigma_m4/issues)**
 
-This project emphasizes:
+An educational historical simulator, not a tool for protecting confidential data.
 
-- correctness
-- mechanical fidelity
-- clean architecture
-- testability
-- extensibility
+## The desktop application
 
-It is both a **learning tool** and a **professional portfolio project** demonstrating engineering discipline and historical accuracy.
+### M3 in the light theme
 
-## 📚 Documentation
+![Enigma M3 processing the synthetic message HELLO WORLD in English, light theme](docs/screenshots/enigma-desktop-m3-light.png)
 
-- **[User Manual](https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md)** - Complete guide for using the simulator
-- **[API Reference](https://github.com/wrogistefan/enigma_m4/blob/main/docs/API_REFERENCE.md)** - Detailed API documentation
-- **[Release notes](https://github.com/wrogistefan/enigma_m4/blob/main/CHANGELOG.md)** - Version history and 1.1.2 historical stepping corrections
-- **[Roadmap](https://github.com/wrogistefan/enigma_m4/blob/main/docs/ROADMAP.md)** - Completed milestones and future direction
-- **[Release and publishing guide](https://github.com/wrogistefan/enigma_m4/blob/main/docs/RELEASING.md)** - Maintainer steps for GitHub and PyPI releases
-- **[Project website](website/README.md)** - Multilingual Astro landing page and deployment workflow
+### M4 in the dark theme
 
-## 🚀 Quick Start
+![Enigma M4 with its stationary Greek rotor, thin reflector and synthetic message output, dark theme](docs/screenshots/enigma-desktop-m4-dark.png)
 
-```python
-from enigma import MachineConfig
+The interface includes English, Polish, German, Italian and Japanese, light and
+dark themes, optional ciphertext grouping and a rotor-stepping trace. Each
+message starts from the configured initial state. Only the language preference
+is saved; message text is not saved automatically.
 
-config = MachineConfig()
-ciphertext = config.process_text("HELLO")
-```
+Version 1.2.0 adds author/version information and an in-app license reader.
 
-`MachineConfig` validates M3/M4 settings and starts each message operation from
-the configured rotor positions. See the [user manual](https://github.com/wrogistefan/enigma_m4/blob/main/docs/USER_MANUAL.md).
+![The in-app license reader displaying the original MIT license](docs/screenshots/enigma-desktop-licenses.png)
 
-The optional Windows desktop app is available with
-`python -m pip install "enigma-m4[desktop]"`, then launch it with
-`enigma-desktop`. The existing `enigma` command continues to launch the
-Textual interface. The desktop app follows the system language by default,
-supports English, Polish, German, Italian, and Japanese, and remembers an
-explicit language choice without saving message text.
-Download the Windows desktop installer from
-[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest).
-It is an unsigned Windows 11 x64 installer; review the
-[download and safety guide](docs/desktop/WINDOWS_DOWNLOAD.md) before installing.
+These are source-application captures with synthetic input, not evidence of a
+Store-delivered installation. See [capture details](docs/screenshots/README.md).
 
-## Screenshots
+## Choose an installation
 
-The keyboard-driven Textual interface supports both M3 and M4. Grouped output
-and per-key rotor stepping are optional and off by default.
+| Channel | Availability and requirements |
+| --- | --- |
+| Windows EXE | [GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest), Windows 11 x64; Python is bundled. The last verified published EXE is **1.1.2**. Check the asset version and [verify its checksum](docs/desktop/WINDOWS_DOWNLOAD.md). |
+| Microsoft Store MSIX | **1.2.0 available according to the owner's Partner Center screenshot (2026-12-29); public listing URL and Store-delivered installation verification pending.** The accepted package is separate from the EXE. [Release status and acceptance evidence](docs/desktop/STORE_SUBMISSION_1_2_0.md). |
+| Python package | [PyPI](https://pypi.org/project/enigma-m4/), Python 3.10+. The last verified published package is **1.1.2**; source metadata is **1.2.0**. |
+| Source checkout | Use this checkout to run the 1.2.0 source and optional interfaces. Instructions below. |
 
-**M3 — standard message workflow**
+The direct-download EXE is unsigned and can trigger Windows security warnings.
+Read the download guide before installation. Windows distributions work offline
+after installation; no account or external processing service is required.
+Store publication does not automatically publish an EXE or a Python package.
+PyPI **1.2.0** is also planned for this release through the existing separately
+triggered publication workflow; it is not yet a verified public package.
 
-![Enigma M3 terminal interface showing machine settings, message processing, and ciphertext](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.1/docs/screenshots/enigma-m3-workflow.svg)
-
-**M4 — grouped ciphertext and rotor stepping trace**
-
-![Enigma M4 terminal interface showing thin reflector configuration, grouped output, and rotor trace](https://raw.githubusercontent.com/wrogistefan/enigma_m4/v1.0.1/docs/screenshots/enigma-m4-stepping.svg)
-
-### Desktop application
-
-The Windows app is distributed as a direct download from
-[GitHub Releases](https://github.com/wrogistefan/enigma_m4/releases/latest).
-It works offline, supports Windows 11 x64, and includes English, Polish,
-German, Italian, and Japanese. The installer is unsigned and may show a
-Windows security warning; see the [download guide](docs/desktop/WINDOWS_DOWNLOAD.md).
-
-**M3 — light theme**
-
-![Enigma desktop application showing an M3 message processed in the light theme](docs/screenshots/enigma-desktop-m3-light.png)
-
-**M4 — dark theme**
-
-![Enigma desktop application showing M4 configuration and processed output in the dark theme](docs/screenshots/enigma-desktop-m4-dark.png)
-
-## 📦 Installation
-
-Install from PyPI:
-
-```bash
-pip install enigma-m4
-```
-
-Or install from source:
+### Run from source
 
 ```bash
 git clone https://github.com/wrogistefan/enigma_m4.git
 cd enigma_m4
-pip install -e .
+python -m venv .venv
 ```
 
-Install the optional Textual terminal interface and launch it with:
+Activate the virtual environment with `.venv\Scripts\Activate.ps1` in Windows
+PowerShell, or `source .venv/bin/activate` on Linux/macOS. Then choose an interface:
 
 ```bash
-python -m pip install "enigma-m4[ui]"
+# Desktop interface (PySide6)
+python -m pip install -e ".[desktop]"
+enigma-desktop
+
+# Terminal interface (Textual)
+python -m pip install -e ".[ui]"
 enigma
 ```
 
----
+The standalone Windows distribution targets Windows 11 x64. Installing the
+desktop extra on another platform depends on that platform's Qt support;
+native desktop acceptance described here concerns Windows.
 
-# ✨ Features
+For the core alone, use `python -m pip install -e .`. Installing/importing the
+core does not require PySide6 or Textual.
 
-### 🧠 Core Capabilities
-- Full **M3** support (rotors I–VIII, reflectors A/B/C)
-- Full **M4** support (III–II–I + Greek rotor)
-- Greek rotors: **Beta**, **Gamma**
-- Thin reflectors: **Thin B**, **Thin C**
-- Historically accurate **stepping** and **double‑stepping**
-- Ring settings (Ringstellung)
-- Rotor positions (Grundstellung)
-- Plugboard (Steckerbrett) with validation
-- Full reversibility (Enigma property)
-- Optional keyboard-first Textual terminal UI with rotor trace and grouping
-  controls (`enigma-m4[ui]`)
-
-### 🔌 Historical Plugboard
-Supports all historically used formats:
+## A first Python example
 
 ```python
-{"A": "B"}  # dict
-[("A", "B"), ("C", "D")]  # list of pairs
-"PO ML IU KZ"  # Kriegsmarine format
-"A-B C-D"  # dash format
+from enigma import MachineConfig
+
+settings = MachineConfig()
+ciphertext = settings.process_text("HELLO")
+assert ciphertext == "ILBDA"
+assert settings.process_text(ciphertext) == "HELLO"
 ```
 
-Up to **10 pairs**, matching real Enigma constraints.
+Each call starts from a fresh machine with the same configured initial state.
+The default M3 uses rotors **III, II, I in right-to-left order**, reflector B,
+positions A, A, A, zero-based ring settings 0, 0, 0, and no plugboard pairs.
+Letters A–Z advance the rotors; other characters are preserved without stepping.
+Use the [API reference](docs/API_REFERENCE.md) for explicit configuration and
+message traces.
 
----
+## What is modeled
 
-# 🧩 Architecture Overview
+- M3 with three moving rotors, selected from I–VIII, and compatible reflectors.
+- M4 with three moving rotors, a stationary Beta or Gamma rotor and a thin
+  reflector. The Greek rotor does not step during message processing.
+- Ring settings, starting positions and up to ten disjoint plugboard pairs.
+- Turnover and the middle rotor's double step, including both turnover windows
+  of naval rotors VI–VIII.
+- One shared processing service for the desktop, terminal and Python interfaces.
 
-The machine is composed of independent, testable components:
+Tests cover component behavior, mechanical boundaries, independent reference
+fixtures, message processing and interface integration. See the
+[changelog](CHANGELOG.md) for the 1.1.2 stepping corrections and compatibility
+limits when recovering text produced by earlier versions. Test coverage is
+evidence about the implementation, not a security guarantee.
 
-```
-Plugboard
-   ↓
-Right Rotor → Middle Rotor → Left Rotor → Greek Rotor (M4)
-   ↓             ↓              ↓             ↓
-                     Reflector
-   ↑             ↑              ↑             ↑
-Right Rotor ← Middle Rotor ← Left Rotor ← Greek Rotor
-   ↑
-Plugboard
-```
+## Learn alongside the simulator
 
-### 🔧 Components
+[Enigma.edu.pl](https://enigma.edu.pl/) offers the same learning material in
+**[English](https://enigma.edu.pl/), [Polski](https://enigma.edu.pl/pl/),
+[Deutsch](https://enigma.edu.pl/de/), [Italiano](https://enigma.edu.pl/it/)
+and [日本語](https://enigma.edu.pl/ja/)**.
 
-#### 🔌 Plugboard
-- Bidirectional letter swapping  
-- Full validation  
-- Historical 10‑pair limit  
-- API: `swap(char)`
+Start with [Enigma foundations](https://enigma.edu.pl/learn/enigma/), browse
+[all articles and lessons](https://enigma.edu.pl/#reading), or work through
+the [three practice lessons](https://enigma.edu.pl/#practice): repeated letters,
+initial state and double-stepping. The website also covers the Polish
+cryptologists, rotors and the story behind this simulator. An interactive
+browser simulator and saved learning progress remain roadmap work.
 
-#### ⚙ Rotors
-- Forward & backward signal path  
-- Ring setting  
-- Rotor position  
-- Notch logic  
-- `step()` rotation  
-- Includes:
-  - I, II, III, IV, V  
-  - VI, VII, VIII (Kriegsmarine)  
-  - Beta, Gamma (M4 static rotors)
+## Documentation and development
 
-#### 🪞 Reflectors
-- Involutive mapping  
-- No fixed points  
-- Includes:
-  - A, B, C  
-  - Thin B, Thin C (M4)
+| Document | Purpose |
+| --- | --- |
+| [User manual](docs/USER_MANUAL.md) | Installation, settings and interface walkthroughs |
+| [API reference](docs/API_REFERENCE.md) | Python components and public configuration contracts |
+| [Windows download guide](docs/desktop/WINDOWS_DOWNLOAD.md) | Requirements, checksums, installation and removal |
+| [1.2.0 release checklist](docs/desktop/review/RELEASE_1_2_0.md) | Store confirmation, merge gate and separate EXE/PyPI gates |
+| [Changelog](CHANGELOG.md) | Version changes and compatibility notes |
+| [Roadmap](docs/ROADMAP.md) | Implemented, published and planned work |
+| [Release guide](docs/RELEASING.md) | Existing build and manual publication procedures |
+| [Website development](website/README.md) | Localized site development and deployment |
 
-#### 🖥 EnigmaMachine
-- Correct stepping logic (M3 + M4)
-- Double‑stepping implemented
-- Full signal path implemented
-- Plugboard integration
-- Reversible encryption
+The simulator lives in `src/enigma/core`, machine data in `src/enigma/data`,
+shared application services in `src/enigma`, and optional interfaces in
+`src/enigma/desktop` and `src/enigma/ui`. Windows packaging is under `packaging`;
+website source is under `website`. Generated output is not the source of fixes.
 
----
+To run the existing Python checks:
 
-# 📁 Project Structure
-
-```
-enigma_m4/
-├── pyproject.toml
-├── README.md
-├── CHANGELOG.md
-├── MANIFEST.in
-├── LICENSE
-├── docs/
-│   ├── USER_MANUAL.md
-│   ├── API_REFERENCE.md
-│   ├── ROADMAP.md
-│   ├── RELEASING.md
-│   ├── desktop/
-│   │   └── WINDOWS_INSTALLER.md
-│   └── screenshots/
-│       ├── enigma-desktop-m3-light.png
-│       ├── enigma-desktop-m4-dark.png
-│       ├── enigma-m3-workflow.svg
-│       └── enigma-m4-stepping.svg
-├── packaging/
-│   └── windows/
-│       ├── Enigma.iss
-│       ├── desktop_entry.py
-│       └── pysidedeploy.spec
-├── scripts/
-│   └── build_windows_installer.py
-├── src/
-│   └── enigma/
-│       ├── __init__.py
-│       ├── core/
-│       │   ├── __init__.py
-│       │   ├── rotor.py
-│       │   ├── reflector.py
-│       │   ├── plugboard.py
-│       │   └── machine.py
-│       ├── data/
-│       │   ├── __init__.py
-│       │   ├── rotors.py
-│       │   └── reflectors.py
-│       └── ui/
-│           ├── __init__.py
-│           ├── app.py
-│           ├── cli.py
-│           └── formatting.py
-└── tests/
-    ├── __init__.py
-    ├── test_rotor.py
-    ├── test_reflector.py
-    ├── test_plugboard.py
-    ├── test_machine.py
-    ├── test_rotors.py
-    ├── test_reflectors.py
-    ├── test_integration.py
-    ├── test_integration_m4.py
-    ├── test_integration_m4_historical.py
-    ├── test_config.py
-    ├── test_textual_app.py
-    └── test_ui_formatting.py
+```bash
+python -m pip install -e ".[dev,ui,desktop]"
+python -m pytest -q
 ```
 
----
+Follow [repository contribution requirements](AGENTS.md). Keep changes focused,
+use synthetic examples and preserve right-to-left rotor order, zero-based ring
+settings and independent initial state for each message.
 
-# 📖 Documentation
+## Author, license and support
 
-For detailed usage, API information, and planned work:
+Created by **Łukasz Perek**. The project is distributed under the
+[MIT license](LICENSE). Windows distributions also include the original
+third-party notices and corresponding Qt/PySide sources; their licenses remain
+separate. [Runtime redistribution details](docs/desktop/RUNTIME_REDISTRIBUTION.md).
 
-- **[📋 User Manual](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/USER_MANUAL.md)** - Complete guide including installation, configuration, and examples
-- **[🔧 API Reference](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/API_REFERENCE.md)** - Detailed documentation of all classes and methods
-- **[🗺 Roadmap](https://github.com/wrogistefan/enigma_m4/blob/v1.0.1/docs/ROADMAP.md)** - Completed milestones and future direction
-
----
-
-# 🧪 Testing
-
-Run all tests:
-
-```
-pytest -q
-```
-
-The test suite includes:
-
-- unit tests for rotors, reflectors, and plugboard
-- M3 reference vector `AAAAA` → `BDZGO`
-- M4 integration, stepping, and reversibility tests
-- two published Kriegsmarine M4 message excerpts with documented key settings
-- validation tests for machine configuration and components
-- Textual Pilot tests for M3/M4 setup, reciprocal message processing, and controls
-- 100% measured source coverage across supported CI runtimes
-
----
-
-# 🗺 Roadmap
-
-The M3/M4 core and the first keyboard-first [Textual terminal UI](docs/USER_MANUAL.md#textual-terminal-interface)
-are implemented. The UI is optional; installing or importing the simulator core
-does not require Textual.
-
-This is an educational historical simulator, not modern secure encryption software.
-
----
-
-# 📜 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-# 👤 About the Author
-
-**Łukasz Perek** — Python developer focused on clean architecture, cryptography, and historically inspired engineering.
-
-Based in **Syracuse, Sicily**, transitioning into full‑time software engineering and AI‑driven development.
-
-Specializes in:
-
-- Python (OOP, CLI tools, packaging, testing)
-- Clean, modular architecture
-- Cryptographic systems & historical computing
-- CI/CD (GitHub Actions, linting, coverage)
-- Documentation & developer experience
-
-This Enigma simulator is part of his public portfolio — a demonstration of engineering discipline, historical accuracy, and modern Python design.
-
-If you find this project interesting or useful, feel free to ⭐ the repository.
-
----
-
-# 🔗 Connect
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-black?logo=github)](https://github.com/wrogistefan)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/lukaszperek)
+You can support continued development through
+[GitHub Sponsors](https://github.com/sponsors/wrogistefan),
+[Ko-fi](https://ko-fi.com/lukaszperek) or
+[Buy Me a Coffee](https://buymeacoffee.com/lukaszperek).
+For help or reproducible bug reports, use
+[GitHub Issues](https://github.com/wrogistefan/enigma_m4/issues) without including
+private messages or personal data.

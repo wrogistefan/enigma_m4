@@ -1,6 +1,6 @@
 # Release and Publishing Guide
 
-## Microsoft Store / MSIX 1.2.0 preparation
+## Microsoft Store / MSIX 1.2.0
 
 Follow the [active Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md).
 MSIX is an additional channel; the EXE and PyPI publication gates below remain.
@@ -8,6 +8,12 @@ The staging script is a prototype, not a release publisher. Follow the d2fa
 toolchain and [manual handoff](desktop/STORE_SUBMISSION_1_2_0.md); the owner
 uploads and publishes through Partner Center. No Store API automation is used.
 Certification and live availability require separately recorded evidence.
+Partner Center reports Store availability for candidate `b333f49` in the owner's
+2026-12-29 screenshot. Public listing and Store installation checks remain pending. The [1.2.0 release checklist](desktop/review/RELEASE_1_2_0.md)
+records the owner's merge/publication authorization and separate EXE acceptance gate.
+The owner has included **PyPI 1.2.0** in the release plan. Follow the checklist's
+PyPI delivery steps under that authorization; the existing manual `publish`
+workflow remains the publication mechanism.
 
 ## One-time PyPI setup
 
