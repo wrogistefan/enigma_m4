@@ -15,6 +15,47 @@ from enigma.ui.cli import main as cli_main
 from enigma.ui.formatting import group_ciphertext
 
 
+@pytest.mark.parametrize("size", [(32, 24), (80, 24), (120, 50)])
+@pytest.mark.parametrize("theme", ["textual-light", "textual-dark"])
+def test_application_info_uses_package_version_and_wraps(monkeypatch, size, theme):
+    def installed_version(package):
+        assert package == "enigma-m4"
+        return "1.2.0"
+
+    monkeypatch.setattr("enigma.ui.app.version", installed_version)
+
+    async def check():
+        app = EnigmaApp()
+        app.theme = theme
+        async with app.run_test(size=size) as pilot:
+            await pilot.pause()
+            info = app.query_one("#application-info", Static)
+            assert info.content == "Version: 1.2.0 · Author: Łukasz Perek"
+            assert info.region.y == 1
+            assert info.region.right <= size[0]
+            assert info.size.height >= (2 if size[0] == 32 else 1)
+            assert app.query_one(VerticalScroll).region.y >= info.region.bottom
+
+    asyncio.run(check())
+
+
+def test_application_info_handles_uninstalled_checkout(monkeypatch):
+    from importlib.metadata import PackageNotFoundError
+
+    def missing_version(package):
+        raise PackageNotFoundError(package)
+
+    monkeypatch.setattr("enigma.ui.app.version", missing_version)
+
+    async def check():
+        async with EnigmaApp().run_test() as pilot:
+            info = pilot.app.query_one("#application-info", Static)
+            assert "Development checkout" in str(info.content)
+            assert "Łukasz Perek" in str(info.content)
+
+    asyncio.run(check())
+
+
 async def click_button(pilot: Pilot, selector: str) -> None:
     # Settle input-driven layout before Pilot calculates mouse coordinates.
     await pilot.pause()

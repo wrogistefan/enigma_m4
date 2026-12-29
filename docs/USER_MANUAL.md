@@ -38,6 +38,12 @@ pip install -e .
 
 ## Textual Terminal Interface
 
+The information line below the header shows the installed package version and
+author, Łukasz Perek. It stays visible when scrolling and wraps in narrow
+terminals. An uninstalled source checkout shows `Development checkout` when
+package metadata is unavailable; an editable installation reports its installed
+metadata version. The terminal interface currently uses English labels.
+
 The terminal UI is an optional dependency. Install it from PyPI with:
 
 ```bash
