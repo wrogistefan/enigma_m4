@@ -1,0 +1,247 @@
+{
+  "pl": {
+    "title": "Dlaczego wirniki nie działają jak licznik?",
+    "description": "Przewiduj ruch wirników Enigmy M3. Zobacz podwójny krok, odróżnij kolejne naciśnięcia od dwóch ruchów naraz i sprawdź nową pozycję startową.",
+    "subtitle": "Środkowy wirnik rusza się przy dwóch kolejnych naciśnięciach. Zobacz, skąd bierze się podwójny krok i jak go przewidzieć.",
+    "eyebrow": "Nauka przez doświadczenia · 03",
+    "duration": "Około 10 minut · Poziom podstawowy · Bez programowania",
+    "notice": "Podgląd lekcji — oczekuje na akceptację właściciela oraz przegląd techniczny i językowy. Nieopublikowana.",
+    "contents": "W tej lekcji",
+    "faqTitle": "Pytania po doświadczeniu",
+    "keywords": [
+      "Enigma M3",
+      "double-stepping",
+      "podwójny krok",
+      "ruch wirników"
+    ],
+    "links": [
+      {
+        "label": "Poprzednia lekcja: stan początkowy",
+        "href": "/pl/learn/practice/initial-state/"
+      },
+      {
+        "label": "Poznaj wirniki",
+        "href": "/pl/learn/enigma-rotors/"
+      },
+      {
+        "label": "Dostępny symulator",
+        "href": "/pl/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Czy podwójny krok to dwa ruchy przy jednym klawiszu?",
+        "answer": "Nie. W pokazanej sekwencji środkowy wirnik przesuwa się o jedną pozycję przy drugim naciśnięciu i o jedną przy trzecim. Nie przeskakuje dwóch pozycji podczas jednego naciśnięcia.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Czy te same litery graniczne dotyczą każdej konfiguracji?",
+        "answer": "Nie przenoś V i E na dowolny zestaw wirników. W tym ćwiczeniu dotyczą prawego III i środkowego II; inne typy lub kolejność wymagają sprawdzenia ich własnych danych.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Czy wybór litery wejściowej zmienia pokazany ruch?",
+        "answer": "W tym symulatorze przy tych samych ustawieniach i tej samej liczbie liter A–Z sekwencja ruchu jest taka sama. AAA i XYZ dają te same stany wirników, choć ich wyniki literowe mogą się różnić.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Dlaczego wirniki nie działają jak licznik?",
+    "ogDescription": "Przewiduj ruch wirników Enigmy M3. Zobacz podwójny krok, odróżnij kolejne naciśnięcia od dwóch ruchów naraz i sprawdź nową pozycję startową.",
+    "slug": "double-stepping"
+  },
+  "en": {
+    "title": "Why do Enigma rotors not behave like a counter?",
+    "description": "Predict Enigma M3 rotor movement. Observe double-stepping, distinguish successive keypresses from two moves at once and test a different starting position.",
+    "subtitle": "The middle rotor moves on two successive keypresses. Discover where the double step comes from and how to predict it.",
+    "eyebrow": "Learning through experiments · 03",
+    "duration": "About 10 minutes · Beginner · No programming required",
+    "notice": "Lesson preview — awaiting owner, technical and language review. Not published.",
+    "contents": "In this lesson",
+    "faqTitle": "Questions after the experiment",
+    "keywords": [
+      "Enigma M3",
+      "double-stepping",
+      "rotor movement",
+      "machine state"
+    ],
+    "links": [
+      {
+        "label": "Previous lesson: initial state",
+        "href": "/learn/practice/initial-state/"
+      },
+      {
+        "label": "Explore the rotors",
+        "href": "/learn/enigma-rotors/"
+      },
+      {
+        "label": "Available simulator",
+        "href": "/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Does double-stepping mean two moves on one keypress?",
+        "answer": "No. In this sequence, the middle rotor advances one position on the second keypress and one on the third. It does not jump two positions during a single keypress.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Do these turnover letters apply to every configuration?",
+        "answer": "Do not apply V and E to an arbitrary rotor set. Here they belong to right rotor III and middle rotor II; other types or orders require checking their own data.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Does the input letter change this movement?",
+        "answer": "In this simulator, identical settings and the same number of A–Z letters produce the same stepping sequence. AAA and XYZ give matching rotor states, though their output letters may differ.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Why do Enigma rotors not behave like a counter?",
+    "ogDescription": "Predict Enigma M3 rotor movement. Observe double-stepping, distinguish successive keypresses from two moves at once and test a different starting position.",
+    "slug": "double-stepping"
+  },
+  "de": {
+    "title": "Warum verhalten sich Enigma-Rotoren nicht wie ein Zähler?",
+    "description": "Rotorbewegungen der Enigma M3 vorhersagen: Doppelschritt beobachten, aufeinanderfolgende Tastendrücke unterscheiden und eine neue Anfangsposition prüfen.",
+    "subtitle": "Der mittlere Rotor bewegt sich bei zwei aufeinanderfolgenden Tastendrücken. Entdecken Sie den Doppelschritt und sagen Sie ihn voraus.",
+    "eyebrow": "Lernen durch Experimente · 03",
+    "duration": "Etwa 10 Minuten · Grundlagen · Ohne Programmierkenntnisse",
+    "notice": "Lektionsvorschau — Freigabe durch den Projektinhaber sowie technische und sprachliche Prüfung stehen aus. Nicht veröffentlicht.",
+    "contents": "In dieser Lektion",
+    "faqTitle": "Fragen nach dem Versuch",
+    "keywords": [
+      "Enigma M3",
+      "Doppelschritt",
+      "Rotorbewegung",
+      "Maschinenzustand"
+    ],
+    "links": [
+      {
+        "label": "Vorherige Lektion: Anfangszustand",
+        "href": "/de/learn/practice/initial-state/"
+      },
+      {
+        "label": "Die Rotoren kennenlernen",
+        "href": "/de/learn/enigma-rotors/"
+      },
+      {
+        "label": "Verfügbarer Simulator",
+        "href": "/de/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bedeutet Doppelschritt zwei Bewegungen bei einem Tastendruck?",
+        "answer": "Nein. In dieser Folge rückt der mittlere Rotor beim zweiten Tastendruck eine Position weiter und beim dritten noch eine. Bei einem einzigen Tastendruck überspringt er nicht zwei Positionen.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Gelten diese Übertragsbuchstaben für jede Konfiguration?",
+        "answer": "Übertragen Sie V und E nicht auf beliebige Rotorsätze. Hier gehören sie zu Rotor III rechts und Rotor II in der Mitte; andere Typen oder Reihenfolgen erfordern deren eigene Daten.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Ändert der Eingabebuchstabe die gezeigte Bewegung?",
+        "answer": "In diesem Simulator ergeben gleiche Einstellungen und gleich viele A–Z-Buchstaben dieselbe Schrittfolge. AAA und XYZ ergeben gleiche Rotorzustände, auch wenn sich ihre Ausgabebuchstaben unterscheiden können.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Warum verhalten sich Enigma-Rotoren nicht wie ein Zähler?",
+    "ogDescription": "Rotorbewegungen der Enigma M3 vorhersagen: Doppelschritt beobachten, aufeinanderfolgende Tastendrücke unterscheiden und eine neue Anfangsposition prüfen.",
+    "slug": "double-stepping"
+  },
+  "it": {
+    "title": "Perché i rotori di Enigma non sono un contatore?",
+    "description": "Prevedi il movimento dei rotori di Enigma M3. Osserva il doppio passo, distingui pressioni successive da due movimenti insieme e prova una nuova partenza.",
+    "subtitle": "Il rotore centrale si muove in due pressioni consecutive. Scopri da dove nasce il doppio passo e come prevederlo.",
+    "eyebrow": "Imparare con gli esperimenti · 03",
+    "duration": "Circa 10 minuti · Livello base · Senza programmazione",
+    "notice": "Anteprima della lezione — in attesa dell’approvazione del proprietario e della revisione tecnica e linguistica. Non pubblicata.",
+    "contents": "In questa lezione",
+    "faqTitle": "Domande dopo l’esperimento",
+    "keywords": [
+      "Enigma M3",
+      "doppio passo",
+      "movimento dei rotori",
+      "stato della macchina"
+    ],
+    "links": [
+      {
+        "label": "Lezione precedente: stato iniziale",
+        "href": "/it/learn/practice/initial-state/"
+      },
+      {
+        "label": "Conoscere i rotori",
+        "href": "/it/learn/enigma-rotors/"
+      },
+      {
+        "label": "Simulatore disponibile",
+        "href": "/it/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Doppio passo significa due movimenti con un solo tasto?",
+        "answer": "No. In questa sequenza il rotore centrale avanza di una posizione alla seconda pressione e di una alla terza. Non salta due posizioni durante una singola pressione.",
+        "source": "#source-2"
+      },
+      {
+        "question": "Queste lettere di scatto valgono per ogni configurazione?",
+        "answer": "Non applicare V ed E a un insieme qualsiasi di rotori. Qui appartengono al III a destra e al II al centro; altri tipi od ordini richiedono di controllarne i dati specifici.",
+        "source": "#source-2"
+      },
+      {
+        "question": "La lettera in ingresso cambia il movimento mostrato?",
+        "answer": "In questo simulatore, stesse impostazioni e stesso numero di lettere A–Z producono la stessa sequenza di movimenti. AAA e XYZ danno stati dei rotori uguali, anche se le lettere in uscita possono differire.",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Perché i rotori di Enigma non sono un contatore?",
+    "ogDescription": "Prevedi il movimento dei rotori di Enigma M3. Osserva il doppio passo, distingui pressioni successive da due movimenti insieme e prova una nuova partenza.",
+    "slug": "double-stepping"
+  },
+  "ja": {
+    "title": "Enigmaのローターは、なぜカウンターと違うのか？",
+    "description": "Enigma M3の動きを予想し、ダブルステップを観察します。続けて2回動くことと1回で2段動くことを区別し、別の初期位置でも確かめましょう。",
+    "subtitle": "中央のローターが、続く2回のキー操作で動きます。ダブルステップが起きる理由と予想の仕方を学びましょう。",
+    "eyebrow": "実験で学ぶ · 03",
+    "duration": "約10分 · 入門 · プログラミング不要",
+    "notice": "レッスンのプレビューです。所有者の承認、技術確認、翻訳確認を待っています。未公開です。",
+    "contents": "このレッスンの内容",
+    "faqTitle": "実験の後の疑問",
+    "keywords": ["Enigma M3", "ダブルステップ", "ローターの動作", "機械の状態"],
+    "links": [
+      {
+        "label": "前のレッスン：初期状態",
+        "href": "/ja/learn/practice/initial-state/"
+      },
+      {
+        "label": "ローターを知る",
+        "href": "/ja/learn/enigma-rotors/"
+      },
+      {
+        "label": "利用できるシミュレーター",
+        "href": "/ja/projects/"
+      }
+    ],
+    "faq": [
+      {
+        "question": "ダブルステップとは、1回のキー操作で2段動くことですか？",
+        "answer": "いいえ。この例では、中央のローターは2回目のキー操作で1段、3回目でさらに1段動きます。1回のキー操作で2段進むわけではありません。",
+        "source": "#source-2"
+      },
+      {
+        "question": "この繰り上がり位置は、どの設定でも同じですか？",
+        "answer": "VとEを任意のローター構成に当てはめないでください。この例では右のIIIと中央のIIに対応します。種類や順序が違う場合は、そのデータを確認する必要があります。",
+        "source": "#source-2"
+      },
+      {
+        "question": "入力文字によって、この動きは変わりますか？",
+        "answer": "このシミュレーターでは、設定とA–Zの文字数が同じなら、動作の並びも同じです。AAAとXYZでローターの状態は一致しますが、出力文字は異なる場合があります。",
+        "source": "#source-2"
+      }
+    ],
+    "ogTitle": "Enigmaのローターは、なぜカウンターと違うのか？",
+    "ogDescription": "Enigma M3の動きを予想し、ダブルステップを観察します。続けて2回動くことと1回で2段動くことを区別し、別の初期位置でも確かめましょう。",
+    "slug": "double-stepping"
+  }
+}

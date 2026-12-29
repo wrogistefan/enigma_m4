@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-29",
+  "source_commit": "f3a46941e0f3ac8ef285f98408b7fac778e29f30",
+  "settings": {
+    "model": "M3",
+    "rotors_right_to_left": [
+      "III",
+      "II",
+      "I"
+    ],
+    "reflector": "B",
+    "rings_right_to_left": [
+      0,
+      0,
+      0
+    ],
+    "positions_right_to_left": [
+      "U",
+      "D",
+      "A"
+    ],
+    "plugs": []
+  },
+  "input": "AAA",
+  "output": "EQI",
+  "trace_left_to_right": [
+    {
+      "step": 1,
+      "before": "ADU",
+      "after": "ADV",
+      "input": "A",
+      "output": "E"
+    },
+    {
+      "step": 2,
+      "before": "ADV",
+      "after": "AEW",
+      "input": "A",
+      "output": "Q"
+    },
+    {
+      "step": 3,
+      "before": "AEW",
+      "after": "BFX",
+      "input": "A",
+      "output": "I"
+    }
+  ],
+  "independent_single_a_final_windows": [
+    "ADV",
+    "ADV",
+    "ADV"
+  ],
+  "xyz_post_step_windows": [
+    "ADV",
+    "AEW",
+    "BFX"
+  ],
+  "transfer_start_right_to_left": [
+    "V",
+    "E",
+    "A"
+  ],
+  "transfer_input": "AA",
+  "transfer_left_to_right": [
+    {
+      "before": "AEV",
+      "after": "BFW"
+    },
+    {
+      "before": "BFW",
+      "after": "BFX"
+    }
+  ]
+}

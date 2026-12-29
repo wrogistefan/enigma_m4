@@ -69,6 +69,7 @@ jobs:
           npm run build
           node scripts/check-repeated-lesson.mjs --preview
           node scripts/check-initial-state-lesson.mjs --preview
+          node scripts/check-double-stepping-lesson.mjs --preview
         env:
           PUBLIC_LESSON_PREVIEW: "true"
 
