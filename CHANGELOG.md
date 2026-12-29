@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [1.2.1] — Python package presentation patch
+## [1.2.1] — 2026-12-30 (Python package presentation patch)
 
 - Use a separate PyPI description focused on the Python API and Textual UI,
   with actual M3/M4 screenshots at release-tag-pinned absolute HTTPS PNG URLs.

@@ -7,8 +7,8 @@ The owner reopened Store delivery after the desktop-2fa publication work and
 supplied a Partner Center product-identity screenshot. The active
 [1.2.0 Store release roadmap](desktop/MSIX_RELEASE_1_2_0.md) supersedes earlier
 Store deferrals below. The Store listing, GitHub source release and PyPI 1.2.0
-are now public and verified. Store-delivered installation and exact EXE 1.2.0
-acceptance remain unverified. The five-language website announcement is
+are now public and verified. Store-delivered installation remains unverified. The owner confirmed exact
+EXE 1.2.0 acceptance, and the gated desktop workflow published those same bytes. The five-language website announcement is
 published and verified (70 live pages and 30 browser views); see the [publication evidence](desktop/review/RELEASE_1_2_0.md).
 The owner clarified that the tool set and handoff follow desktop-2fa, with
 manual Partner Center upload/publication by the owner and no Store API
@@ -41,10 +41,10 @@ below; those notes remain as delivery history, not the current queue.
 | Stream | Actual state | Evidence / next action |
 | --- | --- | --- |
 | Website | Published: 70 pages in EN/PL/DE/IT/JA, foundations, five articles, three practice lessons, platform pages and support links | [Latest publication](editorial/006-008-publication.md); PR #94; deployment 52422887817 |
-| Windows EXE / PyPI | Published 1.1.2 | Completed release #64; retain current public download facts |
-| Store / MSIX 1.2.0 | Owner reports submitted and awaiting certification | Accepted kit `dist/store-release-1.2.0-b333f49`; manual Partner Center operation; no verified certification or Store availability |
+| Windows EXE / PyPI | Accepted EXE 1.2.0 and Python presentation patch 1.2.1 published | Desktop run 52633789872; PyPI run 52634001138; exact public hashes and clean wheel installation checked |
+| Store / MSIX 1.2.0 | Public listing verified | Accepted kit `dist/store-release-1.2.0-b333f49`; Store-delivered installation/update remain unverified |
 | Content model (#45) | Partial: typed text and published-route registry exist; contract candidate #89 checked but not merged/integrated | Finish the catalog integration and remaining acceptance checks on its own branch |
-| Platform pages (#46) | About, Roadmap and Projects published in five languages; roadmap facts updated for current materials and submitted Store candidate | Remaining acceptance review stays separate; no Store availability claim |
+| Platform pages (#46) | About, Roadmap and Projects published in five languages; roadmap facts updated for current materials and public release channels | Native accessibility and Store-delivered lifecycle checks remain separate |
 | First journey (#49–#51) | Foundations and three predict/observe/explain/transfer lessons published | Browser activity, progress integration and learner pilot remain outstanding; do not call reading lessons a delivered browser lab |
 | Homepage (#52) | Reading selection, ordered practice, clear actions, learning navigation and financial support published | Broader platform redesign remains partial, dependent on a complete journey |
 | Publication package (#53) | Foundation publication complete; first complete journey remains outstanding | Keep the combined issue open until its remaining acceptance criteria are met |
@@ -128,7 +128,8 @@ blocked with 403; browser access and browser fetch checks succeeded.
 Windows GUI was approved on 2026-12-08. Screenshots and the candidate release
 checklist are in [the GUI review](desktop/review/GUI_UPDATE_1_1_1.md).
 Version 1.1.1 shipped the approved GUI; 1.1.2 adds historical stepping corrections
-and remains the accepted EXE release; Store/PyPI now offer 1.2.0. The earlier Textual
+is retained as historical evidence; Store/EXE now offer 1.2.0 and Python 1.2.1
+corrects the PyPI presentation. The earlier Textual
 click-test synchronization issue was corrected and Windows/Python 3.11 passed.
 
 ## Decisions and completed work

@@ -18,10 +18,11 @@ Center screenshot reporting current Microsoft Store availability.
 - PyPI: https://pypi.org/project/enigma-m4/1.2.0/
   published through [run 52630439643](https://github.com/wrogistefan/enigma_m4/actions/runs/52630439643).
   Tag/version checks, build, Twine validation and Trusted Publishing succeeded.
-- Direct-download EXE: **1.1.2 remains the accepted published installer**.
-  [Its release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2)
-  is pinned in the documentation and website rather than `/releases/latest`,
-  because the newer source release does not provide an accepted EXE.
+- Direct-download EXE: **1.2.0 accepted by the owner and published** through
+  [desktop workflow 52633789872](https://github.com/wrogistefan/enigma_m4/actions/runs/52633789872).
+  Its public installer, sidecar checksum and provenance were downloaded and
+  verified against the exact tagged/owner-accepted artifact. Existing Python
+  assets were preserved. The guide and five website locales now target 1.2.0.
 
 ## Immutable source and artifact identity
 
@@ -61,7 +62,7 @@ Public PyPI files, independently downloaded and checked against PyPI metadata:
   these are not Store-delivered installation or accessibility evidence.
 - The website announcement in PR #98 covers all five home/project pages,
   roadmap facts, localized descriptions/Open Graph, SoftwareApplication data,
-  equivalent-language links and sitemap dates. The accepted EXE links stay 1.1.2.
+  equivalent-language links and sitemap dates. The initial EXE links stayed 1.1.2 until the subsequent owner acceptance.
 - Local Astro: 81 files, zero diagnostics; formatting, 70-page content/navigation
   checks and two Worker tests passed. Indexed enigma.edu.pl build checks passed.
 - Chrome checked 30 local views: home/projects in all five locales at
@@ -89,9 +90,32 @@ This is the owner's manual result, not an independently observed native review.
 - Source: `4ba8b6f42965a14846f5d8b0975aac5f12d71fad`, annotated tag `v1.2.0`.
 - The downloaded artifact's checksum and provenance were independently checked.
 - The owner authorized release publication. The existing gated desktop workflow
-  will add these exact files to the existing GitHub 1.2.0 release, preserving
+  added these exact files to the existing GitHub 1.2.0 release, preserving
   the independently published Python assets and refusing asset replacement.
 
 Store-delivered installation/update remains a separate unverified channel check.
 Python patch 1.2.1 corrects the PyPI description and images only; the accepted
 EXE and Store candidates remain 1.2.0 and are not rebuilt or relabeled.
+
+## Python 1.2.1 presentation correction
+
+Published from annotated tag `v1.2.1` (source `297d452`) through
+[PyPI run 52634001138](https://github.com/wrogistefan/enigma_m4/actions/runs/52634001138).
+PyPI uses `docs/PYPI_README.md` instead of the desktop-first repository README.
+It leads with the Python/Textual workflow and two actual source-widget PNGs,
+linked through absolute HTTPS URLs pinned to the release tag. The original
+1.2.0 files are immutable and remain available; their embedded description is
+not retroactively replaced. EXE/Store packages remain 1.2.0.
+
+Verification: 28 relevant Textual/Windows release tests passed; built wheel/sdist
+passed strict Twine checks. Public 1.2.1 wheel/sdist hashes matched PyPI metadata.
+All `enigma/` payload files in the public wheel are byte-for-byte identical to
+public 1.2.0. Both image URLs returned HTTP 200 and image/png with valid PNG
+headers. The public wheel passed clean-environment installation/version and
+synthetic processing checks. Direct browser review of the PyPI page encountered
+a client CAPTCHA; no claim of an independently inspected live PyPI layout is made.
+
+| File | SHA-256 |
+| --- | --- |
+| enigma_m4-1.2.1-py3-none-any.whl | `960d0249b6b80f30ec0bf7a6256fcfca481129ad32ac8f3dc7c0a267343bb640` |
+| enigma_m4-1.2.1.tar.gz | `c4865bec33731d95585787031b34c2a7169bb787b8351cfcdd4fb38d90f6e18e` |

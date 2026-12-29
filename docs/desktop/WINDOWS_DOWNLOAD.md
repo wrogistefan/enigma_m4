@@ -1,6 +1,6 @@
 # Download Enigma M4 for Windows
 
-Distribution status (2026-12-29): the last verified published EXE is **1.1.2**.
+Distribution status: the owner-accepted published EXE is **1.2.0**.
 Partner Center reports **1.2.0 MSIX** availability (owner screenshot, 2026-12-29);
 [the public listing](https://apps.microsoft.com/detail/9MVBNPBJD0LR) was verified.
 Store-delivered installation checks remain pending. These are separate channels.
@@ -14,13 +14,13 @@ See the [1.2.0 release checklist](review/RELEASE_1_2_0.md).
 
 ## Download and verify
 
-1. Open the [verified EXE 1.1.2 release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.1.2). Download the installer from its release assets.
+1. Open the [verified EXE 1.2.0 release](https://github.com/wrogistefan/enigma_m4/releases/tag/v1.2.0). Download the installer from its release assets.
 2. Download `Enigma-M4-Setup-<version>-x64.exe` and its matching `.sha256`
    file from that release.
 3. In PowerShell, calculate the installer hash:
 
    ```powershell
-   Get-FileHash .\Enigma-M4-Setup-1.1.2-x64.exe -Algorithm SHA256
+   Get-FileHash .\Enigma-M4-Setup-1.2.0-x64.exe -Algorithm SHA256
    ```
 
 4. Compare the `Hash` value with the SHA-256 value in the matching `.sha256`
@@ -57,8 +57,7 @@ Only the language preference is saved; the app does not save message text.
 
 The app supports Enigma M3 and M4. See the [user manual](../USER_MANUAL.md) for
 machine settings and processing messages. The following source screenshots
-illustrate the 1.2.0 interface, including its About/license links; the 1.1.2
-download does not contain those additions. [Screenshot provenance](../screenshots/README.md).
+illustrate the 1.2.0 interface, including its About/license links. [Screenshot provenance](../screenshots/README.md).
 
 ![Enigma desktop application showing an M3 message processed in the light theme](../screenshots/enigma-desktop-m3-light.png)
 

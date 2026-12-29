@@ -15,7 +15,9 @@ records the owner's merge/publication authorization and separate EXE acceptance 
 The owner has included **PyPI 1.2.0** in the release plan. Follow the checklist's
 PyPI delivery steps under that authorization; the existing manual `publish`
 workflow remains the publication mechanism. GitHub source and PyPI 1.2.0 are now
-published; the exact EXE 1.2.0 acceptance remains outstanding.
+published. The owner subsequently confirmed exact EXE 1.2.0 acceptance; it is
+now published by desktop workflow 52633789872. Python patch 1.2.1 corrects the
+PyPI presentation and does not rebuild or relabel the accepted desktop packages.
 
 ## One-time PyPI setup
 
